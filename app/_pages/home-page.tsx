@@ -98,7 +98,9 @@ import {
 } from '@/lib/sky-events';
 import { orbitingMoons } from '@/lib/moon-orbits';
 import { bodyMotion } from '@/lib/body-motion';
+import { heliocentricDistance } from '@/lib/ephemeris';
 import { marsObservation } from '@/lib/mars-observation';
+import { saturnRingTilt } from '@/lib/saturn-ring-tilt';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -243,6 +245,8 @@ function ObservatoryView() {
     [actionLabels, setActionLabels] = useState(true),
     [curiosityPicks, setCuriosityPicks] = useState<Record<string, number>>({}),
     [details, setDetails] = useState(false),
+    [plutoCompare, setPlutoCompare] = useState(false),
+    [plutoReturnTime, setPlutoReturnTime] = useState<number | null>(null),
     [share, setShare] = useState(false),
     [shareView, setShareView] = useState<ShareView | null>(null),
     [cameraPose, setCameraPose] = useState<CameraPose | null>(null),
@@ -318,6 +322,10 @@ function ObservatoryView() {
   const marsView =
     body?.id === 'mars' && time !== null && !sandboxScenario
       ? marsObservation(time)
+      : null;
+  const ringTilt =
+    body?.id === 'saturn' && time !== null && !sandboxScenario
+      ? saturnRingTilt(time)
       : null;
   // Topic views choose a distance mode without overwriting the user's layout preference.
   // One set of playback controls drives whichever clock is in charge. A run
@@ -774,7 +782,6 @@ function ObservatoryView() {
     setPlanetEventView(null);
     // Permission APIs must be called during this tap, before any location await.
     if (window.matchMedia('(pointer: coarse)').matches) void sensor.start();
-    if (observerLocationSource !== 'manual') requestObserverLocation();
   }
   // A share link arrives with its moment and framing in the query string, and
   // is applied after the hash has selected the body. The query stays in the
@@ -922,6 +929,27 @@ function ObservatoryView() {
       ),
     [select, t],
   );
+  function jumpToCometPerihelion(
+    direction: 'next' | 'previous',
+    instant: number,
+  ) {
+    const peri = cometPerihelion(
+      activeComet,
+      (instant - J2000_MS) / DAY_MS,
+      direction,
+    );
+    if (!validTime(peri)) {
+      setNotice(
+        direction === 'next'
+          ? '下一次模型近日点超出 1700—2200 年范围。'
+          : '上一次模型近日点超出 1700—2200 年范围。',
+      );
+      return;
+    }
+    seekTime(peri);
+    setCometClose(true);
+    setSpeed(3);
+  }
   const readout = isComet ? (
     <>
       <div className="eyebrow">
@@ -974,19 +1002,14 @@ function ObservatoryView() {
         </button>
         <button
           className="secondary-action"
-          onClick={() => {
-            const peri = cometPerihelion(
-              activeComet,
-              ((time ?? Date.now()) - J2000_MS) / DAY_MS,
-            );
-            if (!validTime(peri)) {
-              setNotice('下一次模型近日点超出 1700—2200 年范围。');
-              return;
-            }
-            seekTime(peri);
-            setCometClose(true);
-            setSpeed(3);
-          }}
+          onClick={() => jumpToCometPerihelion('previous', time ?? Date.now())}
+        >
+          {t('跳到模型上一次近日点')}
+          <CalendarDays size={15} />
+        </button>
+        <button
+          className="secondary-action"
+          onClick={() => jumpToCometPerihelion('next', time ?? Date.now())}
         >
           {t('跳到模型下一次近日点')}
           <CalendarDays size={15} />
@@ -1080,6 +1103,92 @@ function ObservatoryView() {
           </strong>
         </div>
       </div>
+      {body.id === 'pluto' && !sandboxScenario && (
+        <section aria-label={t('日心距离')}>
+          <button
+            className="secondary-action"
+            aria-expanded={plutoCompare}
+            onClick={() => setPlutoCompare((v) => !v)}
+          >
+            {t('比较冥王星与海王星')}
+          </button>
+          {plutoCompare &&
+            time !== null &&
+            (() => {
+              const days = (time - J2000_MS) / DAY_MS;
+              const plutoAu = heliocentricDistance('pluto', days);
+              const neptuneAu = heliocentricDistance('neptune', days);
+              return (
+                <>
+                  <div className="facts">
+                    <div>
+                      <span>
+                        {t('冥王星')} · {t('日心距离')}
+                      </span>
+                      <strong>
+                        {plutoAu.toLocaleString(locale, {
+                          maximumFractionDigits: 3,
+                        })}{' '}
+                        <small>AU</small>
+                      </strong>
+                    </div>
+                    <div>
+                      <span>
+                        {t('海王星')} · {t('日心距离')}
+                      </span>
+                      <strong>
+                        {neptuneAu.toLocaleString(locale, {
+                          maximumFractionDigits: 3,
+                        })}{' '}
+                        <small>AU</small>
+                      </strong>
+                    </div>
+                  </div>
+                  <p className="description">
+                    {t(
+                      plutoAu < neptuneAu
+                        ? '此刻冥王星更靠近太阳。'
+                        : '此刻海王星更靠近太阳。',
+                    )}
+                  </p>
+                  <p className="description">
+                    {t('同一时刻的物理日距，不受画面比例影响。')}
+                  </p>
+                  <p className="description">
+                    {t(
+                      '冥卫一相对冥王星很大，两者的共同质心位于冥王星之外。它们相互潮汐锁定，始终以大致相同的一面相对。冥王星有时比海王星更靠近太阳，但两者的轨道共振会安排相遇的时机，不能仅凭平面轨道交叠就判断它们会碰撞。',
+                    )}
+                  </p>
+                  <p className="description">
+                    {t('3:2 是长期平均轨道关系，不是单次日距比较的结论。')}
+                  </p>
+                  <div className="comet-actions">
+                    <button
+                      className="secondary-action"
+                      onClick={() => {
+                        setPlutoReturnTime((previous) => previous ?? time);
+                        seekTime(Date.UTC(1989, 6, 1));
+                      }}
+                    >
+                      {t('查看 1989 年')}
+                    </button>
+                    {plutoReturnTime !== null && (
+                      <button
+                        className="secondary-action"
+                        onClick={() => {
+                          seekTime(plutoReturnTime);
+                          setPlutoReturnTime(null);
+                        }}
+                      >
+                        {t('返回先前时刻')}
+                      </button>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
+        </section>
+      )}
       {marsView && (
         <>
           <div className="facts">
@@ -1107,6 +1216,27 @@ function ObservatoryView() {
           <p className="description">
             {t(
               '按模拟时刻从地心计算；视直径采用火星平均半径的球形近似，与画面放大比例和上方平均日距无关。',
+            )}
+          </p>
+        </>
+      )}
+      {ringTilt !== null && (
+        <>
+          <div className="facts">
+            <div>
+              <span>{t('地心星环张开角')}</span>
+              <strong>
+                {ringTilt.toLocaleString(locale, {
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                })}{' '}
+                <small>°</small>
+              </strong>
+            </div>
+          </div>
+          <p className="description">
+            {t(
+              '地心视线与土星环面的夹角；正负表示所见环面的一侧，接近零度时近乎侧向。这是历表近似，与自由相机视角和显示比例无关，也不保证当地可见。',
             )}
           </p>
         </>
@@ -2485,7 +2615,10 @@ export default function Home({
   initialMessages?: Record<string, string>;
 }) {
   return (
-    <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
+    <I18nProvider
+      initialLocale={initialLocale}
+      initialMessages={initialMessages}
+    >
       <ObservatoryView />
     </I18nProvider>
   );
