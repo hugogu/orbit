@@ -50,6 +50,22 @@ void test('model perihelion navigation moves strictly in both directions', () =>
   );
 });
 
+void test('revisiting an exact historical perihelion skips it in both directions', () => {
+  const encke = comets.find((comet) => comet.id === 'encke')!;
+  const launchDays = (Date.UTC(1745, 0, 1) - J2000_MS) / DAY_MS;
+  const peak = cometPerihelion(encke, launchDays);
+  const peakDays = (peak - J2000_MS) / DAY_MS;
+  const previous = cometPerihelion(encke, launchDays, 'previous');
+
+  assert.equal(cometPerihelion(encke, peakDays, 'previous'), previous);
+  assert.ok(cometPerihelion(encke, peakDays) > peak);
+  assert.equal(
+    cometPerihelion(encke, (peak + 1 - J2000_MS) / DAY_MS, 'previous'),
+    peak,
+  );
+  assert.equal(cometPerihelion(encke, (peak - 1 - J2000_MS) / DAY_MS), peak);
+});
+
 void test('perihelion navigation labels are translated in every locale', () => {
   for (const locale of Object.keys(languages) as (keyof typeof languages)[]) {
     const t = translator(locale);

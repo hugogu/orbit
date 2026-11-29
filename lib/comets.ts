@@ -196,7 +196,8 @@ export function cometPerihelion(
   let orbit = direction === 'next' ? Math.ceil(count) : Math.floor(count);
   const instant = () =>
     AstroTime.FromTerrestrialTime(first + orbit * e.period).date.getTime();
-  const current = J2000_MS + days * DAY_MS;
+  // Recover the original UTC millisecond even if the day conversion drifted.
+  const current = Math.round(J2000_MS + days * DAY_MS);
   let result = instant();
   // UTC dates round to milliseconds; an exact jump must not return the same event.
   while (direction === 'next' ? result <= current : result >= current) {
