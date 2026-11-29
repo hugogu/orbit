@@ -402,7 +402,7 @@ export default function AstronomyPanel({
           <>
             <button
               type="button"
-              className="sky-load-more"
+              className="secondary-action load-more"
               aria-expanded={showPastTransits}
               onClick={() => setShowPastTransits((value) => !value)}
             >

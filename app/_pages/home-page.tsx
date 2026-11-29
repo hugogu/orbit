@@ -100,7 +100,7 @@ import { orbitingMoons } from '@/lib/moon-orbits';
 import { bodyMotion } from '@/lib/body-motion';
 import { heliocentricDistance } from '@/lib/ephemeris';
 import { marsObservation } from '@/lib/mars-observation';
-import { saturnRingTilt } from '@/lib/saturn-ring-tilt';
+import { formatSaturnRingTilt, saturnRingTilt } from '@/lib/saturn-ring-tilt';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -1226,10 +1226,7 @@ function ObservatoryView() {
             <div>
               <span>{t('地心星环张开角')}</span>
               <strong>
-                {ringTilt.toLocaleString(locale, {
-                  minimumFractionDigits: 1,
-                  maximumFractionDigits: 1,
-                })}{' '}
+                {formatSaturnRingTilt(ringTilt, locale)}{' '}
                 <small>°</small>
               </strong>
             </div>
