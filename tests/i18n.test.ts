@@ -146,6 +146,41 @@ void test('Italian body profiles identify physical quantities and day references
     'Il giorno siderale usa le stelle lontane come riferimento; il giorno solare misura il ritorno del Sole allo stesso meridiano.',
   );
 });
+void test('Italian and Spanish explorer labels describe the controls they appear on', () => {
+  const labels = [
+    [
+      'it',
+      'Esplora',
+      'Struttura',
+      'In pausa',
+      'Simulazione per data',
+      'Corpi celesti',
+    ],
+    [
+      'es',
+      'Explorar',
+      'Estructura',
+      'En pausa',
+      'Simulación por fecha',
+      'Cuerpos celestes',
+    ],
+  ] as const;
+  for (const [locale, explore, structure, paused, running, directory] of labels) {
+    const t = translator(locale);
+    assert.equal(t('自由探索'), explore);
+    assert.equal(t('太阳系结构'), structure);
+    assert.equal(t('模拟暂停'), paused);
+    assert.equal(t('按日期演算'), running);
+    assert.equal(t('天体导航'), directory);
+  }
+});
+void test('localized asteroid, sky event, and outer region labels retain their meanings', () => {
+  assert.equal(translator('fr')('近地小行星'), 'Astéroïde géocroiseur');
+  assert.equal(translator('ko')('冲'), '충');
+  assert.equal(translator('ko')('朔望月'), '삭망월');
+  assert.equal(translator('pt')('日球层'), 'Heliosfera');
+  assert.equal(translator('pt')('约 2,000–100,000 AU'), 'Cerca de 2.000–100.000 UA');
+});
 void test('Spanish body navigation names the celestial body directory', () => {
   const label = translator('es')('天体导航');
   assert.equal(label, 'Cuerpos celestes');
