@@ -131,6 +131,21 @@ void test('Spanish body profiles keep physical property labels beside their valu
   assert.equal(t('恒星自转周期'), 'Período de rotación sideral');
   assert.equal(t('自转周期'), 'Período de rotación');
 });
+void test('Italian body profiles identify physical quantities and day references', () => {
+  const t = translator('it');
+  assert.equal(t('天体档案 /'), 'Scheda del corpo celeste /');
+  assert.equal(t('平均半径'), 'Raggio medio');
+  assert.equal(t('平均日距'), 'Distanza media dal Sole');
+  assert.equal(t('公转周期'), 'Periodo orbitale');
+  assert.equal(t('恒星公转周期'), 'Periodo orbitale siderale');
+  assert.equal(t('天'), 'g');
+  assert.equal(t('恒星自转周期'), 'Periodo di rotazione siderale');
+  assert.equal(t('自转周期'), 'Periodo di rotazione');
+  assert.equal(
+    t('恒星日以远方恒星为参照；太阳日以太阳再次经过同一子午线为参照。'),
+    'Il giorno siderale usa le stelle lontane come riferimento; il giorno solare misura il ritorno del Sole allo stesso meridiano.',
+  );
+});
 void test('Spanish body navigation names the celestial body directory', () => {
   const label = translator('es')('天体导航');
   assert.equal(label, 'Cuerpos celestes');
