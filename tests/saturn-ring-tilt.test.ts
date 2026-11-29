@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { saturnRingTilt } from '../lib/saturn-ring-tilt';
+import { formatSaturnRingTilt, saturnRingTilt } from '../lib/saturn-ring-tilt';
 import {
   eventOccurrences,
   occurrenceCircumstances,
@@ -12,6 +12,15 @@ void test('Saturn ring opening tracks the geocentric ring-plane crossing', () =>
   assert.ok(Math.abs(saturnRingTilt(Date.UTC(2025, 2, 23))) < 0.1);
   assert.ok(saturnRingTilt(Date.UTC(2025, 2, 1)) < 0);
   assert.ok(saturnRingTilt(Date.UTC(2025, 4, 1)) > 0);
+});
+
+void test('ring opening displays localized zero and preserves nonzero signs', () => {
+  assert.equal(formatSaturnRingTilt(-0.04, 'en-US'), '0.0');
+  assert.equal(formatSaturnRingTilt(-0, 'en-US'), '0.0');
+  assert.equal(formatSaturnRingTilt(-0.05, 'en-US'), '-0.1');
+  assert.equal(formatSaturnRingTilt(0.05, 'en-US'), '0.1');
+  assert.equal(formatSaturnRingTilt(-0.04, 'de-DE'), '0,0');
+  assert.equal(formatSaturnRingTilt(-6.24, 'de-DE'), '-6,2');
 });
 
 void test('live ring reading agrees with the published 2027 opposition', () => {
