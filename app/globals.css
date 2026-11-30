@@ -4091,6 +4091,21 @@ html[data-native-platform='mac'] .seo-page-header {
   font-size: 14px;
   font-weight: 500;
 }
+.model-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 12px 0 20px;
+}
+.model-explainer section {
+  scroll-margin-top: 12px;
+}
+.model-explainer h4 {
+  margin: 18px 0 8px;
+  color: #e1d2ac;
+  font-size: 13px;
+  font-weight: 600;
+}
 .model-explainer p {
   font-size: 12px;
   line-height: 1.9;

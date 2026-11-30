@@ -38,6 +38,53 @@ void test('space journey help is split into operation, model and source tabs', (
   assert.match(page, /aria-label=\{t\('帮助分类'\)\}/);
 });
 
+void test('model help has navigable, localized topic sections without hiding its text', () => {
+  const model = page
+    .split('<TabsContent value="model"')[1]
+    .split('<TabsContent value="sources"')[0];
+  for (const id of ['orbits', 'appearance', 'sandbox', 'observation', 'sun']) {
+    assert.match(model, new RegExp(`href="#model-${id}"`));
+    assert.match(
+      model,
+      new RegExp(
+        `<section aria-labelledby="model-${id}">\\s*<h4 id="model-${id}"`,
+      ),
+    );
+  }
+  assert.equal((model.match(/<p(?:>| )/g) ?? []).length, 11);
+  for (const locale of [
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'ja',
+    'ko',
+    'nl',
+    'pt',
+    'ru',
+    'tr',
+    'zh-CN',
+  ]) {
+    const messages = JSON.parse(
+      readFileSync(
+        new URL(`../lib/i18n/messages/${locale}.json`, import.meta.url),
+        'utf8',
+      ),
+    );
+    for (const key of [
+      '模型主题',
+      '轨道与坐标',
+      '外观与比例',
+      '引力沙盘',
+      '观测与天空',
+      '太阳、星空与食影',
+    ]) {
+      assert.ok(messages[key], `${locale}: ${key}`);
+    }
+  }
+});
+
 void test('archive keeps app guidance compact behind concept hints', () => {
   assert.match(sunrise, /ConceptHint/);
   assert.match(moons, /ConceptHint/);
