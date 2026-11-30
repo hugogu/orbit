@@ -230,6 +230,19 @@ export default function SolarScene({
       () =>
         latest.current.onAssetStatus('部分彗星模型加载失败，暂用近似形状。'),
     );
+    for (const comet of comets) {
+      if (comet.texture)
+        textureManager.register(
+          comet.texture,
+          (texture) => cometSystem.setTexture(comet, texture),
+          {
+            lazy: true,
+            preload: false,
+            retainOnNavigation: true,
+            clear: () => cometSystem.setTexture(comet, null),
+          },
+        );
+    }
     for (const body of bodies) {
       const root = new THREE.Group();
       spaceScene.add(root);
@@ -766,6 +779,7 @@ export default function SolarScene({
         ...(selectedMoonSurface ? [selectedMoonSurface] : []),
         ...(selectedMoonTerrain ? [selectedMoonTerrain] : []),
       ];
+      const comet = comets.find((c) => c.id === s.cometId);
       const navigationChanged =
         s.selected !== lastSelected || s.reset !== lastReset;
       if (navigationChanged)
@@ -779,7 +793,8 @@ export default function SolarScene({
         compactStable = compactSignal;
       textureManager.update(
         s.textureQuality,
-        selectedAsteroid?.texture ??
+        comet?.texture ??
+          selectedAsteroid?.texture ??
           selectedMoonTexture ??
           focusBody?.texture ??
           null,
@@ -878,7 +893,9 @@ export default function SolarScene({
         const gone = sandboxSystem.missing(sandbox.run);
         for (const body of bodies) roots.get(body.id)!.visible = !gone(body.id);
         sandboxSystem.update(sandbox.run, sandboxOptions(s, sandbox, dt));
-        eclipseSystem.updateSandbox(sandbox.run, (id) => sandboxSystem.meshOf(id));
+        eclipseSystem.updateSandbox(sandbox.run, (id) =>
+          sandboxSystem.meshOf(id),
+        );
       } else
         for (const body of bodies) {
           const root = roots.get(body.id)!;
@@ -971,7 +988,6 @@ export default function SolarScene({
         s.cometTails,
         s.orbitLineWidth,
       );
-      const comet = comets.find((c) => c.id === s.cometId);
       const cometKey = `${s.cometId}/${s.cometClose}`;
       const eventView =
         !sandbox &&

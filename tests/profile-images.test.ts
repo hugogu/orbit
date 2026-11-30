@@ -122,6 +122,11 @@ void test('real licensed textures render to images and carry their attribution',
     'bennu',
     'pallas',
     'psyche',
+    'hygiea',
+    'steins',
+    'tempel-1',
+    'borrelly',
+    'hartley-2',
   ]) {
     const entry = catalogEntries().find((e) => e.data.id === id)!;
     const credit = portraitCredit(entry);

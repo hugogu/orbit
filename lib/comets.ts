@@ -20,15 +20,17 @@ export type Comet = OrbitalElements & {
   shapeKind: 'measured' | 'observational-approximation';
   shapeSource: string;
   shapeSourceUrl: string;
+  /** A map registered to the bundled nucleus mesh. */
+  texture?: string;
   description: string;
   fact: string;
   source: string;
 };
 
 export const cometModelNote =
-  '位置由共享日期与 JPL 带历元轨道参数计算。固定二体轨道未计入行星摄动和喷气效应，距历元越远误差越大；不是精确回归预报。哈雷和 67P 使用公开观测形状模型，恩克和海尔—波普使用观测尺寸约束的独立近似；彗核表面、旋转与彗尾仍为示意。';
+  '位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。';
 export const cometVisualNote =
-  '彗核形状使用公开观测模型，或在缺少完整全球模型时使用观测尺寸约束的独立近似；没有可用的全球彗核反照率图，因此材质、彗发和彗尾为示意，不代表实时观测。';
+  '彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。';
 
 // Rounded JPL SBDB osculating elements retrieved 2026-09-07.
 // The epoch-aware solutions below retain the full precision SBDB snapshot.
@@ -121,6 +123,93 @@ export const comets: Comet[] = [
     fact: '绕行一圈需要数千年。长周期彗星的轨道会受行星引力扰动，周期取决于采用的轨道历元，不能据此模型预测回归日期。',
     source: 'c-1995-o1-hale-bopp',
   },
+  {
+    id: 'tempel-1',
+    name: '坦普尔 1 号彗星',
+    en: '9P / TEMPEL 1',
+    color: '#9ad6ee',
+    surfaceColor: '#6b6258',
+    shapeModel: 'tempel-1',
+    shapeKind: 'measured',
+    shapeSource: 'Farnham and Thomas / NASA PDS Deep Impact and Stardust-NExT',
+    shapeSourceUrl:
+      'https://pds-smallbodies.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/dataset.shtml',
+    texture: 'comet_tempel-1',
+    au: 3.146,
+    e: 0.509696,
+    inc: 10.47,
+    period: 2038,
+    phase: 0,
+    distance: 9.753,
+    description: '深度撞击号与星尘号先后造访了这颗短周期彗星。',
+    fact: '两次飞掠的影像覆盖了彗核的不同区域。',
+    source: '9p-tempel-1',
+  },
+  {
+    id: 'borrelly',
+    name: '博雷利彗星',
+    en: '19P / BORRELLY',
+    color: '#e1c3f4',
+    surfaceColor: '#635b51',
+    shapeModel: 'borrelly',
+    shapeKind: 'observational-approximation',
+    shapeSource: 'Kirk, Oberst and Giese / NASA PDS Deep Space 1',
+    shapeSourceUrl:
+      'https://pds-smallbodies.astro.umd.edu/holdings/ds1-c-micas-5-borrelly-dem-v1.0/dataset.shtml',
+    texture: 'comet_borrelly',
+    au: 3.607,
+    e: 0.637905,
+    inc: 29.32,
+    period: 2502,
+    phase: 0,
+    distance: 11.182,
+    description: '深空一号拍到了博雷利狭长而不规则的彗核。',
+    fact: '深空一号飞掠时只拍到了部分彗核表面。',
+    source: '19p-borrelly',
+  },
+  {
+    id: 'wild-2',
+    name: '维尔特 2 号彗星',
+    en: '81P / WILD 2',
+    color: '#aee9ce',
+    surfaceColor: '#6b635b',
+    shapeModel: 'wild-2',
+    shapeKind: 'measured',
+    shapeSource: 'Farnham, Duxbury and Li / NASA PDS Stardust NAVCAM',
+    shapeSourceUrl:
+      'https://pds-smallbodies.astro.umd.edu/holdings/sdu-c-navcam-5-wild2-shape-model-v2.1/dataset.shtml',
+    au: 3.45,
+    e: 0.537399,
+    inc: 3.24,
+    period: 2340,
+    phase: 0,
+    distance: 10.694,
+    description: '星尘号采集了维尔特 2 号彗星的尘粒并带回地球。',
+    fact: '星尘号在飞掠时拍摄了彗核受光的一侧。',
+    source: '81p-wild',
+  },
+  {
+    id: 'hartley-2',
+    name: '哈特利 2 号彗星',
+    en: '103P / HARTLEY 2',
+    color: '#f2bda9',
+    surfaceColor: '#695f56',
+    shapeModel: 'hartley-2',
+    shapeKind: 'measured',
+    shapeSource: 'Farnham and Thomas / NASA PDS EPOXI',
+    shapeSourceUrl:
+      'https://pds-smallbodies.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/dataset.shtml',
+    texture: 'comet_hartley-2',
+    au: 3.476,
+    e: 0.693598,
+    inc: 13.6,
+    period: 2367,
+    phase: 0,
+    distance: 10.775,
+    description: 'EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。',
+    fact: '两端的粗糙地形与中间较平滑的颈部形成对比。',
+    source: '103p-hartley-hartley-2',
+  },
 ];
 
 // epoch JD(TDB), a(AU), e, i/node/peri/M(degrees), period(days).
@@ -141,6 +230,23 @@ const solutions: Record<string, number[]> = {
   'hale-bopp': [
     2459837.5, 177.4333839117583, 0.9949810027633206, 89.28759424740302,
     282.7334213961641, 130.4146670659176, 3.878386339423241, 863279.5034870314,
+  ],
+  // NASA/JPL SBDB snapshots retrieved 2026-11-30.
+  'tempel-1': [
+    2457475.5, 3.146093060556979, 0.509695954322409, 10.47345884586652,
+    68.75311527942465, 179.1979247447119, 337.4679645861071, 2038.242129706023,
+  ],
+  borrelly: [
+    2459286.5, 3.606961348253051, 0.637905167468658, 29.31742259578772,
+    74.29810325407669, 351.8632567518044, 313.1295527995831, 2502.134549097954,
+  ],
+  'wild-2': [
+    2458808.5, 3.449745576963111, 0.5373989073846863, 3.237004173608168,
+    136.1102208500619, 41.72523085114398, 187.5966814232084, 2340.340383523585,
+  ],
+  'hartley-2': [
+    2457152.5, 3.475652487146584, 0.6935978573940613, 13.59946797122405,
+    219.7421743331336, 181.3218438419628, 251.7821727285582, 2366.753060797867,
   ],
 };
 export function cometElements(comet: Comet) {

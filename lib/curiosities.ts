@@ -504,7 +504,7 @@ for (const body of bodies.filter((b) => b.id !== 'sun')) {
 for (const comet of comets)
   curiosities[comet.id] = [
     ...entries(
-      cometFacts[comet.id],
+      cometFacts[comet.id] ?? [],
       `${nasa}solar-system/comets/${comet.source}/`,
     ),
     ...cometLessons,

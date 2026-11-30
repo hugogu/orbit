@@ -17,7 +17,7 @@ import {
 } from '../lib/i18n';
 import { I18nProvider } from '../lib/i18n/provider';
 import { bodies, regions, speedLabel } from '../lib/solar';
-import { comets, cometModelNote } from '../lib/comets';
+import { comets, cometModelNote, cometVisualNote } from '../lib/comets';
 import {
   asteroids,
   asteroidFacts,
@@ -165,7 +165,14 @@ void test('Italian and Spanish explorer labels describe the controls they appear
       'Cuerpos celestes',
     ],
   ] as const;
-  for (const [locale, explore, structure, paused, running, directory] of labels) {
+  for (const [
+    locale,
+    explore,
+    structure,
+    paused,
+    running,
+    directory,
+  ] of labels) {
     const t = translator(locale);
     assert.equal(t('自由探索'), explore);
     assert.equal(t('太阳系结构'), structure);
@@ -179,7 +186,10 @@ void test('localized asteroid, sky event, and outer region labels retain their m
   assert.equal(translator('ko')('冲'), '충');
   assert.equal(translator('ko')('朔望月'), '삭망월');
   assert.equal(translator('pt')('日球层'), 'Heliosfera');
-  assert.equal(translator('pt')('约 2,000–100,000 AU'), 'Cerca de 2.000–100.000 UA');
+  assert.equal(
+    translator('pt')('约 2,000–100,000 AU'),
+    'Cerca de 2.000–100.000 UA',
+  );
 });
 void test('Spanish body navigation names the celestial body directory', () => {
   const label = translator('es')('天体导航');
@@ -226,18 +236,8 @@ void test('Italian and Russian comet labels and nearby actions match their meani
       ),
       /chioma|кому/i,
     );
-    assert.match(
-      t(
-        '位置由共享日期与 JPL 带历元轨道参数计算。固定二体轨道未计入行星摄动和喷气效应，距历元越远误差越大；不是精确回归预报。哈雷和 67P 使用公开观测形状模型，恩克和海尔—波普使用观测尺寸约束的独立近似；彗核表面、旋转与彗尾仍为示意。',
-      ),
-      /JPL.*67P/,
-    );
-    assert.match(
-      t(
-        '彗核形状使用公开观测模型，或在缺少完整全球模型时使用观测尺寸约束的独立近似；没有可用的全球彗核反照率图，因此材质、彗发和彗尾为示意，不代表实时观测。',
-      ),
-      /albedo|альбедо/i,
-    );
+    assert.match(t(cometModelNote), /JPL/);
+    assert.match(t(cometVisualNote), /mappe|карты/i);
     assert.match(t('在 NASA 继续探索'), /NASA/);
     assert.match(t('轨道参数：JPL 小天体数据库'), /JPL/);
   }
@@ -462,7 +462,11 @@ void test('every body retains its complete sourced fact pool in each language, i
     for (const [id, pool] of Object.entries(curiosities)) {
       assert.equal(
         pool.length,
-        asteroids.some((item) => item.id === id) ? 6 : 30,
+        asteroids.some((item) => item.id === id)
+          ? 6
+          : ['tempel-1', 'borrelly', 'wild-2', 'hartley-2'].includes(id)
+            ? 20
+            : 30,
       );
       for (let index = 0; index < pool.length; index++) {
         const html = renderToStaticMarkup(

@@ -187,6 +187,71 @@ export const highResolutionTextures: Record<
     width: 256,
     standardFile: 'asteroids/pallas-k-albedo.png',
   },
+  asteroid_hygiea: {
+    file: 'asteroids/hygiea-albedo.png',
+    width: 256,
+    standardFile: 'asteroids/hygiea-albedo.png',
+  },
+  asteroid_lutetia: {
+    file: 'asteroids/lutetia.jpg',
+    width: 2048,
+    standardFile: 'asteroids/lutetia.jpg',
+  },
+  asteroid_ida: {
+    file: 'asteroids/ida.jpg',
+    width: 2048,
+    standardFile: 'asteroids/ida.jpg',
+  },
+  asteroid_mathilde: {
+    file: 'asteroids/mathilde.jpg',
+    width: 2048,
+    standardFile: 'asteroids/mathilde.jpg',
+  },
+  asteroid_gaspra: {
+    file: 'asteroids/gaspra.jpg',
+    width: 2048,
+    standardFile: 'asteroids/gaspra.jpg',
+  },
+  asteroid_steins: {
+    file: 'asteroids/steins.jpg',
+    width: 1024,
+    standardFile: 'asteroids/steins.jpg',
+  },
+  asteroid_donaldjohanson: {
+    file: 'asteroids/donaldjohanson.jpg',
+    width: 2048,
+    standardFile: 'asteroids/donaldjohanson.jpg',
+  },
+  asteroid_didymos: {
+    file: 'asteroids/didymos.jpg',
+    width: 2048,
+    standardFile: 'asteroids/didymos.jpg',
+  },
+  asteroid_torifune: {
+    file: 'asteroids/torifune.jpg',
+    width: 2048,
+    standardFile: 'asteroids/torifune.jpg',
+  },
+  asteroid_dinkinesh: {
+    file: 'asteroids/dinkinesh.jpg',
+    width: 2048,
+    standardFile: 'asteroids/dinkinesh.jpg',
+  },
+  'comet_tempel-1': {
+    file: 'comets/tempel-1.jpg',
+    width: 2048,
+    standardFile: 'comets/tempel-1.jpg',
+  },
+  comet_borrelly: {
+    file: 'comets/borrelly.jpg',
+    width: 128,
+    standardFile: 'comets/borrelly.jpg',
+  },
+  'comet_hartley-2': {
+    file: 'comets/hartley-2.jpg',
+    width: 2048,
+    standardFile: 'comets/hartley-2.jpg',
+  },
   charon: {
     file: 'satellites/4k_asteroid.jpg',
     width: 4096,

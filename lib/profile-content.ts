@@ -1,4 +1,6 @@
 import { asteroids } from './asteroids';
+import { comets } from './comets';
+import { curiosities } from './curiosities';
 /** Editorial profiles. Text keys are translated by the shared catalogs. Fact indices refer to lib/curiosities.ts. */
 export type ProfileContent = {
   headline: string;
@@ -16,8 +18,12 @@ export const profileContent: Record<string, ProfileContent> = {
         headline: asteroid.type,
         intro: asteroid.intro,
         sections: [
-          { heading: '形态与组成', text: asteroid.feature },
-          { heading: '认识与探索', text: asteroid.fact },
+          ...(asteroid.feature
+            ? [{ heading: '形态与组成', text: asteroid.feature }]
+            : []),
+          ...(asteroid.fact
+            ? [{ heading: '认识与探索', text: asteroid.fact }]
+            : []),
         ],
         groups: [
           { heading: '尺度与轨道', indices: [0, 1, 2, 3] },
@@ -802,3 +808,18 @@ export const profileContent: Record<string, ProfileContent> = {
     ],
   },
 };
+
+for (const comet of comets) {
+  if (Object.hasOwn(profileContent, comet.id)) continue;
+  profileContent[comet.id] = {
+    headline: '木星族彗星',
+    intro: comet.fact,
+    sections: [],
+    groups: [
+      {
+        heading: '理解轨道模型',
+        indices: curiosities[comet.id].map((_, index) => index),
+      },
+    ],
+  };
+}

@@ -129,14 +129,27 @@ export function createCometSystem(
     projected = new THREE.Vector3();
   const modelCache = new Map<string, THREE.BufferGeometry>();
   const fallbackCache = new Map<string, THREE.BufferGeometry>();
+  const textures = new Map<string, THREE.Texture>();
   const pendingModels = new Map<string, Promise<void>>();
   let activeId: string | null = null;
   let loadingId: string | null = null;
   let modelController: AbortController | null = null;
   let disposed = false;
+  const updateSurface = (comet: Comet) => {
+    const model = modelCache.get(comet.id);
+    const map =
+      model === nucleus.geometry ? (textures.get(comet.id) ?? null) : null;
+    const material = nucleus.material;
+    if (material.map !== map) {
+      material.map = map;
+      material.needsUpdate = true;
+    }
+    material.color.set(map ? 0xffffff : comet.surfaceColor);
+  };
   const setGeometry = (comet: Comet, geometry: THREE.BufferGeometry) => {
     if (activeId !== comet.id) return;
     nucleus.geometry = geometry;
+    updateSurface(comet);
     const bounds = geometry.boundingSphere!;
     atmosphere.setNucleusRadius(
       (bounds.radius + bounds.center.length()) * nucleus.scale.x,
@@ -184,12 +197,25 @@ export function createCometSystem(
     void request.finally(() => {
       if (pendingModels.get(comet.id) === request)
         pendingModels.delete(comet.id);
-      if (loadingId === comet.id) loadingId = null;
+      if (modelController === controller) {
+        loadingId = null;
+        modelController = null;
+      }
     });
   };
   return {
     position,
     center,
+    setTexture(comet: Comet, texture: THREE.Texture | null) {
+      if (texture) {
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.needsUpdate = true;
+        textures.set(comet.id, texture);
+      } else {
+        textures.delete(comet.id);
+      }
+      if (activeId === comet.id) updateSurface(comet);
+    },
     update(
       id: string | null,
       days: number,
@@ -202,13 +228,17 @@ export function createCometSystem(
       const index = comets.findIndex((c) => c.id === id),
         comet = comets[index];
       group.visible = !!comet;
+      if (activeId !== id) {
+        modelController?.abort();
+        if (loadingId) pendingModels.delete(loadingId);
+        loadingId = null;
+        modelController = null;
+      }
       if (!comet) {
         activeId = null;
         return;
       }
       if (activeId !== comet.id) {
-        modelController?.abort();
-        if (loadingId) pendingModels.delete(loadingId);
         activeId = comet.id;
         setGeometry(comet, modelCache.get(comet.id) ?? getFallback(comet));
         ensureModel(comet);
@@ -223,9 +253,6 @@ export function createCometSystem(
       head.visible = !close;
       nucleus.position.copy(position);
       nucleus.rotation.y = days * 2;
-      (nucleus.material as THREE.MeshStandardMaterial).color.set(
-        comet.surfaceColor,
-      );
       nucleus.userData.id = comet.id;
       atmosphere.update(position, orbitFrames[index].normal, days, tails);
       if (lastComet !== comet.id || lastTranslate !== t) {
@@ -287,6 +314,7 @@ export function createCometSystem(
       materials.forEach((material) => material.dispose());
       modelCache.clear();
       fallbackCache.clear();
+      textures.clear();
       label.remove();
     },
   };

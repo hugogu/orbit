@@ -562,5 +562,126 @@
     "license": "NASA Goddard dataset; cite Neumann (2024)",
     "path": "planets/2k_moon-normal.png",
     "derived": "ORBIT-moon-georeferenced-object-normal-v1"
+  },
+  {
+    "filename": "asteroids/hygiea-albedo.png",
+    "width": 256,
+    "height": 200,
+    "bytes": 4856,
+    "url": "https://damit.cuni.cz/projects/damit/stored_files/open/50788/albedo",
+    "license": "CC BY 4.0",
+    "path": "asteroids/hygiea-albedo.png",
+    "derived": "ORBIT facet atlas"
+  },
+  {
+    "filename": "asteroids/didymos.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 51656,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/medres/didymos.jpg",
+    "license": "CC0-1.0",
+    "path": "asteroids/didymos.jpg"
+  },
+  {
+    "filename": "asteroids/dinkinesh.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 112661,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/medres/dinkinesh.jpg",
+    "license": "CC-BY-4.0",
+    "path": "asteroids/dinkinesh.jpg"
+  },
+  {
+    "filename": "asteroids/donaldjohanson.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 63734,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/donaldjohanson.jpg",
+    "license": "CC-BY-4.0",
+    "path": "asteroids/donaldjohanson.jpg"
+  },
+  {
+    "filename": "asteroids/gaspra.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 73109,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/medres/gaspra.jpg",
+    "license": "CC-BY-4.0",
+    "path": "asteroids/gaspra.jpg"
+  },
+  {
+    "filename": "asteroids/ida.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 90578,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/medres/ida.jpg",
+    "license": "CC-BY-4.0",
+    "path": "asteroids/ida.jpg"
+  },
+  {
+    "filename": "asteroids/lutetia.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 96158,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/medres/lutetia.jpg",
+    "license": "CC-BY-SA-4.0",
+    "path": "asteroids/lutetia.jpg"
+  },
+  {
+    "filename": "asteroids/mathilde.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 17961,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/medres/mathilde.jpg",
+    "license": "CC-BY-3.0",
+    "path": "asteroids/mathilde.jpg"
+  },
+  {
+    "filename": "asteroids/steins.jpg",
+    "width": 1024,
+    "height": 512,
+    "bytes": 20683,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/51ceb06be30a4eeb91de691b4230aa9cdeac2b7a/textures/lores/steins.jpg",
+    "license": "CC-BY-SA-4.0",
+    "path": "asteroids/steins.jpg"
+  },
+  {
+    "filename": "asteroids/torifune.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 67442,
+    "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/torifune.jpg",
+    "license": "CC-BY-4.0",
+    "path": "asteroids/torifune.jpg"
+  },
+  {
+    "filename": "comets/tempel-1.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 395375,
+    "url": "https://pds-smallbodies.astro.umd.edu/holdings/dif-c-hriv_its_mri-5-tempel1-shape-v2.0/document/tempel1_8ppd_imagemosaic.png",
+    "license": "NASA PDS source imagery",
+    "path": "comets/tempel-1.jpg",
+    "derived": "ORBIT partial mosaic"
+  },
+  {
+    "filename": "comets/hartley-2.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 251416,
+    "url": "https://pds-smallbodies.astro.umd.edu/holdings/dif-c-hriv_mri-5-hartley2-shape-v1.0/document/hartley2_8ppd_imagemosaic1.png",
+    "license": "NASA PDS source imagery",
+    "path": "comets/hartley-2.jpg",
+    "derived": "ORBIT partial mosaic"
+  },
+  {
+    "filename": "comets/borrelly.jpg",
+    "width": 128,
+    "height": 128,
+    "bytes": 2401,
+    "url": "https://pds-smallbodies.astro.umd.edu/holdings/ds1-c-micas-5-borrelly-dem-v1.0/data/images/ccd_near_01.fit",
+    "license": "NASA PDS source imagery",
+    "path": "comets/borrelly.jpg",
+    "derived": "ORBIT registered partial map"
   }
 ]

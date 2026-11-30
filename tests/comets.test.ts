@@ -87,6 +87,10 @@ void test('comet profiles can label each snapshot epoch in every locale', () => 
       ['encke', 2459897.5],
       ['67p', 2457305.5],
       ['hale-bopp', 2459837.5],
+      ['tempel-1', 2457475.5],
+      ['borrelly', 2459286.5],
+      ['wild-2', 2458808.5],
+      ['hartley-2', 2457152.5],
     ],
   );
   for (const locale of Object.keys(languages) as (keyof typeof languages)[]) {
@@ -246,10 +250,53 @@ void test('comet nucleus meshes are body-specific and loaded shapes stay cached'
   requests[2].resolve(new Response(modelBytes.get('encke')));
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.notEqual(assertComaClearsNucleus(), enckeFallbackDepth);
+  const tempel = comets.find(({ id }) => id === 'tempel-1')!;
+  const hartley = comets.find(({ id }) => id === 'hartley-2')!;
+  const tempelMap = new THREE.Texture();
+  const hartleyMap = new THREE.Texture();
+  system.update(tempel.id, 0, false);
+  system.setTexture(tempel, tempelMap);
+  assert.equal(
+    system.nucleus.material.map,
+    null,
+    'fallback cannot use mesh UVs',
+  );
+  system.update(hartley.id, 0, false);
+  requests[3].resolve(new Response(modelBytes.get(tempel.id)));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(
+    system.nucleus.material.map,
+    null,
+    'an old load cannot texture the new target',
+  );
+  requests[4].resolve(new Response(modelBytes.get(hartley.id)));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  system.setTexture(hartley, hartleyMap);
+  assert.equal(system.nucleus.material.map, hartleyMap);
+  assert.equal(hartleyMap.wrapS, THREE.RepeatWrapping);
+  system.update('halley', 0, false);
+  assert.equal(system.nucleus.material.map, null);
+  system.update(hartley.id, 0, false);
+  assert.equal(
+    system.nucleus.material.map,
+    hartleyMap,
+    'revisit keeps the paired map',
+  );
   for (const comet of comets) {
     const model = parseAsteroidModel(modelBytes.get(comet.id)!);
     assert.ok(model.positions.length > 0, comet.id);
     assert.ok(model.indices.length > 0, comet.id);
+    if (comet.id === 'tempel-1' || comet.id === 'hartley-2') {
+      for (let n = 0; n < model.indices.length; n += 3) {
+        const u = [...model.indices.subarray(n, n + 3)].map(
+          (i) => model.uvs[i * 2],
+        );
+        assert.ok(
+          Math.max(...u) - Math.min(...u) <= 0.5,
+          `${comet.id}: texture seam`,
+        );
+      }
+    }
   }
   let nucleusDisposed = false;
   system.nucleus.geometry.addEventListener('dispose', () => {
