@@ -178,6 +178,7 @@ export const comets: Comet[] = [
     shapeSource: 'Farnham, Duxbury and Li / NASA PDS Stardust NAVCAM',
     shapeSourceUrl:
       'https://pds-smallbodies.astro.umd.edu/holdings/sdu-c-navcam-5-wild2-shape-model-v2.1/dataset.shtml',
+    texture: 'comet_wild-2',
     au: 3.45,
     e: 0.537399,
     inc: 3.24,

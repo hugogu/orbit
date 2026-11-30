@@ -683,5 +683,15 @@
     "license": "NASA PDS source imagery",
     "path": "comets/borrelly.jpg",
     "derived": "ORBIT registered partial map"
+  },
+  {
+    "filename": "comets/wild-2.jpg",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 99524,
+    "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia06/pia06285/PIA06285.jpg",
+    "license": "NASA/JPL-Caltech source imagery",
+    "path": "comets/wild-2.jpg",
+    "derived": "ORBIT registered partial map"
   }
 ]

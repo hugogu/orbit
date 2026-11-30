@@ -321,6 +321,59 @@ async function writeCometMosaic(
     .toFile(output);
 }
 
+function projectWild2Photo(model: AsteroidModelData): AsteroidModelData {
+  // Orthographic fit of the PDS plate silhouette to the closest short
+  // Stardust exposure, PIA06285. Basis vectors are in the Y-north mesh frame.
+  const camera = new THREE.Vector3(-0.765578, 0.642788, 0.026735);
+  const imageRight = new THREE.Vector3(0.538882, 0.663414, -0.519123);
+  const imageDown = new THREE.Vector3(0.351422, 0.383022, 0.854281);
+  const pixelScale = 615.413;
+  const vertexCount = model.positions.length / 3;
+  const positions = new Float32Array(model.positions.length * 2);
+  const normals = new Float32Array(model.normals.length * 2);
+  const uvs = new Float32Array(vertexCount * 4).fill(0.01);
+  positions.set(model.positions);
+  positions.set(model.positions, model.positions.length);
+  normals.set(model.normals);
+  normals.set(model.normals, model.normals.length);
+  const point = new THREE.Vector3();
+  for (let i = 0; i < vertexCount; i++) {
+    point.fromArray(model.positions, i * 3);
+    uvs[i * 2] = (602.336 + point.dot(imageRight) * pixelScale) / 1159;
+    uvs[i * 2 + 1] = 1 - (572.161 + point.dot(imageDown) * pixelScale) / 1172;
+  }
+  const normal = new THREE.Vector3();
+  const indices = model.indices.slice();
+  for (let i = 0; i < indices.length; i += 3) {
+    let depth = 0,
+      facing = 0;
+    for (const index of indices.subarray(i, i + 3)) {
+      depth += camera.dot(point.fromArray(model.positions, index * 3));
+      facing += camera.dot(normal.fromArray(model.normals, index * 3));
+    }
+    // Keep the image on the photographed side and use the plain corner
+    // swatch for faces near or behind the limb.
+    if (depth <= 0.15 || facing <= 0.15)
+      for (let j = i; j < i + 3; j++) indices[j] += vertexCount;
+  }
+  return { positions, normals, uvs, indices };
+}
+
+async function writeWild2Photo(input: string, output: string) {
+  const { data, info } = await sharp(input)
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  if (info.width !== 1159 || info.height !== 1172)
+    throw new Error('Expected the uncropped NASA PIA06285 JPEG');
+  for (let i = 0; i < data.length; i++)
+    data[i] = data[i] <= 31 ? 91 : Math.round(42 + data[i] * 0.65);
+  await sharp(data, { raw: { ...info, channels: 1 } })
+    .resize(1024, 1024, { fit: 'fill' })
+    .jpeg({ quality: 93 })
+    .toFile(output);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const pds = args.includes('--pds');
@@ -342,9 +395,11 @@ async function main() {
           readFileSync(resolve(inputRoot, 'hartley2_2012_plan.tab'), 'utf8'),
           180,
         ),
-        'wild-2': readCometPlates(
-          readFileSync(resolve(inputRoot, 'wild2_plan_full.tab'), 'utf8'),
-          0,
+        'wild-2': projectWild2Photo(
+          readCometPlates(
+            readFileSync(resolve(inputRoot, 'wild2_plan_full.tab'), 'utf8'),
+            0,
+          ),
         ),
         borrelly: readBorrellyTerrain(
           readFileSync(resolve(inputRoot, 'dlrdem.tab'), 'utf8'),
@@ -384,6 +439,10 @@ async function main() {
       writeBorrellyMap(
         readFileSync(resolve(inputRoot, 'ccd_near_01.fit')),
         resolve(textureRoot, 'borrelly.jpg'),
+      ),
+      writeWild2Photo(
+        resolve(inputRoot, 'PIA06285.jpg'),
+        resolve(textureRoot, 'wild-2.jpg'),
       ),
     ]);
   }

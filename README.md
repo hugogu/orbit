@@ -63,7 +63,7 @@ All four images above were captured from a running ORBIT observatory. Texture se
 
 The base scene preserves each planet's volumetric mean radius while applying observed flattening. **Observation settings → Textures → Real terrain lighting** and **Real terrain geometry** are independent options for Mercury, Venus, Earth, Mars, and the Moon. The settings use georeferenced public elevation data with 6× vertical exaggeration: lighting adds 2K object-space normals; geometry rebuilds the focused body's 256×128 mesh, including normals, bounds, and picking. Earth retains sea-level oceans. Venus switches to a cloud-free terrain view with an illustrative base color. Neither option computes terrain self-shadows. Giants keep their atmospheric appearances. See [data and regeneration](public/textures/planets/CREDITS.md).
 
-Comets use body-specific nucleus meshes, fetched on selection and retained after loading. Tempel 1, Hartley 2, and Borrelly use partial flyby imagery. Wild 2 uses the Stardust shape with a neutral surface. Encke and Hale–Bopp use observation-constrained approximations. Rotation, coma, and tails are illustrative. See [comet model and map credits](public/models/comets/CREDITS.md).
+Comets use body-specific nucleus meshes, fetched on selection and retained after loading. Tempel 1, Hartley 2, Borrelly, and Wild 2 use partial flyby imagery. Encke and Hale–Bopp use observation-constrained approximations. Rotation, coma, and tails are illustrative. See [comet model and map credits](public/models/comets/CREDITS.md).
 
 ### The sky behind the planets
 

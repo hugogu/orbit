@@ -247,6 +247,11 @@ export const highResolutionTextures: Record<
     width: 128,
     standardFile: 'comets/borrelly.jpg',
   },
+  'comet_wild-2': {
+    file: 'comets/wild-2.jpg',
+    width: 1024,
+    standardFile: 'comets/wild-2.jpg',
+  },
   'comet_hartley-2': {
     file: 'comets/hartley-2.jpg',
     width: 2048,

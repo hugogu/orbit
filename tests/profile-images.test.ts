@@ -126,6 +126,7 @@ void test('real licensed textures render to images and carry their attribution',
     'steins',
     'tempel-1',
     'borrelly',
+    'wild-2',
     'hartley-2',
   ]) {
     const entry = catalogEntries().find((e) => e.data.id === id)!;
