@@ -30,7 +30,7 @@ export default function AsteroidDetails({
       <p className="description">{t(asteroid.description)}</p>
       <div className="facts">
         {asteroidFacts(asteroid)
-          .slice(0, asteroid.rotationHours === null ? 3 : 4)
+          .slice(0, 4)
           .map(([label, value, unit]) => (
             <div key={label}>
               <span>{t(label)}</span>

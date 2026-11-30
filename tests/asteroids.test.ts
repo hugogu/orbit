@@ -157,10 +157,22 @@ void test('every asteroid is addressable from navigation, profiles, textures, an
       if (locale === 'en') assert.doesNotMatch(html, /\p{Script=Han}/u);
     }
   }
+});
+
+void test('asteroid details show orbital inclination when the rotation period is absent', () => {
   const tumbling = asteroids.find(
     (asteroid) => asteroid.id === 'donaldjohanson',
   )!;
   assert.equal(tumbling.rotationHours, null);
+  const html = renderToStaticMarkup(
+    createElement(
+      I18nProvider,
+      { initialLocale: 'en' },
+      createElement(AsteroidDetails, { asteroid: tumbling }),
+    ),
+  );
+  assert.match(html, /<span>Orbital inclination<\/span>/);
+  assert.doesNotMatch(html, /<span>Rotation period<\/span>/);
 });
 
 void test('mission shape exports and surface sources stay body-specific', () => {
