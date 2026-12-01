@@ -1954,4 +1954,8 @@
   "返回先前时刻": "Terug naar het vorige tijdstip",
   "最近一次已发生的凌日": "Meest recente eerdere overgangen",
   "在支持的日期范围内没有更早的凌日。": "Geen eerdere overgang binnen het ondersteunde datumbereik."
+,
+  "火星至地心近似单程光行时间": "Geschatte enkele lichtlooptijd van Mars naar het aardmiddelpunt",
+  "{{minutes}} 分 {{seconds}} 秒": "{{minutes}} min {{seconds}} s",
+  "光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。": "De lichtlooptijd is geschat uit de voor lichtlooptijd gecorrigeerde schijnbare geocentrische afstand. Dit zegt niets over de vertraging of beschikbaarheid van een werkelijke communicatieverbinding."
 }

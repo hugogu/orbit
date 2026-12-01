@@ -1954,4 +1954,8 @@
   "返回先前时刻": "Önceki zamana dön",
   "最近一次已发生的凌日": "En son gerçekleşen geçişler",
   "在支持的日期范围内没有更早的凌日。": "Desteklenen tarih aralığında daha önce gerçekleşen geçiş yok."
+,
+  "火星至地心近似单程光行时间": "Mars’tan Dünya merkezine yaklaşık tek yönlü ışık süresi",
+  "{{minutes}} 分 {{seconds}} 秒": "{{minutes}} dk {{seconds}} sn",
+  "光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。": "Işık süresi, ışık zamanı düzeltmesi uygulanmış görünen jeosantrik uzaklıktan tahmin edilir. Gerçek bir iletişim bağlantısının gecikmesini veya kullanılabilirliğini göstermez."
 }

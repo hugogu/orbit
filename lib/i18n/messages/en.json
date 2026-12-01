@@ -1954,4 +1954,8 @@
   "返回先前时刻": "Return to previous time",
   "最近一次已发生的凌日": "Most recent past transits",
   "在支持的日期范围内没有更早的凌日。": "No earlier transit in the supported date range."
+,
+  "火星至地心近似单程光行时间": "Approx. one-way light time from Mars to Earth’s centre",
+  "{{minutes}} 分 {{seconds}} 秒": "{{minutes}} min {{seconds}} sec",
+  "光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。": "Light time is estimated from the light-time-corrected apparent geocentric distance. It does not indicate the delay or availability of an actual communication link."
 }

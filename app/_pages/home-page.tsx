@@ -99,7 +99,7 @@ import {
 import { orbitingMoons } from '@/lib/moon-orbits';
 import { bodyMotion } from '@/lib/body-motion';
 import { heliocentricDistance } from '@/lib/ephemeris';
-import { marsObservation } from '@/lib/mars-observation';
+import { lightTimeMinutesSeconds, marsObservation } from '@/lib/mars-observation';
 import { formatSaturnRingTilt, saturnRingTilt } from '@/lib/saturn-ring-tilt';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
@@ -1212,11 +1212,21 @@ function ObservatoryView() {
                 <small>″</small>
               </strong>
             </div>
+            <div>
+              <span>{t('火星至地心近似单程光行时间')}</span>
+              <strong>
+                {(() => {
+                  const duration = lightTimeMinutesSeconds(marsView.lightSeconds);
+                  return t('{{minutes}} 分 {{seconds}} 秒', duration);
+                })()}
+              </strong>
+            </div>
           </div>
           <p className="description">
             {t(
               '按模拟时刻从地心计算；视直径采用火星平均半径的球形近似，与画面放大比例和上方平均日距无关。',
             )}
+            {' '}{t('光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。')}
           </p>
         </>
       )}

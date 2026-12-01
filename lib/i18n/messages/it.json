@@ -1954,4 +1954,8 @@
   "返回先前时刻": "Torna al momento precedente",
   "最近一次已发生的凌日": "Transiti passati più recenti",
   "在支持的日期范围内没有更早的凌日。": "Nessun transito precedente nell’intervallo di date supportato."
+,
+  "火星至地心近似单程光行时间": "Tempo di percorrenza approssimativo della luce da Marte al centro della Terra (solo andata)",
+  "{{minutes}} 分 {{seconds}} 秒": "{{minutes}} min {{seconds}} s",
+  "光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。": "Il tempo è stimato dalla distanza geocentrica apparente corretta per il tempo di percorrenza della luce. Non indica il ritardo o la disponibilità di un collegamento di comunicazione reale."
 }
