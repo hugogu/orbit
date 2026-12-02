@@ -31,7 +31,7 @@ ORBIT combines an explorable 3D scene, a controllable simulation clock, and astr
 |     | Explore                                                                                                                                  | Learn                                                                                         |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | ☀️  | Run the scene at the present moment or at any UTC time from **1700–2200**                                                                | Planetary positions, orbital motion, rotation, and timescales                                 |
-| 🪐  | Browse the Sun, eight planets, Pluto, 19 representative moons, nine named asteroids, four famous comets, and Saturn’s rings              | Object types, orbits, and physical properties                                                 |
+| 🪐  | Browse the Sun, eight planets, Pluto, 19 representative moons, 19 named asteroids, eight notable comets, and Saturn’s rings              | Object types, orbits, and physical properties                                                 |
 | 🔭  | Select, follow, or view a body from above; expand a planet in the navigator to open a moon directly                                      | Move from the full system to a single world                                                   |
 | 🌅  | Enter a location and fixed UTC offset, or request browser geolocation                                                                    | A local day’s sunrise, sunset, and daylight length                                            |
 | 🌑  | Find the next solar eclipse, lunar eclipse, and locally visible solar eclipse                                                            | Event timing and eclipse geometry                                                             |
@@ -63,7 +63,7 @@ All four images above were captured from a running ORBIT observatory. Texture se
 
 The base scene preserves each planet's volumetric mean radius while applying observed flattening. **Observation settings → Textures → Real terrain lighting** and **Real terrain geometry** are independent options for Mercury, Venus, Earth, Mars, and the Moon. The settings use georeferenced public elevation data with 6× vertical exaggeration: lighting adds 2K object-space normals; geometry rebuilds the focused body's 256×128 mesh, including normals, bounds, and picking. Earth retains sea-level oceans. Venus switches to a cloud-free terrain view with an illustrative base color. Neither option computes terrain self-shadows. Giants keep their atmospheric appearances. See [data and regeneration](public/textures/planets/CREDITS.md).
 
-Comets now use body-specific nucleus meshes. Halley uses the Phil Stooke/NASA PDS model and 67P uses ESA/Rosetta's low-resolution Cartesian triplate model; both are loaded only when selected and remain cached after loading. Encke and Hale–Bopp have no public complete global nucleus model in this bundle, so their meshes are explicit observation-constrained approximations. Comet albedo, coma, and tails remain illustrative. See [comet model credits](public/models/comets/CREDITS.md).
+Comets use body-specific nucleus meshes, fetched on selection and retained after loading. Tempel 1, Hartley 2, Borrelly, and Wild 2 use partial flyby imagery. Encke and Hale–Bopp use observation-constrained approximations. Rotation, coma, and tails are illustrative. See [comet model and map credits](public/models/comets/CREDITS.md).
 
 ### The sky behind the planets
 
@@ -92,7 +92,7 @@ On a phone, allow orientation access to point the back of the device at the sky.
 
 ## Controls
 
-The navigator has separate collapsible **Asteroids** and **Comets** groups. Nine named small bodies—Ceres (a dwarf planet), Pallas, Juno, Vesta, Psyche, Eros, Itokawa, Bennu, and Ryugu—can be selected in the scene or opened from their localized profiles. Each has an independently sourced surface or measured-albedo material, an orbital path, physical data, and attributed share images. Eight use mission or observing shape models; Ceres keeps an observed near-spherical body with its Dawn map and topography normal. Only the selected asteroid's label and orbit are shown, to keep the overview readable.
+The navigator has separate collapsible **Asteroids** and **Comets** groups. The 19 named asteroids, including Ceres, have independently sourced shapes or surfaces, physical data, an orbit, and localized profiles. Ceres uses its near-spherical shape with Dawn surface and topography data. Only the selected asteroid’s label and orbit are shown.
 
 Asteroid elements and physical values are an offline [NASA/JPL SBDB](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html) snapshot retrieved on 2026-09-13. Epoch-aware two-body motion omits perturbations and thermal effects; it is not suitable for close-approach or impact prediction. Size and distance settings also apply to asteroids. The scene imports body-specific [PDS, Dawn, Hayabusa/Hayabusa2, OSIRIS-REx, VLT/SPHERE, and DAMIT shape data](public/models/asteroids/CREDITS.md), plus separate observed surface maps where available; Pallas uses Carry et al.'s published partial K-band relative-albedo map sampled onto its matching DAMIT model, and Psyche uses the relative facet-albedo data paired with DAMIT model 1806. Juno has no downloadable global albedo map, so it keeps its own measured albedo and spectral material instead of borrowing a shared texture. See [asteroid surface credits](public/textures/asteroids/CREDITS.md). Asteroids do not participate in eclipse calculations.
 
@@ -125,15 +125,15 @@ flowchart LR
 
 ### Objects in the observatory
 
-42 bodies can be selected and followed: the Sun, eight planets, Pluto, 19 moons, nine named asteroids, and four comets.
+56 bodies can be selected and followed: the Sun, eight planets, Pluto, 19 moons, 19 named asteroids, and eight comets.
 
 - **Planetary system:** the Sun, eight planets, Pluto, Saturn’s rings, the asteroid belt, Kuiper belt, scattered disc, heliosphere, and a schematic Oort cloud.
 - **Outer structures at scale:** with true relative distances the asteroid belt, Kuiper belt, scattered disc, and heliopause sit at the heliocentric distances their own region cards quote. The Oort cloud begins near 2,000 AU, so it stays an illustrated-only schematic rather than appearing just beyond Neptune.
 - **Asteroid belt:** 1,800 small schematic rocks reuse six irregular shapes, with varied sizes, orientations, and matte colors. GPU animation follows the simulation clock, including pause and date jumps: inner orbits advance faster according to Kepler's third law, while illustrative spin periods vary from 2 to 12 hours. Instancing limits the belt to six draw calls without per-frame instance uploads; distance-based detail uses 20 triangles per rock in overview and 80 nearby. Positions and sizes are illustrative, not a catalog or a physical density model.
-- **Named asteroids:** Ceres (a dwarf planet), Pallas, Juno, Vesta, Psyche, Eros, Itokawa, Bennu, and Ryugu, each with an orbital path, physical data, an independently sourced surface or shape model, and a profile page.
+- **Named asteroids:** 19 individual objects with orbital and physical data, body-specific surface or shape models, and profile pages.
 - **Moon directory:** 19 individually selectable representative moons, including the Moon, the Galilean moons, and Charon. Each has its own article, physical data, orbital data, sources, and a rotating fact card.
-- **Comet navigation:** Halley, Encke, 67P/Churyumov–Gerasimenko, and Hale–Bopp. Observe their model trajectories on the shared time axis or jump to the next model perihelion.
-- **Knowledge cards:** the Sun, eight planets, Pluto, 19 moons, and four comets (33 bodies) each have 30 sourced “Did you know?” entries, and each of the nine named asteroids has six. The opening selection rotates between visits.
+- **Comet navigation:** Halley, Encke, 67P/Churyumov–Gerasimenko, Hale–Bopp, 9P/Tempel 1, 19P/Borrelly, 81P/Wild 2, and 103P/Hartley 2. Follow their model trajectories on the shared time axis or jump to a model perihelion.
+- **Knowledge cards:** Sourced facts and orbital comparisons rotate on each page visit.
 
 ## Quick start
 
@@ -191,7 +191,7 @@ ORBIT is an educational tool with explicit assumptions, not a navigation product
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Planets, Pluto, Moon, and Galilean moons | [Astronomy Engine](https://github.com/cosinekitty/astronomy) positions transformed into a fixed J2000 ecliptic scene frame  | Intended for educational viewing; surface-map longitude alignment is not a cartographic guarantee             |
 | Other representative moons               | Fixed-epoch JPL mean orbital elements                                                                                       | Perturbations, resonances, and long-term precession are omitted; phase error can grow away from the epoch     |
-| Four comets                              | Two-body propagation of JPL Small-Body Database snapshots; body-specific observed or observation-constrained nucleus meshes | Gravitational perturbations and outgassing are omitted; return and perihelion dates are not precise forecasts |
+| Comets                              | Two-body propagation of JPL Small-Body Database snapshots; body-specific observed or observation-constrained nucleus meshes | Gravitational perturbations and outgassing are omitted; return and perihelion dates are not precise forecasts |
 | Sunrise, sunset, and eclipses            | Independent Web Worker search; sunrise/sunset use a supplied fixed UTC offset, solar upper limb, and standard refraction    | No terrain, weather, or dynamic daylight-saving rules; a global eclipse is not necessarily locally visible    |
 | Eclipse shadows                          | Physical radii and heliocentric vectors locate shadows; lunar eclipses add schematic copper-red atmospheric transmission in both space and ground views          | Lunar colour and brightness are illustrative, not atmospheric forecasts; no limb darkening, terrain, rings, or comet effects                                   |
 

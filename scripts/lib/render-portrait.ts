@@ -302,7 +302,7 @@ export async function renderPortrait(entry: CatalogEntry, size = 1000) {
         map,
         model,
         size,
-        ['pallas', 'psyche'].includes(entry.data.id),
+        entry.kind === 'asteroid' && entry.data.facetTexture === true,
       ),
       {
         raw: { width: size, height: size, channels: 4 },

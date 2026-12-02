@@ -86,12 +86,15 @@ export function createAsteroidSystem(
     const material = entry.mesh.material as THREE.MeshStandardMaterial;
     entry.surfaceTexture = texture;
     // A facet atlas only has meaning on its paired model, never a fallback sphere.
-    const atlas = id === 'pallas' || id === 'psyche';
+    const atlas = entry.asteroid.facetTexture;
     if (atlas) {
       texture.generateMipmaps = false;
       texture.minFilter = THREE.NearestFilter;
       texture.magFilter = THREE.NearestFilter;
       texture.anisotropy = 1;
+      texture.needsUpdate = true;
+    } else {
+      texture.wrapS = THREE.RepeatWrapping;
       texture.needsUpdate = true;
     }
     material.map =
@@ -206,8 +209,9 @@ export function createAsteroidSystem(
         // Rotation phase is tied to the shared UTC clock. The imported mesh
         // carries the observed body shape; pole orientation remains outside
         // this lightweight catalog snapshot.
-        mesh.rotation.y =
-          (((days * 24) / asteroid.rotationHours) % 1) * Math.PI * 2;
+        if (asteroid.rotationHours !== null)
+          mesh.rotation.y =
+            (((days * 24) / asteroid.rotationHours) % 1) * Math.PI * 2;
         path.visible = orbits && selected === asteroid.id;
         setOrbitLineWidth(path, orbitLineWidth);
         if (scale !== lastScale) {

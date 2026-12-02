@@ -17,7 +17,9 @@ export function entryTexturePath(entry: CatalogEntry): string | null {
   const texture =
     entry.kind === 'body'
       ? (entry.data.texture ?? entry.data.id)
-      : entry.kind === 'moon' || entry.kind === 'asteroid'
+      : entry.kind === 'moon' ||
+          entry.kind === 'asteroid' ||
+          entry.kind === 'comet'
         ? entry.data.texture
         : null;
   return texture ? texturePath(texture, false, 2048) : null;
@@ -47,6 +49,12 @@ export type PortraitCredit = {
 };
 export function portraitCredit(entry: CatalogEntry): PortraitCredit {
   if (entry.kind === 'comet') {
+    if (entry.data.texture)
+      return {
+        name: entry.data.shapeSource,
+        url: '/models/comets/CREDITS.md',
+        license: 'https://www.nasa.gov/nasa-brand-center/images-and-media/',
+      };
     if (entry.data.shapeKind === 'measured')
       return {
         name: entry.data.shapeSource,
@@ -107,6 +115,56 @@ export function portraitCredit(entry: CatalogEntry): PortraitCredit {
       ryugu: {
         name: 'Hayabusa2 / ISAS-JAXA',
         url: 'https://data.darts.isas.jaxa.jp/pub/hayabusa2/paper/Watanabe_2019/README.html',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      hygiea: {
+        name: 'Vernazza et al. / VLT/SPHERE / DAMIT model 4392',
+        url: 'https://damit.cuni.cz/projects/damit/asteroid_models/view/4392',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      lutetia: {
+        name: 'ItzImcool; ESA 2010 MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      ida: {
+        name: 'Galileo / NASA PDS; ItzImcool / CelestiaContent',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      mathilde: {
+        name: 'Phil Stooke / NASA PDS; Askaniy Anpilogov',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by/3.0/',
+      },
+      gaspra: {
+        name: 'Galileo / NASA PDS; ItzImcool / CelestiaContent',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      steins: {
+        name: 'ItzImcool; ESA ©2008 MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      didymos: {
+        name: 'Daly et al. / NASA PDS DART Shape Model Archive',
+        url: 'https://doi.org/10.26007/96fn-p578',
+        license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      },
+      dinkinesh: {
+        name: 'NASA Lucy; ItzImcool and domi9 / CelestiaContent',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      donaldjohanson: {
+        name: 'NASA Lucy / DLR; ItzImcool / CelestiaContent',
+        url: '/textures/asteroids/CREDITS.md',
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      torifune: {
+        name: 'ISAS/JAXA; ItzImcool / CelestiaContent',
+        url: '/textures/asteroids/CREDITS.md',
         license: 'https://creativecommons.org/licenses/by/4.0/',
       },
     };

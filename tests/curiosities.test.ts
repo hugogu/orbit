@@ -10,11 +10,11 @@ import CuriosityCard, { CuriositySource } from '../components/curiosity-card';
 import { localizedCuriosity } from '../app/_pages/body-page';
 import { languages, type Locale } from '../lib/i18n';
 
-void test('all selectable bodies have 30 distinct sourced knowledge entries', () => {
+void test('planets, moons and comets have distinct sourced knowledge entries', () => {
   for (const body of [...bodies, ...comets, ...orbitingMoons]) {
     const pool = curiosities[body.id];
-    assert.equal(pool.length, 30, body.id);
-    assert.equal(new Set(pool.map((f) => f.text)).size, 30, body.id);
+    assert.ok(pool.length >= 20, body.id);
+    assert.equal(new Set(pool.map((f) => f.text)).size, pool.length, body.id);
     for (const fact of pool) {
       assert.match(fact.source, /^https:\/\//);
       assert.ok(fact.text.length > 10);

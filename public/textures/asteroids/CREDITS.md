@@ -29,3 +29,20 @@ body-specific model continuous. The Psyche atlas is a separate 256×88 lookup
 texture whose spatial variation comes directly from DAMIT's relative facet
 values. The source sidecar notices for Eros, Itokawa, Bennu, and Ryugu are
 retained in `licenses/`.
+
+## Additional surface maps
+
+| Asset | Attribution and license |
+| --- | --- |
+| `hygiea-albedo.png` | Vernazza et al. / VLT/SPHERE, [DAMIT model 4392](https://damit.cuni.cz/projects/damit/asteroid_models/view/4392), CC BY 4.0. ORBIT encodes the matching 3,200 relative-albedo values as a tinted facet atlas. |
+| `ida.jpg`, `gaspra.jpg` | Galileo images reprojected by ItzImcool / CelestiaContent, CC BY 4.0. |
+| `lutetia.jpg`, `steins.jpg` | ItzImcool / CelestiaContent, ESA Rosetta MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 4.0. ORBIT portraits and share images derived from these maps retain the same license. |
+| `mathilde.jpg` | Phil Stooke / NASA PDS and Askaniy Anpilogov, CC BY 3.0. |
+| `didymos.jpg` | Daly et al., [NASA PDS DART albedo](https://doi.org/10.26007/96fn-p578), CC0 1.0. |
+| `dinkinesh.jpg`, `donaldjohanson.jpg` | NASA Lucy imagery reprojected by ItzImcool / CelestiaContent, CC BY 4.0. |
+| `torifune.jpg` | ISAS/JAXA flyby imagery reprojected by ItzImcool / CelestiaContent, CC BY 4.0. |
+
+The original JPGs are retained with their individual notices in `licenses/`.
+Donaldjohanson and Torifune use CelestiaContent revision
+`1bbbf41ed4639a17fd9a884fd843e425caedd9a3`; the remaining JPGs use the
+earlier revision above. Flyby imagery has variable surface coverage.

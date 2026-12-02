@@ -372,6 +372,15 @@ function main() {
     'psyche',
     'ryugu',
     'vesta',
+    'lutetia',
+    'ida',
+    'mathilde',
+    'gaspra',
+    'steins',
+    'didymos',
+    'dinkinesh',
+    'donaldjohanson',
+    'torifune',
   ];
   mkdirSync(outputRoot, { recursive: true });
   for (const name of names) {
@@ -380,6 +389,9 @@ function main() {
         readFileSync(resolve(inputRoot, 'models', `${name}.cmod`)),
       ),
     );
+    // Celestia's Gaspra model stores its vertical coordinates in [-1, 0].
+    if (name === 'gaspra')
+      for (let i = 1; i < model.uvs.length; i += 2) model.uvs[i] += 1;
     const target = resolve(outputRoot, `${name}.bin`);
     writeFileSync(target, encodeAsteroidModel(model));
     console.log(

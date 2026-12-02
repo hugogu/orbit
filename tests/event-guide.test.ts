@@ -15,6 +15,25 @@ const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const zhrExplanation =
   'ZHR（天顶每小时出现率）是辐射点位于天顶、天空晴朗且足够黑暗时的标准化峰值率，不是你所在地每小时实际可见的流星数。月光、光污染、云层或较低的辐射点通常会减少可见数量。';
 
+void test('Korean elongation guide keeps facts, observing times, and solar safety aligned', () => {
+  const topic = eventTopic('elongation')!;
+  const t = translator('ko');
+  assert.match(t(topic.intro), /동방 최대 이각.*일몰 후.*서방 최대 이각.*일출 전/);
+  assert.match(t(topic.sections[0].text), /수성.*18°.*28°.*금성.*47°/);
+  assert.match(t(topic.sections[1].text), /위상.*반원.*내합/);
+  assert.deepEqual(topic.facts.map(({ label, value }) => [t(label), t(value)]), [
+    ['수성의 최대 이각', '약 18°~28°'],
+    ['금성의 최대 이각', '약 45°~47°'],
+    ['동방 최대 이각', '일몰 후 서쪽 낮은 하늘'],
+    ['서방 최대 이각', '일출 전 동쪽 낮은 하늘'],
+  ]);
+  assert.match(t(topic.observing[0]), /일몰 후.*일출 전.*40분/);
+  assert.match(t(topic.observing[1]), /−4\.8.*낮.*광학 기기.*안 됩니다/);
+  assert.match(t(topic.observing[2]), /태양.*지평선 위.*광학 기기.*절대.*태양 필터/);
+  assert.doesNotMatch(t(topic.observing[2]), /트랜싯/);
+  assert.equal(t('凌日'), '태양면 통과');
+});
+
 void test('perihelion guide separates irradiance from local temperature in every language', () => {
   const topic = eventTopic('perihelion-aphelion')!;
   const copy = [topic.intro, topic.sections[0].text, topic.observing[2]];

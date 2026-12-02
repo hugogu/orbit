@@ -7,6 +7,7 @@ import { createTextureManager } from '../components/texture-manager';
 import { bodies } from '../lib/solar';
 import { orbitingMoons, moonTextureNames } from '../lib/moon-orbits';
 import { asteroids } from '../lib/asteroids';
+import { comets } from '../lib/comets';
 import {
   highResolutionTextures,
   texturePath,
@@ -80,6 +81,7 @@ void test('surface colour maps are opaque and keep their colour at both qualitie
     ...asteroids.flatMap((asteroid) =>
       asteroid.texture ? [asteroid.texture] : [],
     ),
+    ...comets.flatMap((comet) => (comet.texture ? [comet.texture] : [])),
   ]);
   const meanColour = async (name: string, high: boolean) => {
     const file = `public${texturePath(name, high, 8192).split('?')[0]}`;

@@ -104,7 +104,7 @@ void test('asteroid snapshots use their own epochs, preserve orbital planes, and
 });
 
 void test('every asteroid is addressable from navigation, profiles, textures, and browser tools', () => {
-  assert.equal(asteroids.length, 9);
+  assert.equal(asteroids.length, 19);
   assert.equal(
     new Set(asteroids.map((item) => item.id)).size,
     asteroids.length,
@@ -159,6 +159,22 @@ void test('every asteroid is addressable from navigation, profiles, textures, an
   }
 });
 
+void test('asteroid details show orbital inclination when the rotation period is absent', () => {
+  const tumbling = asteroids.find(
+    (asteroid) => asteroid.id === 'donaldjohanson',
+  )!;
+  assert.equal(tumbling.rotationHours, null);
+  const html = renderToStaticMarkup(
+    createElement(
+      I18nProvider,
+      { initialLocale: 'en' },
+      createElement(AsteroidDetails, { asteroid: tumbling }),
+    ),
+  );
+  assert.match(html, /<span>Orbital inclination<\/span>/);
+  assert.doesNotMatch(html, /<span>Rotation period<\/span>/);
+});
+
 void test('mission shape exports and surface sources stay body-specific', () => {
   const models = new Set<string>();
   const textures = new Set<string>();
@@ -187,9 +203,11 @@ void test('mission shape exports and surface sources stay body-specific', () => 
       model.uvs.some((value) => value !== 0),
       asteroid.id,
     );
+    if (asteroid.id === 'gaspra')
+      assert.ok(model.uvs.every((value) => value >= 0 && value <= 1));
   }
-  assert.equal(models.size, 8);
-  assert.equal(textures.size, 8);
+  assert.equal(models.size, 18);
+  assert.equal(textures.size, 18);
   const pallas = asteroids.find((item) => item.id === 'pallas')!;
   const pallasBytes = readFileSync(
     `public/models/asteroids/${pallas.shapeModel}.bin`,
@@ -438,7 +456,7 @@ void test('asteroid scene integrates picking, materials, paused time, true scale
         selected = id;
       },
     );
-    for (const id of ['pallas', 'psyche']) {
+    for (const { id } of asteroids.filter(({ facetTexture }) => facetTexture)) {
       const atlas = new THREE.Texture();
       system.setTexture(id, atlas);
       assert.equal(
@@ -460,7 +478,7 @@ void test('asteroid scene integrates picking, materials, paused time, true scale
     system.localize(translator('en'));
     const texture = new THREE.Texture();
     system.setTexture('bennu', texture);
-    assert.equal(meshes.size, 9);
+    assert.equal(meshes.size, asteroids.length);
     const bennu = roots.get('bennu')!,
       mesh = meshes.get('bennu')!;
     const before = bennu.position.clone(),

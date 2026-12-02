@@ -70,6 +70,20 @@ export const wikidataEntities: Record<
   itokawa: { item: 'Q149374', class: 'asteroid' },
   bennu: { item: 'Q11558', class: 'asteroid' },
   ryugu: { item: 'Q1385178', class: 'asteroid' },
+  hygiea: { item: 'Q2640', class: 'asteroid' },
+  lutetia: { item: 'Q107556', class: 'asteroid' },
+  ida: { item: 'Q149012', class: 'asteroid' },
+  mathilde: { item: 'Q149417', class: 'asteroid' },
+  gaspra: { item: 'Q158244', class: 'asteroid' },
+  steins: { item: 'Q150249', class: 'asteroid' },
+  donaldjohanson: { item: 'Q15163754', class: 'asteroid' },
+  didymos: { item: 'Q2265762', class: 'asteroid' },
+  torifune: { item: 'Q15194896', class: 'asteroid' },
+  dinkinesh: { item: 'Q63240864', class: 'asteroid' },
+  'tempel-1': { item: 'Q334755', class: 'comet' },
+  borrelly: { item: 'Q8616', class: 'comet' },
+  'wild-2': { item: 'Q942359', class: 'comet' },
+  'hartley-2': { item: 'Q204997', class: 'comet' },
 };
 
 /** A new catalogue entry must be identified here before its profile builds. */

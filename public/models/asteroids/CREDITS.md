@@ -37,3 +37,24 @@ neighbors do not lose their shape or texture. Unfocused high-resolution maps
 can downgrade to standard quality without showing an untextured frame.
 Fallback ellipsoids are approximate and use the same mean-radius convention.
 Detailed portraits and share cards rasterize these same models and UVs.
+
+## Additional models
+
+| ORBIT model | Source | Terms |
+| --- | --- | --- |
+| `hygiea.bin` | Vernazza et al. / VLT/SPHERE, [DAMIT model 4392](https://damit.cuni.cz/projects/damit/asteroid_models/view/4392), with 3,200 matched relative-albedo values | CC BY 4.0 |
+| `gaspra.bin` | Phil Stooke, [NASA PDS Small Body Shape Models](https://sbn.psi.edu/pds/resource/stkshape.html), via CelestiaContent | See the NASA PDS source terms |
+| `ida.bin` | Peter Thomas et al., [NASA PDS Small Body Optical Shape Models](https://doi.org/10.26033/g5e0-kh52) | CC0 1.0 |
+| `lutetia.bin`, `steins.bin` | Jorda et al., NASA PDS Rosetta OSIRIS shape models | CC0 1.0 |
+| `mathilde.bin` | Phil Stooke, NASA PDS Small Body Shape Models V2.0 | CC0 1.0 |
+| `didymos.bin` | Daly et al., [DART Shape Model Archive](https://doi.org/10.26007/96fn-p578) | CC0 1.0 |
+| `dinkinesh.bin` | ItzImcool and domi9, based on Lucy imagery | CC BY 4.0 |
+| `donaldjohanson.bin` | DLR Team, [NASA PDS Lucy SPICE archive](https://naif.jpl.nasa.gov/pub/naif/pds/pds4/lucy/lucy_spice/spice_kernels/dsk/) | CC0 1.0 |
+| `torifune.bin` | ItzImcool, based on [Hayabusa2 observations](https://www.isas.jaxa.jp/en/topics/004151.html) | CC BY 4.0 |
+
+The Donaldjohanson and Torifune CMODs are from CelestiaContent revision
+`1bbbf41ed4639a17fd9a884fd843e425caedd9a3`. The other new CMODs use the pinned
+revision above. ORBIT converts the format and normalizes the mesh. The Gaspra
+conversion shifts its source V coordinates from −1–0 to 0–1. Donaldjohanson's
+tumbling motion is observed, and ORBIT shows the shape without a single-axis
+rotation or a single catalogued spin period.
