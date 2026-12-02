@@ -17,8 +17,10 @@ function output(path: string) {
   mkdirSync(dirname(file), { recursive: true });
   return file;
 }
+const portraitsOnly = process.argv.includes('--portraits-only');
 // Square thumbnails contain only the subject. Wide cards keep it inside the central square crop.
-rmSync(resolve('public/og'), { recursive: true, force: true });
+if (!portraitsOnly)
+  rmSync(resolve('public/og'), { recursive: true, force: true });
 const entries = catalogEntries();
 for (const entry of entries) {
   const image = await renderPortrait(entry);
@@ -28,6 +30,7 @@ for (const entry of entries) {
     .webp({ quality: 88 })
     .withXmp(attribution)
     .toFile(output(portraitPath(entry.data.id)));
+  if (portraitsOnly) continue;
   await sharp(portrait)
     .resize(600, 600)
     .jpeg({ quality: 88 })
@@ -52,5 +55,7 @@ for (const entry of entries) {
   }
 }
 console.log(
-  `Generated ${entries.length} portraits, ${entries.length} square previews and ${entries.length * seoLocales.length} localized wide cards.`,
+  portraitsOnly
+    ? `Generated ${entries.length} portraits.`
+    : `Generated ${entries.length} portraits, ${entries.length} square previews and ${entries.length * seoLocales.length} localized wide cards.`,
 );

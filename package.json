@@ -27,7 +27,7 @@
     "generate:sky": "node --import tsx scripts/generate-star-catalog.ts",
     "check:events": "node --import tsx scripts/check-events-export.ts",
     "check:share": "node --import tsx scripts/check-share-export.ts",
-    "predev": "node --import tsx scripts/generate-pwa-assets.ts && npm run generate:event-skies",
+    "predev": "node --import tsx scripts/generate-og.ts --portraits-only && node --import tsx scripts/generate-pwa-assets.ts && npm run generate:event-skies",
     "build:pwa": "node --import tsx scripts/build-pwa.ts",
     "generate:event-skies": "node --import tsx scripts/generate-event-skies.ts"
   },
