@@ -1,4 +1,9 @@
 {
+  "沿黎明号任务探索": "Explore the Dawn mission",
+  "历史年月仅为任务事实；当前模型为二体近似示意，导览不改变模拟时间。": "The years describe mission history. This two-body model is illustrative; the tour does not change simulation time.",
+  "查看完整资料": "View full profile",
+  "上一站": "Previous stop",
+  "下一站": "Next stop",
   "轨道元素历元": "Orbital-element epoch",
   "此处食带宽度约": "Approximate path width here",
   "全球偏食阶段": "Global partial phase",

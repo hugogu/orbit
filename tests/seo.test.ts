@@ -50,6 +50,7 @@ import {
   type CatalogEntry,
 } from '../lib/seo';
 import { eventCategories, eventTopics, eventTopic } from '../lib/event-guide';
+import { dawnTour, dawnTourStep } from '../lib/dawn-tour';
 import { eventOccurrences } from '../lib/event-occurrences';
 import { portraitCredit } from '../lib/profile-images';
 import {
@@ -1455,5 +1456,24 @@ void test('Jupiter profile explains Earth-based observing across locales', async
     );
     assert.ok(page.includes(renderToStaticMarkup(messages[section.heading])));
     assert.ok(page.includes(renderToStaticMarkup(messages[section.text])));
+  }
+});
+
+void test('Dawn tour keeps its two stages and profile entry across locales', async () => {
+  assert.deepEqual(dawnTour.map((stage) => stage.id), ['vesta', 'ceres']);
+  assert.equal(dawnTourStep('vesta'), 0);
+  assert.equal(dawnTourStep('ceres'), 1);
+  assert.equal(dawnTourStep('earth'), -1);
+  for (const locale of seoLocales) {
+    const page = renderToStaticMarkup(await BodyPage({
+      params: Promise.resolve({ locale: languages[locale].route, id: 'vesta' }),
+    }));
+    assert.ok(page.includes(`/?lang=${locale}&amp;tour=dawn#vesta`));
+    for (const stage of dawnTour) {
+      assert.ok(languages[locale].messages[stage.fact]);
+      assert.ok(catalogEntry(stage.id));
+    }
+    for (const key of ['沿黎明号任务探索', '历史年月仅为任务事实；当前模型为二体近似示意，导览不改变模拟时间。', '查看完整资料', '上一站', '下一站'])
+      assert.ok(languages[locale].messages[key], `${locale}: ${key}`);
   }
 });
