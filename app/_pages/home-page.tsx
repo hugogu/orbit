@@ -44,6 +44,7 @@ import MoonPhaseCard from '@/components/moon-phase-card';
 import BodyPreviewCard from '@/components/body-preview-card';
 import { useBodyDetailsSheet } from '@/hooks/use-body-details-sheet';
 import BodyNavigation from '@/components/body-navigation';
+import { dawnTour, dawnTourStep } from '@/lib/dawn-tour';
 import { bodyFromHash } from '@/lib/body-navigation';
 import PhysicalFacts from '@/components/physical-facts';
 import SunriseSunset from '@/components/sunrise-sunset';
@@ -220,6 +221,7 @@ function ObservatoryView() {
     [lunar, setLunar] = useState(false),
     [timeJump, setTimeJump] = useState(false),
     [tab, setTab] = useState('explore'),
+    [dawnStep, setDawnStep] = useState<number | null>(null),
     [cometId, setCometId] = useState('halley'),
     [cometClose, setCometClose] = useState(false),
     [region, setRegion] = useState('inner'),
@@ -660,6 +662,16 @@ function ObservatoryView() {
     [sandboxRun, applyToRun],
   );
   const select = useCallback((id: string) => {
+    const tour = new URLSearchParams(window.location.search).get('tour') === 'dawn';
+    const tourStep = dawnTourStep(id);
+    if (tour && tourStep < 0) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('tour');
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      setDawnStep(null);
+    } else if (tour) {
+      setDawnStep(tourStep);
+    }
     setGround(false);
     setObserverView(null);
     locationTicket.current++;
@@ -692,12 +704,16 @@ function ObservatoryView() {
   // Lets go of the picked body without leaving the tab or moving the camera,
   // which is all a back step out of the phone's body editor should do.
   const deselect = useCallback(() => {
-    if (window.location.hash)
+    const url = new URL(window.location.href);
+    const hadTour = url.searchParams.has('tour');
+    url.searchParams.delete('tour');
+    if (window.location.hash || hadTour)
       window.history.pushState(
         null,
         '',
-        window.location.pathname + withoutShareView(window.location.search),
+        url.pathname + withoutShareView(url.search),
       );
+    setDawnStep(null);
     setSelected(null);
   }, []);
   const home = useCallback(() => {
@@ -705,12 +721,16 @@ function ObservatoryView() {
     setObserverView(null);
     setSandboxScenario(null);
     locationTicket.current++;
-    if (window.location.hash)
+    const url = new URL(window.location.href);
+    const hadTour = url.searchParams.has('tour');
+    url.searchParams.delete('tour');
+    if (window.location.hash || hadTour)
       window.history.pushState(
         null,
         '',
-        window.location.pathname + withoutShareView(window.location.search),
+        url.pathname + withoutShareView(url.search),
       );
+    setDawnStep(null);
     setSystemView(false);
     setEclipseView(false);
     setCameraPose(null);
@@ -857,6 +877,10 @@ function ObservatoryView() {
       if (!live) return;
       const { search, hash } = window.location;
       restoreSelection();
+      if (new URLSearchParams(search).get('tour') === 'dawn') {
+        const step = dawnTourStep(bodyFromHash(hash));
+        if (step >= 0) setDawnStep(step);
+      }
       applyShareView(search, hash);
       openPlanner();
     });
@@ -1576,6 +1600,31 @@ function ObservatoryView() {
             : t('在宇宙中，找到我们。')}
         </p>
       </div>
+      {dawnStep !== null && tab === 'explore' && !ground && (
+        <section className="dawn-tour glass" aria-label={t('沿黎明号任务探索')}>
+          <div className="eyebrow">{t('沿黎明号任务探索')} · {dawnStep + 1}/2</div>
+          <h2>{t(dawnTour[dawnStep].id === 'vesta' ? '灶神星' : '谷神星')} <small>{dawnTour[dawnStep].period}</small></h2>
+          <p>{t(dawnTour[dawnStep].fact)}</p>
+          <p className="dawn-tour-note">{t('历史年月仅为任务事实；当前模型为二体近似示意，导览不改变模拟时间。')}</p>
+          <a href={bodyDetailsPath(locale, dawnTour[dawnStep].id)}>{t('查看完整资料')}</a>
+          <div className="dawn-tour-actions">
+            <button type="button" disabled={dawnStep === 0} onClick={() => { setDawnStep(0); select(dawnTour[0].id); }}>
+              {t('上一站')}
+            </button>
+            <button type="button" disabled={dawnStep === 1} onClick={() => { setDawnStep(1); select(dawnTour[1].id); }}>
+              {t('下一站')}
+            </button>
+            <button type="button" onClick={() => {
+              const url = new URL(window.location.href);
+              url.searchParams.delete('tour');
+              window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+              setDawnStep(null);
+            }}>
+              {t('退出')}
+            </button>
+          </div>
+        </section>
+      )}
       <div className="side-rail rail-start">
         <section
           className={`catalog glass ${
