@@ -15,6 +15,26 @@ const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const zhrExplanation =
   'ZHR（天顶每小时出现率）是辐射点位于天顶、天空晴朗且足够黑暗时的标准化峰值率，不是你所在地每小时实际可见的流星数。月光、光污染、云层或较低的辐射点通常会减少可见数量。';
 
+void test('Korean opposition guide keeps periods, geometry, and observing tips aligned', () => {
+  const topic = eventTopic('opposition')!;
+  const t = translator('ko');
+  assert.match(t(topic.headline), /외행성.*관측/);
+  assert.match(t(topic.sections[0].heading), /회합 주기/);
+  assert.match(t(topic.sections[0].text), /목성.*13개월.*화성.*26개월.*각속도/);
+  assert.match(t(topic.sections[1].heading), /거리/);
+  assert.match(t(topic.sections[1].text), /화성.*0\.37 AU.*0\.6 AU.*토성.*고리/);
+  assert.deepEqual(topic.facts.map(({ label, value }) => [t(label), t(value)]), [
+    ['기하학적 관계', '태양·지구·행성이 거의 일직선에 놓임'],
+    ['관측 가능 시간', '대체로 거의 밤새, 장소와 계절에 따라 다름'],
+    ['목성의 충 간격', '약 13개월'],
+    ['화성의 충 간격', '약 26개월'],
+  ]);
+  assert.match(t(topic.observing[0]), /자정.*가장 높이/);
+  assert.match(t(topic.observing[1]), /충 전후 몇 주/);
+  assert.match(t(topic.observing[2]), /수성과 금성.*충이 일어나지/);
+  assert.doesNotMatch(topic.observing.map((tip) => t(tip)).join(' '), /최대 이각/);
+});
+
 void test('Korean elongation guide keeps facts, observing times, and solar safety aligned', () => {
   const topic = eventTopic('elongation')!;
   const t = translator('ko');
