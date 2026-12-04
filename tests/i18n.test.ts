@@ -146,6 +146,39 @@ void test('Italian body profiles identify physical quantities and day references
     'Il giorno siderale usa le stelle lontane come riferimento; il giorno solare misura il ritorno del Sole allo stesso meridiano.',
   );
 });
+void test('Italian Mars moon facts describe the correct moon and phenomenon', () => {
+  const t = translator('it');
+  const phobos = curiosities['moon-phobos']
+    .slice(1, 6)
+    .map((fact) => t(fact.text));
+  const deimos = curiosities['moon-deimos']
+    .slice(1, 6)
+    .map((fact) => t(fact.text));
+  const phobosTopics = [
+    /Asaph Hall.*1877/,
+    /Fobos.*ovest/,
+    /Stickney.*Fobos/,
+    /Fobos.*irregolare/,
+    /Fobos.*Marte/,
+  ];
+  const deimosTopics = [
+    /Deimos.*Fobos.*Marte/,
+    /Deimos.*1877/,
+    /Deimos.*impatti/,
+    /Deimos.*irregolare/,
+    /Deimos.*30 ore.*Marte/,
+  ];
+  for (const [facts, topics] of [
+    [phobos, phobosTopics],
+    [deimos, deimosTopics],
+  ] as const) {
+    assert.equal(facts.length, 5);
+    facts.forEach((fact, index) => {
+      assert.match(fact, topics[index]);
+      assert.doesNotMatch(fact, /Apollo|Artemis/);
+    });
+  }
+});
 void test('Italian and Spanish explorer labels describe the controls they appear on', () => {
   const labels = [
     [
