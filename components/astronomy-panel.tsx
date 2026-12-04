@@ -23,6 +23,7 @@ import {
 } from '../lib/planet-events';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
+import { lunarCalendar } from '../lib/lunar-calendar';
 // Vite generates the default constructor; it is not an export of the worker source.
 // oxlint-disable-next-line import/default
 import AstronomyWorker from '../workers/astronomy.worker?worker';
@@ -186,6 +187,25 @@ export default function AstronomyPanel({
       hourCycle: 'h23',
       timeZone: 'UTC',
     }).format(ms + answered.utcOffset * 3600000);
+  const downloadLunar = (event: SkyEvent) => {
+    const title = t(event.kind);
+    const text = lunarCalendar(
+      event,
+      title,
+      `${t('全球半影阶段')} ${new Date(event.begin!).toISOString()} – ${new Date(event.end!).toISOString()}\n${t('食甚时间')} ${new Date(event.peak).toISOString()}\n${t('实际可见性取决于当地月亮高度及天气。')}`,
+      new URL(eventDetailsPath(locale, 'lunar-eclipse'), window.location.origin)
+        .href,
+    );
+    if (!text) return;
+    const url = URL.createObjectURL(
+      new Blob([text], { type: 'text/calendar;charset=utf-8' }),
+    );
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `lunar-eclipse-${new Date(event.peak).toISOString().slice(0, 10)}.ics`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  };
   const eventCard = (event: SkyEvent, kind: Kind) => (
     <SkyEventRow
       key={event.peak}
@@ -212,6 +232,16 @@ export default function AstronomyPanel({
           {t('半影食终')} {format(event.end)}
         </p>
       )}
+      {kind === 'lunar' &&
+        event.begin !== undefined &&
+        event.end !== undefined && (
+          <button
+            className="secondary-action"
+            onClick={() => downloadLunar(event)}
+          >
+            {t('下载月食日历文件')}
+          </button>
+        )}
       {!!event.obscuration && (
         <p>
           {t('食甚遮掩月面约 {{percent}}%', {
@@ -365,27 +395,48 @@ export default function AstronomyPanel({
               onOpenChange(false);
             }}
           >
-            <p>{t(kind === 'opposition' ? '冲日时刻' : '凌日中心角距最小时刻')}</p>
+            <p>
+              {t(kind === 'opposition' ? '冲日时刻' : '凌日中心角距最小时刻')}
+            </p>
             {kind === 'opposition' ? (
               <>
-                <p>{t('地心距离 {{distance}} AU · 视星等 {{magnitude}}', {
-                  distance: event.distance.toFixed(3),
-                  magnitude: event.magnitude.toFixed(1),
-                })}</p>
-                <p>{t('此地冲日时行星高度 {{altitude}}°；请在附近夜晚、行星升高时观测。', {
-                  altitude: event.altitude.toFixed(1),
-                })}</p>
+                <p>
+                  {t('地心距离 {{distance}} AU · 视星等 {{magnitude}}', {
+                    distance: event.distance.toFixed(3),
+                    magnitude: event.magnitude.toFixed(1),
+                  })}
+                </p>
+                <p>
+                  {t(
+                    '此地冲日时行星高度 {{altitude}}°；请在附近夜晚、行星升高时观测。',
+                    {
+                      altitude: event.altitude.toFixed(1),
+                    },
+                  )}
+                </p>
               </>
             ) : (
               <>
-                <p>{t('凌始')} {format(event.begin!)}<br />{t('凌终')} {format(event.end!)}</p>
-                <p>{t('此地凌日中点时太阳高度 {{altitude}}°；完整可见时段还取决于日出日落。', {
-                  altitude: event.altitude.toFixed(1),
-                })}</p>
+                <p>
+                  {t('凌始')} {format(event.begin!)}
+                  <br />
+                  {t('凌终')} {format(event.end!)}
+                </p>
+                <p>
+                  {t(
+                    '此地凌日中点时太阳高度 {{altitude}}°；完整可见时段还取决于日出日落。',
+                    {
+                      altitude: event.altitude.toFixed(1),
+                    },
+                  )}
+                </p>
               </>
             )}
             {edition && (
-              <a className="sky-event-guide-link" href={eventDetailsPath(locale, edition.id)}>
+              <a
+                className="sky-event-guide-link"
+                href={eventDetailsPath(locale, edition.id)}
+              >
                 {t('本次事件介绍')}
               </a>
             )}
@@ -408,13 +459,19 @@ export default function AstronomyPanel({
             >
               {t('最近一次已发生的凌日')}
             </button>
-            {showPastTransits && (loaded.pastTransit.length ? (
-              <div className="sky-results" aria-label={t('最近一次已发生的凌日')}>
-                {renderEvents(loaded.pastTransit)}
-              </div>
-            ) : (
-              <p className="little-note">{t('在支持的日期范围内没有更早的凌日。')}</p>
-            ))}
+            {showPastTransits &&
+              (loaded.pastTransit.length ? (
+                <div
+                  className="sky-results"
+                  aria-label={t('最近一次已发生的凌日')}
+                >
+                  {renderEvents(loaded.pastTransit)}
+                </div>
+              ) : (
+                <p className="little-note">
+                  {t('在支持的日期范围内没有更早的凌日。')}
+                </p>
+              ))}
           </>
         )}
         <p className="little-note">
