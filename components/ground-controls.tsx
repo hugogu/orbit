@@ -9,6 +9,8 @@ import type {
   ChosenLocationSource,
 } from '../lib/sky-events';
 import type { DeviceAttitudeController } from './use-device-attitude';
+import { solarTwilight } from '../lib/ground-sky';
+import { DAY_MS, J2000_MS } from '../lib/simulation-time';
 
 export default function GroundControls({
   time,
@@ -30,6 +32,9 @@ export default function GroundControls({
   const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
   const panelId = useId();
+  const twilight = sandbox
+    ? null
+    : solarTwilight((time - J2000_MS) / DAY_MS, location);
   return (
     <section
       className="ground-controls glass"
@@ -68,6 +73,14 @@ export default function GroundControls({
         <output className="little-note ground-sensor-status">
           {t(sensor.status)}
         </output>
+        {twilight ? (
+          <output className="little-note ground-twilight-status">
+            {t('太阳中心高度')} {twilight.altitude.toFixed(1)}° ·{' '}
+            {t(twilight.stage)}
+          </output>
+        ) : (
+          <p className="little-note">{t('沙盘不提供真实太阳暮光阶段。')}</p>
+        )}
         {sandbox && (
           <p className="little-note">
             {t('显示沙盘中的天体；返回总览可继续调整参数。')}
@@ -87,6 +100,13 @@ export default function GroundControls({
             source={source}
             onChange={onChange}
           />
+          {twilight && (
+            <p className="little-note">
+              {t(
+                '太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。',
+              )}
+            </p>
+          )}
           {source === 'fallback' && (
             <p className="little-note">
               {t('当前为北京参考位置，请定位或设置实际观测地点。')}

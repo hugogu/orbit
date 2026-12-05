@@ -40,6 +40,7 @@ import {
 } from '../../lib/asteroids';
 import { profileContent, type ProfileContent } from '../../lib/profile-content';
 import { eventTopics } from '../../lib/event-guide';
+import { dawnTour } from '../../lib/dawn-tour';
 import {
   squareImagePath,
   isIllustrativePortrait,
@@ -497,6 +498,11 @@ export default async function BodyPage({ params }: PageProps) {
                 >
                   {t('在 3D 观测台中观察')}
                 </a>
+                {entry.data.id === dawnTour[0].id && (
+                  <a className="seo-primary-action" href={`${explorerPath(locale, dawnTour[0].id).replace('#', '&tour=dawn#')}`}>
+                    {t('沿黎明号任务探索')}
+                  </a>
+                )}
                 <ProfileShare
                   locale={locale}
                   title={title}

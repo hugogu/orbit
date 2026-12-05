@@ -138,6 +138,38 @@ void test('global eclipse peaks agree with NASA catalogs after converting TD to 
   assert.equal(b[0].kind, '月全食');
   assert.ok(Math.abs(b[0].peak - Date.parse('2025-03-14T06:58:41Z')) < 30000);
 });
+void test('local solar eclipse horizon wording follows sunrise or sunset, not peak altitude alone', () => {
+  const cape = calculateEclipseList({
+    latitude: -33.9249,
+    longitude: 18.4241,
+    height: 0,
+    utcOffset: 2,
+    start: Date.parse('2031-01-01T00:00:00Z'),
+  }).solar.events.find(
+    (event) => (event.local?.peak ?? 0) > Date.parse('2031-05-01T00:00:00Z'),
+  )!.local!;
+  assert.equal(cape.horizonPhase, 'afterSunrise');
+  assert.ok(cape.altitude < 0 && cape.endAltitude > 0);
+
+  const sunset = calculateEclipseList({
+    latitude: -60,
+    longitude: -30,
+    height: 0,
+    utcOffset: -2,
+    start: Date.parse('2024-01-01T00:00:00Z'),
+  }).solar.events.find(
+    (event) => event.local?.horizonPhase === 'beforeSunset',
+  )!.local!;
+  assert.ok(sunset.beginAltitude > 0 && sunset.endAltitude < 0);
+  assert.ok(sunset.begin < sunset.peak && sunset.peak < sunset.end);
+
+  const risingContact = calculateEclipseList({
+    latitude: -60, longitude: -80, height: 0, utcOffset: -5,
+    start: Date.parse('2026-01-01T00:00:00Z'),
+  }).solar.events.find((event) => event.local?.altitude !== undefined && event.local.altitude > 0)!.local!;
+  assert.ok(risingContact.beginAltitude < 0 && risingContact.altitude > 0);
+  assert.equal(risingContact.horizonPhase, 'other');
+});
 void test('each list holds one screen of upcoming eclipses in order, after the requested moment', () => {
   const list = calculateEclipseList(query);
   for (const events of [list.lunar.events, list.solar.events]) {

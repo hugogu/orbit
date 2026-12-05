@@ -5480,6 +5480,7 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-controls-heading strong,
 .ground-controls-heading > span { white-space: nowrap; }
 .ground-sensor-status { display: block; }
+.ground-twilight-status { display: block; }
 
 .ground-controls-toggle {
   position: absolute;
@@ -5521,3 +5522,14 @@ html:lang(en) .moon-children button > span:last-child {
 .occurrence-sky-image { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; }
 .occurrence-sky-figure figcaption { color: var(--muted-foreground); font-size: .85rem; line-height: 1.7; }
 .sky-event-guide-link { display: inline-block; margin: .75rem 0 0 1rem; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.dawn-tour { position: absolute; z-index: 20; top: 100px; left: 50%; transform: translateX(-50%); width: min(340px, calc(100vw - 32px)); padding: 18px; border-radius: 18px; }
+.dawn-tour h2 { margin: 8px 0; font-size: 1.2rem; }
+.dawn-tour h2 small { font-size: .75rem; font-weight: normal; }
+.dawn-tour p { margin: 8px 0; line-height: 1.45; }
+.dawn-tour-note { font-size: .78rem; opacity: .8; }
+.dawn-tour-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dawn-tour-actions button { min-height: 40px; padding: 6px 10px; }
+.dawn-tour-actions button:disabled { opacity: .45; }
+@media (max-width: 760px) {
+  .dawn-tour { top: auto; bottom: 112px; right: 12px; left: auto; transform: none; max-height: min(48vh, 360px); overflow-y: auto; }
+}

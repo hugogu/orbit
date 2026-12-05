@@ -131,6 +131,52 @@ void test('Spanish body profiles keep physical property labels beside their valu
   assert.equal(t('恒星自转周期'), 'Período de rotación sideral');
   assert.equal(t('自转周期'), 'Período de rotación');
 });
+void test('Spanish Mars facts and shared day explanation match their source concepts', () => {
+  const t = translator('es');
+  const facts: [string, RegExp][] = [
+    [
+      '火星上的一天约 24 小时 39 分钟，与地球的一天相近。',
+      /24 horas y 39 minutos/,
+    ],
+    [
+      '奥林帕斯山是一座巨大的盾状火山，远比地球最高山峰高。',
+      /Monte Olimpo.*volcán en escudo/,
+    ],
+    ['水手谷是巨大的峡谷系统，延伸数千公里。', /Valles Marineris.*cañones/],
+    ['火星大气十分稀薄，主要由二氧化碳组成。', /atmósfera.*dióxido de carbono/],
+    [
+      '火星极冠包含水冰，也有随季节变化的二氧化碳冰。',
+      /casquetes polares.*hielo de agua.*dióxido de carbono/,
+    ],
+    [
+      '干涸河谷和三角洲表明，古代火星曾有液态水流动。',
+      /valles secos.*deltas.*agua líquida/,
+    ],
+    ['火星沙尘暴有时会发展到覆盖几乎整个星球。', /tormentas de polvo.*Marte/],
+    [
+      '火星有两颗小卫星：火卫一和火卫二。',
+      /dos pequeñas lunas.*Fobos y Deimos/,
+    ],
+    [
+      '火星也有季节，但由于一年更长，各季节通常比地球的长。',
+      /estaciones.*año más largo/,
+    ],
+    [
+      '同一条椭圆轨道上，天体靠近太阳时通常运行得更快。',
+      /órbita elíptica.*más rápido.*Sol/,
+    ],
+    [
+      '轨道偏心率为零时是圆；偏心率越接近一，椭圆越细长。',
+      /excentricidad.*cero.*círculo/,
+    ],
+    [
+      '恒星日以远方恒星为参照；太阳日以太阳再次经过同一子午线为参照。',
+      /día sideral.*estrellas lejanas.*día solar.*meridiano/,
+    ],
+  ];
+  for (const [source, meaning] of facts)
+    assert.match(t(source), meaning, source);
+});
 void test('Italian body profiles identify physical quantities and day references', () => {
   const t = translator('it');
   assert.equal(t('天体档案 /'), 'Scheda del corpo celeste /');
@@ -145,6 +191,39 @@ void test('Italian body profiles identify physical quantities and day references
     t('恒星日以远方恒星为参照；太阳日以太阳再次经过同一子午线为参照。'),
     'Il giorno siderale usa le stelle lontane come riferimento; il giorno solare misura il ritorno del Sole allo stesso meridiano.',
   );
+});
+void test('Italian Mars moon facts describe the correct moon and phenomenon', () => {
+  const t = translator('it');
+  const phobos = curiosities['moon-phobos']
+    .slice(1, 6)
+    .map((fact) => t(fact.text));
+  const deimos = curiosities['moon-deimos']
+    .slice(1, 6)
+    .map((fact) => t(fact.text));
+  const phobosTopics = [
+    /Asaph Hall.*1877/,
+    /Fobos.*ovest/,
+    /Stickney.*Fobos/,
+    /Fobos.*irregolare/,
+    /Fobos.*Marte/,
+  ];
+  const deimosTopics = [
+    /Deimos.*Fobos.*Marte/,
+    /Deimos.*1877/,
+    /Deimos.*impatti/,
+    /Deimos.*irregolare/,
+    /Deimos.*30 ore.*Marte/,
+  ];
+  for (const [facts, topics] of [
+    [phobos, phobosTopics],
+    [deimos, deimosTopics],
+  ] as const) {
+    assert.equal(facts.length, 5);
+    facts.forEach((fact, index) => {
+      assert.match(fact, topics[index]);
+      assert.doesNotMatch(fact, /Apollo|Artemis/);
+    });
+  }
 });
 void test('Italian and Spanish explorer labels describe the controls they appear on', () => {
   const labels = [
