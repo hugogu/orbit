@@ -60,6 +60,9 @@ export type LocalCircumstances = {
   begin: number;
   end: number;
   altitude: number;
+  beginAltitude: number;
+  endAltitude: number;
+  horizonPhase: 'afterSunrise' | 'beforeSunset' | 'other';
   obscuration: number;
 };
 export type SkyEvent = {
@@ -181,13 +184,45 @@ function localSolarVisible(e: LocalSolarEclipseInfo, observer: Observer) {
   );
   return !!rise && rise.date.getTime() < end;
 }
-function localCircumstances(e: LocalSolarEclipseInfo): LocalCircumstances {
+function localCircumstances(
+  e: LocalSolarEclipseInfo,
+  observer: Observer,
+): LocalCircumstances {
+  const begin = e.partial_begin.time.date.getTime();
+  const end = e.partial_end.time.date.getTime();
+  const rise = SearchRiseSet(
+    Body.Sun,
+    observer,
+    1,
+    new Date(begin),
+    (end - begin) / DAY_MS,
+  );
+  const set = SearchRiseSet(
+    Body.Sun,
+    observer,
+    -1,
+    new Date(begin),
+    (end - begin) / DAY_MS,
+  );
+  const riseTime = rise?.date.getTime();
+  const setTime = set?.date.getTime();
+  const peak = e.peak.time.date.getTime();
   return {
     kind: '日' + eclipseKinds[e.kind],
-    peak: e.peak.time.date.getTime(),
-    begin: e.partial_begin.time.date.getTime(),
-    end: e.partial_end.time.date.getTime(),
+    peak,
+    begin,
+    end,
     altitude: e.peak.altitude,
+    beginAltitude: e.partial_begin.altitude,
+    endAltitude: e.partial_end.altitude,
+    horizonPhase:
+      e.peak.altitude > 0
+        ? 'other'
+        : riseTime !== undefined && riseTime > peak && riseTime < end
+          ? 'afterSunrise'
+          : setTime !== undefined && setTime > begin && setTime < peak
+            ? 'beforeSunset'
+            : 'other',
     obscuration: e.obscuration,
   };
 }
@@ -233,7 +268,7 @@ export function calculateEclipseList(q: EclipseQuery): EclipseList {
         kind: '日' + eclipseKinds[global.kind],
         peak,
         ...(here && localSolarVisible(here, observer)
-          ? { local: localCircumstances(here) }
+          ? { local: localCircumstances(here, observer) }
           : {}),
       });
     }
@@ -257,7 +292,7 @@ export function calculateEclipseList(q: EclipseQuery): EclipseList {
       solar.push({
         kind: '日' + eclipseKinds[counterpart.kind],
         peak: counterpart.peak.date.getTime(),
-        local: localCircumstances(visible),
+        local: localCircumstances(visible, observer),
       });
     }
   }
