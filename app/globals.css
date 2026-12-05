@@ -2952,6 +2952,9 @@ html[data-native-platform='mac'] .seo-page-header {
 .sky-event-summary::-webkit-details-marker {
   display: none;
 }
+.sky-event-has-actions .sky-event-summary {
+  padding-right: 100px;
+}
 .sky-event-summary:focus-visible {
   outline: 2px solid #dfc99f;
   outline-offset: -2px;
@@ -3048,16 +3051,28 @@ html[data-native-platform='mac'] .seo-page-header {
   justify-content: space-between;
   gap: 10px;
 }
-.sky-event .sky-event-view {
+.sky-event-actions {
   position: absolute;
   top: 1px;
   right: 3px;
+  display: flex;
+}
+.sky-event .sky-event-view,
+.sky-event .sky-event-calendar {
   width: 44px;
   height: 44px;
   min-height: 44px;
   padding: 0;
   margin: 0;
   justify-content: center;
+}
+.sky-event-batch {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.sky-event-batch .secondary-action {
+  gap: 6px;
 }
 .sky-event strong {
   color: #e0e8f2;

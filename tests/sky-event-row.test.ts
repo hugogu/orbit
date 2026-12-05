@@ -130,7 +130,7 @@ void test('event summaries keep the date and independent jump action outside fol
   assert.doesNotMatch(summary, /<button/);
   assert.match(
     html,
-    /<\/details><button[^>]*aria-label="View penumbral lunar eclipse/,
+    /<\/details><div class="sky-event-actions"><button[^>]*aria-label="View penumbral lunar eclipse/,
   );
   assert.ok(html.includes('The Moon is below the horizon.'));
   assert.doesNotMatch(html, /sky-event-tag/);
