@@ -2020,5 +2020,9 @@
   "历史年月仅为任务事实；当前模型为二体近似示意，导览不改变模拟时间。": "Die Jahreszahlen beschreiben die Missionsgeschichte. Dieses Zweikörpermodell ist schematisch; die Tour ändert die Simulationszeit nicht.",
   "查看完整资料": "Vollständiges Profil ansehen",
   "上一站": "Vorherige Station",
-  "下一站": "Nächste Station"
+  "下一站": "Nächste Station",
+  "下载已加载的全部月食（{{count}}）": "Alle geladenen Mondfinsternisse herunterladen ({{count}})",
+  "分享或下载日历文件": "Kalenderdatei teilen oder herunterladen",
+  "添加到日历": "Zum Kalender hinzufügen",
+  "在 Google 日历中添加": "Zu Google Kalender hinzufügen"
 }

@@ -9,6 +9,7 @@ import { I18nProvider } from '../lib/i18n/provider';
 import { getMessages } from '../lib/i18n';
 import GroundControls from '../components/ground-controls';
 import {
+  altitudeFromDirectionCosine,
   groundBodies,
   groundBodyDisplay,
   groundBodyVector,
@@ -38,6 +39,11 @@ const site = {
 const days = (Date.parse('2026-09-22T13:00:00Z') - J2000_MS) / DAY_MS;
 const close = (a: number, b: number, tolerance = 1e-7) =>
   assert.ok(Math.abs(a - b) < tolerance, `${a} ≠ ${b}`);
+
+void test('solar altitude remains finite at rounding drift beyond the unit interval', () => {
+  close(altitudeFromDirectionCosine(1 + Number.EPSILON), 90);
+  close(altitudeFromDirectionCosine(-1 - Number.EPSILON), -90);
+});
 
 void test('solar twilight uses unrefracted centre altitude and exact stage boundaries', () => {
   assert.deepEqual([-18.01, -18, -12, -6, 0].map(twilightStage), [

@@ -2020,5 +2020,9 @@
   "历史年月仅为任务事实；当前模型为二体近似示意，导览不改变模拟时间。": "De jaartallen beschrijven de missiegeschiedenis. Dit tweelichamenmodel is schematisch; de rondleiding verandert de simulatietijd niet.",
   "查看完整资料": "Volledig profiel bekijken",
   "上一站": "Vorige halte",
-  "下一站": "Volgende halte"
+  "下一站": "Volgende halte",
+  "下载已加载的全部月食（{{count}}）": "Alle geladen maansverduisteringen downloaden ({{count}})",
+  "分享或下载日历文件": "Agendabestand delen of downloaden",
+  "添加到日历": "Toevoegen aan agenda",
+  "在 Google 日历中添加": "Toevoegen aan Google Agenda"
 }

@@ -14,6 +14,7 @@ export default function SkyEventRow({
   viewLabel,
   visibleLabel,
   onView,
+  actions,
   children,
 }: {
   kind: PlannerTab;
@@ -24,10 +25,11 @@ export default function SkyEventRow({
   viewLabel: string;
   visibleLabel?: string;
   onView: () => void;
+  actions?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <article className="sky-event">
+    <article className={`sky-event${actions ? ' sky-event-has-actions' : ''}`}>
       <details>
         <summary className="sky-event-summary">
           <span className={`sky-event-icon sky-event-icon-${kind}`}>
@@ -50,14 +52,17 @@ export default function SkyEventRow({
         </summary>
         <div className="sky-event-details">{children}</div>
       </details>
-      <button
-        className="secondary-action sky-event-view"
-        aria-label={viewLabel}
-        title={viewLabel}
-        onClick={onView}
-      >
-        <Eye size={17} aria-hidden="true" />
-      </button>
+      <div className="sky-event-actions">
+        {actions}
+        <button
+          className="secondary-action sky-event-view"
+          aria-label={viewLabel}
+          title={viewLabel}
+          onClick={onView}
+        >
+          <Eye size={17} aria-hidden="true" />
+        </button>
+      </div>
     </article>
   );
 }

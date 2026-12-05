@@ -23,7 +23,21 @@ import {
 } from '../lib/planet-events';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
-import { lunarCalendar } from '../lib/lunar-calendar';
+import {
+  googleCalendarUrl,
+  isCalendarDate,
+  isExportableLunarEclipse,
+  lunarCalendar,
+  lunarCalendars,
+  type ExportableLunarEvent,
+} from '../lib/lunar-calendar';
+import { CalendarPlus, Download, Share2 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
 // Vite generates the default constructor; it is not an export of the worker source.
 // oxlint-disable-next-line import/default
 import AstronomyWorker from '../workers/astronomy.worker?worker';
@@ -187,24 +201,54 @@ export default function AstronomyPanel({
       hourCycle: 'h23',
       timeZone: 'UTC',
     }).format(ms + answered.utcOffset * 3600000);
-  const downloadLunar = (event: SkyEvent) => {
-    const title = t(event.kind);
-    const text = lunarCalendar(
-      event,
-      title,
-      `${t('全球半影阶段')} ${new Date(event.begin!).toISOString()} – ${new Date(event.end!).toISOString()}\n${t('食甚时间')} ${new Date(event.peak).toISOString()}\n${t('实际可见性取决于当地月亮高度及天气。')}`,
-      new URL(eventDetailsPath(locale, 'lunar-eclipse'), window.location.origin)
-        .href,
-    );
-    if (!text) return;
+  const lunarGuideUrl = () =>
+    new URL(eventDetailsPath(locale, 'lunar-eclipse'), window.location.origin)
+      .href;
+  const calendarEntry = (event: ExportableLunarEvent) => ({
+    event,
+    title: t(event.kind),
+    description: `${t('全球半影阶段')} ${new Date(event.begin).toISOString()} – ${new Date(event.end).toISOString()}\n${t('食甚时间')} ${new Date(event.peak).toISOString()}\n${t('实际可见性取决于当地月亮高度及天气。')}`,
+  });
+  const downloadCalendar = (text: string, name: string) => {
     const url = URL.createObjectURL(
       new Blob([text], { type: 'text/calendar;charset=utf-8' }),
     );
     const link = document.createElement('a');
     link.href = url;
-    link.download = `lunar-eclipse-${new Date(event.peak).toISOString().slice(0, 10)}.ics`;
+    link.download = name;
+    document.body.appendChild(link);
     link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  };
+  const downloadLunar = (event: SkyEvent) => {
+    if (!isExportableLunarEclipse(event)) return;
+    const { title, description } = calendarEntry(event);
+    const text = lunarCalendar(event, title, description, lunarGuideUrl());
+    if (text)
+      downloadCalendar(
+        text,
+        `lunar-eclipse-${new Date(event.peak).toISOString().slice(0, 10)}.ics`,
+      );
+  };
+  const shareLunar = async (event: SkyEvent) => {
+    if (!isExportableLunarEclipse(event)) return;
+    const { title, description } = calendarEntry(event);
+    const text = lunarCalendar(event, title, description, lunarGuideUrl());
+    if (!text) return;
+    const file = new File(
+      [text],
+      `lunar-eclipse-${new Date(event.peak).toISOString().slice(0, 10)}.ics`,
+      { type: 'text/calendar' },
+    );
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError')
+          downloadCalendar(text, file.name);
+      }
+    } else downloadCalendar(text, file.name);
   };
   const eventCard = (event: SkyEvent, kind: Kind) => (
     <SkyEventRow
@@ -223,24 +267,55 @@ export default function AstronomyPanel({
         onEclipse(event.peak, kind);
         onOpenChange(false);
       }}
+      actions={
+        kind === 'lunar' && isExportableLunarEclipse(event) ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className="secondary-action sky-event-calendar"
+              aria-label={t('添加到日历')}
+              title={t('添加到日历')}
+            >
+              <CalendarPlus size={17} aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem
+                onClick={() => {
+                  if (!isExportableLunarEclipse(event)) return;
+                  const { title, description } = calendarEntry(event);
+                  const url = googleCalendarUrl(
+                    event,
+                    title,
+                    description,
+                    lunarGuideUrl(),
+                  );
+                  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+                }}
+              >
+                {t('在 Google 日历中添加')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => void shareLunar(event)}>
+                <Share2 aria-hidden="true" />
+                {t('分享或下载日历文件')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => downloadLunar(event)}>
+                <Download aria-hidden="true" />
+                {t('下载月食日历文件')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : undefined
+      }
     >
       <p>{kind === 'solar' ? t('全球食甚') : t('食甚时间')}</p>
-      {event.begin !== undefined && event.end !== undefined && (
-        <p>
-          {t('半影食始')} {format(event.begin)}
-          <br />
-          {t('半影食终')} {format(event.end)}
-        </p>
-      )}
-      {kind === 'lunar' &&
-        event.begin !== undefined &&
-        event.end !== undefined && (
-          <button
-            className="secondary-action"
-            onClick={() => downloadLunar(event)}
-          >
-            {t('下载月食日历文件')}
-          </button>
+      {event.begin !== undefined &&
+        event.end !== undefined &&
+        isCalendarDate(event.begin) &&
+        isCalendarDate(event.end) && (
+          <p>
+            {t('半影食始')} {format(event.begin)}
+            <br />
+            {t('半影食终')} {format(event.end)}
+          </p>
         )}
       {!!event.obscuration && (
         <p>
@@ -352,13 +427,36 @@ export default function AstronomyPanel({
         </p>
       );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
-    const events = loaded[kind];
+    const events = loaded[kind].filter((event) => isCalendarDate(event.peak));
+    const calendarEvents =
+      kind === 'lunar' ? events.filter(isExportableLunarEclipse) : [];
     if (events.length === 0)
       return (
         <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
       );
     return (
       <>
+        {kind === 'lunar' && (
+          <div className="sky-event-batch">
+            <button
+              type="button"
+              className="secondary-action"
+              disabled={calendarEvents.length === 0}
+              onClick={() => {
+                const text = lunarCalendars(
+                  calendarEvents.map(calendarEntry),
+                  lunarGuideUrl(),
+                );
+                if (text) downloadCalendar(text, 'lunar-eclipses-loaded.ics');
+              }}
+            >
+              <Download size={16} aria-hidden="true" />
+              {t('下载已加载的全部月食（{{count}}）', {
+                count: calendarEvents.length,
+              })}
+            </button>
+          </div>
+        )}
         <div className="sky-results">
           {events.map((event) => eventCard(event, kind))}
         </div>
