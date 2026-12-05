@@ -2000,5 +2000,13 @@
   "外观与比例": "Aussehen und Maßstab",
   "引力沙盘": "Gravitationssandbox",
   "观测与天空": "Beobachtung und Himmel",
-  "太阳、星空与食影": "Sonne, Sterne und Finsternisschatten"
+  "太阳、星空与食影": "Sonne, Sterne und Finsternisschatten",
+  "太阳中心高度": "Höhe der Sonnenmitte",
+  "太阳中心在地平线上方": "Sonnenmitte über dem Horizont",
+  "民用暮光": "Bürgerliche Dämmerung",
+  "航海暮光": "Nautische Dämmerung",
+  "天文暮光": "Astronomische Dämmerung",
+  "太阳低于负十八度": "Sonne unter −18°",
+  "沙盘不提供真实太阳暮光阶段。": "Im Sandkasten ist die reale Dämmerungsphase nicht verfügbar.",
+  "太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。": "Geometrische Höhe der Sonnenmitte ohne Refraktion. Die Grenze bei 0° unterscheidet sich von Auf- und Untergang, die Sonnenoberrand und Refraktion berücksichtigen. Sterne bleiben zu Lernzwecken sichtbar; Mondlicht, Wetter, Lichtverschmutzung und Gelände beeinflussen die tatsächliche Sichtbarkeit."
 }

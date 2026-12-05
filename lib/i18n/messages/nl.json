@@ -2000,5 +2000,13 @@
   "外观与比例": "Uiterlijk en schaal",
   "引力沙盘": "Zwaartekrachtsandbox",
   "观测与天空": "Waarneming en hemel",
-  "太阳、星空与食影": "Zon, sterren en eclipschaduwen"
+  "太阳、星空与食影": "Zon, sterren en eclipschaduwen",
+  "太阳中心高度": "Hoogte van het middelpunt van de zon",
+  "太阳中心在地平线上方": "Middelpunt van de zon boven de horizon",
+  "民用暮光": "Burgerlijke schemering",
+  "航海暮光": "Nautische schemering",
+  "天文暮光": "Astronomische schemering",
+  "太阳低于负十八度": "Zon lager dan −18°",
+  "沙盘不提供真实太阳暮光阶段。": "Echte zonneschemering is niet beschikbaar in de sandbox.",
+  "太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。": "Geometrische hoogte van het middelpunt van de zon zonder refractie. De grens van 0° verschilt van zonsopkomst en zonsondergang, waarbij de bovenrand en refractie meetellen. Sterren blijven zichtbaar voor educatie; maanlicht, weer, lichtvervuiling en terrein beïnvloeden de werkelijke zichtbaarheid."
 }

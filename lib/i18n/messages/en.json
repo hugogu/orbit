@@ -2000,5 +2000,13 @@
   "外观与比例": "Appearance and scale",
   "引力沙盘": "Gravity sandbox",
   "观测与天空": "Observing and sky",
-  "太阳、星空与食影": "Sun, stars, and eclipse shadows"
+  "太阳、星空与食影": "Sun, stars, and eclipse shadows",
+  "太阳中心高度": "Sun centre altitude",
+  "太阳中心在地平线上方": "Sun centre above horizon",
+  "民用暮光": "Civil twilight",
+  "航海暮光": "Nautical twilight",
+  "天文暮光": "Astronomical twilight",
+  "太阳低于负十八度": "Sun below −18°",
+  "沙盘不提供真实太阳暮光阶段。": "Real solar twilight is unavailable in the sandbox.",
+  "太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。": "Unrefracted geometric altitude of the Sun’s centre. The 0° boundary differs from sunrise and sunset, which account for the Sun’s upper limb and refraction. Stars remain visible for learning; moonlight, weather, light pollution and terrain affect actual visibility."
 }

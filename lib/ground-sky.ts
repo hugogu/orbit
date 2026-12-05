@@ -64,6 +64,31 @@ export function groundBodyVector(
   return new Vector3(...sceneVector(equatorial.vec));
 }
 
+/** Unrefracted altitude of the Sun's centre, in degrees. */
+export function solarTwilight(days: number, location: SkyLocation) {
+  const altitude =
+    (Math.asin(
+      groundBodyVector('sun', days, location)
+        .normalize()
+        .dot(horizonFrame(days, location).up),
+    ) *
+      180) /
+    Math.PI;
+  return { altitude, stage: twilightStage(altitude) };
+}
+
+export function twilightStage(altitude: number) {
+  return altitude >= 0
+    ? '太阳中心在地平线上方'
+    : altitude >= -6
+      ? '民用暮光'
+      : altitude >= -12
+        ? '航海暮光'
+        : altitude >= -18
+          ? '天文暮光'
+          : '太阳低于负十八度';
+}
+
 /** Both layouts preserve angular size and direction. Only depth is compressed. */
 export function groundBodyDisplay(
   id: string,
