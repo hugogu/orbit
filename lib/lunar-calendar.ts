@@ -35,6 +35,55 @@ export function lunarCalendar(
   description: string,
   guideUrl: string,
 ) {
+  return lunarCalendars([{ event, title, description }], guideUrl);
+}
+
+export function lunarCalendars(
+  entries: { event: SkyEvent; title: string; description: string }[],
+  guideUrl: string,
+) {
+  const valid = entries.filter(
+    ({ event }) =>
+      event.begin !== undefined &&
+      event.end !== undefined &&
+      Number.isFinite(event.begin) &&
+      Number.isFinite(event.end) &&
+      Number.isFinite(event.peak) &&
+      event.begin < event.end &&
+      event.peak >= event.begin &&
+      event.peak <= event.end,
+  );
+  if (!valid.length) return null;
+  const unique = [
+    ...new Map(valid.map((entry) => [entry.event.peak, entry])).values(),
+  ];
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Orbits Observer//Lunar Eclipse//EN',
+    'CALSCALE:GREGORIAN',
+    ...unique.flatMap(({ event, title, description }) => [
+      'BEGIN:VEVENT',
+      `UID:lunar-${event.peak}@orbits.observer`,
+      `DTSTAMP:${utc(Date.now())}`,
+      `DTSTART:${utc(event.begin!)}`,
+      `DTEND:${utc(event.end!)}`,
+      `SUMMARY:${escapeText(title)}`,
+      `DESCRIPTION:${escapeText(description)}`,
+      `URL:${guideUrl}`,
+      'END:VEVENT',
+    ]),
+    'END:VCALENDAR',
+  ];
+  return lines.map(fold).join('\r\n') + '\r\n';
+}
+
+export function googleCalendarUrl(
+  event: SkyEvent,
+  title: string,
+  description: string,
+  guideUrl: string,
+) {
   if (
     event.begin === undefined ||
     event.end === undefined ||
@@ -46,21 +95,10 @@ export function lunarCalendar(
     event.peak > event.end
   )
     return null;
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Orbits Observer//Lunar Eclipse//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    `UID:lunar-${event.peak}@orbits.observer`,
-    `DTSTAMP:${utc(Date.now())}`,
-    `DTSTART:${utc(event.begin)}`,
-    `DTEND:${utc(event.end)}`,
-    `SUMMARY:${escapeText(title)}`,
-    `DESCRIPTION:${escapeText(description)}`,
-    `URL:${guideUrl}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ];
-  return lines.map(fold).join('\r\n') + '\r\n';
+  const url = new URL('https://calendar.google.com/calendar/render');
+  url.searchParams.set('action', 'TEMPLATE');
+  url.searchParams.set('text', title);
+  url.searchParams.set('dates', `${utc(event.begin)}/${utc(event.end)}`);
+  url.searchParams.set('details', `${description}\n${guideUrl}`);
+  return url.href;
 }
