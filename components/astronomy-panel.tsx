@@ -25,8 +25,11 @@ import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
 import {
   googleCalendarUrl,
+  isCalendarDate,
+  isExportableLunarEclipse,
   lunarCalendar,
   lunarCalendars,
+  type ExportableLunarEvent,
 } from '../lib/lunar-calendar';
 import { CalendarPlus, Download, Share2 } from 'lucide-react';
 import {
@@ -201,10 +204,10 @@ export default function AstronomyPanel({
   const lunarGuideUrl = () =>
     new URL(eventDetailsPath(locale, 'lunar-eclipse'), window.location.origin)
       .href;
-  const calendarEntry = (event: SkyEvent) => ({
+  const calendarEntry = (event: ExportableLunarEvent) => ({
     event,
     title: t(event.kind),
-    description: `${t('全球半影阶段')} ${new Date(event.begin!).toISOString()} – ${new Date(event.end!).toISOString()}\n${t('食甚时间')} ${new Date(event.peak).toISOString()}\n${t('实际可见性取决于当地月亮高度及天气。')}`,
+    description: `${t('全球半影阶段')} ${new Date(event.begin).toISOString()} – ${new Date(event.end).toISOString()}\n${t('食甚时间')} ${new Date(event.peak).toISOString()}\n${t('实际可见性取决于当地月亮高度及天气。')}`,
   });
   const downloadCalendar = (text: string, name: string) => {
     const url = URL.createObjectURL(
@@ -219,6 +222,7 @@ export default function AstronomyPanel({
     window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
   };
   const downloadLunar = (event: SkyEvent) => {
+    if (!isExportableLunarEclipse(event)) return;
     const { title, description } = calendarEntry(event);
     const text = lunarCalendar(event, title, description, lunarGuideUrl());
     if (text)
@@ -228,6 +232,7 @@ export default function AstronomyPanel({
       );
   };
   const shareLunar = async (event: SkyEvent) => {
+    if (!isExportableLunarEclipse(event)) return;
     const { title, description } = calendarEntry(event);
     const text = lunarCalendar(event, title, description, lunarGuideUrl());
     if (!text) return;
@@ -263,9 +268,7 @@ export default function AstronomyPanel({
         onOpenChange(false);
       }}
       actions={
-        kind === 'lunar' &&
-        event.begin !== undefined &&
-        event.end !== undefined ? (
+        kind === 'lunar' && isExportableLunarEclipse(event) ? (
           <DropdownMenu>
             <DropdownMenuTrigger
               className="secondary-action sky-event-calendar"
@@ -277,6 +280,7 @@ export default function AstronomyPanel({
             <DropdownMenuContent align="end">
               <DropdownMenuItem
                 onClick={() => {
+                  if (!isExportableLunarEclipse(event)) return;
                   const { title, description } = calendarEntry(event);
                   const url = googleCalendarUrl(
                     event,
@@ -303,13 +307,16 @@ export default function AstronomyPanel({
       }
     >
       <p>{kind === 'solar' ? t('全球食甚') : t('食甚时间')}</p>
-      {event.begin !== undefined && event.end !== undefined && (
-        <p>
-          {t('半影食始')} {format(event.begin)}
-          <br />
-          {t('半影食终')} {format(event.end)}
-        </p>
-      )}
+      {event.begin !== undefined &&
+        event.end !== undefined &&
+        isCalendarDate(event.begin) &&
+        isCalendarDate(event.end) && (
+          <p>
+            {t('半影食始')} {format(event.begin)}
+            <br />
+            {t('半影食终')} {format(event.end)}
+          </p>
+        )}
       {!!event.obscuration && (
         <p>
           {t('食甚遮掩月面约 {{percent}}%', {
@@ -402,13 +409,9 @@ export default function AstronomyPanel({
         </p>
       );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
-    const events = loaded[kind];
+    const events = loaded[kind].filter((event) => isCalendarDate(event.peak));
     const calendarEvents =
-      kind === 'lunar'
-        ? events.filter(
-            (event) => event.begin !== undefined && event.end !== undefined,
-          )
-        : [];
+      kind === 'lunar' ? events.filter(isExportableLunarEclipse) : [];
     if (events.length === 0)
       return (
         <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>

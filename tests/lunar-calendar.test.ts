@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   googleCalendarUrl,
+  isExportableLunarEclipse,
   lunarCalendar,
   lunarCalendars,
 } from '../lib/lunar-calendar';
@@ -113,4 +114,58 @@ void test('Google Calendar link opens an unsaved UTC event template', () => {
     ),
     null,
   );
+});
+
+void test('calendar text normalizes CRLF and bare CR without breaking properties', () => {
+  const event = {
+    kind: '月全食',
+    begin: Date.UTC(2027, 0, 1, 0),
+    peak: Date.UTC(2027, 0, 1, 1),
+    end: Date.UTC(2027, 0, 1, 2),
+  };
+  const output = lunarCalendar(
+    event,
+    'Lunar\r\neclipse',
+    'first\r\nsecond\rthird\nfourth',
+    'https://orbits.observer',
+  )!;
+  assert.match(output, /SUMMARY:Lunar\\neclipse\r\n/);
+  assert.match(output, /DESCRIPTION:first\\nsecond\\nthird\\nfourth\r\n/);
+  assert.ok(output.split('\r\n').every((line) => !line.includes('\r')));
+});
+
+void test('one validity rule gates single, bulk, and Google exports', () => {
+  const valid = {
+    kind: '月食',
+    begin: Date.UTC(2027, 0, 1, 0),
+    peak: Date.UTC(2027, 0, 1, 1),
+    end: Date.UTC(2027, 0, 1, 2),
+  };
+  for (const event of [
+    { ...valid, begin: NaN },
+    { ...valid, end: Infinity },
+    { ...valid, peak: NaN },
+    { ...valid, begin: valid.end },
+    { ...valid, peak: valid.end + 1 },
+    { ...valid, begin: 1e17 },
+    { ...valid, end: undefined },
+  ]) {
+    assert.equal(isExportableLunarEclipse(event), false);
+    assert.equal(
+      lunarCalendar(event, 'x', 'x', 'https://orbits.observer'),
+      null,
+    );
+    assert.equal(
+      lunarCalendars(
+        [{ event, title: 'x', description: 'x' }],
+        'https://orbits.observer',
+      ),
+      null,
+    );
+    assert.equal(
+      googleCalendarUrl(event, 'x', 'x', 'https://orbits.observer'),
+      null,
+    );
+  }
+  assert.equal(isExportableLunarEclipse(valid), true);
 });
