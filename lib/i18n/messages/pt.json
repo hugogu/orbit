@@ -2000,5 +2000,13 @@
   "外观与比例": "Aparência e escala",
   "引力沙盘": "Simulação gravitacional",
   "观测与天空": "Observação e céu",
-  "太阳、星空与食影": "Sol, estrelas e sombras de eclipses"
+  "太阳、星空与食影": "Sol, estrelas e sombras de eclipses",
+  "太阳中心高度": "Altitude do centro do Sol",
+  "太阳中心在地平线上方": "Centro do Sol acima do horizonte",
+  "民用暮光": "Crepúsculo civil",
+  "航海暮光": "Crepúsculo náutico",
+  "天文暮光": "Crepúsculo astronômico",
+  "太阳低于负十八度": "Sol abaixo de −18°",
+  "沙盘不提供真实太阳暮光阶段。": "O crepúsculo solar real não está disponível na simulação livre.",
+  "太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。": "Altitude geométrica do centro do Sol sem refração. O limite de 0° difere do nascer e pôr do Sol, que consideram a borda superior e a refração. As estrelas continuam visíveis para fins educativos; luar, tempo, poluição luminosa e relevo afetam a visibilidade real."
 }

@@ -2000,5 +2000,13 @@
   "外观与比例": "Görünüm ve ölçek",
   "引力沙盘": "Kütleçekim sanal alanı",
   "观测与天空": "Gözlem ve gökyüzü",
-  "太阳、星空与食影": "Güneş, yıldızlar ve tutulma gölgeleri"
+  "太阳、星空与食影": "Güneş, yıldızlar ve tutulma gölgeleri",
+  "太阳中心高度": "Güneş merkezinin yüksekliği",
+  "太阳中心在地平线上方": "Güneş merkezi ufkun üzerinde",
+  "民用暮光": "Sivil alacakaranlık",
+  "航海暮光": "Denizcilik alacakaranlığı",
+  "天文暮光": "Astronomik alacakaranlık",
+  "太阳低于负十八度": "Güneş −18° altında",
+  "沙盘不提供真实太阳暮光阶段。": "Gerçek Güneş alacakaranlığı sandbox modunda kullanılamaz.",
+  "太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。": "Kırılma hesaba katılmadan Güneş merkezinin geometrik yüksekliği. 0° sınırı, Güneşin üst kenarını ve kırılmayı hesaba katan doğuş ve batıştan farklıdır. Yıldızlar eğitim amacıyla görünür kalır; ay ışığı, hava durumu, ışık kirliliği ve arazi gerçek görünürlüğü etkiler."
 }

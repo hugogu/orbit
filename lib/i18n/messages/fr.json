@@ -2000,5 +2000,13 @@
   "外观与比例": "Aspect et échelle",
   "引力沙盘": "Bac à sable gravitationnel",
   "观测与天空": "Observation et ciel",
-  "太阳、星空与食影": "Soleil, étoiles et ombres des éclipses"
+  "太阳、星空与食影": "Soleil, étoiles et ombres des éclipses",
+  "太阳中心高度": "Hauteur du centre du Soleil",
+  "太阳中心在地平线上方": "Centre du Soleil au-dessus de l’horizon",
+  "民用暮光": "Crépuscule civil",
+  "航海暮光": "Crépuscule nautique",
+  "天文暮光": "Crépuscule astronomique",
+  "太阳低于负十八度": "Soleil sous −18°",
+  "沙盘不提供真实太阳暮光阶段。": "Le crépuscule solaire réel n’est pas disponible dans le bac à sable.",
+  "太阳中心的未折射几何高度；0°不同于考虑太阳上缘与折射的日出日落。星空保留教学显示；月光、天气、光污染和地形会影响现场可见性。": "Hauteur géométrique du centre du Soleil sans réfraction. Le seuil de 0° diffère du lever et du coucher, qui tiennent compte du bord supérieur du Soleil et de la réfraction. Les étoiles restent visibles à des fins pédagogiques ; clair de lune, météo, pollution lumineuse et relief influencent la visibilité réelle."
 }

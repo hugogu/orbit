@@ -3,11 +3,18 @@ import assert from 'node:assert/strict';
 import { Body, Equator, Horizon, Observer } from 'astronomy-engine';
 import { Vector3 } from 'three';
 import * as THREE from 'three';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { I18nProvider } from '../lib/i18n/provider';
+import { getMessages } from '../lib/i18n';
+import GroundControls from '../components/ground-controls';
 import {
   groundBodies,
   groundBodyDisplay,
   groundBodyVector,
   horizonFrame,
+  solarTwilight,
+  twilightStage,
 } from '../lib/ground-sky';
 import {
   DeviceAttitudeTracker,
@@ -31,6 +38,75 @@ const site = {
 const days = (Date.parse('2026-09-22T13:00:00Z') - J2000_MS) / DAY_MS;
 const close = (a: number, b: number, tolerance = 1e-7) =>
   assert.ok(Math.abs(a - b) < tolerance, `${a} ≠ ${b}`);
+
+void test('solar twilight uses unrefracted centre altitude and exact stage boundaries', () => {
+  assert.deepEqual([-18.01, -18, -12, -6, 0].map(twilightStage), [
+    '太阳低于负十八度',
+    '天文暮光',
+    '航海暮光',
+    '民用暮光',
+    '太阳中心在地平线上方',
+  ]);
+  for (const location of [
+    site,
+    { ...site, latitude: -33.86, longitude: 151.21 },
+  ]) {
+    for (const instant of [
+      '2026-03-20T12:00:00Z',
+      '2026-03-20T00:00:00Z',
+      '2026-06-21T12:00:00Z',
+    ]) {
+      const day = (Date.parse(instant) - J2000_MS) / DAY_MS;
+      const equator = Equator(
+        Body.Sun,
+        day,
+        new Observer(location.latitude, location.longitude, location.height),
+        true,
+        true,
+      );
+      const expected = Horizon(
+        day,
+        new Observer(location.latitude, location.longitude, location.height),
+        equator.ra,
+        equator.dec,
+      );
+      close(solarTwilight(day, location).altitude, expected.altitude);
+    }
+  }
+});
+
+void test('ground panel shows ephemeris twilight but never substitutes it for sandbox sky', () => {
+  const props = {
+    time: Date.parse('2026-03-20T12:00:00Z'),
+    location: site,
+    source: 'fallback' as const,
+    onChange: () => {},
+    sensor: {
+      enabled: false,
+      attitude: { current: null },
+      status: '关闭朝向感应',
+      start: async () => {},
+      stop: () => {},
+      correction: 0,
+      setCorrection: () => {},
+    } satisfies Parameters<typeof GroundControls>[0]['sensor'],
+    live: false,
+  };
+  const render = (sandbox: boolean) =>
+    renderToStaticMarkup(
+      createElement(
+        I18nProvider,
+        { initialLocale: 'en', initialMessages: getMessages('en') },
+        createElement(GroundControls, { ...props, sandbox }),
+      ),
+    );
+  const real = render(false);
+  assert.match(real, /Sun centre altitude/);
+  assert.match(real, /Unrefracted geometric altitude/);
+  const sandbox = render(true);
+  assert.doesNotMatch(sandbox, /Sun centre altitude/);
+  assert.match(sandbox, /Real solar twilight is unavailable/);
+});
 
 void test('ground planets and Moon match independent equatorial-of-date horizon calculations worldwide', () => {
   for (const location of [
