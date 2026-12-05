@@ -236,7 +236,11 @@ export default function AstronomyPanel({
             {t(
               event.local.altitude > 0
                 ? '此地为{{kind}}，食甚 {{peak}}（太阳高度 {{altitude}}°）'
-                : '此地为{{kind}}，但食甚 {{peak}} 时太阳已落到地平线下（{{altitude}}°），只有日落前的阶段可见。',
+                : event.local.horizonPhase === 'afterSunrise'
+                  ? '此地为{{kind}}，食甚 {{peak}} 时太阳中心在地平线下（{{altitude}}°）；日出后仍有部分阶段可见。'
+                  : event.local.horizonPhase === 'beforeSunset'
+                    ? '此地为{{kind}}，食甚 {{peak}} 时太阳中心在地平线下（{{altitude}}°）；只有日落前的阶段可见。'
+                    : '此地为{{kind}}，食甚 {{peak}} 时太阳中心在地平线下（{{altitude}}°）；请按各接触时刻核对当地可见阶段。',
               {
                 kind: t(event.local.kind),
                 peak: format(event.local.peak),
@@ -245,14 +249,28 @@ export default function AstronomyPanel({
             )}
           </p>
           <p>
-            {t('初亏')} {format(event.local.begin)}
+            {t('初亏')} {format(event.local.begin)} (
+            {t('太阳中心高度 {{altitude}}°', {
+              altitude: event.local.beginAltitude.toFixed(1),
+            })}
+            {event.local.beginAltitude <= 0 && ` · ${t('地平线下方')}`}
+            )
             <br />
-            {t('复圆')} {format(event.local.end)}
+            {t('复圆')} {format(event.local.end)} (
+            {t('太阳中心高度 {{altitude}}°', {
+              altitude: event.local.endAltitude.toFixed(1),
+            })}
+            {event.local.endAltitude <= 0 && ` · ${t('地平线下方')}`})
           </p>
           <p>
-            {t('食甚遮掩太阳面积约 {{percent}}%', {
-              percent: (event.local.obscuration * 100).toFixed(1),
-            })}
+            {t(
+              event.local.altitude > 0
+                ? '食甚遮掩太阳面积约 {{percent}}%'
+                : '当地食甚遮掩太阳面积约 {{percent}}%（食甚可能位于地平线下）',
+              {
+                percent: (event.local.obscuration * 100).toFixed(1),
+              },
+            )}
           </p>
           {event.local.altitude > 0 && (
             <button
