@@ -66,15 +66,16 @@ export function groundBodyVector(
 
 /** Unrefracted altitude of the Sun's centre, in degrees. */
 export function solarTwilight(days: number, location: SkyLocation) {
-  const altitude =
-    (Math.asin(
-      groundBodyVector('sun', days, location)
-        .normalize()
-        .dot(horizonFrame(days, location).up),
-    ) *
-      180) /
-    Math.PI;
+  const altitude = altitudeFromDirectionCosine(
+    groundBodyVector('sun', days, location)
+      .normalize()
+      .dot(horizonFrame(days, location).up),
+  );
   return { altitude, stage: twilightStage(altitude) };
+}
+
+export function altitudeFromDirectionCosine(cosine: number) {
+  return (Math.asin(Math.max(-1, Math.min(1, cosine))) * 180) / Math.PI;
 }
 
 export function twilightStage(altitude: number) {
