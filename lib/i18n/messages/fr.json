@@ -1101,7 +1101,7 @@
   "全球食甚": "Non visible ici",
   "在当地食甚时查看": "Voir au maximum local",
   "食甚遮掩月面约 {{percent}}%": "Environ {{percent}} % de la Lune est obscurci au maximum",
-  "此地为{{kind}}，食甚 {{peak}}（太阳高度 {{altitude}}°）": "Visible ici sous forme de : {{kind}} · maximum à {{peak}} · Soleil à {{altitude}}° de hauteur",
+  "此地为{{kind}}，食甚 {{peak}}（太阳中心高度 {{altitude}}°）": "Visible ici sous forme de : {{kind}} · maximum à {{peak}} · hauteur du centre du Soleil {{altitude}}°",
   "，可在地球的天体信息中调整。": " · modifiable dans les données célestes de la Terre.",
   "调整观测地点": "Ajuster la position de l'observateur",
   "用于计算日出日落，以及日月食在此地的可见性。": "Utilisé pour calculer le lever et coucher du Soleil et la visibilité locale d'une éclipse.",

@@ -235,7 +235,7 @@ export default function AstronomyPanel({
           <p>
             {t(
               event.local.altitude > 0
-                ? '此地为{{kind}}，食甚 {{peak}}（太阳高度 {{altitude}}°）'
+                ? '此地为{{kind}}，食甚 {{peak}}（太阳中心高度 {{altitude}}°）'
                 : event.local.horizonPhase === 'afterSunrise'
                   ? '此地为{{kind}}，食甚 {{peak}} 时太阳中心在地平线下（{{altitude}}°）；日出后仍有部分阶段可见。'
                   : event.local.horizonPhase === 'beforeSunset'

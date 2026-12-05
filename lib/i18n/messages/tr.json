@@ -1101,7 +1101,7 @@
   "全球食甚": "Küresel maksimum",
   "在当地食甚时查看": "Yerel maksimumda görüntüle",
   "食甚遮掩月面约 {{percent}}%": "Maksimumda Ay'ın yaklaşık %{{percent}} kadarı örtülür",
-  "此地为{{kind}}，食甚 {{peak}}（太阳高度 {{altitude}}°）": "Burada görülen: {{kind}} · maksimum {{peak}} · Güneş yüksekliği {{altitude}}°",
+  "此地为{{kind}}，食甚 {{peak}}（太阳中心高度 {{altitude}}°）": "Burada görülen: {{kind}} · maksimum {{peak}} · Güneş merkezinin yüksekliği {{altitude}}°",
   "，可在地球的天体信息中调整。": " · Dünya'nın gök cismi bilgilerinden değiştirin.",
   "调整观测地点": "Gözlemci konumunu ayarla",
   "用于计算日出日落，以及日月食在此地的可见性。": "Gün doğumu, gün batımı ve bir tutulmanın burada görülüp görülemeyeceğini hesaplamak için kullanılır.",
