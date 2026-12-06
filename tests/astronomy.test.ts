@@ -166,7 +166,9 @@ void test('local solar eclipse horizon wording follows sunrise or sunset, not pe
   const risingContact = calculateEclipseList({
     latitude: -60, longitude: -80, height: 0, utcOffset: -5,
     start: Date.parse('2026-01-01T00:00:00Z'),
-  }).solar.events.find((event) => event.local?.altitude !== undefined && event.local.altitude > 0)!.local!;
+  }).solar.events.find((event) =>
+    event.local !== undefined && event.local.beginAltitude < 0 && event.local.altitude > 0,
+  )!.local!;
   assert.ok(risingContact.beginAltitude < 0 && risingContact.altitude > 0);
   assert.equal(risingContact.horizonPhase, 'other');
 });
