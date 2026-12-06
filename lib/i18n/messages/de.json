@@ -2024,5 +2024,11 @@
   "下载已加载的全部月食（{{count}}）": "Alle geladenen Mondfinsternisse herunterladen ({{count}})",
   "分享或下载日历文件": "Kalenderdatei teilen oder herunterladen",
   "添加到日历": "Zum Kalender hinzufügen",
-  "在 Google 日历中添加": "Zu Google Kalender hinzufügen"
+  "在 Google 日历中添加": "Zu Google Kalender hinzufügen",
+  "地照与地球相位": "Erdschein und Erdphase",
+  "从地球看月球": "Mond von der Erde aus",
+  "从月球看地球": "Erde vom Mond aus",
+  "从月球看地球的示意相位": "Schematische Erdphase vom Mond aus",
+  "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Sonnenlicht wird von der Erde auf die dunkle Mondseite reflektiert und erreicht dann den Beobachter. Bei schmaler Mondsichel erscheint die Erde vom Mond aus fast voll; bei Vollmond fast neu.",
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Die Skizze nutzt Mond- und Erdmittelpunkt und berücksichtigt weder Standorte auf der Oberfläche noch Finsternisschatten. Die Helligkeit der dunklen Seite ist weder Messwert noch Sichtbarkeitsprognose. Bei Mond unter dem Horizont oder nahe der Sonne ist Erdschein nicht garantiert. Die Sonne niemals mit optischen Geräten direkt betrachten."
 }

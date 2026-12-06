@@ -5548,3 +5548,31 @@ html:lang(en) .moon-children button > span:last-child {
 @media (max-width: 760px) {
   .dawn-tour { top: auto; bottom: 112px; right: 12px; left: auto; transform: none; max-height: min(48vh, 360px); overflow-y: auto; }
 }
+
+.moon-earthshine {
+  margin: 0.8rem 0;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.moon-earthshine summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.moon-earthshine summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.moon-earthshine-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+.moon-earthshine-comparison > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}

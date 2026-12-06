@@ -2024,5 +2024,11 @@
   "下载已加载的全部月食（{{count}}）": "Télécharger toutes les éclipses lunaires chargées ({{count}})",
   "分享或下载日历文件": "Partager ou télécharger le fichier calendrier",
   "添加到日历": "Ajouter au calendrier",
-  "在 Google 日历中添加": "Ajouter à Google Agenda"
+  "在 Google 日历中添加": "Ajouter à Google Agenda",
+  "地照与地球相位": "Lumière cendrée et phase terrestre",
+  "从地球看月球": "Lune vue de la Terre",
+  "从月球看地球": "Terre vue de la Lune",
+  "从月球看地球的示意相位": "Phase terrestre schématique vue de la Lune",
+  "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "La lumière solaire se réfléchit sur la Terre vers la face sombre de la Lune, puis atteint l’observateur. Près d’un fin croissant, la Terre paraît presque pleine depuis la Lune ; près de la pleine Lune, presque nouvelle.",
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Le schéma utilise les centres de la Terre et de la Lune et ignore la position au sol et les ombres des éclipses. La luminosité de la face sombre n’est ni mesurée ni une prévision de visibilité. Elle peut rester invisible si la Lune est sous l’horizon ou proche du Soleil. Ne regardez jamais le Soleil avec un instrument optique."
 }

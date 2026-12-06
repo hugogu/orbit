@@ -5,11 +5,13 @@ import { useI18n } from '../lib/i18n/provider';
 import {
   QUARTER_LIST_SIZE,
   compassPoint,
+  earthElongationFromMoon,
   lunarMonth,
   monthForTime,
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
+  phaseDiscPath,
   rightAscensionLabel,
   shiftMonth,
   type LunarDay,
@@ -141,6 +143,15 @@ export default function LunarPanel({
     });
   const offsetLabel = `${place.utcOffset >= 0 ? '+' : ''}${place.utcOffset}`;
   const today = anchor ? localDayForTime(anchor.time, place.utcOffset) : '';
+  const earthDisc = moment
+    ? phaseDiscPath(
+        earthElongationFromMoon(
+          moment.phase.elongation,
+          moment.phase.phaseAngle,
+        ),
+        40,
+      )
+    : null;
 
   const fact = (label: string, value: string, unit?: string) => (
     <div key={label}>
@@ -176,6 +187,44 @@ export default function LunarPanel({
           </p>
         </div>
       </div>
+      <details className="moon-earthshine">
+        <summary>{t('地照与地球相位')}</summary>
+        <div className="moon-earthshine-comparison">
+          <div>
+            <MoonPhaseDisc
+              elongation={moment.phase.elongation}
+              phaseAngle={moment.phase.phaseAngle}
+              flip={place.latitude < 0}
+              size={64}
+            />
+            <span>{t('从地球看月球')}</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 100 100" width="64" height="64">
+              <title>{t('从月球看地球的示意相位')}</title>
+              <circle cx="50" cy="50" r="40" fill="#263a43" />
+              {earthDisc && (
+                <path
+                  d={earthDisc.path}
+                  fill="#9fc2be"
+                  transform={`translate(50 50) scale(${earthDisc.waxing ? 1 : -1} 1)`}
+                />
+              )}
+            </svg>
+            <span>{t('从月球看地球')}</span>
+          </div>
+        </div>
+        <p>
+          {t(
+            '太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。',
+          )}
+        </p>
+        <p className="little-note">
+          {t(
+            '示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。',
+          )}
+        </p>
+      </details>
       <div className="facts moon-phase-facts">
         {/* Two different angles, each under its own name: the elongation is
             what the phase name and the drawn disc follow, while the phase

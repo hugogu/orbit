@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Body, Observer, SearchRiseSet } from 'astronomy-engine';
 import {
+  earthElongationFromMoon,
   lunarMonth,
   monthForTime,
   moonMomentAt,
@@ -512,4 +513,11 @@ void test('a high-latitude month still answers, and every value stays finite', (
   );
   assert.ok(Number.isFinite(window.nightStart));
   assert.ok(window.nightEnd > window.nightStart);
+});
+
+void test('Earth phase complements the Moon phase at principal phases', () => {
+  assert.equal(earthElongationFromMoon(0, 180), 180);
+  assert.equal(earthElongationFromMoon(90, 90), 270);
+  assert.equal(earthElongationFromMoon(180, 0), 0);
+  assert.equal(earthElongationFromMoon(270, 90), 90);
 });

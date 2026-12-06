@@ -44,6 +44,14 @@ const DARKNESS_ALTITUDE = -18;
 /** One screen of principal phases: three lunations, the span a planner reads. */
 export const QUARTER_LIST_SIZE = 12;
 
+/** Approximate Earth phase in the Moon's sky, complementary to the lunar phase. */
+export function earthElongationFromMoon(
+  moonElongation: number,
+  moonPhaseAngle: number,
+) {
+  return moonElongation < 180 ? 360 - moonPhaseAngle : moonPhaseAngle;
+}
+
 /** The eight conventional phase names, in the order a lunation runs through them. */
 export const phaseNames = [
   '新月',
