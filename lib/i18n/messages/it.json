@@ -1375,7 +1375,7 @@
   "一年约三到四次": "Tre o quattro volte all'anno",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "Una Luna piena che coincide con il perigeo, apparendo più grande e luminosa.",
   "近地点满月的另一个名字": "Un altro nome per la Luna piena al perigeo",
-  "月球轨道是一个椭圆，近地点约 36.3 万公里，远地点约 40.7 万公里。当满月恰好发生在近地点附近，它的视直径比远地点的满月大约 14%，亮度高约 30%，这就是媒体所说的“超级月亮”——一个流行说法，而不是天文学术语。": "L'orbita lunare è un'ellisse, con il perigeo a circa 363.000 km e l'apogeo a circa 407.000 km. Una Luna piena vicina al perigeo ha un diametro apparente circa il 14% maggiore e una luminosità superiore di circa il 30% rispetto a una all'apogeo. Questo fenomeno è ciò che la stampa divulga come superluna: un'espressione popolare più che un termine tecnico astronomico.",
+  "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "La distanza geocentrica della Luna al perigeo e all’apogeo varia, e la Luna piena non coincide necessariamente con uno dei due punti. La NASA confronta la Luna piena più vicina e quella più lontana di un anno: la prima può apparire fino a circa il 14% più grande nel diametro apparente e fino a circa il 30% più luminosa. È un confronto idealizzato alla stessa fase, non una differenza fissa per ogni Luna piena vicina al perigeo. Anche l’atmosfera influisce sulla vista da terra. «Superluna» è un nome popolare, non un termine astronomico ufficiale.",
   "肉眼能看出差别吗": "L'occhio nudo può cogliere la differenza?",
   "单独看一轮满月，很难判断它是不是“超级”的：天上没有参照物，14% 的直径差要并排比较才明显。真正让月亮显得巨大的，是它靠近地平线时的月亮错觉，那与距离无关。": "Guardando una Luna piena isolata in cielo è quasi impossibile accorgersene: non vi sono punti di riferimento diretti e un 14% di diametro in più si nota solo affiancando due immagini. Ciò che rende la Luna spettacolarmente enorme all'orizzonte è l'illusione lunare ottica, che non ha nulla a che vedere con la distanza fisica reale.",
   "潮汐会更大吗": "Le maree sono più pronunciate?",
@@ -1385,9 +1385,9 @@
   "远地点距离": "Distanza all'apogeo",
   "约 406,700 km": "Circa 406.700 km",
   "视直径差": "Differenza di diametro apparente",
-  "约 14%": "Circa 14%",
+  "最多约 14%": "Fino a circa il 14%",
   "亮度差": "Differenza di luminosità",
-  "约 30%": "Circa 30%",
+  "最多约 30%": "Fino a circa il 30%",
   "与建筑或山脊同框拍摄，才能体现出尺寸的差别。": "Inquadra la Luna vicino a un edificio o a una collina all'orizzonte; solo con riferimenti terrestri si coglie la sua scala apparente.",
   "月出后不久拍摄，可以同时利用月亮错觉和地景。": "Scatta subito dopo il sorgere della Luna per combinare l'illusione ottica con il paesaggio naturale.",
   "同一套设备在近地点与远地点各拍一张，对比最直观。": "Due foto scattate al perigeo e all'apogeo con la medesima attrezzatura e focale offrono il confronto più lampante.",
@@ -2030,5 +2030,6 @@
   "从月球看地球": "Terra vista dalla Luna",
   "从月球看地球的示意相位": "Fase terrestre illustrativa vista dalla Luna",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "La luce solare si riflette sulla Terra, illumina il lato oscuro della Luna e raggiunge l’osservatore. Vicino a una sottile falce lunare, la Terra appare quasi piena dalla Luna; vicino alla Luna piena, quasi nuova.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Lo schema usa i centri di Terra e Luna e trascura la posizione sulla superficie e le ombre delle eclissi. La luminosità del lato oscuro non è misurata né una previsione di visibilità. La luce cinerea può non vedersi se la Luna è sotto l’orizzonte o vicina al Sole. Non guardare mai il Sole con strumenti ottici."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Lo schema usa i centri di Terra e Luna e trascura la posizione sulla superficie e le ombre delle eclissi. La luminosità del lato oscuro non è misurata né una previsione di visibilità. La luce cinerea può non vedersi se la Luna è sotto l’orizzonte o vicina al Sole. Non guardare mai il Sole con strumenti ottici.",
+  "每次不同": "Varia ogni volta"
 }

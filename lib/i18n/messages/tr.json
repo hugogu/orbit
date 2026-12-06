@@ -1375,7 +1375,7 @@
   "一年约三到四次": "Yılda üç veya dört kez",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "Yerberiye yakın bir zamana denk gelen ve bu nedenle daha büyük ve parlak görünen bir dolunay.",
   "近地点满月的另一个名字": "Yerberi dolunayının bir başka adı",
-  "月球轨道是一个椭圆，近地点约 36.3 万公里，远地点约 40.7 万公里。当满月恰好发生在近地点附近，它的视直径比远地点的满月大约 14%，亮度高约 30%，这就是媒体所说的“超级月亮”——一个流行说法，而不是天文学术语。": "Ay'ın yörüngesi yerberisi yaklaşık 363.000 km ve yerötesi yaklaşık 407.000 km olan bir elipstir. Yerberiye yakın bir dolunay, yerötedekine kıyasla yaklaşık %14 daha geniş ve %30 kadar daha parlaktır. Basının süper ay olarak adlandırdığı şey budur: astronomik bir terimden ziyade popüler bir yakıştırmadır.",
+  "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "Ay’ın yer merkezli uzaklığı yerberi ve yerötede her seferinde değişir; dolunay da bu noktalardan biriyle tam olarak çakışmayabilir. NASA, bir yılın Dünya’ya en yakın ve en uzak dolunaylarını karşılaştırır: yakındaki dolunay görünür çap bakımından en fazla yaklaşık %14 daha büyük, parlaklık bakımından en fazla yaklaşık %30 daha parlak görünebilir. Bu, aynı evrede yapılan ideal bir karşılaştırmadır; yerberiye yakın her dolunay için sabit bir fark değildir. Atmosfer de yerden görünümü etkiler. “Süper Ay” yaygın bir addır, resmî bir astronomi terimi değildir.",
   "肉眼能看出差别吗": "Göz bu farkı anlayabilir mi?",
   "单独看一轮满月，很难判断它是不是“超级”的：天上没有参照物，14% 的直径差要并排比较才明显。真正让月亮显得巨大的，是它靠近地平线时的月亮错觉，那与距离无关。": "Tek başına bir dolunaya baktığınızda farkı gerçekten anlayamazsınız: Gökyüzü karşılaştırılacak hiçbir şey sunmaz ve çaptaki %14'lük fark yalnızca yan yana konulduğunda kendini gösterir. Ay'ın gerçekten devasa görünmesini sağlayan şey, mesafeyle hiçbir ilgisi olmayan, ufka yakın konumlardaki Ay yanılsamasıdır.",
   "潮汐会更大吗": "Gelgitler daha mı büyük olur?",
@@ -1385,9 +1385,9 @@
   "远地点距离": "Yeröte mesafesi",
   "约 406,700 km": "Yaklaşık 406.700 km",
   "视直径差": "Görünür boyut farkı",
-  "约 14%": "Yaklaşık %14",
+  "最多约 14%": "En fazla yaklaşık %14",
   "亮度差": "Parlaklık farkı",
-  "约 30%": "Yaklaşık %30",
+  "最多约 30%": "En fazla yaklaşık %30",
   "与建筑或山脊同框拍摄，才能体现出尺寸的差别。": "Ay'ı bir bina veya bir dağ sırtıyla kadraja alın; boyut farkı ancak o zaman hissedilir.",
   "月出后不久拍摄，可以同时利用月亮错觉和地景。": "Hem Ay yanılsamasından hem de manzaradan yararlanmak için Ay doğduktan hemen sonra çekim yapın.",
   "同一套设备在近地点与远地点各拍一张，对比最直观。": "Aynı ekipmanla biri yerberide diğeri yerötede çekilmiş iki kare en net karşılaştırmayı sağlar.",
@@ -2030,5 +2030,6 @@
   "从月球看地球": "Ay’dan görülen Dünya",
   "从月球看地球的示意相位": "Ay’dan görülen Dünya evresinin şeması",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Güneş ışığı Dünya’dan Ay’ın karanlık yüzüne yansır ve gözlemciye ulaşır. İnce hilal yakınında Dünya, Ay’dan neredeyse dolunay gibi; dolunay yakınında ise neredeyse yeni gibi görünür.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın.",
+  "每次不同": "Her seferinde değişir"
 }

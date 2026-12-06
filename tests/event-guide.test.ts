@@ -15,6 +15,21 @@ const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const zhrExplanation =
   'ZHR（天顶每小时出现率）是辐射点位于天顶、天空晴朗且足够黑暗时的标准化峰值率，不是你所在地每小时实际可见的流星数。月光、光污染、云层或较低的辐射点通常会减少可见数量。';
 
+void test('supermoon compares the nearest and farthest full Moons without fixed distances', () => {
+  const topic = eventTopic('supermoon')!;
+  assert.match(topic.intro, /最近与最远的满月.*最多约大 14%.*最多约高 30%/);
+  assert.deepEqual(topic.facts.map(({ value }) => value), ['每次不同', '每次不同', '最多约 14%', '最多约 30%']);
+  assert.ok(topic.sources.some(({ url }) => url === 'https://science.nasa.gov/moon/supermoons/'));
+  for (const locale of codes) {
+    const t = translator(locale);
+    assert.ok(t(topic.intro).length > 100, locale);
+    assert.match(t(topic.facts[2].value), /14/, locale);
+    assert.match(t(topic.facts[3].value), /30/, locale);
+    if (locale !== 'zh-CN') assert.notEqual(t(topic.intro), topic.intro, locale);
+  }
+  assert.match(translator('en')(topic.intro), /nearest and farthest full Moons.*up to about 14%.*30%/i);
+});
+
 void test('Korean opposition guide keeps periods, geometry, and observing tips aligned', () => {
   const topic = eventTopic('opposition')!;
   const t = translator('ko');

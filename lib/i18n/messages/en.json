@@ -1375,7 +1375,7 @@
   "一年约三到四次": "Three or four times a year",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "A full Moon that falls near perigee, and so looks larger and brighter.",
   "近地点满月的另一个名字": "Another name for a perigee full Moon",
-  "月球轨道是一个椭圆，近地点约 36.3 万公里，远地点约 40.7 万公里。当满月恰好发生在近地点附近，它的视直径比远地点的满月大约 14%，亮度高约 30%，这就是媒体所说的“超级月亮”——一个流行说法，而不是天文学术语。": "The Moon’s orbit is an ellipse, with perigee near 363,000 km and apogee near 407,000 km. A full Moon close to perigee is about 14% wider and some 30% brighter than one at apogee. That is what the press calls a supermoon: a popular label rather than an astronomical term.",
+  "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "The Moon’s geocentric distance at perigee and apogee varies, and a full Moon need not coincide exactly with either. NASA compares the year’s nearest and farthest full Moons: the nearer one can appear up to about 14% wider and 30% brighter. This is an idealized comparison at the same phase, not a fixed difference for every perigee full Moon; atmospheric conditions also affect the view from the ground. “Supermoon” is a popular label, not an astronomical term.",
   "肉眼能看出差别吗": "Can the eye tell?",
   "单独看一轮满月，很难判断它是不是“超级”的：天上没有参照物，14% 的直径差要并排比较才明显。真正让月亮显得巨大的，是它靠近地平线时的月亮错觉，那与距离无关。": "Looking at one full Moon on its own, you cannot really tell: the sky offers nothing to compare against, and a 14% difference in diameter only shows side by side. What actually makes the Moon look enormous is the moon illusion near the horizon, which has nothing to do with distance.",
   "潮汐会更大吗": "Are the tides bigger?",
@@ -1385,9 +1385,9 @@
   "远地点距离": "Apogee distance",
   "约 406,700 km": "About 406,700 km",
   "视直径差": "Difference in apparent size",
-  "约 14%": "About 14%",
+  "最多约 14%": "Up to about 14%",
   "亮度差": "Difference in brightness",
-  "约 30%": "About 30%",
+  "最多约 30%": "Up to about 30%",
   "与建筑或山脊同框拍摄，才能体现出尺寸的差别。": "Frame the Moon with a building or a ridge; only then does the size difference read.",
   "月出后不久拍摄，可以同时利用月亮错觉和地景。": "Shoot soon after moonrise to use both the moon illusion and the landscape.",
   "同一套设备在近地点与远地点各拍一张，对比最直观。": "One frame at perigee and one at apogee with the same gear makes the clearest comparison.",
@@ -2030,5 +2030,6 @@
   "从月球看地球": "Earth seen from Moon",
   "从月球看地球的示意相位": "Illustrative Earth phase seen from Moon",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Sunlight reflects from Earth onto the Moon’s dark side and then reaches the observer. Near a thin crescent Moon, Earth appears nearly full from the Moon; near full Moon, Earth appears nearly new.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment.",
+  "每次不同": "Varies by event"
 }
