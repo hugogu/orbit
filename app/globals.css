@@ -5495,6 +5495,7 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-controls-heading strong,
 .ground-controls-heading > span { white-space: nowrap; }
 .ground-sensor-status { display: block; }
+.ground-direction-status { display: block; font-variant-numeric: tabular-nums; color: #e6d2a6; }
 .ground-twilight-status { display: block; }
 
 .ground-controls-toggle {

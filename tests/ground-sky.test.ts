@@ -13,6 +13,7 @@ import {
   groundBodies,
   groundBodyDisplay,
   groundBodyVector,
+  groundViewDirection,
   horizonFrame,
   solarTwilight,
   twilightStage,
@@ -87,6 +88,7 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
     location: site,
     source: 'fallback' as const,
     onChange: () => {},
+    direction: { azimuth: 42, altitude: 17 },
     sensor: {
       enabled: false,
       attitude: { current: null },
@@ -108,10 +110,21 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
     );
   const real = render(false);
   assert.match(real, /Sun centre altitude/);
+  assert.match(real, /Azimuth 42°/);
   assert.match(real, /Unrefracted geometric altitude/);
   const sandbox = render(true);
   assert.doesNotMatch(sandbox, /Sun centre altitude/);
   assert.match(sandbox, /Real solar twilight is unavailable/);
+});
+
+void test('ground view heading wraps north and remains finite near zenith', () => {
+  const pose = (azimuth: number, altitude: number) =>
+    new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(altitude * radians, -azimuth * radians, 0, 'YXZ'),
+    );
+  close(groundViewDirection(pose(359, 20)).azimuth, 359);
+  close(groundViewDirection(pose(361, 20)).azimuth, 1);
+  close(groundViewDirection(pose(45, 89)).altitude, 89);
 });
 
 void test('ground planets and Moon match independent equatorial-of-date horizon calculations worldwide', () => {

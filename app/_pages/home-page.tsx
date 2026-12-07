@@ -211,6 +211,7 @@ function ObservatoryView() {
     [reset, setReset] = useState(0),
     [top, setTop] = useState(false),
     [ground, setGround] = useState(false),
+    [groundDirection, setGroundDirection] = useState({ azimuth: 0, altitude: 15 }),
     [observerView, setObserverView] = useState<SkyLocation | null>(null),
     [nearNow, setNearNow] = useState(true),
     [time, setTime] = useState<number | null>(null),
@@ -1392,6 +1393,7 @@ function ObservatoryView() {
       data-ground={ground}
     >
       <SolarScene
+        onGroundDirection={setGroundDirection}
         state={{
           locale,
           speed: speeds[speed],
@@ -1449,6 +1451,7 @@ function ObservatoryView() {
       <div className="vignette" />
       {ground && (
         <GroundControls
+          direction={groundDirection}
           time={
             sandboxRun
               ? sandboxRun.scenario.epoch + sandboxRun.shownDays * DAY_MS

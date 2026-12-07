@@ -370,6 +370,7 @@ void test('ground sky explains the geometric horizon and local obstructions in e
           },
           source: 'fallback',
           onChange: () => {},
+          direction: { azimuth: 0, altitude: 15 },
           sensor: {
             enabled: false,
             status: '拖动查看天空',

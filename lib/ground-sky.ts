@@ -24,6 +24,15 @@ export const groundBodies = [
   },
 ];
 
+/** Heading of the camera's centre ray in local east-up-south axes. */
+export function groundViewDirection(attitude: Quaternion) {
+  const forward = new Vector3(0, 0, -1).applyQuaternion(attitude);
+  return {
+    azimuth: ((Math.atan2(forward.x, -forward.z) * 180) / Math.PI + 360) % 360,
+    altitude: (Math.asin(Math.max(-1, Math.min(1, forward.y))) * 180) / Math.PI,
+  };
+}
+
 /** Local axes are east, zenith, south: a camera looking down -Z faces north. */
 export function horizonFrame(days: number, location: SkyLocation) {
   const time = new AstroTime(days);

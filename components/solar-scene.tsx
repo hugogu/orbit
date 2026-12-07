@@ -115,24 +115,26 @@ export default function SolarScene({
   onSelect,
   onTime,
   onAssetStatus,
+  onGroundDirection,
   sceneRef,
 }: {
   state: SceneState;
   onSelect: (id: string) => void;
   onTime: (days: number) => void;
   onAssetStatus: (message: string) => void;
+  onGroundDirection?: (direction: { azimuth: number; altitude: number }) => void;
   sceneRef?: React.RefObject<SceneHandle | null>;
 }) {
   const { t } = useI18n();
   const host = useRef<HTMLDivElement>(null),
-    latest = useRef({ state, onSelect, onTime, onAssetStatus, sceneRef, t }),
+    latest = useRef({ state, onSelect, onTime, onAssetStatus, onGroundDirection, sceneRef, t }),
     wakeScene = useRef<() => void>(() => {});
   const [error, setError] = useState('');
   useEffect(() => {
-    latest.current = { state, onSelect, onTime, onAssetStatus, sceneRef, t };
+    latest.current = { state, onSelect, onTime, onAssetStatus, onGroundDirection, sceneRef, t };
     // A change on the page is a change on screen, and the scene may be asleep.
     wakeScene.current();
-  }, [state, onSelect, onTime, onAssetStatus, sceneRef, t]);
+  }, [state, onSelect, onTime, onAssetStatus, onGroundDirection, sceneRef, t]);
   useEffect(() => {
     const container = host.current!;
     let renderer: THREE.WebGLRenderer;
@@ -515,6 +517,7 @@ export default function SolarScene({
       renderer.domElement,
       meshes,
       () => wakeScene.current(),
+      (direction) => latest.current.onGroundDirection?.(direction),
     );
     const raycaster = new THREE.Raycaster(),
       pointer = new THREE.Vector2();

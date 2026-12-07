@@ -1,4 +1,7 @@
 {
+  "视线中心方向": "View centre direction",
+  "方位角": "Azimuth",
+  "高度角": "Altitude",
   "轨道元素历元": "Orbital-element epoch",
   "此处食带宽度约": "Approximate path width here",
   "全球偏食阶段": "Global partial phase",

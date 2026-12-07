@@ -18,6 +18,7 @@ export default function GroundControls({
   source,
   onChange,
   sensor,
+  direction,
   live,
   sandbox = false,
 }: {
@@ -26,6 +27,7 @@ export default function GroundControls({
   source: ObserverLocationSource;
   onChange: (location: SkyLocation, source: ChosenLocationSource) => void;
   sensor: DeviceAttitudeController;
+  direction: { azimuth: number; altitude: number };
   live: boolean;
   sandbox?: boolean;
 }) {
@@ -72,6 +74,13 @@ export default function GroundControls({
         </div>
         <output className="little-note ground-sensor-status">
           {t(sensor.status)}
+        </output>
+        <output
+          className="little-note ground-direction-status"
+          aria-label={t('视线中心方向')}
+        >
+          {t('方位角')} {Math.round(direction.azimuth) % 360}° · {t('高度角')}{' '}
+          {Math.round(direction.altitude)}°
         </output>
         {twilight ? (
           <output className="little-note ground-twilight-status">
