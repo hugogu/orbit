@@ -23,6 +23,10 @@ void test('supermoon compares the nearest and farthest full Moons without fixed 
   for (const locale of codes) {
     const t = translator(locale);
     assert.ok(t(topic.intro).length > 100, locale);
+    for (const { value } of topic.facts) {
+      assert.ok(Object.hasOwn(languages[locale].messages, value), `${locale}: missing fact translation for ${value}`);
+      if (locale !== 'zh-CN') assert.notEqual(t(value), value, `${locale}: untranslated fact ${value}`);
+    }
     assert.match(t(topic.facts[2].value), /14/, locale);
     assert.match(t(topic.facts[3].value), /30/, locale);
     if (locale !== 'zh-CN') assert.notEqual(t(topic.intro), topic.intro, locale);
