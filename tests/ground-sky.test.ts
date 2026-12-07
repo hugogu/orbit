@@ -125,6 +125,16 @@ void test('ground view heading wraps north and remains finite near zenith', () =
   close(groundViewDirection(pose(359, 20)).azimuth, 359);
   close(groundViewDirection(pose(361, 20)).azimuth, 1);
   close(groundViewDirection(pose(45, 89)).altitude, 89);
+  for (const azimuth of [0, 45, 180, 270, 359])
+    for (const altitude of [-89, -35, 0, 35, 89]) {
+      const attitude = pose(azimuth, altitude);
+      const forward = new Vector3(0, 0, -1).applyQuaternion(attitude);
+      const actual = groundViewDirection(attitude);
+      const expectedAzimuth =
+        ((Math.atan2(forward.x, -forward.z) * 180) / Math.PI + 360) % 360;
+      close(actual.azimuth, expectedAzimuth);
+      close(actual.altitude, (Math.asin(forward.y) * 180) / Math.PI);
+    }
 });
 
 void test('ground planets and Moon match independent equatorial-of-date horizon calculations worldwide', () => {
