@@ -1,4 +1,8 @@
 {
+  "天空参考线": "Referentielijnen aan de hemel",
+  "本地地平线": "Lokale horizon",
+  "黄道参考线": "Ecliptische referentielijn",
+  "黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。": "De eclipticalijn gebruikt het vaste J2000-referentievlak ter oriëntatie aan de hemel; het is geen nauwkeurig schijnbaar zonnepad.",
   "轨道元素历元": "Epoche van baanelementen",
   "此处食带宽度约": "Geschatte padbreedte hier",
   "全球偏食阶段": "Wereldwijde gedeeltelijke fase",

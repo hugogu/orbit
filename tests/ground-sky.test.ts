@@ -108,6 +108,9 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
     );
   const real = render(false);
   assert.match(real, /Sun centre altitude/);
+  assert.match(real, /Local horizon/);
+  assert.match(real, /Ecliptic reference line/);
+  assert.match(real, /fixed J2000 ecliptic reference plane/);
   assert.match(real, /Unrefracted geometric altitude/);
   const sandbox = render(true);
   assert.doesNotMatch(sandbox, /Sun centre altitude/);

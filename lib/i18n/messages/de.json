@@ -1,4 +1,8 @@
 {
+  "天空参考线": "Himmelsreferenzlinien",
+  "本地地平线": "Lokaler Horizont",
+  "黄道参考线": "Ekliptik-Referenzlinie",
+  "黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。": "Die Ekliptiklinie verwendet die feste J2000-Ekliptikebene nur zur Orientierung am Himmel, nicht als präzise scheinbare Sonnenbahn.",
   "轨道元素历元": "Epoche der Bahnelemente",
   "此处食带宽度约": "Ungefähre Pfadbreite hier",
   "全球偏食阶段": "Globale partielle Phase",

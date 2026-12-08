@@ -1,4 +1,8 @@
 {
+  "天空参考线": "Repères du ciel",
+  "本地地平线": "Horizon local",
+  "黄道参考线": "Ligne de référence écliptique",
+  "黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。": "La ligne écliptique utilise le plan de référence J2000 fixe pour se repérer dans le ciel ; ce n’est pas la trajectoire apparente précise du Soleil.",
   "轨道元素历元": "Époque des éléments orbitaux",
   "此处食带宽度约": "Largeur approximative de la bande ici",
   "全球偏食阶段": "Phase partielle globale",

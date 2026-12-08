@@ -1,4 +1,8 @@
 {
+  "天空参考线": "Linee di riferimento del cielo",
+  "本地地平线": "Orizzonte locale",
+  "黄道参考线": "Linea di riferimento eclittica",
+  "黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。": "La linea eclittica usa il piano di riferimento fisso J2000 per orientarsi nel cielo; non è il percorso apparente preciso del Sole.",
   "轨道元素历元": "Epoca degli elementi orbitali",
   "此处食带宽度约": "Larghezza approssimativa della fascia qui",
   "全球偏食阶段": "Fase parziale globale",

@@ -1,4 +1,8 @@
 {
+  "天空参考线": "Gökyüzü referans çizgileri",
+  "本地地平线": "Yerel ufuk",
+  "黄道参考线": "Ekliptik referans çizgisi",
+  "黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。": "Ekliptik çizgisi, gökyüzünde yön bulmak için sabit J2000 referans düzlemini kullanır; Güneş’in hassas görünür yolu değildir.",
   "轨道元素历元": "Yörünge elemanlarının epoku",
   "此处食带宽度约": "Buradaki tutulma kuşağı genişliği yaklaşık",
   "全球偏食阶段": "Küresel parçalı tutulma evresi",

@@ -1,4 +1,8 @@
 {
+  "天空参考线": "Sky reference lines",
+  "本地地平线": "Local horizon",
+  "黄道参考线": "Ecliptic reference line",
+  "黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。": "The ecliptic line uses the fixed J2000 ecliptic reference plane to orient the sky; it is not the Sun’s precise apparent path.",
   "轨道元素历元": "Orbital-element epoch",
   "此处食带宽度约": "Approximate path width here",
   "全球偏食阶段": "Global partial phase",

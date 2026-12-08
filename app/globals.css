@@ -5477,6 +5477,12 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-controls .observer-line { flex-wrap: wrap; }
 .ground-controls .observer-readout { flex-basis: 100%; }
 .ground-controls .little-note { font-size: 11px; line-height: 1.6; }
+.ground-guide-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #b7c5ce; font-size: 11px; }
+.ground-guide-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.ground-guide-swatch { display: inline-block; width: 18px; border-top: 2px solid; }
+.ground-guide-swatch.horizon { border-color: #70b6b4; }
+.ground-guide-swatch.ecliptic { border-color: #caa46f; }
+.ground-controls .ground-guide-note { margin: 3px 0 0; }
 .ground-correction { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #b7c5ce; }
 .ground-correction input { width: 70px; padding: 5px; background: #101923; border: 1px solid #34424d; border-radius: 5px; }
 .ground-body-label { pointer-events: none; }
