@@ -2030,5 +2030,13 @@
   "从月球看地球": "Terra vista da Lua",
   "从月球看地球的示意相位": "Fase ilustrativa da Terra vista da Lua",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "A luz solar reflete na Terra, ilumina o lado escuro da Lua e chega ao observador. Perto de um fino crescente, a Terra vista da Lua parece quase cheia; perto da Lua cheia, quase nova.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "O esquema usa os centros da Lua e da Terra e ignora a posição na superfície e as sombras de eclipses. O brilho do lado escuro não é uma medida nem previsão de visibilidade. A luz cinérea pode não ser visível quando a Lua está abaixo do horizonte ou perto do Sol. Nunca olhe diretamente para o Sol com instrumentos ópticos."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "O esquema usa os centros da Lua e da Terra e ignora a posição na superfície e as sombras de eclipses. O brilho do lado escuro não é uma medida nem previsão de visibilidade. A luz cinérea pode não ser visível quando a Lua está abaixo do horizonte ou perto do Sol. Nunca olhe diretamente para o Sol com instrumentos ópticos.",
+  "今晚的暮光": "Crepúsculo desta noite",
+  "太阳中心几何高度；当地固定 UTC 时差。日期随时刻显示。地形、天气与月光未计入。": "Altitude geométrica do centro solar; deslocamento UTC local fixo. Data e hora são mostradas. Terreno, clima e luar não são considerados.",
+  "晚暮结束": "Fim do crepúsculo vespertino",
+  "晨曙开始": "Início da aurora",
+  "未达到此高度": "Altitude não atingida",
+  "极昼：今晚没有日落": "Dia polar: sem pôr do sol hoje",
+  "极夜：当天太阳不升": "Noite polar: sem nascer do sol hoje",
+  "该夜没有完整的日落至日出时段": "Sem período completo entre pôr e nascer do sol"
 }

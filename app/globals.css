@@ -3279,6 +3279,25 @@ html[data-native-platform='mac'] .seo-page-header {
   color: #aab7c9;
   font-variant-numeric: tabular-nums;
 }
+.daily-twilight {
+  margin-top: 12px;
+}
+.daily-twilight .daily-sun-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.daily-twilight .daily-sun-facts > div {
+  min-width: 0;
+}
+.daily-twilight .daily-sun-facts strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .daily-sun .little-note {
   margin: 14px 0 0;
   line-height: 1.7;

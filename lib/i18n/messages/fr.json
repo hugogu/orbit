@@ -2030,5 +2030,13 @@
   "从月球看地球": "Terre vue de la Lune",
   "从月球看地球的示意相位": "Phase terrestre schématique vue de la Lune",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "La lumière solaire se réfléchit sur la Terre vers la face sombre de la Lune, puis atteint l’observateur. Près d’un fin croissant, la Terre paraît presque pleine depuis la Lune ; près de la pleine Lune, presque nouvelle.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Le schéma utilise les centres de la Terre et de la Lune et ignore la position au sol et les ombres des éclipses. La luminosité de la face sombre n’est ni mesurée ni une prévision de visibilité. Elle peut rester invisible si la Lune est sous l’horizon ou proche du Soleil. Ne regardez jamais le Soleil avec un instrument optique."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Le schéma utilise les centres de la Terre et de la Lune et ignore la position au sol et les ombres des éclipses. La luminosité de la face sombre n’est ni mesurée ni une prévision de visibilité. Elle peut rester invisible si la Lune est sous l’horizon ou proche du Soleil. Ne regardez jamais le Soleil avec un instrument optique.",
+  "今晚的暮光": "Crépuscule de ce soir",
+  "太阳中心几何高度；当地固定 UTC 时差。日期随时刻显示。地形、天气与月光未计入。": "Hauteur géométrique du centre solaire ; décalage UTC local fixe. Date et heure sont affichées. Relief, météo et clair de lune sont exclus.",
+  "晚暮结束": "Fin du crépuscule du soir",
+  "晨曙开始": "Début de l’aube",
+  "未达到此高度": "Seuil non atteint",
+  "极昼：今晚没有日落": "Jour polaire : pas de coucher du Soleil",
+  "极夜：当天太阳不升": "Nuit polaire : pas de lever du Soleil",
+  "该夜没有完整的日落至日出时段": "Pas de période complète du coucher au lever du Soleil"
 }

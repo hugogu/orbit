@@ -2030,5 +2030,13 @@
   "从月球看地球": "Earth seen from Moon",
   "从月球看地球的示意相位": "Illustrative Earth phase seen from Moon",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Sunlight reflects from Earth onto the Moon’s dark side and then reaches the observer. Near a thin crescent Moon, Earth appears nearly full from the Moon; near full Moon, Earth appears nearly new.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment.",
+  "今晚的暮光": "Twilight tonight",
+  "太阳中心几何高度；当地固定 UTC 时差。日期随时刻显示。地形、天气与月光未计入。": "Geometric solar-center altitude; local fixed UTC offset. Dates are shown with times. Terrain, weather, and moonlight are not included.",
+  "晚暮结束": "Dusk ends",
+  "晨曙开始": "Dawn begins",
+  "未达到此高度": "Threshold not reached",
+  "极昼：今晚没有日落": "Polar day: no sunset tonight",
+  "极夜：当天太阳不升": "Polar night: the Sun does not rise today",
+  "该夜没有完整的日落至日出时段": "No complete sunset-to-sunrise period tonight"
 }

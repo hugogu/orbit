@@ -2030,5 +2030,13 @@
   "从月球看地球": "Ay’dan görülen Dünya",
   "从月球看地球的示意相位": "Ay’dan görülen Dünya evresinin şeması",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Güneş ışığı Dünya’dan Ay’ın karanlık yüzüne yansır ve gözlemciye ulaşır. İnce hilal yakınında Dünya, Ay’dan neredeyse dolunay gibi; dolunay yakınında ise neredeyse yeni gibi görünür.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın.",
+  "今晚的暮光": "Bu gecenin alacakaranlığı",
+  "太阳中心几何高度；当地固定 UTC 时差。日期随时刻显示。地形、天气与月光未计入。": "Güneş merkezinin geometrik yüksekliği; sabit yerel UTC farkı. Tarih ve saat birlikte gösterilir. Arazi, hava ve ay ışığı hesaba katılmaz.",
+  "晚暮结束": "Akşam alacakaranlığı biter",
+  "晨曙开始": "Sabah alacakaranlığı başlar",
+  "未达到此高度": "Bu yüksekliğe ulaşılmaz",
+  "极昼：今晚没有日落": "Kutup gündüzü: bugün gün batımı yok",
+  "极夜：当天太阳不升": "Kutup gecesi: bugün gün doğumu yok",
+  "该夜没有完整的日落至日出时段": "Gün batımından doğumuna tam bir dönem yok"
 }
