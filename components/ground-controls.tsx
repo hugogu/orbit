@@ -73,7 +73,7 @@ export default function GroundControls({
         <output className="little-note ground-sensor-status">
           {t(sensor.status)}
         </output>
-        <div className="ground-guide-legend" aria-label={t('天空参考线')}>
+        <section className="ground-guide-legend" aria-label={t('天空参考线')}>
           <span>
             <i className="ground-guide-swatch horizon" aria-hidden="true" />
             {t('本地地平线')}
@@ -82,7 +82,7 @@ export default function GroundControls({
             <i className="ground-guide-swatch ecliptic" aria-hidden="true" />
             {t('黄道参考线')}
           </span>
-        </div>
+        </section>
         <p className="little-note ground-guide-note">
           {t('黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。')}
         </p>
