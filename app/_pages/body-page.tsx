@@ -294,7 +294,7 @@ function BodyFacts({ entry, locale }: { entry: CatalogEntry; locale: Locale }) {
       {entry.kind === 'body' && (
         <>
           <div>
-            <dt>{t('天然卫星')}</dt>
+            <dt>{t(entry.data.id === 'uranus' ? '代表性天然卫星' : '天然卫星')}</dt>
             <dd>{t(entry.data.moons)}</dd>
           </div>
           {extraFacts(entry.data, locale).map((fact) => (
