@@ -23,6 +23,7 @@ import {
 } from '../lib/planet-events';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
+import type { SeasonEvent } from '../lib/season-events';
 import {
   googleCalendarUrl,
   isCalendarDate,
@@ -43,12 +44,13 @@ import {
 import AstronomyWorker from '../workers/astronomy.worker?worker';
 
 type Kind = 'solar' | 'lunar';
-type PlannerList = EclipseList & PlanetEventList;
+type PlannerList = EclipseList & PlanetEventList & { seasons: SeasonEvent[] };
 type Loaded = PlanetEventList & {
   /** The moment and place these events answer. */
   query: EclipseQuery;
   solar: SkyEvent[];
   lunar: SkyEvent[];
+  seasons: SeasonEvent[];
   next: Record<Kind, number | null>;
 };
 const samePlace = (a: SkyLocation, b: SkyLocation) =>
@@ -71,6 +73,7 @@ function stillAnswers(
     loaded.lunar[0]?.peak ?? Infinity,
     loaded.opposition[0]?.peak ?? Infinity,
     loaded.transit[0]?.peak ?? Infinity,
+    loaded.seasons[0]?.peak ?? Infinity,
   );
   return start >= loaded.query.start && start <= first;
 }
@@ -83,6 +86,7 @@ export default function AstronomyPanel({
   time,
   onEclipse,
   onPlanetEvent,
+  onSeasonEvent,
   location,
 }: {
   open: boolean;
@@ -96,6 +100,7 @@ export default function AstronomyPanel({
     body: string,
     kind: 'opposition' | 'transit',
   ) => void;
+  onSeasonEvent: (ms: number) => void;
   location: SkyLocation;
 }) {
   const { t, locale } = useI18n();
@@ -166,6 +171,7 @@ export default function AstronomyPanel({
           opposition: list.opposition,
           transit: list.transit,
           pastTransit: list.pastTransit,
+          seasons: list.seasons,
           next: { solar: list.solar.next, lunar: list.lunar.next },
         }),
       );
@@ -618,6 +624,25 @@ export default function AstronomyPanel({
       </>
     );
   };
+  const seasonList = () => {
+    if (error) return <p role="alert" className="astro-error">{t(error)}</p>;
+    if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
+    return <>
+      {loaded.seasons.length === 0 && <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>}
+      <div className="sky-results">{loaded.seasons.map((event) => {
+        const title = t({ march: '三月分点', june: '六月至点', september: '九月分点', december: '十二月至点' }[event.kind]);
+        return <SkyEventRow key={event.peak} kind="seasons" title={title} peak={event.peak}
+          timeLabel={`${format(event.peak)} · UTC${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`}
+          viewLabel={t('查看{{event}}，{{time}}', { event: title, time: format(event.peak) })}
+          onView={() => { onSeasonEvent(event.peak); onOpenChange(false); }}>
+          <p>{t('全球事件时刻')} · {new Date(event.peak).toISOString().slice(0, 16).replace('T', ' ')} UTC</p>
+          <a className="sky-event-guide-link" href={eventDetailsPath(locale, 'equinox-solstice')}>{t('阅读二分二至指南')}</a>
+        </SkyEventRow>;
+      })}</div>
+      <p className="little-note">{t('二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。')}</p>
+      <p className="little-note">{t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', { latitude: answered.latitude.toFixed(4), longitude: answered.longitude.toFixed(4), offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}` })}</p>
+    </>;
+  };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -649,6 +674,7 @@ export default function AstronomyPanel({
                 ['lunar', '月食'],
                 ['opposition', '行星冲日'],
                 ['transit', '行星凌日'],
+                ['seasons', '二分二至'],
               ] as const
             ).map(([kind, label]) => {
               const Icon = eventIcons[kind];
@@ -673,6 +699,9 @@ export default function AstronomyPanel({
           </TabsContent>
           <TabsContent value="transit" className="settings-tab-panel">
             {planetList('transit')}
+          </TabsContent>
+          <TabsContent value="seasons" className="settings-tab-panel">
+            {seasonList()}
           </TabsContent>
         </Tabs>
       </DialogContent>

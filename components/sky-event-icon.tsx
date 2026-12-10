@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleDot, Eclipse, Moon, Orbit } from 'lucide-react';
+import { CircleDot, Eclipse, Moon, Orbit, Sun } from 'lucide-react';
 import type { PlannerTab } from '../lib/planet-events';
 
 export const eventIcons = {
@@ -7,6 +7,7 @@ export const eventIcons = {
   lunar: Moon,
   opposition: Orbit,
   transit: CircleDot,
+  seasons: Sun,
 };
 
 const planets: Record<string, ReactNode> = {

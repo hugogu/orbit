@@ -13,7 +13,7 @@ import {
 import { DAY_MS, MIN_TIME, MAX_TIME, validTime } from './simulation-time';
 import type { EclipseQuery } from './sky-events';
 
-export type PlannerTab = 'solar' | 'lunar' | 'opposition' | 'transit';
+export type PlannerTab = 'solar' | 'lunar' | 'opposition' | 'transit' | 'seasons';
 export type PlanetEvent = {
   body: string;
   peak: number;

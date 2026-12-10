@@ -1,4 +1,11 @@
 {
+  "三月分点": "Équinoxe de mars",
+  "六月至点": "Solstice de juin",
+  "九月分点": "Équinoxe de septembre",
+  "十二月至点": "Solstice de décembre",
+  "全球事件时刻": "Instant mondial",
+  "阅读二分二至指南": "Lire le guide des équinoxes et solstices",
+  "二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。": "Équinoxes et solstices surviennent au même instant partout dans le monde ; ceci ne prédit pas la visibilité locale. Astronomy Engine calcule les instants avec des approximations pour les éphémérides lointaines et la rotation terrestre. Seuls les événements de 1700 à 2200 sont affichés. L’heure locale utilise un décalage UTC fixe, sans fuseaux historiques ni heure d’été.",
   "轨道元素历元": "Époque des éléments orbitaux",
   "此处食带宽度约": "Largeur approximative de la bande ici",
   "全球偏食阶段": "Phase partielle globale",

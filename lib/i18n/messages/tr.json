@@ -1,4 +1,11 @@
 {
+  "三月分点": "Mart ekinoksu",
+  "六月至点": "Haziran gündönümü",
+  "九月分点": "Eylül ekinoksu",
+  "十二月至点": "Aralık gündönümü",
+  "全球事件时刻": "Küresel olay zamanı",
+  "阅读二分二至指南": "Ekinoks ve gündönümü rehberini oku",
+  "二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。": "Ekinokslar ve gündönümleri dünya genelinde aynı anda gerçekleşir; bu yerel görünürlük tahmini değildir. Zamanlar Astronomy Engine ile hesaplanır; uzak dönem gök günlüğü ve Dünya dönüşü modelleri yaklaşıktır. Yalnızca 1700–2200 olayları gösterilir. Yerel saat sabit UTC farkı kullanır; geçmiş saat dilimleri veya yaz saati uygulanmaz.",
   "轨道元素历元": "Yörünge elemanlarının epoku",
   "此处食带宽度约": "Buradaki tutulma kuşağı genişliği yaklaşık",
   "全球偏食阶段": "Küresel parçalı tutulma evresi",

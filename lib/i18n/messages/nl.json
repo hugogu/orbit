@@ -1,4 +1,11 @@
 {
+  "三月分点": "Equinox van maart",
+  "六月至点": "Zonnewende van juni",
+  "九月分点": "Equinox van september",
+  "十二月至点": "Zonnewende van december",
+  "全球事件时刻": "Wereldwijd tijdstip",
+  "阅读二分二至指南": "Lees de gids over equinoxen en zonnewendes",
+  "二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。": "Equinoxen en zonnewendes vallen wereldwijd op hetzelfde moment; dit is geen voorspelling van lokale zichtbaarheid. Astronomy Engine berekent de tijden met benaderingen voor verre efemeriden en aardrotatie. Alleen gebeurtenissen van 1700 tot 2200 worden getoond. Lokale tijd gebruikt een vaste UTC-offset, zonder historische tijdzones of zomertijd.",
   "轨道元素历元": "Epoche van baanelementen",
   "此处食带宽度约": "Geschatte padbreedte hier",
   "全球偏食阶段": "Wereldwijde gedeeltelijke fase",

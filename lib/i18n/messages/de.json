@@ -1,4 +1,11 @@
 {
+  "三月分点": "März-Tagundnachtgleiche",
+  "六月至点": "Juni-Sonnenwende",
+  "九月分点": "September-Tagundnachtgleiche",
+  "十二月至点": "Dezember-Sonnenwende",
+  "全球事件时刻": "Weltweiter Zeitpunkt",
+  "阅读二分二至指南": "Leitfaden zu Tagundnachtgleichen und Sonnenwenden",
+  "二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。": "Tagundnachtgleichen und Sonnenwenden finden weltweit gleichzeitig statt; dies ist keine lokale Sichtbarkeitsprognose. Die Zeiten werden mit Astronomy Engine berechnet; langfristige Ephemeriden und Erdrotation sind Näherungen. Nur Ereignisse von 1700 bis 2200 werden gezeigt. Die Ortszeit verwendet einen festen UTC-Versatz ohne historische Zeitzonen oder Sommerzeit.",
   "轨道元素历元": "Epoche der Bahnelemente",
   "此处食带宽度约": "Ungefähre Pfadbreite hier",
   "全球偏食阶段": "Globale partielle Phase",
