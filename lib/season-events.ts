@@ -10,7 +10,8 @@ export type SeasonEvent = {
 export function calculateSeasonEvents(start: number): SeasonEvent[] {
   if (!validTime(start)) throw new Error('请选择 1700—2200 年内的有效日期。');
   const events: SeasonEvent[] = [];
-  for (let year = new Date(start).getUTCFullYear(); year <= 2200 && events.length < 4; year++) {
+  const maxYear = new Date(MAX_TIME).getUTCFullYear();
+  for (let year = new Date(start).getUTCFullYear(); year <= maxYear && events.length < 4; year++) {
     const seasons = Seasons(year);
     for (const [kind, instant] of [
       ['march', seasons.mar_equinox],
