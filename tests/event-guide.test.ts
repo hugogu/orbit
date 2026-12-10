@@ -44,14 +44,33 @@ void test('Korean elongation guide keeps facts, observing times, and solar safet
   assert.deepEqual(topic.facts.map(({ label, value }) => [t(label), t(value)]), [
     ['수성의 최대 이각', '약 18°~28°'],
     ['금성의 최대 이각', '약 45°~47°'],
-    ['동방 최대 이각', '일몰 후 서쪽 낮은 하늘'],
-    ['서방 최대 이각', '일출 전 동쪽 낮은 하늘'],
+    ['동방 최대 이각', '일몰 후 서쪽'],
+    ['서방 최대 이각', '일출 전 동쪽'],
   ]);
   assert.match(t(topic.observing[0]), /일몰 후.*일출 전.*40분/);
   assert.match(t(topic.observing[1]), /−4\.8.*낮.*광학 기기.*안 됩니다/);
   assert.match(t(topic.observing[2]), /태양.*지평선 위.*광학 기기.*절대.*태양 필터/);
   assert.doesNotMatch(t(topic.observing[2]), /트랜싯/);
   assert.equal(t('凌日'), '태양면 통과');
+});
+
+void test('elongation guide distinguishes angular separation from local visibility in every locale', () => {
+  const topic = eventTopic('elongation')!;
+  for (const locale of codes) {
+    const t = translator(locale);
+    const copy = [topic.summary, topic.headline, topic.intro, topic.observing[0]];
+    for (const key of copy) {
+      assert.ok(t(key), `${locale}: missing copy`);
+      if (locale !== 'zh-CN') assert.notEqual(t(key), key, `${locale}: untranslated copy`);
+    }
+    assert.ok(t(topic.summary).length > 20, locale);
+    assert.ok(t(topic.intro).length > 80, locale);
+    assert.ok(t(topic.observing[0]).length > 40, locale);
+  }
+  assert.match(topic.summary, /地点和季节/);
+  assert.match(topic.intro, /纬度.*黄道与地平线/);
+  assert.match(topic.observing[0], /暮光.*高度与亮度/);
+  assert.doesNotMatch(topic.headline, /最容易/);
 });
 
 void test('perihelion guide separates irradiance from local temperature in every language', () => {

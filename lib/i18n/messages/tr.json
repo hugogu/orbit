@@ -1293,9 +1293,6 @@
   "水星和金星在地球轨道之内，不会出现冲。": "Merkür ve Venüs Dünya'nın yörüngesinin içinde döner, bu yüzden asla karşı konuma gelmezler.",
   "大距": "En büyük uzanım",
   "水星每年数次；金星同方向大距约每 19 个月重复，另一方向会在其间出现，间隔并不相等": "Merkür için yılda birkaç kez; Venüs’te aynı yöndeki en büyük uzanım yaklaşık 19 ayda bir yinelenir, arada karşı yöndeki uzanım gerçekleşir ancak aralıklar eşit değildir",
-  "内行星离太阳的视角距最大，也是最容易找到它们的时候。": "Bir iç gezegen Güneş'ten en büyük açısına ulaşır ve en kolay görünürlüğünü kazanır.",
-  "水星和金星最容易被找到的日子": "Merkür ve Venüs'ün bulunmasının en kolay olduğu günler",
-  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时行星位于日落后的西方低空，西大距时位于日出前的东方低空。": "Merkür ve Venüs Dünya'nın yörüngesinin içinde döner, bu nedenle buradan bakıldığında yalnızca Güneş'in yakınında ileri geri salınırlar. Bu salınımın uç noktaları en büyük uzanımlardır: Doğu uzanımında gezegen gün batımından sonra batıda alçakta durur; batı uzanımında ise gün doğumundan önce doğuda alçakta yer alır.",
   "为什么水星这么难看到": "Merkür'ü görmek neden bu kadar zor?",
   "水星的最大角距只有 18° 到 28°，意味着它总在曙暮光中出没，高度低，受大气消光的影响也大。金星的角距可达约 47°，能在暗夜里停留数小时，也因此成了人们熟悉的“启明星”和“长庚星”。": "Merkür'ün en büyük uzanımı yalnızca 18° ila 28° arasındadır; bu da onu alacakaranlıkta, alçakta ve ufka yakın kalın hava katmanıyla sönükleşmiş halde tutar. Venüs yaklaşık 47°'ye ulaşır ve karanlık bir gökyüzünde saatlerce kalabilir; bu sayede tanıdık sabah ve akşam yıldızı haline gelmiştir.",
   "大距与相位": "Uzanım ve evre",
@@ -1305,10 +1302,7 @@
   "金星最大角距": "Venüs'ün en büyük uzanımı",
   "约 45° 至 47°": "Yaklaşık 45° – 47°",
   "东大距": "Doğu uzanımı",
-  "日落后的西方低空": "Gün batımından sonra batıda alçakta",
   "西大距": "Batı uzanımı",
-  "日出前的东方低空": "Gün doğumundan önce doğuda alçakta",
-  "在日落后或日出前约 40 分钟寻找，地平线要开阔。": "Gün batımından yaklaşık 40 dakika sonra veya gün doğumundan önce, ufku açık bir noktadan bakın.",
   "金星最亮时视星等约为 −4.8；实际亮度随相位和距离变化。天气晴朗时，白天也可能用望远镜找到。": "En parlak döneminde Venüs’ün görünür kadri yaklaşık −4,8’dir; parlaklığı evresine ve uzaklığına göre değişir. Açık havada bazen gündüz de teleskopla bulunabilir.",
   "太阳仍在地平线上时，绝不要用光学设备搜寻。": "Güneş henüz ufkun üzerindeyken optik aletlerle asla gökyüzünü taramayın.",
   "凌日": "Geçiş",
@@ -2030,5 +2024,11 @@
   "从月球看地球": "Ay’dan görülen Dünya",
   "从月球看地球的示意相位": "Ay’dan görülen Dünya evresinin şeması",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Güneş ışığı Dünya’dan Ay’ın karanlık yüzüne yansır ve gözlemciye ulaşır. İnce hilal yakınında Dünya, Ay’dan neredeyse dolunay gibi; dolunay yakınında ise neredeyse yeni gibi görünür.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın.",
+  "内行星与太阳的视角距达到最大，通常提供较有利的晨昏观测机会；实际可见性取决于地点和季节。": "Güneş’ten en büyük açısal uzaklık genellikle alacakaranlıkta elverişli bir gözlem fırsatı sunar; gerçek görünürlük konuma ve mevsime bağlıdır.",
+  "水星和金星的最大视角距": "Merkür ve Venüs en büyük açısal uzaklıkta",
+  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时在日落后朝西方寻找，西大距时在日出前朝东方寻找。它们的实际高度随纬度、季节和黄道与地平线的夹角而变化，不一定处于低空或容易看见。": "Merkür ve Venüs Dünya yörüngesinin içinde döner ve Güneş yakınında salınıyor gibi görünür. En büyük açısal uzaklıklarına en büyük uzanım denir: doğu uzanımında gün batımından sonra batıya, batı uzanımında gün doğumundan önce doğuya bakın. Gerçek yükseklik enleme, mevsime ve ekliptiğin ufukla yaptığı açıya bağlıdır; gezegenler her zaman alçakta ya da kolay görünür değildir.",
+  "可从日落后或日出前约 40 分钟开始寻找，具体时段取决于当地暮光、行星高度与亮度；选择地平线开阔的地点。": "Gün batımından yaklaşık 40 dakika sonra veya gün doğumundan önce aramaya başlayabilirsiniz. Uygun aralık yerel alacakaranlığa, gezegenin yüksekliğine ve parlaklığına bağlıdır. Ufku açık bir yer seçin.",
+  "日落后朝西方": "Gün batımından sonra batı",
+  "日出前朝东方": "Gün doğumundan önce doğu"
 }

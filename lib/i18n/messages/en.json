@@ -1293,9 +1293,6 @@
   "水星和金星在地球轨道之内，不会出现冲。": "Mercury and Venus orbit inside Earth’s, so they never come to opposition.",
   "大距": "Greatest elongation",
   "水星每年数次；金星同方向大距约每 19 个月重复，另一方向会在其间出现，间隔并不相等": "Several times a year for Mercury; Venus repeats an elongation in the same direction about every 19 months, with an opposite-direction elongation in between at unequal intervals",
-  "内行星离太阳的视角距最大，也是最容易找到它们的时候。": "An inner planet reaches its greatest angle from the Sun, and its easiest visibility.",
-  "水星和金星最容易被找到的日子": "The days when Mercury and Venus are easiest to find",
-  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时行星位于日落后的西方低空，西大距时位于日出前的东方低空。": "Mercury and Venus orbit inside Earth’s, so from here they only ever swing back and forth near the Sun. The extremes of that swing are the greatest elongations: at eastern elongation the planet stands low in the west after sunset, at western elongation low in the east before sunrise.",
   "为什么水星这么难看到": "Why Mercury is so hard to see",
   "水星的最大角距只有 18° 到 28°，意味着它总在曙暮光中出没，高度低，受大气消光的影响也大。金星的角距可达约 47°，能在暗夜里停留数小时，也因此成了人们熟悉的“启明星”和“长庚星”。": "Mercury’s greatest elongation is only 18° to 28°, which keeps it in twilight, low down and dimmed by the thick air near the horizon. Venus reaches about 47° and can hold a dark sky for hours, which is how it became the familiar morning and evening star.",
   "大距与相位": "Elongation and phase",
@@ -1305,10 +1302,7 @@
   "金星最大角距": "Venus’s greatest elongation",
   "约 45° 至 47°": "About 45° to 47°",
   "东大距": "Eastern elongation",
-  "日落后的西方低空": "Low in the west after sunset",
   "西大距": "Western elongation",
-  "日出前的东方低空": "Low in the east before sunrise",
-  "在日落后或日出前约 40 分钟寻找，地平线要开阔。": "Look about 40 minutes after sunset or before sunrise, from a site with an open horizon.",
   "金星最亮时视星等约为 −4.8；实际亮度随相位和距离变化。天气晴朗时，白天也可能用望远镜找到。": "At its brightest, Venus has an apparent magnitude of about −4.8; its brightness varies with phase and distance. Under clear skies it can sometimes be found with a telescope in daylight.",
   "太阳仍在地平线上时，绝不要用光学设备搜寻。": "Never sweep with optics while the Sun is still above the horizon.",
   "凌日": "Transit",
@@ -2030,5 +2024,11 @@
   "从月球看地球": "Earth seen from Moon",
   "从月球看地球的示意相位": "Illustrative Earth phase seen from Moon",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Sunlight reflects from Earth onto the Moon’s dark side and then reaches the observer. Near a thin crescent Moon, Earth appears nearly full from the Moon; near full Moon, Earth appears nearly new.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment.",
+  "内行星与太阳的视角距达到最大，通常提供较有利的晨昏观测机会；实际可见性取决于地点和季节。": "Greatest angular separation from the Sun usually offers a favorable twilight opportunity; actual visibility depends on location and season.",
+  "水星和金星的最大视角距": "Mercury and Venus at greatest angular separation",
+  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时在日落后朝西方寻找，西大距时在日出前朝东方寻找。它们的实际高度随纬度、季节和黄道与地平线的夹角而变化，不一定处于低空或容易看见。": "Mercury and Venus orbit inside Earth’s orbit and appear to swing near the Sun. Greatest elongation is the maximum apparent separation: look west after sunset at eastern elongation, or east before sunrise at western elongation. Their actual altitude varies with latitude, season, and the ecliptic’s angle to the horizon; they are not always low or easy to see.",
+  "可从日落后或日出前约 40 分钟开始寻找，具体时段取决于当地暮光、行星高度与亮度；选择地平线开阔的地点。": "You can start looking about 40 minutes after sunset or before sunrise, but the useful window depends on local twilight, planetary altitude, and brightness. Choose an open horizon.",
+  "日落后朝西方": "West after sunset",
+  "日出前朝东方": "East before sunrise"
 }

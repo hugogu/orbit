@@ -1293,9 +1293,6 @@
   "水星和金星在地球轨道之内，不会出现冲。": "Mercurio e Venere orbitano all'interno della traiettoria terrestre, per cui non possono mai entrare in opposizione.",
   "大距": "Massima elongazione",
   "水星每年数次；金星同方向大距约每 19 个月重复，另一方向会在其间出现，间隔并不相等": "Diverse volte l’anno per Mercurio; per Venere, un’elongazione nella stessa direzione si ripete circa ogni 19 mesi, con una in direzione opposta nel frattempo, a intervalli non uguali",
-  "内行星离太阳的视角距最大，也是最容易找到它们的时候。": "Un pianeta interno raggiunge la massima distanza angolare dal Sole, offrendo la visibilità più favorevole.",
-  "水星和金星最容易被找到的日子": "I giorni più favorevoli per scorgere Mercurio e Venere",
-  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时行星位于日落后的西方低空，西大距时位于日出前的东方低空。": "Mercurio e Venere orbitano all'interno dell'orbita terrestre, per cui nel nostro cielo oscillano unicamente avanti e indietro vicino al Sole. Gli estremi di questa oscillazione sono le massime elongazioni: all'elongazione orientale il pianeta si trova basso a ovest dopo il tramonto, a quella occidentale basso a est prima dell'alba.",
   "为什么水星这么难看到": "Perché Mercurio è così difficile da osservare",
   "水星的最大角距只有 18° 到 28°，意味着它总在曙暮光中出没，高度低，受大气消光的影响也大。金星的角距可达约 47°，能在暗夜里停留数小时，也因此成了人们熟悉的“启明星”和“长庚星”。": "La massima elongazione di Mercurio varia solo tra 18° e 28°, relegandolo nella luce del crepuscolo, basso sull'orizzonte e attenuato dallo strato denso dell'atmosfera. Venere raggiunge circa 47° e può risplendere in cielo buio per diverse ore, meritandosi la fama di stella del mattino e della sera.",
   "大距与相位": "Elongazione e fasi",
@@ -1305,10 +1302,7 @@
   "金星最大角距": "Massima elongazione di Venere",
   "约 45° 至 47°": "Circa 45°–47°",
   "东大距": "Elongazione orientale",
-  "日落后的西方低空": "Basso a ovest dopo il tramonto",
   "西大距": "Elongazione occidentale",
-  "日出前的东方低空": "Basso a est prima dell'alba",
-  "在日落后或日出前约 40 分钟寻找，地平线要开阔。": "Cerca circa 40 minuti dopo il tramonto o prima dell'alba, da una postazione con orizzonte limpido e sgombro.",
   "金星最亮时视星等约为 −4.8；实际亮度随相位和距离变化。天气晴朗时，白天也可能用望远镜找到。": "Al massimo splendore, Venere ha una magnitudine apparente di circa −4,8; la sua luminosità varia con la fase e la distanza. Con cielo sereno, talvolta è individuabile al telescopio anche di giorno.",
   "太阳仍在地平线上时，绝不要用光学设备搜寻。": "Non effettuare mai scansioni con strumenti ottici mentre il Sole è ancora sopra l'orizzonte.",
   "凌日": "Transito",
@@ -2030,5 +2024,11 @@
   "从月球看地球": "Terra vista dalla Luna",
   "从月球看地球的示意相位": "Fase terrestre illustrativa vista dalla Luna",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "La luce solare si riflette sulla Terra, illumina il lato oscuro della Luna e raggiunge l’osservatore. Vicino a una sottile falce lunare, la Terra appare quasi piena dalla Luna; vicino alla Luna piena, quasi nuova.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Lo schema usa i centri di Terra e Luna e trascura la posizione sulla superficie e le ombre delle eclissi. La luminosità del lato oscuro non è misurata né una previsione di visibilità. La luce cinerea può non vedersi se la Luna è sotto l’orizzonte o vicina al Sole. Non guardare mai il Sole con strumenti ottici."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Lo schema usa i centri di Terra e Luna e trascura la posizione sulla superficie e le ombre delle eclissi. La luminosità del lato oscuro non è misurata né una previsione di visibilità. La luce cinerea può non vedersi se la Luna è sotto l’orizzonte o vicina al Sole. Non guardare mai il Sole con strumenti ottici.",
+  "内行星与太阳的视角距达到最大，通常提供较有利的晨昏观测机会；实际可见性取决于地点和季节。": "La massima distanza angolare dal Sole offre di solito una buona occasione al crepuscolo; la visibilità effettiva dipende dal luogo e dalla stagione.",
+  "水星和金星的最大视角距": "Mercurio e Venere alla massima distanza angolare",
+  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时在日落后朝西方寻找，西大距时在日出前朝东方寻找。它们的实际高度随纬度、季节和黄道与地平线的夹角而变化，不一定处于低空或容易看见。": "Mercurio e Venere orbitano all’interno dell’orbita terrestre e sembrano oscillare vicino al Sole. La distanza massima è la massima elongazione: cerca a ovest dopo il tramonto durante l’elongazione orientale, o a est prima dell’alba durante quella occidentale. La loro altezza dipende dalla latitudine, dalla stagione e dall’angolo tra eclittica e orizzonte; non sono sempre bassi né facili da vedere.",
+  "可从日落后或日出前约 40 分钟开始寻找，具体时段取决于当地暮光、行星高度与亮度；选择地平线开阔的地点。": "Puoi iniziare a cercare circa 40 minuti dopo il tramonto o prima dell’alba. L’intervallo utile dipende dal crepuscolo locale, dall’altezza e dalla luminosità del pianeta. Scegli un orizzonte libero.",
+  "日落后朝西方": "Ovest dopo il tramonto",
+  "日出前朝东方": "Est prima dell’alba"
 }

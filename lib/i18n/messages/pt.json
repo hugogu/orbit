@@ -1293,9 +1293,6 @@
   "水星和金星在地球轨道之内，不会出现冲。": "Mercúrio e Vênus orbitam no interior da órbita da Terra, portanto nunca chegam à oposição.",
   "大距": "Máxima elongação",
   "水星每年数次；金星同方向大距约每 19 个月重复，另一方向会在其间出现，间隔并不相等": "Várias vezes ao ano para Mercúrio; em Vênus, a elongação na mesma direção se repete aproximadamente a cada 19 meses, com uma elongação na direção oposta no intervalo, em espaçamentos desiguais",
-  "内行星离太阳的视角距最大，也是最容易找到它们的时候。": "Um planeta interior atinge sua maior distância angular do Sol e sua visualização mais fácil.",
-  "水星和金星最容易被找到的日子": "Os dias em que Mercúrio e Vênus são mais fáceis de encontrar",
-  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时行星位于日落后的西方低空，西大距时位于日出前的东方低空。": "Mercúrio e Vênus orbitam no interior da órbita terrestre, por isso, vistos daqui, oscilam de um lado para o outro perto do Sol. Os extremos dessa oscilação são as máximas elongações: na elongação oriental o planeta fica baixo a oeste após o pôr do sol; na elongação ocidental fica baixo a leste antes do nascer do sol.",
   "为什么水星这么难看到": "Por que Mercúrio é tão difícil de ver",
   "水星的最大角距只有 18° 到 28°，意味着它总在曙暮光中出没，高度低，受大气消光的影响也大。金星的角距可达约 47°，能在暗夜里停留数小时，也因此成了人们熟悉的“启明星”和“长庚星”。": "A máxima elongação de Mercúrio é de apenas 18° a 28°, mantendo-o na luz do crepúsculo, baixo e atenuado pela atmosfera espessa perto do horizonte. Vênus chega a cerca de 47° e permanece no céu escuro por horas, tornando-se a conhecida estrela matutina ou vespertina.",
   "大距与相位": "Elongação e fases",
@@ -1305,10 +1302,7 @@
   "金星最大角距": "Máxima elongação de Vênus",
   "约 45° 至 47°": "Cerca de 45° a 47°",
   "东大距": "Elongação oriental",
-  "日落后的西方低空": "Baixo a oeste após o pôr do sol",
   "西大距": "Elongação ocidental",
-  "日出前的东方低空": "Baixo a leste antes do nascer do sol",
-  "在日落后或日出前约 40 分钟寻找，地平线要开阔。": "Procure cerca de 40 minutos após o pôr do sol ou antes do nascer do sol, em local com horizonte desobstruído.",
   "金星最亮时视星等约为 −4.8；实际亮度随相位和距离变化。天气晴朗时，白天也可能用望远镜找到。": "No máximo brilho, Vênus tem magnitude aparente de cerca de −4,8; o brilho varia com a fase e a distância. Com céu limpo, às vezes é possível encontrá-lo com um telescópio durante o dia.",
   "太阳仍在地平线上时，绝不要用光学设备搜寻。": "Nunca use instrumentos ópticos para varrer o céu enquanto o Sol estiver acima do horizonte.",
   "凌日": "Trânsito",
@@ -2030,5 +2024,11 @@
   "从月球看地球": "Terra vista da Lua",
   "从月球看地球的示意相位": "Fase ilustrativa da Terra vista da Lua",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "A luz solar reflete na Terra, ilumina o lado escuro da Lua e chega ao observador. Perto de um fino crescente, a Terra vista da Lua parece quase cheia; perto da Lua cheia, quase nova.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "O esquema usa os centros da Lua e da Terra e ignora a posição na superfície e as sombras de eclipses. O brilho do lado escuro não é uma medida nem previsão de visibilidade. A luz cinérea pode não ser visível quando a Lua está abaixo do horizonte ou perto do Sol. Nunca olhe diretamente para o Sol com instrumentos ópticos."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "O esquema usa os centros da Lua e da Terra e ignora a posição na superfície e as sombras de eclipses. O brilho do lado escuro não é uma medida nem previsão de visibilidade. A luz cinérea pode não ser visível quando a Lua está abaixo do horizonte ou perto do Sol. Nunca olhe diretamente para o Sol com instrumentos ópticos.",
+  "内行星与太阳的视角距达到最大，通常提供较有利的晨昏观测机会；实际可见性取决于地点和季节。": "A maior separação angular do Sol costuma favorecer a observação no crepúsculo; a visibilidade real depende do local e da estação.",
+  "水星和金星的最大视角距": "Mercúrio e Vênus na maior separação angular",
+  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时在日落后朝西方寻找，西大距时在日出前朝东方寻找。它们的实际高度随纬度、季节和黄道与地平线的夹角而变化，不一定处于低空或容易看见。": "Mercúrio e Vênus orbitam dentro da órbita da Terra e parecem oscilar perto do Sol. A separação máxima é a máxima elongação: procure a oeste após o pôr do sol na elongação oriental, ou a leste antes do nascer do sol na ocidental. A altura depende da latitude, da estação e do ângulo da eclíptica com o horizonte; nem sempre aparecem baixos ou fáceis de ver.",
+  "可从日落后或日出前约 40 分钟开始寻找，具体时段取决于当地暮光、行星高度与亮度；选择地平线开阔的地点。": "Você pode começar a procurar cerca de 40 minutos após o pôr do sol ou antes do nascer do sol. O período útil depende do crepúsculo local, da altura e do brilho do planeta. Escolha um horizonte desobstruído.",
+  "日落后朝西方": "Oeste após o pôr do sol",
+  "日出前朝东方": "Leste antes do nascer do sol"
 }

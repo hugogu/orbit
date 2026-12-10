@@ -1293,9 +1293,6 @@
   "水星和金星在地球轨道之内，不会出现冲。": "Mercure et Vénus orbitent à l'intérieur de l'orbite terrestre et ne peuvent donc jamais entrer en opposition.",
   "大距": "Plus grande élongation",
   "水星每年数次；金星同方向大距约每 19 个月重复，另一方向会在其间出现，间隔并不相等": "Plusieurs fois par an pour Mercure ; chez Vénus, une élongation dans la même direction revient environ tous les 19 mois, avec une élongation opposée entre-temps, à des intervalles inégaux",
-  "内行星离太阳的视角距最大，也是最容易找到它们的时候。": "Une planète inférieure atteint son écart angulaire maximal par rapport au Soleil et sa période de meilleure visibilité.",
-  "水星和金星最容易被找到的日子": "Les jours privilégiés pour repérer Mercure et Vénus",
-  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时行星位于日落后的西方低空，西大距时位于日出前的东方低空。": "Mercure et Vénus orbitant à l'intérieur de la trajectoire de la Terre, elles ne font qu'osciller de part et d'autre du Soleil dans notre ciel. Les extrémités de cette oscillation sont les plus grandes élongations : à l'élongation orientale, la planète se tient basse à l'ouest au crépuscule ; à l'élongation occidentale, basse à l'est avant l'aube.",
   "为什么水星这么难看到": "Pourquoi Mercure est si difficile à observer",
   "水星的最大角距只有 18° 到 28°，意味着它总在曙暮光中出没，高度低，受大气消光的影响也大。金星的角距可达约 47°，能在暗夜里停留数小时，也因此成了人们熟悉的“启明星”和“长庚星”。": "La plus grande élongation de Mercure n'est que de 18° à 28°, la confinant aux lueurs du crépuscule, très basse sur l'horizon et atténuée par l'épaisseur de l'atmosphère. Vénus atteint quant à elle 47° et peut resplendir dans un ciel bien noir pendant des heures, d'où sa renommée d'étoile du matin et du soir.",
   "大距与相位": "Élongation et phases",
@@ -1305,10 +1302,7 @@
   "金星最大角距": "Plus grande élongation de Vénus",
   "约 45° 至 47°": "Environ 45° à 47°",
   "东大距": "Élongation orientale",
-  "日落后的西方低空": "Basse à l'ouest après le coucher du Soleil",
   "西大距": "Élongation occidentale",
-  "日出前的东方低空": "Basse à l'est avant le lever du Soleil",
-  "在日落后或日出前约 40 分钟寻找，地平线要开阔。": "Observez environ 40 minutes après le coucher ou avant le lever du Soleil, depuis un point offrant un horizon parfaitement dégagé.",
   "金星最亮时视星等约为 −4.8；实际亮度随相位和距离变化。天气晴朗时，白天也可能用望远镜找到。": "À son maximum d’éclat, Vénus atteint une magnitude apparente d’environ −4,8 ; sa luminosité varie avec sa phase et sa distance. Par ciel clair, on peut parfois la repérer au télescope en plein jour.",
   "太阳仍在地平线上时，绝不要用光学设备搜寻。": "Ne balayez jamais le ciel avec un instrument optique tant que le Soleil est au-dessus de l'horizon.",
   "凌日": "Transit",
@@ -2030,5 +2024,11 @@
   "从月球看地球": "Terre vue de la Lune",
   "从月球看地球的示意相位": "Phase terrestre schématique vue de la Lune",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "La lumière solaire se réfléchit sur la Terre vers la face sombre de la Lune, puis atteint l’observateur. Près d’un fin croissant, la Terre paraît presque pleine depuis la Lune ; près de la pleine Lune, presque nouvelle.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Le schéma utilise les centres de la Terre et de la Lune et ignore la position au sol et les ombres des éclipses. La luminosité de la face sombre n’est ni mesurée ni une prévision de visibilité. Elle peut rester invisible si la Lune est sous l’horizon ou proche du Soleil. Ne regardez jamais le Soleil avec un instrument optique."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Le schéma utilise les centres de la Terre et de la Lune et ignore la position au sol et les ombres des éclipses. La luminosité de la face sombre n’est ni mesurée ni une prévision de visibilité. Elle peut rester invisible si la Lune est sous l’horizon ou proche du Soleil. Ne regardez jamais le Soleil avec un instrument optique.",
+  "内行星与太阳的视角距达到最大，通常提供较有利的晨昏观测机会；实际可见性取决于地点和季节。": "Le plus grand écart angulaire au Soleil offre généralement une occasion favorable au crépuscule ; la visibilité réelle dépend du lieu et de la saison.",
+  "水星和金星的最大视角距": "Mercure et Vénus à leur plus grand écart angulaire",
+  "水星和金星的轨道在地球之内，从地球看，它们始终在太阳附近来回摆动。当这个角距达到最大时称为“大距”：东大距时在日落后朝西方寻找，西大距时在日出前朝东方寻找。它们的实际高度随纬度、季节和黄道与地平线的夹角而变化，不一定处于低空或容易看见。": "Mercure et Vénus orbitent à l’intérieur de l’orbite terrestre et semblent osciller près du Soleil. Leur écart maximal est la plus grande élongation : cherchez à l’ouest après le coucher du Soleil lors d’une élongation orientale, ou à l’est avant son lever lors d’une élongation occidentale. Leur hauteur dépend de la latitude, de la saison et de l’angle de l’écliptique avec l’horizon ; elles ne sont pas toujours basses ni faciles à voir.",
+  "可从日落后或日出前约 40 分钟开始寻找，具体时段取决于当地暮光、行星高度与亮度；选择地平线开阔的地点。": "Commencez à chercher environ 40 minutes après le coucher ou avant le lever du Soleil. Le créneau utile dépend du crépuscule local, de la hauteur et de l’éclat de la planète. Choisissez un horizon dégagé.",
+  "日落后朝西方": "Ouest après le coucher du Soleil",
+  "日出前朝东方": "Est avant le lever du Soleil"
 }
