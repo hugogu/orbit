@@ -937,8 +937,10 @@ export default function SolarScene({
             setOrbitLineWidth(line, s.orbitLineWidth);
           }
         }
-      uranusRings[0].visible = !s.realSizes;
-      uranusRings[1].visible = s.realSizes;
+      if (uranusRings.length === 2) {
+        uranusRings[0].visible = !s.realSizes;
+        uranusRings[1].visible = s.realSizes;
+      }
       sunlight.visible = !sandbox || !sandboxSystem.missing(sandbox.run)('sun');
       sunlight.position.copy(roots.get('sun')!.position);
       observerMarker?.update(
