@@ -2030,5 +2030,6 @@
   "从月球看地球": "Ay’dan görülen Dünya",
   "从月球看地球的示意相位": "Ay’dan görülen Dünya evresinin şeması",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Güneş ışığı Dünya’dan Ay’ın karanlık yüzüne yansır ve gözlemciye ulaşır. İnce hilal yakınında Dünya, Ay’dan neredeyse dolunay gibi; dolunay yakınında ise neredeyse yeni gibi görünür.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "Şema Ay ve Dünya merkezlerini esas alır; yüzey konumunu ve tutulma gölgelerini içermez. Karanlık yüzün parlaklığı ölçüm veya görünürlük tahmini değildir. Ay ufkun altında ya da Güneş’e yakınken Dünya ışığı görülmeyebilir. Güneş’e optik araçlarla doğrudan bakmayın.",
+  "天王星 ε 环的距离按实测半径绘制；演示大小会加宽暗环以便辨认，真实大小使用代表性物理宽度。环的外观是示意，不代表望远镜中的亮度。": "Uranüs’ün epsilon halkası ölçülen yarıçapına yerleştirilir. Gösterim boyutlarında koyu halka görülebilmesi için genişletilir; gerçek boyutlarda temsilî fiziksel genişlik kullanılır. Görünümü şematiktir, teleskoptaki parlaklığını göstermez."
 }

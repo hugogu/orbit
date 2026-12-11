@@ -2030,5 +2030,6 @@
   "从月球看地球": "Earth seen from Moon",
   "从月球看地球的示意相位": "Illustrative Earth phase seen from Moon",
   "太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。": "Sunlight reflects from Earth onto the Moon’s dark side and then reaches the observer. Near a thin crescent Moon, Earth appears nearly full from the Moon; near full Moon, Earth appears nearly new.",
-  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment."
+  "示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。": "This diagram uses the centres of the Moon and Earth and omits surface position and eclipse shadows. Dark-side brightness is neither measured nor a visibility forecast. Earthshine may not be visible when the Moon is below the horizon or near the Sun. Never look at the Sun through optical equipment.",
+  "天王星 ε 环的距离按实测半径绘制；演示大小会加宽暗环以便辨认，真实大小使用代表性物理宽度。环的外观是示意，不代表望远镜中的亮度。": "The Uranian epsilon ring is placed at its measured radius. Illustrated sizes widen the dark ring for legibility; true sizes use a representative physical width. Its appearance is schematic, not its brightness through a telescope."
 }

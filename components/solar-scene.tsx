@@ -39,6 +39,7 @@ import {
 import { createTextureManager, type RegisterOptions } from './texture-manager';
 import { registerPlanetSurface } from './planet-surface';
 import { oblateScale } from '@/lib/planet-terrain';
+import { epsilonRingRadii } from '@/lib/uranus-ring';
 import { createEclipseSystem } from './eclipse-system';
 import { daysFromEpoch } from '@/lib/sandbox/scenario';
 import type { SandboxView } from '@/lib/sandbox/view';
@@ -197,6 +198,7 @@ export default function SolarScene({
     scene.background = new THREE.Color(0x020408);
     const roots = new Map<string, THREE.Group>(),
       meshes = new Map<string, THREE.Mesh>(),
+      uranusRings: THREE.Mesh[] = [],
       orbitLines = new Map<string, OrbitLine>(),
       labels = new Map<string, HTMLButtonElement>(),
       projectLabels = new Map<string, ReturnType<typeof createSceneLabel>>();
@@ -305,6 +307,29 @@ export default function SolarScene({
         applyMap(ring.material, 'saturn_ring_alpha');
         ring.rotation.x = -Math.PI / 2;
         pivot.add(ring);
+      }
+      if (body.id === 'uranus') {
+        for (const realSizes of [false, true]) {
+          const { inner, outer } = epsilonRingRadii(
+            body.size,
+            body.radius,
+            realSizes,
+          );
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(inner, outer, 256),
+            new THREE.MeshStandardMaterial({
+              color: 0x746e6a,
+              side: THREE.DoubleSide,
+              roughness: 1,
+              transparent: true,
+              opacity: 0.82,
+            }),
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.visible = !realSizes;
+          pivot.add(ring);
+          uranusRings.push(ring);
+        }
       }
       if (body.id === 'earth') {
         earthPivot = pivot;
@@ -912,6 +937,8 @@ export default function SolarScene({
             setOrbitLineWidth(line, s.orbitLineWidth);
           }
         }
+      uranusRings[0].visible = !s.realSizes;
+      uranusRings[1].visible = s.realSizes;
       sunlight.visible = !sandbox || !sandboxSystem.missing(sandbox.run)('sun');
       sunlight.position.copy(roots.get('sun')!.position);
       observerMarker?.update(
