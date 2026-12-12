@@ -49,8 +49,8 @@ local lighting, not terrain self-shadowing.
 
 Both options use a documented **6× vertical exaggeration**. Earth's elevations
 below sea level are displayed at sea level to retain ocean surfaces. Venus
-uses a neutral illustrative base color without clouds whenever a terrain
-option is active; its ground is not a visible-light photograph.
+keeps its cloud texture when terrain is active. Combining cloud color and
+surface relief is illustrative.
 
 Base planet shapes preserve the catalog's volumetric mean radius while
 applying flattening from the [NASA planetary fact sheets](https://nssdc.gsfc.nasa.gov/planetary/factsheet/).
