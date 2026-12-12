@@ -120,7 +120,7 @@ export function createSaturnRings(
   };
   return {
     mesh,
-    setMap(texture: THREE.Texture) {
+    setMap(this: void, texture: THREE.Texture) {
       ringMap.value = texture;
       mesh.visible = true;
     },
