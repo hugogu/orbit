@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -299,7 +299,7 @@ void test('observed asteroid shapes retain volume-based sizes and DAMIT north is
   }
 });
 
-void test('asteroid model loading is focused, cancellable, and leaves recoverable fallback shapes', async (t) => {
+function modelFixture(t: TestContext) {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'document');
   Object.defineProperty(globalThis, 'document', {
     configurable: true,
@@ -316,15 +316,16 @@ void test('asteroid model loading is focused, cancellable, and leaves recoverabl
     else Reflect.deleteProperty(globalThis, 'document');
   });
   const requests: {
+    path: string;
     signal: AbortSignal;
     resolve: (value: Response) => void;
   }[] = [];
   t.mock.method(
     globalThis,
     'fetch',
-    (_url: string, options: RequestInit) =>
+    (path: string, options: RequestInit) =>
       new Promise<Response>((resolve) =>
-        requests.push({ signal: options.signal!, resolve }),
+        requests.push({ path, signal: options.signal!, resolve }),
       ),
   );
   const scene = new THREE.Scene(),
@@ -339,6 +340,20 @@ void test('asteroid model loading is focused, cancellable, and leaves recoverabl
     () => {},
     () => errors++,
   );
+  t.after(() => {
+    system.dispose();
+    scene.traverse((object) => {
+      if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
+        object.geometry.dispose();
+        (object.material as THREE.Material).dispose();
+      }
+    });
+  });
+  return { system, scene, roots, meshes, requests, errors: () => errors };
+}
+
+void test('asteroid focus cancels unused requests and leaves recoverable fallback shapes', async (t) => {
+  const { system, meshes, requests, errors } = modelFixture(t);
   assert.equal(requests.length, 0);
   const base = meshes.get('pallas')!.geometry;
   const first = system.setFocus('pallas');
@@ -352,7 +367,7 @@ void test('asteroid model loading is focused, cancellable, and leaves recoverabl
   assert.equal(meshes.get('pallas')!.geometry, base);
   requests[1].resolve(new Response(null, { status: 503 }));
   await second;
-  assert.equal(errors, 1);
+  assert.equal(errors(), 1);
   await system.setFocus(null);
   const retry = system.setFocus('pallas');
   assert.equal(requests.length, 3);
@@ -372,13 +387,73 @@ void test('asteroid model loading is focused, cancellable, and leaves recoverabl
   assert.equal(requests[3].signal.aborted, true);
   requests[3].resolve(new Response(bytes));
   await late;
-  assert.equal(errors, 1);
-  scene.traverse((object) => {
-    if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
-      object.geometry.dispose();
-      (object.material as THREE.Material).dispose();
-    }
-  });
+  assert.equal(errors(), 1);
+});
+
+void test('visible surfaces stream largest first without selection, including partial and newly visible bodies', async (t) => {
+  const { system, scene, roots, meshes, requests } = modelFixture(t);
+  const camera = new THREE.PerspectiveCamera(90, 1, 0.1, 1000);
+  const maps: string[] = [];
+  const load = async (name: string) => {
+    maps.push(name);
+  };
+  const render = (flying = false) => {
+    scene.updateMatrixWorld();
+    system.loadVisible(camera, 800, load, flying);
+  };
+  for (const root of roots.values()) root.position.z = 20;
+  roots.get('ceres')!.position.z = -100;
+  roots.get('pallas')!.position.x = 100;
+  roots.get('pallas')!.position.z = -10;
+  roots.get('eros')!.position.z = -20;
+  roots.get('eros')!.scale.setScalar(0.001);
+  render(true);
+  assert.equal(requests.length, 0);
+  assert.deepEqual(maps, []);
+
+  // The center of Psyche is just outside the viewport, but its limb is in it.
+  roots.get('psyche')!.position.set(5.1, 0, -5);
+  roots.get('hygiea')!.position.z = -10;
+  scene.visible = false;
+  render();
+  assert.equal(requests.length, 0);
+  assert.deepEqual(maps, []);
+  scene.visible = true;
+  render();
+  render();
+  assert.deepEqual(maps, ['asteroid_psyche', 'asteroid_hygiea']);
+  assert.deepEqual(
+    requests.map((r) => r.path.split('?')[0]),
+    ['/models/asteroids/psyche.bin', '/models/asteroids/hygiea.bin'],
+  );
+  const psyche = meshes.get('psyche')!;
+  const atlas = new THREE.Texture();
+  t.after(() => atlas.dispose());
+  system.setTexture('psyche', atlas);
+  const surface = psyche.material as THREE.MeshStandardMaterial;
+  assert.equal(surface.map, null, 'an atlas must wait for the matching mesh');
+  const inProgress = system.setFocus('psyche');
+  await system.setFocus(null);
+  assert.equal(requests.length, 2);
+  assert.ok(!requests[0].signal.aborted);
+  requests[0].resolve(
+    new Response(readFileSync('public/models/asteroids/psyche.bin')),
+  );
+  await inProgress;
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(surface.map, atlas);
+  render();
+  assert.deepEqual(maps.slice(2), ['asteroid_ceres', 'asteroid_ceres_normal']);
+  await new Promise((resolve) => setImmediate(resolve));
+
+  roots.get('pallas')!.position.x = 0;
+  render();
+  assert.equal(maps.at(-1), 'asteroid_pallas');
+  assert.equal(requests.length, 3);
+  system.dispose();
+  assert.ok(requests[1].signal.aborted && requests[2].signal.aborted);
+  render();
+  assert.equal(maps.length, 5);
 });
 
 void test('asteroid and comet groups start collapsed and expand for direct selections', () => {

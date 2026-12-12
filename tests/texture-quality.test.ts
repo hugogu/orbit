@@ -114,10 +114,14 @@ void test('surface colour maps are opaque and keep their colour at both qualitie
   }
 });
 
-void test('asteroid maps wait for focus and skip idle preload while retaining visited maps', () => {
+void test('asteroids request visible surfaces separately from idle preload and focused upgrades', () => {
   const scene = readFileSync(
     new URL('../components/solar-scene.tsx', import.meta.url),
     'utf8',
+  );
+  assert.match(
+    scene,
+    /asteroidSystem\.loadVisible\(\s*camera,\s*height,\s*textureManager\.loadStandard,/,
   );
   assert.match(
     scene,
@@ -316,7 +320,7 @@ void test('opt-in height maps skip preload and keep data color space', async (t)
   manager.dispose();
 });
 
-void test('Ceres retains visited color and normal maps after selecting Mars, with seamless quality downgrades', async (t) => {
+void test('visible Ceres loads standard maps behind Mars and keeps them through focused upgrades and downgrades', async (t) => {
   const pending = new Map<string, (texture: THREE.Texture) => void>();
   t.mock.method(
     THREE.TextureLoader.prototype,
@@ -360,7 +364,15 @@ void test('Ceres retains visited color and normal maps after selecting Mars, wit
   manager.update('standard', 'mars', false, false);
   assert.equal(pending.size, 0, 'unvisited asteroids remain lazy');
   const active = ['asteroid_ceres', 'asteroid_ceres_normal'];
-  manager.update('standard', null, false, false, true, active);
+  const loading = Promise.all(active.map(manager.loadStandard));
+  manager.update('ultra', 'mars', false, false);
+  assert.deepEqual(
+    [...pending.keys()],
+    [
+      '/textures/asteroids/2k_ceres.jpg',
+      '/textures/asteroids/2k_ceres-normal.png',
+    ],
+  );
   const color = new THREE.Texture(),
     normal = new THREE.Texture();
   const colorDispose = t.mock.method(color, 'dispose');
@@ -368,7 +380,7 @@ void test('Ceres retains visited color and normal maps after selecting Mars, wit
   pending.get('/textures/asteroids/2k_ceres.jpg')!(color);
   pending.get('/textures/asteroids/2k_ceres-normal.png')!(normal);
   pending.clear();
-  await new Promise((resolve) => setImmediate(resolve));
+  await loading;
   manager.update('standard', 'mars', false, false);
   assert.equal(material.map, color);
   assert.equal(material.normalMap, normal);
@@ -379,6 +391,12 @@ void test('Ceres retains visited color and normal maps after selecting Mars, wit
   assert.equal(pending.size, 0);
 
   manager.update('ultra', null, false, false, true, active);
+  await Promise.all(active.map(manager.loadStandard));
+  assert.equal(
+    pending.size,
+    2,
+    'background requests cannot downgrade an in-flight upgrade',
+  );
   const highColor = new THREE.Texture(),
     highNormal = new THREE.Texture();
   const highDispose = t.mock.method(highColor, 'dispose');
