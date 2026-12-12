@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import '../../globals.css';
+import '../../mobile-panels.css';
 import RootProviders from '../../root-providers';
 import { metadata as siteMetadata } from '../../site-metadata';
 import {

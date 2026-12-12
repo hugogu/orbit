@@ -1,4 +1,5 @@
 'use client';
+import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useId, useState, type MouseEvent } from 'react';
 import { ChevronDown, ChevronRight, Orbit } from 'lucide-react';
@@ -6,7 +7,7 @@ import { bodies } from '../lib/solar';
 import { comets } from '../lib/comets';
 import { asteroids } from '../lib/asteroids';
 import { orbitingMoons } from '../lib/moon-orbits';
-import { Sheet, SheetContent, SheetTitle, SheetDescription } from './ui/sheet';
+import { Sheet, SheetContent, SheetDescription } from './ui/sheet';
 import { bodyDetailsPath } from '../lib/seo';
 import { portraitPath } from '../lib/profile-images';
 import Image from 'next/image';
@@ -213,7 +214,7 @@ export default function BodyNavigation({
           side="bottom"
           className="navigation-sheet"
         >
-          <SheetTitle>{t('天体导航')}</SheetTitle>
+          <PanelTitle sheet onDismiss={() => setOpen(false)}>{t('天体导航')}</PanelTitle>
           <SheetDescription>
             {t('展开卫星、小行星或彗星分组，点击名称即可定位。')}
           </SheetDescription>

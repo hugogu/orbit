@@ -1,4 +1,6 @@
 'use client';
+import SettingRow from '@/components/setting-row';
+import PanelTitle from '@/components/panel-title';
 import { I18nProvider, useI18n } from '../../lib/i18n/provider';
 import type { Locale } from '../../lib/i18n/languages';
 import {
@@ -13,6 +15,19 @@ import { flushSync } from 'react-dom';
 import { registerObservatoryTools } from '@/lib/observatory-tools';
 import {
   Orbit,
+  Star,
+  Waypoints,
+  Sun,
+  Eclipse,
+  ScanLine,
+  ImageIcon,
+  Sunrise,
+  Mountain,
+  Tags,
+  CircleDotDashed,
+  Mouse,
+  Hand,
+  Keyboard,
   Globe2,
   Layers3,
   FlaskConical,
@@ -41,8 +56,8 @@ import MoonGuide from '@/components/moon-guide';
 import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
-import BodyPreviewCard from '@/components/body-preview-card';
-import { useBodyDetailsSheet } from '@/hooks/use-body-details-sheet';
+import BodyPreviewCard, { BodyPortrait } from '@/components/body-preview-card';
+import { useCompactLayout } from '@/hooks/use-compact-layout';
 import BodyNavigation from '@/components/body-navigation';
 import { dawnTour, dawnTourStep } from '@/lib/dawn-tour';
 import { bodyFromHash } from '@/lib/body-navigation';
@@ -144,13 +159,11 @@ import {
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
 } from '@/components/ui/dialog';
 import {
   Sheet,
   SheetContent,
-  SheetTitle,
   SheetDescription,
 } from '@/components/ui/sheet';
 import {
@@ -189,7 +202,7 @@ function speedMarkerModifier(value: number, presets: readonly number[]) {
 }
 function ObservatoryView() {
   const { t, locale } = useI18n();
-  const usesDetailsSheet = useBodyDetailsSheet();
+  const usesDetailsSheet = useCompactLayout();
   const [selected, setSelected] = useState<string | null>(null),
     [paused, setPaused] = useState(false),
     [speed, setSpeed] = useState(0),
@@ -2095,7 +2108,7 @@ function ObservatoryView() {
           closeLabel={t('Close')}
           className="orbit-dialog settings-dialog"
         >
-          <DialogTitle>{t('观测设置')}</DialogTitle>
+          <PanelTitle onDismiss={() => setSettings(false)}>{t('观测设置')}</PanelTitle>
           <DialogDescription>{t('调整你的太空观测视图。')}</DialogDescription>
           <Tabs
             value={settingsTab}
@@ -2129,24 +2142,24 @@ function ObservatoryView() {
               />
             </TabsContent>
             <TabsContent value="environment" className="settings-tab-panel">
-              <div className="setting-row">
+              <SettingRow icon={Telescope}>
                 <label htmlFor="galaxy">{t('银河背景')}</label>
                 <Switch
                   id="galaxy"
                   checked={galaxy}
                   onCheckedChange={setGalaxy}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '低亮度银河全景，按银道坐标对齐到真实天区，保留暗色太空背景，避免掩盖天体。',
                 )}
               </p>
-              <div className="setting-row">
+              <SettingRow icon={Star}>
                 <label htmlFor="stars">{t('真实星空')}</label>
                 <Switch id="stars" checked={stars} onCheckedChange={setStars} />
-              </div>
-              <div className="setting-row">
+              </SettingRow>
+              <SettingRow icon={Waypoints}>
                 <label htmlFor="constellations">{t('星座连线')}</label>
                 <Switch
                   id="constellations"
@@ -2154,20 +2167,20 @@ function ObservatoryView() {
                   onCheckedChange={setConstellations}
                   disabled={!stars}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '《耶鲁亮星星表》9,096 颗肉眼可见恒星，按 J2000 赤道坐标定位，亮度与颜色来自实测星等与 B−V 色指数，并按自行推算到当前模拟年份。星座连线为国际天文学联合会 88 星座的传统连线；打开「标签」后显示星座名称。',
                 )}
               </p>
-              <div className="setting-row">
+              <SettingRow icon={Sun}>
                 <label htmlFor="solar-activity">{t('太阳活动效果')}</label>
                 <Switch
                   id="solar-activity"
                   checked={solarActivity}
                   onCheckedChange={setSolarActivity}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '日冕、日珥与黑子跟随模拟时间；暂停时冻结。实时变化缓慢，调至「1 天 / 秒」可观察生长、消散和自转。按典型时间尺度生成的科普示意，不代表该日期实测活动。',
@@ -2175,28 +2188,28 @@ function ObservatoryView() {
               </p>
             </TabsContent>
             <TabsContent value="phenomena" className="settings-tab-panel">
-              <div className="setting-row">
+              <SettingRow icon={Sparkles}>
                 <label htmlFor="comet-tails">{t('彗发与彗尾')}</label>
                 <Switch
                   id="comet-tails"
                   checked={cometTails}
                   onCheckedChange={setCometTails}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '柔和彗发、蓝色离子尾与弯曲尘埃尾，随模拟时间和日距变化。形态与大小为科普示意；关闭可减少绘制开销。',
                 )}
               </p>
-              <div className="setting-row">
+              <SettingRow icon={Eclipse}>
                 <label htmlFor="shadows">{t('动态食影')}</label>
                 <Switch
                   id="shadows"
                   checked={shadows}
                   onCheckedChange={setShadows}
                 />
-              </div>
-              <div className="setting-row">
+              </SettingRow>
+              <SettingRow icon={ScanLine}>
                 <label htmlFor="shadow-guides">{t('食影轮廓与轨迹')}</label>
                 <Switch
                   id="shadow-guides"
@@ -2204,7 +2217,7 @@ function ObservatoryView() {
                   onCheckedChange={setShadowGuides}
                   disabled={!shadows}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '按物理距离和半径计算表面食影；蓝色为本影边界，金色为半影，紫色为伪本影。可从“近期天象”跳到食甚，再以 1 分钟/秒慢放。没有遮挡时不会出现食影。',
@@ -2220,7 +2233,7 @@ function ObservatoryView() {
               </div>
             </TabsContent>
             <TabsContent value="textures" className="settings-tab-panel">
-              <div className="setting-row">
+              <SettingRow icon={ImageIcon}>
                 <span id="texture-quality-label">{t('贴图质量')}</span>
                 <Select
                   value={textureQuality}
@@ -2243,28 +2256,28 @@ function ObservatoryView() {
                     )}
                   </SelectContent>
                 </Select>
-              </div>
-              <div className="setting-row">
+              </SettingRow>
+              <SettingRow icon={Sunrise}>
                 <label htmlFor="real-surface">{t('真实地形光照')}</label>
                 <Switch
                   id="real-surface"
                   checked={realSurface}
                   onCheckedChange={setRealSurface}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '依据真实高程呈现山脊与坑洼的精细明暗，单独开启不改变轮廓，也不计算山体投影。与几何开关可独立使用；仅为正在跟随的类地行星或月球加载。',
                 )}
               </p>
-              <div className="setting-row">
+              <SettingRow icon={Mountain}>
                 <label htmlFor="real-terrain">{t('真实地形几何')}</label>
                 <Switch
                   id="real-terrain"
                   checked={realTerrain}
                   onCheckedChange={setRealTerrain}
                 />
-              </div>
+              </SettingRow>
               <p className="model-note">
                 {t(
                   '根据真实高程改变地表和轮廓，起伏做 6 倍视觉增强，近看更明显。仅为正在跟随的水星、金星、地球、火星或月球加载，增加内存与渲染开销。',
@@ -2287,14 +2300,14 @@ function ObservatoryView() {
               </p>
             </TabsContent>
             <TabsContent value="layers" className="settings-tab-panel">
-              <div className="setting-row">
+              <SettingRow icon={Orbit}>
                 <label htmlFor="orbits">{t('公转轨道')}</label>
                 <Switch
                   id="orbits"
                   checked={orbits}
                   onCheckedChange={setOrbits}
                 />
-              </div>
+              </SettingRow>
               <div className="setting-row orbit-line-width-setting">
                 <span id="orbit-line-width-label">{t('轨道线粗细')}</span>
                 <Slider
@@ -2319,18 +2332,18 @@ function ObservatoryView() {
                   {t('{{width}} 像素', { width: orbitLineWidth })}
                 </output>
               </div>
-              <div className="setting-row">
+              <SettingRow icon={Tags}>
                 <label htmlFor="labels">{t('天体名称')}</label>
                 <Switch
                   id="labels"
                   checked={labels}
                   onCheckedChange={setLabels}
                 />
-              </div>
-              <div className="setting-row">
+              </SettingRow>
+              <SettingRow icon={CircleDotDashed}>
                 <label htmlFor="belts">{t('小天体与外围结构')}</label>
                 <Switch id="belts" checked={belts} onCheckedChange={setBelts} />
-              </div>
+              </SettingRow>
             </TabsContent>
           </Tabs>
           <p className="settings-persistence">
@@ -2343,7 +2356,7 @@ function ObservatoryView() {
           closeLabel={t('Close')}
           className="orbit-dialog help-dialog"
         >
-          <DialogTitle>{t('开始你的太空漫游')}</DialogTitle>
+          <PanelTitle onDismiss={() => setHelp(false)}>{t('开始你的太空漫游')}</PanelTitle>
           <DialogDescription>
             {t('选中一个天体，镜头会靠近并跟随它。')}
           </DialogDescription>
@@ -2363,7 +2376,10 @@ function ObservatoryView() {
             <TabsContent value="operation" className="help-tab-panel">
               <div className="help-grid">
                 <div>
-                  <strong>{t('鼠标')}</strong>
+                  <strong>
+                    <Mouse aria-hidden="true" size={19} />
+                    {t('鼠标')}
+                  </strong>
                   <p>
                     {t('左键拖动旋转')}
                     <br />
@@ -2373,7 +2389,10 @@ function ObservatoryView() {
                   </p>
                 </div>
                 <div>
-                  <strong>{t('触屏')}</strong>
+                  <strong>
+                    <Hand aria-hidden="true" size={19} />
+                    {t('触屏')}
+                  </strong>
                   <p>
                     {t('单指拖动旋转')}
                     <br />
@@ -2383,7 +2402,10 @@ function ObservatoryView() {
                   </p>
                 </div>
                 <div>
-                  <strong>{t('键盘')}</strong>
+                  <strong>
+                    <Keyboard aria-hidden="true" size={19} />
+                    {t('键盘')}
+                  </strong>
                   <p>
                     {t('WASD / 方向键平移')}
                     <br />
@@ -2634,7 +2656,7 @@ function ObservatoryView() {
           side="bottom"
           className="mobile-details"
         >
-          <SheetTitle>
+          <PanelTitle sheet onDismiss={() => setDetails(false)}>
             {sandboxEditing
               ? t(sandboxRun.liveSpec(selected)?.name ?? '沙盘模式')
               : isComet
@@ -2645,7 +2667,7 @@ function ObservatoryView() {
                       body?.name ??
                       '太阳系知识',
                   )}
-          </SheetTitle>
+          </PanelTitle>
           <SheetDescription>
             {t(
               sandboxEditing
@@ -2653,38 +2675,41 @@ function ObservatoryView() {
                 : '探索天体的特征与运行规律。',
             )}
           </SheetDescription>
-          {selected === 'moon-moon' && tab !== 'sandbox' && (
-            <button
-              className="secondary-action"
-              onClick={() => {
-                setDetails(false);
-                setLunar(true);
-              }}
-            >
-              {t('月相与观月')}
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-          )}
-          {/* A phone has no information column, so the sandbox editor reaches
-              it through the same sheet the catalogue entries use. */}
-          {sandboxEditing ? (
-            <SandboxBodyEditor
-              run={sandboxRun}
-              selected={selected}
-              onChange={(field, value) =>
-                editSandboxBody(selected, field, value)
-              }
-              onReset={() => resetSandboxBody(selected)}
-            />
-          ) : tab === 'structure' && !body ? (
-            <>
-              <h2>{t(activeRegion.name)}</h2>
-              <p>{t(activeRegion.text)}</p>
-              <span>{t(activeRegion.range)}</span>
-            </>
-          ) : (
-            readout
-          )}
+          <div className="sheet-body">
+            {selected === 'moon-moon' && tab !== 'sandbox' && (
+              <button
+                className="secondary-action"
+                onClick={() => {
+                  setDetails(false);
+                  setLunar(true);
+                }}
+              >
+                {t('月相与观月')}
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            )}
+            {previewEntry && <BodyPortrait id={previewEntry.data.id} />}
+            {/* A phone has no information column, so the sandbox editor reaches
+                it through the same sheet the catalogue entries use. */}
+            {sandboxEditing ? (
+              <SandboxBodyEditor
+                run={sandboxRun}
+                selected={selected}
+                onChange={(field, value) =>
+                  editSandboxBody(selected, field, value)
+                }
+                onReset={() => resetSandboxBody(selected)}
+              />
+            ) : tab === 'structure' && !body ? (
+              <>
+                <h2>{t(activeRegion.name)}</h2>
+                <p>{t(activeRegion.text)}</p>
+                <span>{t(activeRegion.range)}</span>
+              </>
+            ) : (
+              readout
+            )}
+          </div>
         </SheetContent>
       </Sheet>
     </main>

@@ -1,5 +1,7 @@
 'use client';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useCompactLayout } from '@/hooks/use-compact-layout';
+import PanelTitle from './panel-title';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../lib/i18n/provider';
 import {
@@ -22,12 +24,7 @@ import {
 } from '../lib/lunar-phase';
 import { localDayForTime, type SkyLocation } from '../lib/sky-events';
 import ConceptHint from './concept-hint';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from './ui/dialog';
+import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import MoonPhaseDisc from './moon-phase-disc';
 
@@ -56,6 +53,7 @@ export default function LunarPanel({
   onSeek: (time: number) => void;
 }) {
   const { t, locale } = useI18n();
+  const compact = useCompactLayout();
   const [anchor, setAnchor] = useState<Anchor | null>(null);
   const [month, setMonth] = useState<string | null>(null);
   const [count, setCount] = useState(QUARTER_LIST_SIZE);
@@ -321,8 +319,18 @@ export default function LunarPanel({
                 {t(event.name)}
               </span>
             </th>
-            <td>{localStamp(event.time)}</td>
-            <td>{utcStamp(event.time)}</td>
+            <td>
+              <span className="quarter-zone" aria-hidden="true">
+                UTC{offsetLabel}
+              </span>
+              {localStamp(event.time)}
+            </td>
+            <td>
+              <span className="quarter-zone" aria-hidden="true">
+                UTC
+              </span>
+              {utcStamp(event.time)}
+            </td>
             <td>
               <button
                 type="button"
@@ -345,15 +353,32 @@ export default function LunarPanel({
     </table>
   );
 
-  const dayRow = (day: LunarDay) => (
-    <tr key={day.day} className={day.day === today ? 'is-today' : undefined}>
-      {/* Both badges qualify the day rather than the phase's name, so they sit
-          under the date instead of widening the column that carries the name.
-          They wrap instead of stretching the pinned date column, which would
-          cost that width for the whole table; the few days that carry one are
-          simply taller. The neighbouring day can share a phase name, so the
-          badge gives the exact moment rather than repeating it. */}
-      <th scope="row">
+  // The phone disclosure and desktop table use the same labels and readings.
+  const readings = [
+    [t('月出'), (day: LunarDay) => clock(day.rise)],
+    [t('中天'), (day: LunarDay) => clock(day.transit?.time ?? null)],
+    [t('月落'), (day: LunarDay) => clock(day.set)],
+    [
+      t('中天高度'),
+      (day: LunarDay) =>
+        day.transit
+          ? `${number(day.transit.altitude)}° ${t(compassPoint(day.transit.azimuth))}`
+          : '—',
+    ],
+    [
+      `${t('地月距离')} (km)`,
+      (day: LunarDay) => Math.round(day.distanceKm).toLocaleString(locale),
+    ],
+    [t('视直径'), (day: LunarDay) => `${number(day.apparentDiameter, 2)}′`],
+    [
+      t('赤经 / 赤纬'),
+      (day: LunarDay) => `${rightAscensionLabel(day.ra)} / ${number(day.dec)}°`,
+    ],
+  ] as const;
+
+  const dayRow = (day: LunarDay) => {
+    const date = (
+      <>
         <span className="calendar-day">
           <MoonPhaseDisc
             elongation={day.elongation}
@@ -373,25 +398,46 @@ export default function LunarPanel({
             {t(day.eclipse.kind)}
           </span>
         )}
-      </th>
-      <td>{t(day.phase)}</td>
-      <td>{number(day.age)}</td>
-      <td>{number(day.illumination * 100)}%</td>
-      <td>{clock(day.rise)}</td>
-      <td>{clock(day.transit?.time ?? null)}</td>
-      <td>{clock(day.set)}</td>
-      <td>
-        {day.transit
-          ? `${number(day.transit.altitude)}° ${t(compassPoint(day.transit.azimuth))}`
-          : '—'}
-      </td>
-      <td>{Math.round(day.distanceKm).toLocaleString(locale)}</td>
-      <td>{number(day.apparentDiameter, 2)}′</td>
-      <td>
-        {rightAscensionLabel(day.ra)} / {number(day.dec)}°
-      </td>
-    </tr>
-  );
+      </>
+    );
+    const className = day.day === today ? 'is-today' : undefined;
+    const age = number(day.age);
+    const illumination = `${number(day.illumination * 100)}%`;
+    if (compact) {
+      return (
+        <details key={day.day} className={className}>
+          <summary>
+            <span>{date}</span>
+            <span>{t(day.phase)}</span>
+            <span>
+              <span className="sr-only">{t('照明')} </span>
+              {illumination}
+            </span>
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
+          <dl>
+            {readings.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value(day)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      );
+    }
+    return (
+      <tr key={day.day} className={className}>
+        <th scope="row">{date}</th>
+        <td>{t(day.phase)}</td>
+        <td>{age}</td>
+        <td>{illumination}</td>
+        {readings.map(([label, value]) => (
+          <td key={label}>{value(day)}</td>
+        ))}
+      </tr>
+    );
+  };
 
   const eclipses = calendar?.days.filter((day) => day.eclipse) ?? [];
   const calendarNav = calendar && (
@@ -426,31 +472,38 @@ export default function LunarPanel({
   );
   const calendarTable = calendar && (
     <>
-      <div className="sky-table-scroll">
-        <table className="sky-table calendar-table">
-          <caption className="sr-only">
-            {t('每日月相、月出月落与月球位置，均为观测地点的当地时间。')}
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">{t('日期')}</th>
-              <th scope="col">{t('月相名称')}</th>
-              <th scope="col">{t('月龄（天）')}</th>
-              <th scope="col">{t('照明')}</th>
-              <th scope="col">{t('月出')}</th>
-              <th scope="col">{t('中天')}</th>
-              <th scope="col">{t('月落')}</th>
-              <th scope="col">{t('中天高度')}</th>
-              <th scope="col">
-                {t('地月距离')} <small>km</small>
-              </th>
-              <th scope="col">{t('视直径')}</th>
-              <th scope="col">{t('赤经 / 赤纬')}</th>
-            </tr>
-          </thead>
-          <tbody>{calendar.days.map(dayRow)}</tbody>
-        </table>
-      </div>
+      {compact ? (
+        <section
+          className="lunar-days"
+          aria-label={t(
+            '每日月相、月出月落与月球位置，均为观测地点的当地时间。',
+          )}
+        >
+          {calendar.days.map(dayRow)}
+        </section>
+      ) : (
+        <div className="sky-table-scroll">
+          <table className="sky-table calendar-table">
+            <caption className="sr-only">
+              {t('每日月相、月出月落与月球位置，均为观测地点的当地时间。')}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{t('日期')}</th>
+                <th scope="col">{t('月相名称')}</th>
+                <th scope="col">{t('月龄（天）')}</th>
+                <th scope="col">{t('照明')}</th>
+                {readings.map(([label]) => (
+                  <th key={label} scope="col">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>{calendar.days.map(dayRow)}</tbody>
+          </table>
+        </div>
+      )}
       {eclipses.length > 0 && (
         <div className="sky-results calendar-eclipses">
           {eclipses.map((day) => (
@@ -529,7 +582,9 @@ export default function LunarPanel({
         closeLabel={t('Close')}
         className="orbit-dialog astronomy-dialog lunar-dialog"
       >
-        <DialogTitle>{t('月相与观月')}</DialogTitle>
+        <PanelTitle onDismiss={() => onOpenChange(false)}>
+          {t('月相与观月')}
+        </PanelTitle>
         <DialogDescription>
           {anchor
             ? t('以 {{date}} 为准，均为观测地点的当地时间。', {

@@ -1,11 +1,12 @@
 'use client';
+import { useCompactLayout } from '@/hooks/use-compact-layout';
+import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
 } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -104,6 +105,7 @@ export default function AstronomyPanel({
   location: SkyLocation;
 }) {
   const { t, locale } = useI18n();
+  const compact = useCompactLayout();
   const [loaded, setLoaded] = useState<Loaded | null>(null),
     [showPastTransits, setShowPastTransits] = useState(false),
     [busy, setBusy] = useState<'first' | Kind | null>(null),
@@ -649,7 +651,7 @@ export default function AstronomyPanel({
         closeLabel={t('Close')}
         className="orbit-dialog astronomy-dialog sky-events-dialog"
       >
-        <DialogTitle>{t('近期天象')}</DialogTitle>
+        <PanelTitle onDismiss={() => onOpenChange(false)}>{t('近期天象')}</PanelTitle>
         <DialogDescription>
           {loaded
             ? t('从 {{date}} 起的天象，均为观测地点的当地时间。', {
@@ -658,7 +660,7 @@ export default function AstronomyPanel({
             : t('正在从当前模拟时间查找接下来的天象。')}
         </DialogDescription>
         <Tabs
-          orientation="vertical"
+          orientation={compact ? 'horizontal' : 'vertical'}
           value={tab}
           onValueChange={(value) => onTabChange(String(value) as PlannerTab)}
           className="settings-tabs"
