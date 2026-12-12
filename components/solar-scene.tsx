@@ -40,6 +40,8 @@ import { createTextureManager, type RegisterOptions } from './texture-manager';
 import { registerPlanetSurface } from './planet-surface';
 import { oblateScale } from '@/lib/planet-terrain';
 import { createUranusRings } from './uranus-rings';
+import { createSaturnRings } from './saturn-rings';
+import { createEarthAtmosphere } from './earth-atmosphere';
 import { createEclipseSystem } from './eclipse-system';
 import { daysFromEpoch } from '@/lib/sandbox/scenario';
 import type { SandboxView } from '@/lib/sandbox/view';
@@ -288,27 +290,9 @@ export default function SolarScene({
         root.add(sunEffects.root);
       }
       if (body.id === 'saturn') {
-        const geo = new THREE.RingGeometry(3.0, 5.6, 128);
-        const pos = geo.attributes.position;
-        const uv = geo.attributes.uv;
-        for (let i = 0; i < pos.count; i++) {
-          const r = Math.hypot(pos.getX(i), pos.getY(i));
-          uv.setXY(i, (r - 3) / 2.6, 0.5);
-        }
-        const ring = new THREE.Mesh(
-          geo,
-          new THREE.MeshStandardMaterial({
-            side: THREE.DoubleSide,
-            transparent: true,
-            opacity: 0.88,
-            roughness: 1,
-            emissive: 0x8b7960,
-            emissiveIntensity: 0.2,
-          }),
-        );
-        applyMap(ring.material, 'saturn_ring_alpha');
-        ring.rotation.x = -Math.PI / 2;
-        pivot.add(ring);
+        const rings = createSaturnRings(body, mesh, sunlight);
+        textureManager.register('saturn_ring_alpha', rings.setMap);
+        pivot.add(rings.mesh);
       }
       if (body.id === 'uranus') {
         uranusRings = createUranusRings(body, sunlight);
@@ -316,16 +300,7 @@ export default function SolarScene({
       }
       if (body.id === 'earth') {
         earthPivot = pivot;
-        const atmosphere = new THREE.Mesh(
-          new THREE.SphereGeometry(1.04, 32, 24),
-          new THREE.MeshBasicMaterial({
-            color: 0x398eff,
-            transparent: true,
-            opacity: 0.09,
-            side: THREE.BackSide,
-          }),
-        );
-        root.add(atmosphere);
+        pivot.add(createEarthAtmosphere(body, sunlight));
       }
       if (body.period) {
         const line = createOrbitLine(body.color, 0.2);
