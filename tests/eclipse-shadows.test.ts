@@ -145,6 +145,10 @@ void test('material integration is independent of display scale and can disable 
   assert.ok(
     shader.fragmentShader.includes('outgoingLight *= eclipseTransmission()'),
   );
+  assert.match(
+    shader.fragmentShader,
+    /directLight.direction = mat3\(viewMatrix\) \* physicalSunDirection/,
+  );
   const d = days('2024-04-08T18:17:15Z'),
     frame = shadowFrame(d),
     target = frame.get('earth')!,
@@ -157,6 +161,12 @@ void test('material integration is independent of display scale and can disable 
     true,
   );
   const before = controller.uniforms.eclipseCasters.value.map((v) => v.clone());
+  const sunlight = frame
+    .get('sun')!
+    .position.clone()
+    .sub(target.position)
+    .normalize();
+  assert.deepEqual(controller.uniforms.physicalSunDirection.value, sunlight);
   controller.update(
     { ...target, size: target.size * 0.32 },
     frame.get('sun')!.position,
@@ -174,6 +184,44 @@ void test('material integration is independent of display scale and can disable 
     false,
   );
   assert.equal(controller.uniforms.eclipseCount.value, 0);
+  assert.deepEqual(controller.uniforms.physicalSunDirection.value, sunlight);
+});
+
+void test('satellites use the physical Sun direction even in an enlarged system', () => {
+  const d = days('2026-12-12T00:00:00Z');
+  const frame = shadowFrame(d);
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(),
+    new THREE.MeshStandardMaterial(),
+  );
+  const system = createEclipseSystem(new Map([['moon-io', mesh]]));
+  const shader = {
+    vertexShader: THREE.ShaderLib.standard.vertexShader,
+    fragmentShader: THREE.ShaderLib.standard.fragmentShader,
+    uniforms: {} as Record<string, { value: THREE.Vector3 }>,
+  };
+  mesh.material.onBeforeCompile(
+    shader as Parameters<typeof mesh.material.onBeforeCompile>[0],
+    {} as THREE.WebGLRenderer,
+  );
+  const expected = frame
+    .get('sun')!
+    .position.clone()
+    .sub(frame.get('moon-io')!.position)
+    .normalize();
+  mesh.position.set(1, 0, 0);
+  mesh.rotation.y = Math.PI / 3;
+  mesh.scale.setScalar(100);
+  system.update(d, 'moon-io', false, false);
+  assert.deepEqual(shader.uniforms.physicalSunDirection.value, expected);
+  mesh.position.set(0, 0, 1);
+  mesh.rotation.x = Math.PI;
+  mesh.scale.setScalar(0.01);
+  system.update(d, 'moon-io', true, false, true);
+  assert.deepEqual(shader.uniforms.physicalSunDirection.value, expected);
+  system.dispose();
+  mesh.geometry.dispose();
+  mesh.material.dispose();
 });
 void test('scene guides update, hide on disable, and clean up GPU geometry', () => {
   const frame = shadowFrame(0),

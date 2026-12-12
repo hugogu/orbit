@@ -2,6 +2,14 @@ import * as THREE from 'three';
 import { SUN_RADIUS_KM, type ShadowBody } from '../lib/eclipse-shadows';
 
 export const MAX_CASTERS = 6;
+
+// The scene's single point light supplies colour and intensity. Its displayed
+// position relative to an enlarged moon or planet would distort the phase.
+const sunlightChunk = THREE.ShaderChunk.lights_fragment_begin.replace(
+  'getPointLightInfo( pointLight, geometryPosition, directLight );',
+  '$&\n\t\tdirectLight.direction = mat3(viewMatrix) * physicalSunDirection;',
+);
+
 export const eclipseFragment = /* glsl */ `
 uniform vec3 eclipseSun;
 uniform float eclipseSunRadius;
@@ -53,6 +61,7 @@ export function attachEclipseMaterial(
   night = false,
 ) {
   const uniforms = {
+    physicalSunDirection: { value: new THREE.Vector3() },
     earthNightMap: { value: null as THREE.Texture | null },
     earthNightReady: { value: 0 },
     eclipseSun: { value: new THREE.Vector3(1e5, 0, 0) },
@@ -68,6 +77,14 @@ export function attachEclipseMaterial(
   material.onBeforeCompile = (shader, renderer) => {
     previousCompile(shader, renderer);
     Object.assign(shader.uniforms, uniforms);
+    if (material instanceof THREE.MeshStandardMaterial) {
+      shader.fragmentShader =
+        'uniform vec3 physicalSunDirection;\n' +
+        shader.fragmentShader.replace(
+          '#include <lights_fragment_begin>',
+          sunlightChunk,
+        );
+    }
     shader.vertexShader =
       (night ? 'varying vec2 earthNightUv;\n' : '') +
       'varying vec3 eclipseSurface;\n' +
@@ -98,7 +115,7 @@ export function attachEclipseMaterial(
       );
   };
   material.customProgramCacheKey = () =>
-    `${previousCacheKey}-orbit-finite-sun-shadows-v3-${night}`;
+    `${previousCacheKey}-orbit-finite-sun-shadows-v4-${night}`;
   material.needsUpdate = true;
   return {
     uniforms,
@@ -110,11 +127,13 @@ export function attachEclipseMaterial(
       enabled: boolean,
       sunRadius = SUN_RADIUS_KM,
     ) {
+      const direction = uniforms.physicalSunDirection.value;
+      direction.copy(sun).sub(receiver.position);
       uniforms.eclipseSun.value
-        .copy(sun)
-        .sub(receiver.position)
+        .copy(direction)
         .applyQuaternion(inverseRotation)
         .divideScalar(receiver.radius);
+      direction.normalize();
       uniforms.eclipseSunRadius.value = sunRadius / receiver.radius;
       uniforms.eclipseCount.value = enabled
         ? Math.min(casters.length, MAX_CASTERS)
