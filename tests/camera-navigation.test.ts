@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cameraNavigationChanged } from '../lib/camera-navigation';
+import {
+  cameraLimits,
+  cameraNavigationChanged,
+} from '../lib/camera-navigation';
+import { comets } from '../lib/comets';
+import { displayRadius } from '../lib/display-scale';
 
 const initial = {
   selected: 'earth',
@@ -15,6 +20,26 @@ const initial = {
   paused: true,
   locale: 'en-US',
 };
+
+void test('comet close-ups retain foreground depth at both display scales', () => {
+  for (const { id } of comets) {
+    for (const realSizes of [true, false]) {
+      const state = { selected: id, cometId: id, realSizes };
+      const radius = displayRadius(id, 'distance', realSizes);
+      assert.deepEqual(cameraLimits(state, radius, false), {
+        minDistance: 1,
+        near: 0.05,
+      });
+    }
+  }
+  for (const selected of ['moon-phobos', 'earth', 'eros']) {
+    const state = { selected, cometId: null, realSizes: true };
+    const radius = displayRadius(selected, 'distance', true);
+    const limits = cameraLimits(state, radius, selected === 'eros');
+    assert.ok(limits.near > 0 && limits.near < radius);
+    assert.equal(limits.minDistance, radius * 1.2);
+  }
+});
 
 void test('resizing and unrelated state changes do not request a camera flight', () => {
   let previous = initial;

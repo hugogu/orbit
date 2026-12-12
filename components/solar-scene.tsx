@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { bodies, type ScaleMode } from '@/lib/solar';
 import { planetPosition, bodyOrientation } from '@/lib/ephemeris';
-import { cameraNavigationChanged } from '@/lib/camera-navigation';
+import { cameraLimits, cameraNavigationChanged } from '@/lib/camera-navigation';
 import {
   framePlanetEvent,
   type PlanetEventView,
@@ -1093,12 +1093,9 @@ export default function SolarScene({
               })
             : null;
         if (eventFrame) targetDistance = eventFrame.distance;
-        controls.minDistance =
-          (s.realSizes || selectedAsteroid) && s.selected ? radius * 1.2 : 1;
-        camera.near =
-          (s.realSizes || selectedAsteroid) && s.selected
-            ? Math.max(1e-10, radius * 0.01)
-            : 0.05;
+        const limits = cameraLimits(s, radius, !!selectedAsteroid);
+        controls.minDistance = limits.minDistance;
+        camera.near = limits.near;
         camera.updateProjectionMatrix();
         if (navigate) {
           transition = 1;
