@@ -17,6 +17,12 @@ import {
 } from './orbit-line';
 import { DEFAULT_ORBIT_LINE_WIDTH } from '../lib/orbit-line-width';
 
+// Below this diameter the surface is still a dot in the system overview.
+const minSurfacePixels = 4;
+// Avoid spending both slots on distant bodies in the opening fly-through.
+const flybySurfacePixels = 12;
+const backgroundLimit = 2;
+
 export function createAsteroidSystem(
   scene: THREE.Object3D,
   roots: Map<string, THREE.Group>,
@@ -70,6 +76,10 @@ export function createAsteroidSystem(
       root,
       mesh,
       baseGeometry: geometry,
+      pending: null as {
+        controller: AbortController;
+        promise: Promise<void>;
+      } | null,
       surfaceTexture: null as THREE.Texture | null,
       path,
       label,
@@ -77,9 +87,12 @@ export function createAsteroidSystem(
     };
   });
   let disposed = false;
-  let modelPromise: Promise<void> | null = null;
-  let focusedId: string | null = null;
-  let modelController: AbortController | null = null;
+  type Entry = (typeof entries)[number];
+  let focused: Entry | undefined;
+  const unseen = new Set(entries);
+  let loading = 0;
+  const frustum = new THREE.Frustum();
+  const viewProjection = new THREE.Matrix4();
   let lastScale: ScaleMode | undefined;
   const projected = new THREE.Vector3();
   const applySurfaceTexture = (id: string, texture: THREE.Texture) => {
@@ -117,6 +130,54 @@ export function createAsteroidSystem(
     material.normalScale.set(0.72, 0.72);
     material.needsUpdate = true;
   };
+  function loadModel(entry: Entry): Promise<void> {
+    if (entry.pending) return entry.pending.promise;
+    if (
+      !entry.asteroid.shapeModel ||
+      entry.mesh.geometry !== entry.baseGeometry
+    )
+      return Promise.resolve();
+    const { asteroid, mesh } = entry;
+    const controller = new AbortController();
+    const promise = (async () => {
+      try {
+        const response = await fetch(
+          `/models/asteroids/${asteroid.shapeModel}.bin?v=shape-v2`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const bytes = await response.arrayBuffer();
+        if (disposed || controller.signal.aborted) return;
+        const data = parseAsteroidModel(bytes);
+        const modelScale = asteroidModelScale(data);
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute(
+          'position',
+          new THREE.BufferAttribute(data.positions, 3),
+        );
+        geometry.setAttribute(
+          'normal',
+          new THREE.BufferAttribute(data.normals, 3),
+        );
+        geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2));
+        geometry.setIndex(new THREE.BufferAttribute(data.indices, 1));
+        // Normalize volume to the catalog mean radius, not an unrelated
+        // placeholder axis; otherwise true-size mode silently changes size.
+        geometry.scale(modelScale, modelScale, modelScale);
+        geometry.computeBoundingSphere();
+        geometry.computeBoundingBox();
+        mesh.geometry = geometry;
+        if (entry.surfaceTexture)
+          applySurfaceTexture(asteroid.id, entry.surfaceTexture);
+      } catch {
+        if (!disposed && !controller.signal.aborted) onModelError();
+      }
+    })().finally(() => {
+      if (entry.pending?.controller === controller) entry.pending = null;
+    });
+    entry.pending = { controller, promise };
+    return promise;
+  }
   return {
     setTexture(id: string, texture: THREE.Texture) {
       applySurfaceTexture(id, texture);
@@ -141,56 +202,67 @@ export function createAsteroidSystem(
       material.needsUpdate = true;
     },
     setFocus(id: string | null) {
-      if (disposed || focusedId === id)
-        return modelPromise ?? Promise.resolve();
-      modelController?.abort();
-      focusedId = id;
-      const entry = entries.find(({ asteroid }) => asteroid.id === id);
-      modelPromise = null;
-      // Loaded shapes remain visible alongside other bodies and can be revisited
-      // without changing their silhouette. Only unfinished requests are aborted.
+      if (disposed || (focused?.asteroid.id ?? null) === id)
+        return focused?.pending?.promise ?? Promise.resolve();
+      // Navigation can cancel a speculative flight, but a model already
+      // requested by the visible scene still has a consumer.
+      if (focused?.pending && unseen.has(focused)) {
+        focused.pending.controller.abort();
+        focused.pending = null;
+      }
+      focused = entries.find(({ asteroid }) => asteroid.id === id);
+      return focused ? loadModel(focused) : Promise.resolve();
+    },
+    loadVisible(
+      camera: THREE.Camera,
+      height: number,
+      loadStandard: (name: string) => Promise<void>,
+      flying = false,
+    ) {
       if (
-        !entry?.asteroid.shapeModel ||
-        entry.mesh.geometry !== entry.baseGeometry
+        disposed ||
+        !scene.visible ||
+        !unseen.size ||
+        loading >= backgroundLimit
       )
-        return Promise.resolve();
-      const { asteroid, mesh } = entry;
-      const controller = new AbortController();
-      modelController = controller;
-      modelPromise = (async () => {
-        try {
-          const response = await fetch(
-            `/models/asteroids/${asteroid.shapeModel}.bin?v=shape-v2`,
-            { signal: controller.signal },
-          );
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const data = parseAsteroidModel(await response.arrayBuffer());
-          if (disposed || controller.signal.aborted) return;
-          const modelScale = asteroidModelScale(data);
-          const geometry = new THREE.BufferGeometry();
-          geometry.setAttribute(
-            'position',
-            new THREE.BufferAttribute(data.positions, 3),
-          );
-          geometry.setAttribute(
-            'normal',
-            new THREE.BufferAttribute(data.normals, 3),
-          );
-          geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2));
-          geometry.setIndex(new THREE.BufferAttribute(data.indices, 1));
-          // Normalize volume to the catalog mean radius, not an unrelated
-          // placeholder axis; otherwise true-size mode silently changes size.
-          geometry.scale(modelScale, modelScale, modelScale);
-          geometry.computeBoundingSphere();
-          geometry.computeBoundingBox();
-          mesh.geometry = geometry;
-          if (entry.surfaceTexture)
-            applySurfaceTexture(asteroid.id, entry.surfaceTexture);
-        } catch {
-          if (!disposed && !controller.signal.aborted) onModelError();
-        }
-      })();
-      return modelPromise;
+        return;
+      // Use the matrices from this render. A label can be hidden or have
+      // its anchor offscreen while part of the body is already visible.
+      frustum.setFromProjectionMatrix(
+        viewProjection.multiplyMatrices(
+          camera.projectionMatrix,
+          camera.matrixWorldInverse,
+        ),
+      );
+      const minDiameter = flying ? flybySurfacePixels : minSurfacePixels;
+      const candidates: { entry: Entry; diameter: number }[] = [];
+      for (const entry of unseen) {
+        const { mesh, root } = entry;
+        if (!root.visible || !mesh.visible || !frustum.intersectsObject(mesh))
+          continue;
+        const depth = -projected
+          .setFromMatrixPosition(mesh.matrixWorld)
+          .applyMatrix4(camera.matrixWorldInverse).z;
+        const diameter =
+          (mesh.geometry.boundingSphere!.radius *
+            root.scale.x *
+            height *
+            camera.projectionMatrix.elements[5]) /
+          depth;
+        if (diameter >= minDiameter) candidates.push({ entry, diameter });
+      }
+      candidates.sort((a, b) => b.diameter - a.diameter);
+      for (const { entry } of candidates) {
+        if (loading >= backgroundLimit) break;
+        unseen.delete(entry);
+        const { texture, normalTexture } = entry.asteroid;
+        loading++;
+        void Promise.all([
+          loadModel(entry),
+          texture && loadStandard(texture),
+          normalTexture && loadStandard(normalTexture),
+        ]).finally(() => loading--);
+      }
     },
     localize(t: Translate) {
       for (const { asteroid, label } of entries) {
@@ -261,12 +333,13 @@ export function createAsteroidSystem(
     },
     dispose() {
       disposed = true;
-      modelController?.abort();
-      for (const entry of entries)
+      for (const entry of entries) {
+        entry.pending?.controller.abort();
         if (entry.mesh.geometry !== entry.baseGeometry) {
           entry.mesh.geometry.dispose();
           entry.mesh.geometry = entry.baseGeometry;
         }
+      }
     },
   };
 }
