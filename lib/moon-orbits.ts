@@ -18,7 +18,8 @@ const parameters: Record<
   Enceladus: [1.37, 0.2, 7, '#edf6ff'],
   Mimas: [0.942, 0.17, 6.1, '#c6c6cb'],
   Iapetus: [79.321, 0.28, 14, '#9e9588'],
-  Miranda: [1.413, 0.17, 3.0, '#b3b0a8'],
+  // Leave room for the epsilon ring inside Miranda's illustrated orbit.
+  Miranda: [1.413, 0.17, 3.7, '#b3b0a8'],
   Ariel: [2.52, 0.24, 4.2, '#d0d4d3'],
   Umbriel: [4.144, 0.24, 5.4, '#777979'],
   Titania: [8.706, 0.32, 6.8, '#bbb3a5'],

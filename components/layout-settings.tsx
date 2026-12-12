@@ -55,7 +55,7 @@ export default function LayoutSettings({
       {!ground && (
         <p className="model-note layout-note">
           {t(
-            '天王星 ε 环的距离按实测半径绘制；演示大小会加宽暗环以便辨认，真实大小使用代表性物理宽度。环的外观是示意，不代表望远镜中的亮度。',
+            '天王星的环带按实测半径绘制。演示大小会加宽 ε 环等窄环，真实大小采用各环的代表性宽度。亮度仅供示意。',
           )}
         </p>
       )}

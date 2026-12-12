@@ -2053,5 +2053,5 @@
   "可从日落后或日出前约 40 分钟开始寻找，具体时段取决于当地暮光、行星高度与亮度；选择地平线开阔的地点。": "Puoi iniziare a cercare circa 40 minuti dopo il tramonto o prima dell’alba. L’intervallo utile dipende dal crepuscolo locale, dall’altezza e dalla luminosità del pianeta. Scegli un orizzonte libero.",
   "日落后朝西方": "Ovest dopo il tramonto",
   "日出前朝东方": "Est prima dell’alba",
-  "天王星 ε 环的距离按实测半径绘制；演示大小会加宽暗环以便辨认，真实大小使用代表性物理宽度。环的外观是示意，不代表望远镜中的亮度。": "L’anello epsilon di Urano è posto al raggio misurato. Le dimensioni illustrative allargano l’anello scuro per renderlo riconoscibile; le dimensioni reali usano una larghezza fisica rappresentativa. L’aspetto è schematico e non rappresenta la luminosità al telescopio."
+  "天王星的环带按实测半径绘制。演示大小会加宽 ε 环等窄环，真实大小采用各环的代表性宽度。亮度仅供示意。": "Gli anelli di Urano sono disegnati ai raggi misurati. Le dimensioni illustrative allargano gli anelli stretti come ε. Le dimensioni reali usano una larghezza rappresentativa per ogni anello. La luminosità è indicativa."
 }
