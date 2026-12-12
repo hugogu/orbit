@@ -144,7 +144,7 @@ void test('moons orbit their own planet, following the precise lunar and Galilea
   }
 });
 
-void test('every moon speed is the Kepler speed of its own orbit about its planet', () => {
+void test('mean-element moon speeds follow their own ellipses and the Mimas resonance', () => {
   for (const moon of orbitingMoons) {
     if (precise.has(moon.en)) continue;
     const semimajor = moonSemimajorKm(moon);
@@ -152,7 +152,16 @@ void test('every moon speed is the Kepler speed of its own orbit about its plane
     // semimajor axis needs no period, so the mean elements that drive the orbit
     // and the catalog entry that names it cannot quietly disagree here.
     const measured = dates.map((date) => {
-      const speed = bodyMotion(moon.id, date)!.speed;
+      let speed = bodyMotion(moon.id, date)!.speed;
+      // Remove the analytically differentiated S5 correction before
+      // comparing the two-body GM. Its rate varies across the 71-year cycle.
+      if (moon.en === 'Mimas') {
+        const rad = Math.PI / 180;
+        const rate = (506.2 * rad) / 36525;
+        const s5 = 316.45 * rad + rate * new AstroTime(date).tt;
+        const librationRate = -44.85 * rate * Math.cos(s5);
+        speed /= 1 + librationRate / (360 / 0.942422);
+      }
       const radius = moonVectorKm(moon, date).length();
       return speed ** 2 / (2 / radius - 1 / semimajor);
     });
