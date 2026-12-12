@@ -1,4 +1,5 @@
 'use client';
+import PanelTitle, { usePanelFocus } from './panel-title';
 import { useEffect, useState } from 'react';
 import { Check, Copy, Download, ImageDown, Share2 } from 'lucide-react';
 import { useI18n } from '../lib/i18n/provider';
@@ -6,7 +7,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogTitle,
 } from './ui/dialog';
 import { composeShareImage, saveImageRoute } from '../lib/share-image';
 import ShareQr from './share-qr';
@@ -60,6 +60,7 @@ export default function ShareDialog({
   capture: SceneHandle['capture'];
 }) {
   const { t, locale } = useI18n();
+  const panelFocus = usePanelFocus();
   // Both results are tagged with the snapshot they belong to, so reopening the
   // dialog on a new moment shows a fresh capture without a resetting render.
   const [captured, setCaptured] = useState<{
@@ -191,12 +192,13 @@ export default function ShareDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        {...panelFocus}
         closeLabel={t('Close')}
         className="orbit-dialog share-dialog"
       >
-        <DialogTitle>
+        <PanelTitle onDismiss={() => onOpenChange(false)}>
           {t(view.sandbox ? '分享这个沙盘' : '分享此刻所见')}
-        </DialogTitle>
+        </PanelTitle>
         <DialogDescription>
           {/* A run's link carries the recipe, so what the recipient gets is
               the same experiment replayed, not the same instant. */}
@@ -206,103 +208,105 @@ export default function ShareDialog({
               : '打开链接的人会看到同一时刻、同一天体的太阳系。',
           )}
         </DialogDescription>
-        <figure className="share-preview">
-          {preview.status === 'ready' ? (
-            // A real image, not a background: holding a finger on one is how a
-            // phone offers to keep a picture, and an in-app browser that has no
-            // system sheet leaves that gesture as the only way into the album.
-            // The frame is composed here as a blob, so there is nothing for the
-            // framework's image pipeline to optimise.
-            // oxlint-disable-next-line nextjs/no-img-element
-            <img
-              className="share-preview-frame"
-              src={preview.url}
-              alt={t('当前观测画面预览')}
-              width={preview.width}
-              height={preview.height}
-            />
-          ) : (
-            <div className="share-preview-placeholder">
-              {t(
-                preview.status === 'pending'
-                  ? '正在生成观测截图…'
-                  : '截图生成失败，链接仍可分享。',
-              )}
-            </div>
-          )}
-          <figcaption>{heading}</figcaption>
-        </figure>
-        <div className="share-scan">
-          <ShareQr link={url} />
-          <p>{t('用手机扫码，在手机上继续观测。')}</p>
-        </div>
-        {(canShare || preview.status === 'ready') && (
-          <div className="share-actions">
-            {canShare && (
-              <button
-                type="button"
-                className="primary-action"
-                onClick={() => void shareCurrentView()}
-              >
-                <Share2 size={16} />
-                {t('分享')}
-              </button>
+        <div className="sheet-body">
+          <figure className="share-preview">
+            {preview.status === 'ready' ? (
+              // A real image, not a background: holding a finger on one is how a
+              // phone offers to keep a picture, and an in-app browser that has no
+              // system sheet leaves that gesture as the only way into the album.
+              // The frame is composed here as a blob, so there is nothing for the
+              // framework's image pipeline to optimise.
+              // oxlint-disable-next-line nextjs/no-img-element
+              <img
+                className="share-preview-frame"
+                src={preview.url}
+                alt={t('当前观测画面预览')}
+                width={preview.width}
+                height={preview.height}
+              />
+            ) : (
+              <div className="share-preview-placeholder">
+                {t(
+                  preview.status === 'pending'
+                    ? '正在生成观测截图…'
+                    : '截图生成失败，链接仍可分享。',
+                )}
+              </div>
             )}
-            {preview.status === 'ready' &&
-              (saveRoute === 'album' ? (
+            <figcaption>{heading}</figcaption>
+          </figure>
+          <div className="share-scan">
+            <ShareQr link={url} />
+            <p>{t('用手机扫码，在手机上继续观测。')}</p>
+          </div>
+          {(canShare || preview.status === 'ready') && (
+            <div className="share-actions">
+              {canShare && (
                 <button
                   type="button"
-                  className="secondary-action"
-                  onClick={() => void saveToAlbum(preview.file, preview.url)}
+                  className="primary-action"
+                  onClick={() => void shareCurrentView()}
                 >
-                  <ImageDown size={15} />
-                  {t('保存到相册')}
+                  <Share2 size={16} />
+                  {t('分享')}
                 </button>
-              ) : (
-                <a
-                  className="secondary-action"
-                  href={preview.url}
-                  download={shareFileName(view)}
-                >
-                  <Download size={15} />
-                  {t('保存图片')}
-                </a>
-              ))}
+              )}
+              {preview.status === 'ready' &&
+                (saveRoute === 'album' ? (
+                  <button
+                    type="button"
+                    className="secondary-action"
+                    onClick={() => void saveToAlbum(preview.file, preview.url)}
+                  >
+                    <ImageDown size={15} />
+                    {t('保存到相册')}
+                  </button>
+                ) : (
+                  <a
+                    className="secondary-action"
+                    href={preview.url}
+                    download={shareFileName(view)}
+                  >
+                    <Download size={15} />
+                    {t('保存图片')}
+                  </a>
+                ))}
+            </div>
+          )}
+          {touchScreen && preview.status === 'ready' && (
+            <p className="share-note">
+              {t(
+                saveRoute === 'album'
+                  ? '在弹出的系统面板中选择保存图像，图片就会存进相册。'
+                  : '长按上方图片，可以把它存进相册。',
+              )}
+            </p>
+          )}
+          <output className="share-status" aria-live="polite" aria-atomic="true">
+            {status === 'copied'
+              ? t('链接已复制')
+              : status === 'manual'
+                ? t('请手动复制链接')
+                : ''}
+          </output>
+          <div className="share-link-row">
+            <input
+              className="share-link"
+              aria-label={t('分享链接')}
+              readOnly
+              value={url}
+              onFocus={(event) => event.currentTarget.select()}
+            />
+            <button
+              type="button"
+              className="share-copy"
+              aria-label={t('复制链接')}
+              title={t('复制链接')}
+              onClick={() => void copyLink()}
+            >
+              {status === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+            </button>
           </div>
-        )}
-        {touchScreen && preview.status === 'ready' && (
-          <p className="share-note">
-            {t(
-              saveRoute === 'album'
-                ? '在弹出的系统面板中选择保存图像，图片就会存进相册。'
-                : '长按上方图片，可以把它存进相册。',
-            )}
-          </p>
-        )}
-        <output className="share-status" aria-live="polite" aria-atomic="true">
-          {status === 'copied'
-            ? t('链接已复制')
-            : status === 'manual'
-              ? t('请手动复制链接')
-              : ''}
-        </output>
-        <div className="share-link-row">
-          <input
-            className="share-link"
-            aria-label={t('分享链接')}
-            readOnly
-            value={url}
-            onFocus={(event) => event.currentTarget.select()}
-          />
-          <button
-            type="button"
-            className="share-copy"
-            aria-label={t('复制链接')}
-            title={t('复制链接')}
-            onClick={() => void copyLink()}
-          >
-            {status === 'copied' ? <Check size={16} /> : <Copy size={16} />}
-          </button>
         </div>
       </DialogContent>
     </Dialog>

@@ -84,22 +84,14 @@ void test('the phase-time table wraps all readings on phones and keeps its acces
   assert.match(quarterTable, /localStamp\(event\.time\)/);
   assert.match(quarterTable, /utcStamp\(event\.time\)/);
 
-  const phone = styles.slice(
-    styles.indexOf(
-      '@media (max-width: 600px), (orientation: landscape) and (max-height: 600px) {',
-    ),
-  );
-  assert.match(phone, /\.quarter-table \{ table-layout: fixed;/);
-  assert.match(
-    phone,
-    /\.quarter-table th, \.quarter-table td \{[^}]*white-space: normal;[^}]*overflow-wrap: anywhere;/,
-  );
-  assert.match(phone, /\.quarter-table tr > :first-child \{ width: 25%;/);
-  assert.match(
-    phone,
-    /\.quarter-table tr > :nth-child\(2\), \.quarter-table tr > :nth-child\(3\) \{ width: 27%;/,
-  );
-  assert.match(phone, /\.quarter-table tr > :nth-child\(4\) \{ width: 21%;/);
+  const phone = readFileSync(
+    new URL('../app/mobile-panels.css', import.meta.url),
+    'utf8',
+  ).replace(/\s+/g, ' ');
+  assert.match(phone, /\.quarter-table tr \{[^}]*grid-template-columns: minmax\(0, 1fr\) auto/);
+  assert.match(phone, /\.quarter-table :is\(th, ?td\) \{[^}]*white-space: normal/);
+  assert.match(quarterTable, /className="quarter-zone"[^>]*>\s*UTC\{offsetLabel\}/);
+  assert.match(quarterTable, /className="quarter-zone"[^>]*>\s*UTC\s*<\/span>/);
 });
 
 void test('principal phase actions seek the exact computed instant and retain Moon selection', () => {
