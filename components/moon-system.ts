@@ -3,7 +3,7 @@ import { createSceneLabel } from './scene-label';
 import * as THREE from 'three';
 import { orbitingMoons } from '../lib/moon-orbits';
 import { displayRadius, moonDisplayOffset } from '../lib/display-scale';
-import { bodyOrientation } from '../lib/ephemeris';
+import { createMoonOrientation, moonShape } from '../lib/moon-surface';
 import type { ScaleMode } from '../lib/solar';
 import {
   createOrbitLine,
@@ -30,18 +30,15 @@ export function createMoonSystem(
     root.name = moon.id;
     scene.add(root);
     roots.set(moon.id, root);
-    const irregular = ['Phobos', 'Deimos', 'Nereid'].includes(moon.en);
     const mesh = new THREE.Mesh(
-      irregular
-        ? new THREE.IcosahedronGeometry(moon.size, 1)
-        : new THREE.SphereGeometry(moon.size, 64, 48),
+      new THREE.SphereGeometry(moon.size, 64, 48),
       new THREE.MeshStandardMaterial({
         color: moon.color,
         roughness: 1,
         map: moon.en === 'Moon' ? moonTexture : null,
       }),
     );
-    if (irregular) mesh.scale.set(1.2, 0.8, 1);
+    mesh.scale.copy(moonShape(moon.en));
     mesh.userData.id = moon.id;
     root.add(mesh);
     meshes.set(moon.id, mesh);
@@ -95,6 +92,7 @@ export function createMoonSystem(
     layer.appendChild(label);
     return {
       moon,
+      orient: createMoonOrientation(moon),
       root,
       mesh,
       path,
@@ -126,17 +124,14 @@ export function createMoonSystem(
     ) {
       const parentId =
         orbitingMoons.find((m) => m.id === selected)?.parentId ?? selected;
-      for (const { moon, root, mesh, path } of entries) {
+      for (const { moon, root, mesh, path, orient } of entries) {
         const parent = roots.get(moon.parentId)!;
-        root.position
-          .copy(parent.position)
-          .add(moonDisplayOffset(moon, days, scale, realSizes));
+        const offset = moonDisplayOffset(moon, days, scale, realSizes);
+        root.position.copy(parent.position).add(offset);
         root.scale.setScalar(
           displayRadius(moon.id, scale, realSizes) / moon.size,
         );
-        if (moon.en === 'Moon')
-          mesh.quaternion.copy(bodyOrientation(moon.id, days));
-        else mesh.lookAt(parent.position); // Synchronous orientation is schematic for these surfaces.
+        orient(days, offset, mesh.quaternion);
         path.position.copy(parent.position);
         path.visible = orbits && parentId === moon.parentId;
         setOrbitLineWidth(path, orbitLineWidth);

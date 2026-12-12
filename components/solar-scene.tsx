@@ -187,14 +187,14 @@ export default function SolarScene({
     const applyMap = (
       material: THREE.MeshBasicMaterial | THREE.MeshStandardMaterial,
       name: string,
-      options: RegisterOptions & { mapColor?: number } = {},
+      options: RegisterOptions & { mapGain?: number } = {},
     ) =>
       textureManager.register(
         name,
         (texture) => {
           material.map = texture;
-          if (options.mapColor !== undefined)
-            material.color.set(options.mapColor);
+          if (options.mapGain !== undefined)
+            material.color.setScalar(options.mapGain);
           material.needsUpdate = true;
         },
         options,
@@ -332,7 +332,8 @@ export default function SolarScene({
       const fallbackColor = material.color.getHex();
       applyMap(material, moonTextureNames[moon.en], {
         lazy: moon.en !== 'Moon',
-        mapColor: 0xffffff,
+        // Two stops of display gain for the dark Martian satellite maps.
+        mapGain: moon.parentId === 'mars' ? 4 : 1,
         clear: () => {
           material.map = null;
           material.color.setHex(fallbackColor);

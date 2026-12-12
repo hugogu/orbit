@@ -11,6 +11,61 @@ import {
 import { createMoonSystem } from '../components/moon-system.ts';
 import { createTextureManager } from '../components/texture-manager.ts';
 import { displayRadius, moonDisplayOffset } from '../lib/display-scale';
+import { createMoonOrientation, moonShape } from '../lib/moon-surface';
+import { bodyOrientation } from '../lib/ephemeris';
+
+void test('triaxial moon models preserve volume, long-axis alignment and observed aspect ratios', () => {
+  for (const [name, a, b, c] of [
+    ['Phobos', 26.06, 22.8, 18.28],
+    ['Deimos', 15, 12.1, 10.4],
+    ['Nereid', 1.12, 1, 0.88],
+  ] as const) {
+    const { x, y, z } = moonShape(name);
+    assert.ok(Math.abs(x * y * z - 1) < 1e-12);
+    assert.ok(Math.abs(x / y - a / c) < 1e-12);
+    assert.ok(Math.abs(x / z - a / b) < 1e-12);
+  }
+  assert.deepEqual(moonShape('Moon'), new THREE.Vector3(1, 1, 1));
+});
+
+void test('satellite prime meridians face the parent without rolling over the orbit', () => {
+  const q = new THREE.Quaternion();
+  for (const moon of orbitingMoons) {
+    const orient = createMoonOrientation(moon);
+    let firstPole: THREE.Vector3 | undefined;
+    for (let i = 0; i < 16; i++) {
+      const days = 9000 + (i * moon.period) / 16;
+      const offset = moonDisplayOffset(moon, days, 'distance', true);
+      orient(days, offset, q);
+      if (moon.en === 'Moon') {
+        assert.deepEqual(q, bodyOrientation('moon-moon', days));
+        continue;
+      }
+      const meridian = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
+      if (moon.en !== 'Nereid')
+        assert.ok(meridian.dot(offset.normalize()) < -0.999999, moon.id);
+      const pole = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+      firstPole ??= pole;
+      assert.ok(firstPole.dot(pole) > 0.999, moon.id);
+      if (moon.parentId === 'uranus' || moon.en === 'Triton') {
+        const north = new THREE.Vector3(0, 1, 0).applyQuaternion(
+          bodyOrientation(moon.parentId, 0),
+        );
+        assert.ok(pole.dot(north) > 0.9, moon.id);
+      }
+    }
+  }
+});
+
+void test('Nereid spins independently of its long eccentric orbit', () => {
+  const orient = createMoonOrientation(
+    orbitingMoons.find((m) => m.en === 'Nereid')!,
+  );
+  const pose = (days: number) =>
+    orient(days, new THREE.Vector3(1, 0, 0), new THREE.Quaternion());
+  assert.ok(pose(0).angleTo(pose(11.594 / 48)) > Math.PI - 1e-6);
+  assert.ok(pose(0).angleTo(pose(11.594 / 24)) < 1e-6);
+});
 
 void test('every published moon has a unique orbit and stays outside its parent', () => {
   assert.equal(
@@ -107,6 +162,19 @@ void test('rendered moon entities move with their parents, remain pickable and r
       textures,
     );
     system.update(0, 'illustrated', 'jupiter', true);
+    const phobos = meshes.get('moon-phobos')!;
+    assert.ok(phobos.geometry instanceof THREE.SphereGeometry);
+    assert.deepEqual(phobos.scale, moonShape('Phobos'));
+    const toMars = roots
+      .get('mars')!
+      .position.clone()
+      .sub(roots.get('moon-phobos')!.position)
+      .normalize();
+    assert.ok(
+      new THREE.Vector3(1, 0, 0)
+        .applyQuaternion(phobos.quaternion)
+        .distanceTo(toMars) < 1e-10,
+    );
     const io = roots.get('moon-io')!,
       before = io.position.clone();
     assert.equal(meshes.size, orbitingMoons.length);
