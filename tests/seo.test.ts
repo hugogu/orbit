@@ -113,6 +113,18 @@ const bodyPage = readFileSync(
   'utf8',
 );
 
+void test('Uranus profile identifies listed moons as examples in every locale', async () => {
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const html = renderToStaticMarkup(await BodyPage({
+      params: Promise.resolve({ locale: languages[locale].route, id: 'uranus' }),
+    }));
+    const t = translator(locale);
+    assert.ok(html.includes(renderToStaticMarkup(t('代表性天然卫星'))), locale);
+    assert.ok(html.includes(renderToStaticMarkup(t('例如天卫三、天卫四'))), locale);
+    assert.ok(!html.includes(renderToStaticMarkup(t('包括天卫三、天卫四'))), locale);
+  }
+});
+
 void test('planet profiles link orbital neighbors and every catalogued moon', async () => {
   const cases = {
     uranus: [

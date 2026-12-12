@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Body as AstroBody, Observer, ObserverVector } from 'astronomy-engine';
+import { Body as AstroBody, Observer, ObserverVector, Equator, Horizon } from 'astronomy-engine';
 import { Vector3 } from 'three';
 import { bodies } from '../lib/solar.ts';
 import {
@@ -18,6 +18,7 @@ import {
 import {
   calculateEclipseList,
   calculateDailySunEvents,
+  calculateTwilight,
   localDayForTime,
   altitude,
   validateEclipseQuery,
@@ -327,6 +328,28 @@ void test('daily sunrise and sunset are projected from the simulation clock for 
     localDayForTime(daily.rise!, location.utcOffset),
     localDayForTime(daily.set!, location.utcOffset),
   );
+});
+void test('twilight crossings use geometric solar-centre thresholds across local midnight', () => {
+  const q = { ...dailyQuery, day: '2025-03-01', latitude: 39.9042, longitude: 116.4074, utcOffset: 8 };
+  const result = calculateTwilight(q);
+  assert.equal(result.status, 'normal');
+  assert.ok(result.sunset && result.sunrise && result.sunset < result.sunrise);
+  const observer = new Observer(q.latitude, q.longitude, q.height);
+  const geometricAltitude = (ms: number) => {
+    const date = new Date(ms);
+    const eq = Equator(AstroBody.Sun, date, observer, true, true);
+    return Horizon(date, observer, eq.ra, eq.dec).altitude;
+  };
+  for (const phase of result.phases) {
+    assert.ok(phase.dusk && phase.dawn && result.sunset! < phase.dusk && phase.dusk < phase.dawn && phase.dawn < result.sunrise!);
+    assert.ok(Math.abs(geometricAltitude(phase.dusk!) - phase.altitude) < 0.02);
+    assert.ok(Math.abs(geometricAltitude(phase.dawn!) - phase.altitude) < 0.02);
+    assert.equal(localDayForTime(phase.dusk!, q.utcOffset), '2025-03-01');
+    assert.equal(localDayForTime(phase.dawn!, q.utcOffset), '2025-03-02');
+  }
+  const summer = calculateTwilight({ ...q, day: '2024-06-21', latitude: 69.65, longitude: 18.96, utcOffset: 2 });
+  assert.equal(summer.status, 'polarDay');
+  assert.ok(summer.phases.every((phase) => phase.dusk === null && phase.dawn === null));
 });
 void test('polar day/night and invalid inputs produce explicit outcomes', () => {
   for (const [day, word] of [

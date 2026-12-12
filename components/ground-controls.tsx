@@ -18,6 +18,7 @@ export default function GroundControls({
   source,
   onChange,
   sensor,
+  direction,
   live,
   sandbox = false,
 }: {
@@ -26,6 +27,7 @@ export default function GroundControls({
   source: ObserverLocationSource;
   onChange: (location: SkyLocation, source: ChosenLocationSource) => void;
   sensor: DeviceAttitudeController;
+  direction: { azimuth: number; altitude: number };
   live: boolean;
   sandbox?: boolean;
 }) {
@@ -73,6 +75,26 @@ export default function GroundControls({
         <output className="little-note ground-sensor-status">
           {t(sensor.status)}
         </output>
+        <output
+          className="little-note ground-direction-status"
+          aria-label={t('视线中心方向')}
+        >
+          {t('方位角')} {Math.round(direction.azimuth) % 360}° · {t('高度角')}{' '}
+          {Math.round(direction.altitude)}°
+        </output>
+        <section className="ground-guide-legend" aria-label={t('天空参考线')}>
+          <span>
+            <i className="ground-guide-swatch horizon" aria-hidden="true" />
+            {t('本地地平线')}
+          </span>
+          <span>
+            <i className="ground-guide-swatch ecliptic" aria-hidden="true" />
+            {t('黄道参考线')}
+          </span>
+        </section>
+        <p className="little-note ground-guide-note">
+          {t('黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。')}
+        </p>
         {twilight ? (
           <output className="little-note ground-twilight-status">
             {t('太阳中心高度')} {twilight.altitude.toFixed(1)}° ·{' '}

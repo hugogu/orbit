@@ -231,7 +231,7 @@ export const bodies: Body[] = [
     description:
       '大气中的甲烷吸收红光，赋予它蓝绿色外观。极端倾斜的自转轴让它像“躺着”一样绕太阳运行。',
     fact: '天王星的轴倾角约 98°，极地会经历漫长的白昼与黑夜。',
-    moons: '包括天卫三、天卫四',
+    moons: '例如天卫三、天卫四',
     source: 'uranus',
   },
   {

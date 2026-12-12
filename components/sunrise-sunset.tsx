@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useI18n } from '../lib/i18n/provider';
 import {
   calculateDailySunEvents,
+  calculateTwilight,
   localDayForTime,
   type ChosenLocationSource,
   type ObserverLocationSource,
@@ -33,6 +34,10 @@ export default function SunriseSunset({
       locationSource === 'pending'
         ? null
         : calculateDailySunEvents({ ...location, day }),
+    [day, location, locationSource],
+  );
+  const twilight = useMemo(
+    () => locationSource === 'pending' ? null : calculateTwilight({ ...location, day }),
     [day, location, locationSource],
   );
   const format = (ms: number | null) =>
@@ -76,6 +81,19 @@ export default function SunriseSunset({
             <p className="little-note">{t(result.daylight)}。</p>
           )}
           <p className="little-note">{t('方位角从真北顺时针计；按理想地平线估算。地形、建筑、天气和大气会影响实际观测。不要直视太阳或用无防护光学设备指向太阳。')}</p>
+          {twilight && <details className="daily-twilight">
+            <summary>{t('今晚的暮光')}</summary>
+            {twilight.status === 'normal' ? <>
+              <p className="little-note">{t('太阳中心几何高度；当地固定 UTC 时差。日期随时刻显示。地形、天气与月光未计入。')}</p>
+              <div className="facts daily-sun-facts">
+                {twilight.phases.map((phase) => <div key={phase.altitude}>
+                  <span>{t(phase.altitude === -6 ? '民用暮光' : phase.altitude === -12 ? '航海暮光' : '天文暮光')} (−{Math.abs(phase.altitude)}°)</span>
+                  <strong>{t('晚暮结束')}：{phase.dusk === null ? t('未达到此高度') : `${localDayForTime(phase.dusk, location.utcOffset)} ${format(phase.dusk)}`}</strong>
+                  <strong>{t('晨曙开始')}：{phase.dawn === null ? t('未达到此高度') : `${localDayForTime(phase.dawn, location.utcOffset)} ${format(phase.dawn)}`}</strong>
+                </div>)}
+              </div>
+            </> : <p className="little-note">{t(twilight.status === 'polarDay' ? '极昼：今晚没有日落' : twilight.status === 'polarNight' ? '极夜：当天太阳不升' : '该夜没有完整的日落至日出时段')}</p>}
+          </details>}
         </>
       ) : (
         <p className="little-note">{t('正在加载观测点…')}</p>

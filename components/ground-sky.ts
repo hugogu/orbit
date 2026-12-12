@@ -5,6 +5,7 @@ import {
   groundBodies,
   groundBodyDisplay,
   groundBodyVector,
+  groundViewDirection,
   horizonFrame,
 } from '../lib/ground-sky';
 import type { ScaleMode } from '../lib/solar';
@@ -48,6 +49,10 @@ export function createGroundSky(
   canvas: HTMLCanvasElement,
   sources: Map<string, THREE.Mesh>,
   onChange: () => void = () => {},
+  onDirection: (direction: {
+    azimuth: number;
+    altitude: number;
+  }) => void = () => {},
 ) {
   const root = new THREE.Group();
   root.visible = false;
@@ -155,6 +160,7 @@ export function createGroundSky(
     lastKey = '',
     lastLocale: Translate | null = null;
   let lastSandbox: SandboxRun | null = null;
+  let lastDirection = '';
   let frame = horizonFrame(0, {
     latitude: 0,
     longitude: 0,
@@ -359,13 +365,7 @@ export function createGroundSky(
         controlled = true;
       } else {
         if (controlled) {
-          const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(
-            localCamera,
-          );
-          azimuth = THREE.MathUtils.radToDeg(Math.atan2(forward.x, -forward.z));
-          altitude = THREE.MathUtils.radToDeg(
-            Math.asin(THREE.MathUtils.clamp(forward.y, -1, 1)),
-          );
+          ({ azimuth, altitude } = groundViewDirection(localCamera));
           controlled = false;
         }
         localCamera.setFromEuler(
@@ -378,6 +378,12 @@ export function createGroundSky(
         );
       }
       camera.quaternion.copy(frame.rotation).multiply(localCamera);
+      const direction = groundViewDirection(localCamera);
+      const directionKey = `${Math.round(direction.azimuth) % 360}:${Math.round(direction.altitude)}`;
+      if (active && directionKey !== lastDirection) {
+        lastDirection = directionKey;
+        onDirection(direction);
+      }
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();

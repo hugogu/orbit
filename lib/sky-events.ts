@@ -2,6 +2,7 @@ import {
   Body,
   Observer,
   SearchRiseSet,
+  SearchAltitude,
   SearchGlobalSolarEclipse,
   NextGlobalSolarEclipse,
   SearchLunarEclipse,
@@ -40,6 +41,12 @@ export type DailySunResults = {
   riseAzimuth: number | null;
   setAzimuth: number | null;
   daylight: string;
+};
+export type TwilightResults = {
+  sunset: number | null;
+  sunrise: number | null;
+  phases: { altitude: -6 | -12 | -18; dusk: number | null; dawn: number | null }[];
+  status: 'normal' | 'polarDay' | 'polarNight' | 'noSunset' | 'noSunrise';
 };
 
 // Use a stable reference point until the user chooses a location in the
@@ -164,6 +171,30 @@ export function calculateDailySunEvents(q: DailySunQuery): DailySunResults {
         ? '当天仅有一次升落事件'
         : '按太阳上缘和标准大气折射计算';
   return { rise, set, riseAzimuth: azimuth(rise), setAzimuth: azimuth(set), daylight };
+}
+/** Geometric solar-centre twilight for the evening of a local calendar day. */
+export function calculateTwilight(q: DailySunQuery): TwilightResults {
+  validateDay(q.day);
+  validateLocation(q);
+  const observer = new Observer(q.latitude, q.longitude, q.height);
+  const midnight = Date.parse(`${q.day}T00:00:00Z`) - q.utcOffset * 3600000;
+  const sunset = SearchRiseSet(Body.Sun, observer, -1, new Date(midnight), 1)?.date.getTime();
+  const empty = (status: TwilightResults['status']): TwilightResults => ({
+    sunset: null, sunrise: null, status,
+    phases: ([-6, -12, -18] as const).map((altitude) => ({ altitude, dusk: null, dawn: null })),
+  });
+  if (sunset === undefined || sunset >= midnight + DAY_MS) {
+    return empty(altitude(Body.Sun, midnight + DAY_MS / 2, observer) > 0 ? 'polarDay' : 'polarNight');
+  }
+  const sunrise = SearchRiseSet(Body.Sun, observer, 1, new Date(sunset + 1000), 2)?.date.getTime();
+  if (sunrise === undefined || sunrise > MAX_TIME) return { ...empty('noSunrise'), sunset };
+  const span = (start: number) => Math.max((sunrise - start) / DAY_MS, 0);
+  const phases = ([-6, -12, -18] as const).map((angle) => {
+    const dusk = SearchAltitude(Body.Sun, observer, -1, new Date(sunset), span(sunset), angle)?.date.getTime() ?? null;
+    const dawn = dusk === null ? null : SearchAltitude(Body.Sun, observer, 1, new Date(dusk + 1000), span(dusk + 1000), angle)?.date.getTime() ?? null;
+    return { altitude: angle, dusk, dawn };
+  });
+  return { sunset, sunrise, phases, status: 'normal' };
 }
 export function altitude(body: Body, ms: number, observer: Observer) {
   const date = new Date(ms),

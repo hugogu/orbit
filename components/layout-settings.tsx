@@ -52,6 +52,13 @@ export default function LayoutSettings({
             : '大小与距离可分别设置；同时开启真实大小和真实距离时，太阳、行星、卫星与小行星会使用同一物理尺度。彗核形状使用公开模型或观测约束的明确近似；彗核表面、彗尾和光晕仍为示意。',
         )}
       </p>
+      {!ground && (
+        <p className="model-note layout-note">
+          {t(
+            '天王星 ε 环的距离按实测半径绘制；演示大小会加宽暗环以便辨认，真实大小使用代表性物理宽度。环的外观是示意，不代表望远镜中的亮度。',
+          )}
+        </p>
+      )}
       {distanceLocked && (
         <p className="model-note layout-note">
           {t('当前专题使用固定距离模式；返回自由探索后恢复你的偏好。')}

@@ -15,6 +15,25 @@ const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const zhrExplanation =
   'ZHR（天顶每小时出现率）是辐射点位于天顶、天空晴朗且足够黑暗时的标准化峰值率，不是你所在地每小时实际可见的流星数。月光、光污染、云层或较低的辐射点通常会减少可见数量。';
 
+void test('supermoon compares the nearest and farthest full Moons without fixed distances', () => {
+  const topic = eventTopic('supermoon')!;
+  assert.match(topic.intro, /最近与最远的满月.*最多约大 14%.*最多约高 30%/);
+  assert.deepEqual(topic.facts.map(({ value }) => value), ['每次不同', '每次不同', '最多约 14%', '最多约 30%']);
+  assert.ok(topic.sources.some(({ url }) => url === 'https://science.nasa.gov/moon/supermoons/'));
+  for (const locale of codes) {
+    const t = translator(locale);
+    assert.ok(t(topic.intro).length > 100, locale);
+    for (const { value } of topic.facts) {
+      assert.ok(Object.hasOwn(languages[locale].messages, value), `${locale}: missing fact translation for ${value}`);
+      if (locale !== 'zh-CN') assert.notEqual(t(value), value, `${locale}: untranslated fact ${value}`);
+    }
+    assert.match(t(topic.facts[2].value), /14/, locale);
+    assert.match(t(topic.facts[3].value), /30/, locale);
+    if (locale !== 'zh-CN') assert.notEqual(t(topic.intro), topic.intro, locale);
+  }
+  assert.match(translator('en')(topic.intro), /nearest and farthest full Moons.*up to about 14%.*30%/i);
+});
+
 void test('Korean opposition guide keeps periods, geometry, and observing tips aligned', () => {
   const topic = eventTopic('opposition')!;
   const t = translator('ko');
@@ -44,14 +63,33 @@ void test('Korean elongation guide keeps facts, observing times, and solar safet
   assert.deepEqual(topic.facts.map(({ label, value }) => [t(label), t(value)]), [
     ['수성의 최대 이각', '약 18°~28°'],
     ['금성의 최대 이각', '약 45°~47°'],
-    ['동방 최대 이각', '일몰 후 서쪽 낮은 하늘'],
-    ['서방 최대 이각', '일출 전 동쪽 낮은 하늘'],
+    ['동방 최대 이각', '일몰 후 서쪽'],
+    ['서방 최대 이각', '일출 전 동쪽'],
   ]);
   assert.match(t(topic.observing[0]), /일몰 후.*일출 전.*40분/);
   assert.match(t(topic.observing[1]), /−4\.8.*낮.*광학 기기.*안 됩니다/);
   assert.match(t(topic.observing[2]), /태양.*지평선 위.*광학 기기.*절대.*태양 필터/);
   assert.doesNotMatch(t(topic.observing[2]), /트랜싯/);
   assert.equal(t('凌日'), '태양면 통과');
+});
+
+void test('elongation guide distinguishes angular separation from local visibility in every locale', () => {
+  const topic = eventTopic('elongation')!;
+  for (const locale of codes) {
+    const t = translator(locale);
+    const copy = [topic.summary, topic.headline, topic.intro, topic.observing[0]];
+    for (const key of copy) {
+      assert.ok(t(key), `${locale}: missing copy`);
+      if (locale !== 'zh-CN') assert.notEqual(t(key), key, `${locale}: untranslated copy`);
+    }
+    assert.ok(t(topic.summary).length > 20, locale);
+    assert.ok(t(topic.intro).length > 80, locale);
+    assert.ok(t(topic.observing[0]).length > 40, locale);
+  }
+  assert.match(topic.summary, /地点和季节/);
+  assert.match(topic.intro, /纬度.*黄道与地平线/);
+  assert.match(topic.observing[0], /暮光.*高度与亮度/);
+  assert.doesNotMatch(topic.headline, /最容易/);
 });
 
 void test('perihelion guide separates irradiance from local temperature in every language', () => {
