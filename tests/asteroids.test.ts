@@ -456,6 +456,27 @@ void test('asteroid scene integrates picking, materials, paused time, true scale
         selected = id;
       },
     );
+    const ceres = meshes.get('ceres')!;
+    const surface = ceres.material as THREE.MeshStandardMaterial;
+    const color = surface.color.clone();
+    const albedo = new THREE.Texture();
+    const normal = new THREE.Texture();
+    await system.setFocus('ceres');
+    system.setTexture('ceres', albedo);
+    system.setNormalTexture('ceres', normal);
+    assert.ok(ceres.geometry instanceof THREE.SphereGeometry);
+    assert.ok(ceres.geometry.parameters.widthSegments >= 96);
+    assert.equal(surface.map, albedo);
+    assert.equal(surface.normalMap, normal);
+    assert.equal(normal.wrapS, THREE.RepeatWrapping);
+    assert.equal(normal.wrapS, albedo.wrapS);
+    assert.equal(normal.colorSpace, THREE.NoColorSpace);
+    assert.equal(surface.color.r, 2);
+    system.clearTexture('ceres');
+    system.clearNormalTexture('ceres');
+    assert.deepEqual(surface.color, color);
+    albedo.dispose();
+    normal.dispose();
     for (const { id } of asteroids.filter(({ facetTexture }) => facetTexture)) {
       const atlas = new THREE.Texture();
       system.setTexture(id, atlas);

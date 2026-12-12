@@ -261,6 +261,8 @@ void test('independent planet surface toggles restore meshes, reject late loads,
   const surface = registerPlanetSurface(venus, mesh, textures, () =>
     fieldFrom(Array(32).fill(1), 8),
   );
+  assert.equal(material.map, null);
+  assert.deepEqual(material.color, new THREE.Color(venus.color));
   const finish = async (name: string) => {
     const texture = new THREE.Texture();
     pending.get(texturePath(name, false, 8192))!(texture);
@@ -271,6 +273,7 @@ void test('independent planet surface toggles restore meshes, reject late loads,
     textures.update('standard', venus.texture!, false, false, true, active);
   const clouds = await finish(venus.texture!);
   assert.equal(material.map, clouds);
+  assert.deepEqual(material.color, new THREE.Color(0xffffff));
   update([venus.heightTexture!]);
   await finish(venus.heightTexture!);
   const dense = mesh.geometry;

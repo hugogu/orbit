@@ -33,7 +33,9 @@ export function createAsteroidSystem(
     // Keep a small placeholder while the mission/PDS mesh is fetched. Ceres
     // deliberately stays near-spherical because its observed shape is close
     // to hydrostatic equilibrium and no bundled mesh is needed for it.
-    const geometry: THREE.BufferGeometry = new THREE.SphereGeometry(1, 32, 20);
+    const geometry: THREE.BufferGeometry = asteroid.shapeModel
+      ? new THREE.SphereGeometry(1, 32, 20)
+      : new THREE.SphereGeometry(1, 128, 80);
     const axisScale = Math.cbrt(
       1 / (asteroid.axes[0] * asteroid.axes[1] * asteroid.axes[2]),
     );
@@ -99,7 +101,9 @@ export function createAsteroidSystem(
     }
     material.map =
       atlas && entry.mesh.geometry === entry.baseGeometry ? null : texture;
-    material.color.set(material.map ? 0xffffff : entry.asteroid.color);
+    // One stop of exposure brings out Dawn's dark Ceres mosaic.
+    if (material.map) material.color.setScalar(id === 'ceres' ? 2 : 1);
+    else material.color.set(entry.asteroid.color);
     material.needsUpdate = true;
   };
   const applyNormalTexture = (id: string, texture: THREE.Texture) => {
@@ -107,6 +111,8 @@ export function createAsteroidSystem(
     if (!entry) return;
     const material = entry.mesh.material as THREE.MeshStandardMaterial;
     texture.colorSpace = THREE.NoColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.needsUpdate = true;
     material.normalMap = texture;
     material.normalScale.set(0.72, 0.72);
     material.needsUpdate = true;

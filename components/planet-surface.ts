@@ -76,10 +76,11 @@ export function registerPlanetSurface(
   const updateAppearance = () => {
     material.map = colorMap;
     material.color.set(
-      body.texture && body.id !== 'uranus' ? '#ffffff' : body.color,
+      colorMap && body.id !== 'uranus' ? '#ffffff' : body.color,
     );
     material.needsUpdate = true;
   };
+  updateAppearance();
   if (body.texture)
     textures.register(body.texture, (texture) => {
       colorMap = texture;

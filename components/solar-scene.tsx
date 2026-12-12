@@ -260,8 +260,6 @@ export default function SolarScene({
         body.id === 'sun'
           ? new THREE.MeshBasicMaterial({ color: 0xffe1ad })
           : new THREE.MeshStandardMaterial({
-              color:
-                body.texture && body.id !== 'uranus' ? 0xffffff : body.color,
               roughness: 1,
             });
       const baseGeometry = new THREE.SphereGeometry(body.size, 96, 64);
