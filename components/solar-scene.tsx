@@ -4,7 +4,7 @@ import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { bodies, type ScaleMode } from '@/lib/solar';
+import { bodies, type RegionId, type ScaleMode } from '@/lib/solar';
 import { planetPosition, bodyOrientation } from '@/lib/ephemeris';
 import { cameraLimits, cameraNavigationChanged } from '@/lib/camera-navigation';
 import {
@@ -19,6 +19,13 @@ import {
 } from '@/lib/simulation-time';
 import { comets } from '@/lib/comets';
 import { asteroids } from '@/lib/asteroids';
+import {
+  createStructureFocus,
+  oortRadii,
+  regionDistance,
+  regionLabel,
+  regionOffset,
+} from './structure-focus';
 import { createAsteroidSystem } from './asteroid-system';
 import {
   ASTEROID_BELT_DISTANCE_RADII,
@@ -71,6 +78,7 @@ export type SceneState = {
   orbitLineWidth: number;
   labels: boolean;
   belts: boolean;
+  region: RegionId | null;
   scale: ScaleMode;
   selected: string | null;
   view: number;
@@ -448,16 +456,17 @@ export default function SolarScene({
       material.onBeforeCompile = (shader) => {
         shader.fragmentShader = shader.fragmentShader.replace(
           '#include <opaque_fragment>',
-          'if (distance(gl_PointCoord, vec2(0.5)) > 0.5) discard;\n#include <opaque_fragment>',
+          'diffuseColor.a *= 1.0 - smoothstep(0.15, 0.5, distance(gl_PointCoord, vec2(0.5)));\n#include <opaque_fragment>',
         );
       };
-      material.customProgramCacheKey = () => 'outer-points-round-v2';
+      material.customProgramCacheKey = () => 'outer-points-round-v3';
       const cloud = new THREE.Points(geometry, material);
       spaceScene.add(cloud);
       return cloud;
     }
     const belt = createAsteroidBelt(rand);
     spaceScene.add(belt.root);
+    const highlight = createStructureFocus(spaceScene);
     const kuiper = points(
         2200,
         ...outerStructures.kuiper.illustrated,
@@ -476,7 +485,7 @@ export default function SolarScene({
         false,
         0.7,
       ),
-      oort = points(3500, 190, 228, 0, 0xc1d8e6, 0.8, true, 0.78);
+      oort = points(3500, ...oortRadii, 0, 0xc1d8e6, 0.8, true, 0.78);
     const heliosphere = new THREE.Mesh(
       new THREE.SphereGeometry(
         outerStructures.heliosphere.illustrated[0],
@@ -491,6 +500,14 @@ export default function SolarScene({
       }),
     );
     spaceScene.add(heliosphere);
+    const populations = Object.entries({ kuiper, scattered, oort }).map(
+      ([id, cloud]) => ({
+        id,
+        cloud,
+        size: cloud.material.size,
+        opacity: cloud.material.opacity,
+      }),
+    );
     const groundSky = createGroundSky(
       scene,
       skyLabelLayer,
@@ -609,7 +626,7 @@ export default function SolarScene({
       lastSelected: string | null | undefined = undefined,
       lastScale = '',
       lastCameraAspect = 0,
-      lastEclipseFraming = '',
+      lastFramingKey = '',
       lastPlanetEventView = '',
       lastComet = '',
       highResolutionReadyAt = 0,
@@ -683,15 +700,24 @@ export default function SolarScene({
       if (document.hidden) return;
       const compactEclipse =
         s.eclipseView && !!s.activeEclipse && width <= 600 && height < 720;
-      const framingKey = `${compactEclipse}-${width}-${height}`;
-      const framingChanged = framingKey !== lastEclipseFraming;
+      const framingKey = `${s.region}-${compactEclipse}-${width}-${height}`;
+      const framingChanged = framingKey !== lastFramingKey;
       if (framingChanged) {
         // On short portrait screens, frame the body between the collapsed
         // progress card and playback controls instead of behind the card.
         if (compactEclipse)
           camera.setViewOffset(width, height, 0, -63, width, height);
+        else if (s.region)
+          camera.setViewOffset(
+            width,
+            height,
+            0,
+            regionOffset(width, height),
+            width,
+            height,
+          );
         else camera.clearViewOffset();
-        lastEclipseFraming = framingKey;
+        lastFramingKey = framingKey;
       }
       const translate = latest.current.t;
       if (s.locale !== lastLocale || s.ground !== lastGround) {
@@ -817,7 +843,7 @@ export default function SolarScene({
       }
       starField.update(renderer.getPixelRatio(), {
         stars: s.stars,
-        figures: s.stars && s.constellations,
+        figures: s.stars && s.constellations && !s.region,
         galaxy: s.galaxy,
         // Proper motion is published per Julian year, which is also how the
         // simulation counts days away from J2000.
@@ -892,7 +918,11 @@ export default function SolarScene({
           const line = orbitLines.get(body.id);
           if (line) {
             line.visible = s.orbits;
-            setOrbitLineWidth(line, s.orbitLineWidth);
+            const emphasized = s.region && regionLabel(s.region, body.id);
+            setOrbitLineWidth(
+              line,
+              emphasized ? Math.max(1.5, s.orbitLineWidth) : s.orbitLineWidth,
+            );
           }
         }
       if (uranusRings) uranusRings.material.uniforms.realSizes.value = s.realSizes;
@@ -946,8 +976,10 @@ export default function SolarScene({
           ? (displayRadius('earth', s.scale, true) * 0.02) /
               ASTEROID_BELT_MAX_RADIUS
           : 1,
+        s.region === 'asteroids',
       );
       belt.root.visible = s.belts && !sandbox;
+      highlight(s.region);
       // With distances to scale the outer bands move to the heliocentric
       // distances their own cards quote; illustrated mode keeps the authored
       // layout and reveals farther layers as the view widens.
@@ -961,8 +993,12 @@ export default function SolarScene({
       // schematic shell once distances are to scale, so it stays illustrated.
       oort.visible =
         s.belts && !sandbox && s.view >= 400 && s.scale === 'illustrated';
+      if (s.region === 'heliosphere') oort.visible = false;
       heliosphere.visible =
-        s.belts && !sandbox && (s.view >= 400 || s.scale === 'distance');
+        s.belts &&
+        !sandbox &&
+        !s.region &&
+        (s.view >= 400 || s.scale === 'distance');
       cometSystem.update(
         s.cometId,
         days,
@@ -999,6 +1035,7 @@ export default function SolarScene({
         observerView !== lastObserverView ||
         cometKey !== lastComet;
       if (navigate || camera.aspect !== lastCameraAspect || framingChanged) {
+        const previousDistance = framingDistance;
         const body = bodies.find((b) => b.id === s.selected);
         const selectedMoon = orbitingMoons.find((m) => m.id === s.selected);
         targetDistance = comet
@@ -1014,6 +1051,20 @@ export default function SolarScene({
                     Math.min(1, camera.aspect),
                 )
               : s.view;
+        if (s.region) {
+          targetDistance = regionDistance(
+            s.region,
+            width,
+            height,
+            camera.fov,
+            s.top,
+          );
+          if (!navigate && transition <= 0 && framingChanged)
+            camera.position
+              .sub(controls.target)
+              .multiplyScalar(targetDistance / previousDistance)
+              .add(controls.target);
+        }
         const radius = s.selected
           ? displayRadius(s.selected, s.scale, s.realSizes) *
             (selectedAsteroid
@@ -1173,6 +1224,14 @@ export default function SolarScene({
         s.solarActivity,
       );
       belt.update(camera.position, days);
+      for (const { id, cloud, size, opacity } of populations) {
+        const focus = s.region === id;
+        // PointsMaterial attenuates by half the viewport height / distance.
+        cloud.material.size = focus
+          ? (framingDistance * 5.4) / Math.max(1, height)
+          : size;
+        cloud.material.opacity = focus ? 0.92 : s.region ? 0.26 : opacity;
+      }
       renderer.render(scene, camera);
       asteroidSystem.loadVisible(
         camera,
@@ -1184,7 +1243,7 @@ export default function SolarScene({
         camera,
         width,
         height,
-        s.stars && s.constellations && s.labels,
+        s.stars && s.constellations && s.labels && !s.region,
         labelOcclusion.isDirectionOccluded,
       );
       // The populations themselves are hidden during a run, and their labels
@@ -1228,7 +1287,9 @@ export default function SolarScene({
           projected,
           width,
           height,
-          s.labels && root.visible,
+          s.labels &&
+            root.visible &&
+            (!s.region || regionLabel(s.region, body.id)),
           body.id === s.selected,
           s.labels ? labelOcclusion.isOccluded(body.id, root.position) : false,
         );

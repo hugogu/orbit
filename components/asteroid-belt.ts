@@ -8,6 +8,7 @@ const VARIANTS = 6;
 const INNER_RADIUS = 35;
 const OUTER_RADIUS = 40;
 const MARKER_SIZE = 2.4;
+const MARKER_OPACITY = 0.58;
 const SPIN_TURNS_PER_DAY = [2, 3, 4, 6, 8, 12];
 // The schematic annulus stands in for the main belt's approximate 2.1-3.3 AU.
 const INNER_AU = 2.1;
@@ -195,7 +196,7 @@ export function createAsteroidBelt(positionRandom: () => number) {
     size: MARKER_SIZE,
     sizeAttenuation: false,
     transparent: true,
-    opacity: 0.58,
+    opacity: MARKER_OPACITY,
     depthWrite: false,
     vertexColors: true,
   });
@@ -348,11 +349,13 @@ diffuseColor.a *= 1.0 - smoothstep(0.18, 0.5, beltMarkerRadius);
   let currentOuterRadius = OUTER_RADIUS;
   return {
     root,
-    setSizeScale(scale: number) {
+    setSizeScale(scale: number, highlighted = false) {
       beltSizeScale.value = Math.max(0, scale);
-      // Real-size rocks are far below one pixel in an overview. These markers
-      // preserve the belt's location without enlarging its physical geometry.
-      markers.visible = scale < 0.1;
+      // Markers keep subpixel rocks and the selected belt legible in an
+      // overview without enlarging the physical geometry.
+      markers.visible = highlighted || scale < 0.1;
+      markerMaterial.size = highlighted ? 3.2 : MARKER_SIZE;
+      markerMaterial.opacity = highlighted ? 0.94 : MARKER_OPACITY;
     },
     setRadiusRange(inner: number, outer: number) {
       if (beltRadii.value.x === inner && beltRadii.value.y === outer) return;

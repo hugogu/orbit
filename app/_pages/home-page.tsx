@@ -282,6 +282,17 @@ function ObservatoryView() {
     (b) => b.id === (selectedMoon?.parentId ?? selected),
   );
   const activeRegion = regions.find((r) => r.id === region)!;
+  const structure = tab === 'structure' && !ground && !selected;
+  const regionList = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (structure)
+      regionList.current
+        ?.querySelector('[aria-pressed="true"]')
+        ?.scrollIntoView({
+          block: 'nearest',
+          inline: 'nearest',
+        });
+  }, [structure, region]);
   const activeComet = comets.find((c) => c.id === cometId)!;
   const isComet = selected === cometId;
   const previewEntry = useMemo(
@@ -942,6 +953,9 @@ function ObservatoryView() {
     locationTicket.current++;
     const r = regions.find((r) => r.id === id)!;
     setRegion(id);
+    setCameraPose(null);
+    setPlanetEventView(null);
+    setEclipseView(false);
     setView(r.view);
     setSelected(null);
     setReset((v) => v + 1);
@@ -1245,6 +1259,7 @@ function ObservatoryView() {
                 <small>″</small>
               </strong>
             </div>
+            {' '}{t('光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。')}
             <div>
               <span>{t('火星至地心近似单程光行时间')}</span>
               <strong>
@@ -1259,7 +1274,6 @@ function ObservatoryView() {
             {t(
               '按模拟时刻从地心计算；视直径采用火星平均半径的球形近似，与画面放大比例和上方平均日距无关。',
             )}
-            {' '}{t('光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。')}
           </p>
         </>
       )}
@@ -1399,6 +1413,7 @@ function ObservatoryView() {
       data-moon-card={!!moonCard && !usesDetailsSheet}
       data-action-labels={actionLabels}
       data-ground={ground}
+      data-structure={structure}
     >
       <SolarScene
         onGroundDirection={setGroundDirection}
@@ -1409,7 +1424,8 @@ function ObservatoryView() {
           orbits,
           orbitLineWidth,
           labels,
-          belts,
+          belts: belts || structure,
+          region: structure ? activeRegion.id : null,
           scale: displayScale,
           selected,
           view,
@@ -1638,6 +1654,7 @@ function ObservatoryView() {
       )}
       <div className="side-rail rail-start">
         <section
+          ref={regionList}
           className={`catalog glass ${
             tab === 'explore'
               ? 'catalog-body'
@@ -1716,6 +1733,7 @@ function ObservatoryView() {
             regions.map((r, i) => (
               <button
                 key={r.id}
+                aria-pressed={region === r.id}
                 className={`region-option ${region === r.id ? 'active' : ''}`}
                 onClick={() => goRegion(r.id)}
               >
@@ -1740,11 +1758,14 @@ function ObservatoryView() {
         {!bodyPreview && (
           <button
             className="mobile-info glass phone-body-info"
-            title={t('天体信息')}
+            title={structure ? t(activeRegion.name) : t('天体信息')}
             onClick={() => setDetails(true)}
           >
             <Info size={16} />
-            <span className={actionLabel}>{t('天体信息')}</span>
+            <span className={actionLabel}>
+              {structure ? t(activeRegion.name) : t('天体信息')}
+            </span>
+            {structure && <small>{t(activeRegion.range)}</small>}
           </button>
         )}
       </div>
