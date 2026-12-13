@@ -25,6 +25,13 @@ void test('occultation guidance separates lunar visibility, asteroid tracks and 
 });
 
 const codes = Object.keys(languages) as Locale[];
+
+void test('Korean lunar phase summary describes changing illumination', () => {
+  const summary = translator('ko')(eventTopic('moon-phases')!.summary);
+  assert.match(summary, /햇빛.*반구.*지구.*달의 위상/);
+  assert.doesNotMatch(summary, /행성을 가릴|1~2초/);
+});
+
 const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const zhrExplanation =
   'ZHR（天顶每小时出现率）是辐射点位于天顶、天空晴朗且足够黑暗时的标准化峰值率，不是你所在地每小时实际可见的流星数。月光、光污染、云层或较低的辐射点通常会减少可见数量。';
