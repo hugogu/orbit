@@ -25,20 +25,11 @@ import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
 import type { SeasonEvent } from '../lib/season-events';
 import {
-  googleCalendarUrl,
+  calendarEntry,
+  calendarLabels,
   isCalendarDate,
-  isExportableLunarEclipse,
-  lunarCalendar,
-  lunarCalendars,
-  type ExportableLunarEvent,
-} from '../lib/lunar-calendar';
-import { CalendarPlus, Download, Share2 } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from './ui/dropdown-menu';
+} from '../lib/event-calendar';
+import { CalendarBatch, CalendarMenu } from './event-calendar';
 // Vite generates the default constructor; it is not an export of the worker source.
 // oxlint-disable-next-line import/default
 import AstronomyWorker from '../workers/astronomy.worker?worker';
@@ -209,56 +200,14 @@ export default function AstronomyPanel({
       hourCycle: 'h23',
       timeZone: 'UTC',
     }).format(ms + answered.utcOffset * 3600000);
-  const lunarGuideUrl = () =>
-    new URL(eventDetailsPath(locale, 'lunar-eclipse'), window.location.origin)
-      .href;
-  const calendarEntry = (event: ExportableLunarEvent) => ({
-    event,
-    title: t(event.kind),
-    description: `${t('全球半影阶段')} ${new Date(event.begin).toISOString()} – ${new Date(event.end).toISOString()}\n${t('食甚时间')} ${new Date(event.peak).toISOString()}\n${t('实际可见性取决于当地月亮高度及天气。')}`,
-  });
-  const downloadCalendar = (text: string, name: string) => {
-    const url = URL.createObjectURL(
-      new Blob([text], { type: 'text/calendar;charset=utf-8' }),
-    );
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = name;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
-  };
-  const downloadLunar = (event: SkyEvent) => {
-    if (!isExportableLunarEclipse(event)) return;
-    const { title, description } = calendarEntry(event);
-    const text = lunarCalendar(event, title, description, lunarGuideUrl());
-    if (text)
-      downloadCalendar(
-        text,
-        `lunar-eclipse-${new Date(event.peak).toISOString().slice(0, 10)}.ics`,
-      );
-  };
-  const shareLunar = async (event: SkyEvent) => {
-    if (!isExportableLunarEclipse(event)) return;
-    const { title, description } = calendarEntry(event);
-    const text = lunarCalendar(event, title, description, lunarGuideUrl());
-    if (!text) return;
-    const file = new File(
-      [text],
-      `lunar-eclipse-${new Date(event.peak).toISOString().slice(0, 10)}.ics`,
-      { type: 'text/calendar' },
-    );
-    if (navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file] });
-      } catch (error) {
-        if ((error as Error).name !== 'AbortError')
-          downloadCalendar(text, file.name);
-      }
-    } else downloadCalendar(text, file.name);
-  };
-  const eventCard = (event: SkyEvent, kind: Kind) => (
+  const labels = calendarLabels(t);
+  const eventCard = (
+    {
+      event,
+      entry,
+    }: { event: SkyEvent; entry: ReturnType<typeof calendarEntry> },
+    kind: Kind,
+  ) => (
     <SkyEventRow
       key={event.peak}
       kind={kind}
@@ -275,44 +224,7 @@ export default function AstronomyPanel({
         onEclipse(event.peak, kind);
         onOpenChange(false);
       }}
-      actions={
-        kind === 'lunar' && isExportableLunarEclipse(event) ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              className="secondary-action sky-event-calendar"
-              aria-label={t('添加到日历')}
-              title={t('添加到日历')}
-            >
-              <CalendarPlus size={17} aria-hidden="true" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onClick={() => {
-                  if (!isExportableLunarEclipse(event)) return;
-                  const { title, description } = calendarEntry(event);
-                  const url = googleCalendarUrl(
-                    event,
-                    title,
-                    description,
-                    lunarGuideUrl(),
-                  );
-                  if (url) window.open(url, '_blank', 'noopener,noreferrer');
-                }}
-              >
-                {t('在 Google 日历中添加')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => void shareLunar(event)}>
-                <Share2 aria-hidden="true" />
-                {t('分享或下载日历文件')}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => downloadLunar(event)}>
-                <Download aria-hidden="true" />
-                {t('下载月食日历文件')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : undefined
-      }
+      actions={entry && <CalendarMenu entry={entry} labels={labels} />}
     >
       <p>{kind === 'solar' ? t('全球食甚') : t('食甚时间')}</p>
       {event.begin !== undefined &&
@@ -436,37 +348,22 @@ export default function AstronomyPanel({
       );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
     const events = loaded[kind].filter((event) => isCalendarDate(event.peak));
-    const calendarEvents =
-      kind === 'lunar' ? events.filter(isExportableLunarEclipse) : [];
+    const rows = events.map((event) => ({
+      event,
+      entry: calendarEntry(kind, event, t(event.kind), locale, t),
+    }));
     if (events.length === 0)
       return (
         <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
       );
     return (
       <>
-        {kind === 'lunar' && (
-          <div className="sky-event-batch">
-            <button
-              type="button"
-              className="secondary-action"
-              disabled={calendarEvents.length === 0}
-              onClick={() => {
-                const text = lunarCalendars(
-                  calendarEvents.map(calendarEntry),
-                  lunarGuideUrl(),
-                );
-                if (text) downloadCalendar(text, 'lunar-eclipses-loaded.ics');
-              }}
-            >
-              <Download size={16} aria-hidden="true" />
-              {t('下载已加载的全部月食（{{count}}）', {
-                count: calendarEvents.length,
-              })}
-            </button>
-          </div>
-        )}
+        <CalendarBatch
+          entries={rows.map((row) => row.entry)}
+          filename={`${kind}-eclipses-loaded.ics`}
+        />
         <div className="sky-results">
-          {events.map((event) => eventCard(event, kind))}
+          {rows.map((row) => eventCard(row, kind))}
         </div>
         {loaded.next[kind] === null ? (
           <p className="little-note">
@@ -494,19 +391,39 @@ export default function AstronomyPanel({
         </p>
       );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
-    const events = loaded[kind];
-    const renderEvents = (items: PlanetEvent[]) =>
-      items.map((event) => {
-        const edition = occurrenceForPlanetEvent(kind, event.body, event.peak);
-        const title = t(
-          kind === 'opposition' ? '{{name}}冲日' : '{{name}}凌日',
-          { name: t(catalogEntry(event.body)!.data.name) },
-        );
+    const planetRows = (items: PlanetEvent[]) =>
+      items
+        .filter((event) => isCalendarDate(event.peak))
+        .map((event) => {
+          const edition = occurrenceForPlanetEvent(
+            kind,
+            event.body,
+            event.peak,
+          );
+          const title = t(
+            kind === 'opposition' ? '{{name}}冲日' : '{{name}}凌日',
+            { name: t(catalogEntry(event.body)!.data.name) },
+          );
+          return {
+            event,
+            edition,
+            title,
+            entry: calendarEntry(kind, event, title, locale, t),
+          };
+        });
+    const events = planetRows(loaded[kind]);
+    const past =
+      kind === 'transit' && showPastTransits
+        ? planetRows(loaded.pastTransit)
+        : [];
+    const renderEvents = (items: typeof events) =>
+      items.map(({ event, edition, title, entry }) => {
         return (
           <SkyEventRow
             key={`${event.body}-${event.peak}`}
             kind={kind}
             variant={event.body}
+            actions={entry && <CalendarMenu entry={entry} labels={labels} />}
             title={title}
             peak={event.peak}
             timeLabel={format(event.peak)}
@@ -540,21 +457,24 @@ export default function AstronomyPanel({
                 </p>
               </>
             ) : (
-              <>
-                <p>
-                  {t('凌始')} {format(event.begin!)}
-                  <br />
-                  {t('凌终')} {format(event.end!)}
-                </p>
-                <p>
-                  {t(
-                    '此地凌日中点时太阳高度 {{altitude}}°；完整可见时段还取决于日出日落。',
-                    {
-                      altitude: event.altitude.toFixed(1),
-                    },
-                  )}
-                </p>
-              </>
+              entry &&
+              entry.end !== undefined && (
+                <>
+                  <p>
+                    {t('凌始')} {format(entry.start)}
+                    <br />
+                    {t('凌终')} {format(entry.end)}
+                  </p>
+                  <p>
+                    {t(
+                      '此地凌日中点时太阳高度 {{altitude}}°；完整可见时段还取决于日出日落。',
+                      {
+                        altitude: event.altitude.toFixed(1),
+                      },
+                    )}
+                  </p>
+                </>
+              )
             )}
             {edition && (
               <a
@@ -573,6 +493,10 @@ export default function AstronomyPanel({
         {events.length === 0 && (
           <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
         )}
+        <CalendarBatch
+          entries={[...past, ...events].map((row) => row.entry)}
+          filename={`${kind}-loaded.ics`}
+        />
         <div className="sky-results">{renderEvents(events)}</div>
         {kind === 'transit' && (
           <>
@@ -585,12 +509,12 @@ export default function AstronomyPanel({
               {t('最近一次已发生的凌日')}
             </button>
             {showPastTransits &&
-              (loaded.pastTransit.length ? (
+              (past.length ? (
                 <div
                   className="sky-results"
                   aria-label={t('最近一次已发生的凌日')}
                 >
-                  {renderEvents(loaded.pastTransit)}
+                  {renderEvents(past)}
                 </div>
               ) : (
                 <p className="little-note">
@@ -628,23 +552,93 @@ export default function AstronomyPanel({
     );
   };
   const seasonList = () => {
-    if (error) return <p role="alert" className="astro-error">{t(error)}</p>;
+    if (error)
+      return (
+        <p role="alert" className="astro-error">
+          {t(error)}
+        </p>
+      );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
-    return <>
-      {loaded.seasons.length === 0 && <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>}
-      <div className="sky-results">{loaded.seasons.map((event) => {
-        const title = t({ march: '三月分点', june: '六月至点', september: '九月分点', december: '十二月至点' }[event.kind]);
-        return <SkyEventRow key={event.peak} kind="seasons" title={title} peak={event.peak}
-          timeLabel={`${format(event.peak)} · UTC${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`}
-          viewLabel={t('查看{{event}}，{{time}}', { event: title, time: format(event.peak) })}
-          onView={() => { onSeasonEvent(event.peak); onOpenChange(false); }}>
-          <p>{t('全球事件时刻')} · {new Date(event.peak).toISOString().slice(0, 16).replace('T', ' ')} UTC</p>
-          <a className="sky-event-guide-link" onClick={onGuide} href={eventDetailsPath(locale, 'equinox-solstice')}>{t('阅读二分二至指南')}</a>
-        </SkyEventRow>;
-      })}</div>
-      <p className="little-note">{t('二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。')}</p>
-      <p className="little-note">{t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', { latitude: answered.latitude.toFixed(4), longitude: answered.longitude.toFixed(4), offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}` })}</p>
-    </>;
+    const rows = loaded.seasons
+      .filter((event) => isCalendarDate(event.peak))
+      .map((event) => {
+        const title = t(
+          {
+            march: '三月分点',
+            june: '六月至点',
+            september: '九月分点',
+            december: '十二月至点',
+          }[event.kind],
+        );
+        return {
+          event,
+          title,
+          entry: calendarEntry('seasons', event, title, locale, t),
+        };
+      });
+    return (
+      <>
+        {rows.length === 0 && (
+          <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
+        )}
+        <CalendarBatch
+          entries={rows.map((row) => row.entry)}
+          filename="seasons-loaded.ics"
+        />
+        <div className="sky-results">
+          {rows.map(({ event, title, entry }) => {
+            return (
+              <SkyEventRow
+                key={event.peak}
+                kind="seasons"
+                actions={
+                  entry && <CalendarMenu entry={entry} labels={labels} />
+                }
+                title={title}
+                peak={event.peak}
+                timeLabel={`${format(event.peak)} · UTC${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`}
+                viewLabel={t('查看{{event}}，{{time}}', {
+                  event: title,
+                  time: format(event.peak),
+                })}
+                onView={() => {
+                  onSeasonEvent(event.peak);
+                  onOpenChange(false);
+                }}
+              >
+                <p>
+                  {t('全球事件时刻')} ·{' '}
+                  {new Date(event.peak)
+                    .toISOString()
+                    .slice(0, 16)
+                    .replace('T', ' ')}{' '}
+                  UTC
+                </p>
+                <a
+                  className="sky-event-guide-link"
+                  onClick={onGuide}
+                  href={eventDetailsPath(locale, 'equinox-solstice')}
+                >
+                  {t('阅读二分二至指南')}
+                </a>
+              </SkyEventRow>
+            );
+          })}
+        </div>
+        <p className="little-note">
+          {t(
+            '二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。',
+          )}
+        </p>
+        <p className="little-note">
+          {t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', {
+            latitude: answered.latitude.toFixed(4),
+            longitude: answered.longitude.toFixed(4),
+            offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`,
+          })}
+        </p>
+      </>
+    );
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

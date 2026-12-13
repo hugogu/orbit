@@ -3058,6 +3058,7 @@ html[data-native-platform='mac'] .seo-page-header {
   display: flex;
 }
 .sky-event .sky-event-view,
+.quarter-table .sky-event-calendar,
 .sky-event .sky-event-calendar {
   width: 44px;
   height: 44px;
@@ -3068,11 +3069,21 @@ html[data-native-platform='mac'] .seo-page-header {
 }
 .sky-event-batch {
   display: flex;
+  flex-shrink: 0;
   justify-content: flex-end;
   margin-bottom: 8px;
 }
 .sky-event-batch .secondary-action {
   gap: 6px;
+  min-height: 44px;
+  margin: 0;
+  white-space: normal;
+}
+.sky-event-batch svg {
+  flex-shrink: 0;
+}
+.calendar-eclipses .sky-event-calendar {
+  float: right;
 }
 .sky-event strong {
   color: #e0e8f2;
@@ -5200,6 +5211,29 @@ html[data-native-platform='mac'] .seo-page-header {
     align-items: flex-start;
     gap: 2px;
   }
+  .sky-event-has-actions .sky-event-summary {
+    padding-right: 94px;
+  }
+  .sky-event-has-actions .sky-event-actions {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .sky-event-has-actions:has(details[open]) .sky-event-actions {
+    top: 6px;
+    transform: none;
+  }
+  .sky-event-actions .secondary-action {
+    border-color: transparent;
+    color: #e3cda4;
+  }
+  .sky-event-actions .sky-event-view {
+    color: #b9cce6;
+  }
+  .sky-event-has-actions .sky-event-name,
+  .sky-event-has-actions time {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .sky-event-summary {
     min-height: 56px;
     gap: 6px;
@@ -5260,6 +5294,17 @@ html[data-native-platform='mac'] .seo-page-header {
   .sky-event-tag {
     max-width: 100%;
     white-space: normal;
+  }
+}
+@media (max-width: 380px) {
+  .sky-event-has-actions .sky-event-icon {
+    display: none;
+  }
+  .sky-events-dialog .settings-tabs-list {
+    width: 68px;
+  }
+  .sky-event-has-actions .sky-event-summary {
+    gap: 3px;
   }
 }
 @media (max-width: 360px),

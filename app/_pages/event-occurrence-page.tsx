@@ -1,3 +1,5 @@
+import { CalendarMenu } from '../../components/event-calendar';
+import { calendarEntry, calendarLabels } from '../../lib/event-calendar';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import GitHubLink from '../../components/github-link';
@@ -179,6 +181,11 @@ export default function EventOccurrencePage({
             >
               {t('了解“冲”的原理')}
             </a>
+            <CalendarMenu
+              entry={calendarEntry('opposition', event, name, locale, t)}
+              labels={calendarLabels(t)}
+              showLabel
+            />
             <ProfileShare
               locale={locale}
               title={title}
