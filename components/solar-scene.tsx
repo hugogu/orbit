@@ -1323,10 +1323,10 @@ export default function SolarScene({
           }
         },
         time: () => time,
-        pose: () => {
+        pose: (): CameraPose => {
           const pan = controls.target.clone().sub(newTarget).divideScalar(framingDistance || 1);
           return {
-            ...(pan.lengthSq() > 1e-14 ? { pan: pan.toArray() } : {}),
+            ...(pan.lengthSq() > 1e-14 ? { pan: [pan.x, pan.y, pan.z] } : {}),
             azimuth: controls.getAzimuthalAngle(),
             polar: controls.getPolarAngle(),
             zoom: camera.position.distanceTo(controls.target) / (framingDistance || 1),

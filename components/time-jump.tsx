@@ -1,10 +1,10 @@
 'use client';
+import PanelTitle, { usePanelFocus } from './panel-title';
 import { useEffect, useState } from 'react';
 import { useI18n } from '../lib/i18n/provider';
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
 } from './ui/dialog';
 import { MAX_TIME, MIN_TIME } from '../lib/simulation-time';
@@ -32,6 +32,7 @@ export default function TimeJump({
   onSeek: (ms: number, live?: boolean) => void;
 }) {
   const { t } = useI18n();
+  const panelFocus = usePanelFocus();
   const [date, setDate] = useState(''),
     [error, setError] = useState(''),
     [snapshot, setSnapshot] = useState({ time, clock });
@@ -63,10 +64,11 @@ export default function TimeJump({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        {...panelFocus}
         closeLabel={t('Close')}
         className="orbit-dialog time-jump-dialog"
       >
-        <DialogTitle>{t('跳到指定时间')}</DialogTitle>
+        <PanelTitle onDismiss={() => onOpenChange(false)}>{t('跳到指定时间')}</PanelTitle>
         <DialogDescription>
           {t('所有天体共享此时间；切换目标保留模拟进度。')}
         </DialogDescription>

@@ -1,5 +1,7 @@
 'use client';
 
+import { Scaling, MoveHorizontal, TextCursorInput } from 'lucide-react';
+import SettingRow from './setting-row';
 import { useI18n } from '../lib/i18n/provider';
 import type { ScaleMode } from '../lib/solar';
 import { Switch } from './ui/switch';
@@ -26,15 +28,15 @@ export default function LayoutSettings({
   const { t } = useI18n();
   return (
     <>
-      <div className="setting-row">
+      <SettingRow icon={Scaling}>
         <label htmlFor="real-sizes">{t('天体按真实大小比例')}</label>
         <Switch
           id="real-sizes"
           checked={realSizes}
           onCheckedChange={onRealSizesChange}
         />
-      </div>
-      <div className="setting-row">
+      </SettingRow>
+      <SettingRow icon={MoveHorizontal}>
         <label htmlFor="scale">{t('距离按真实比例')}</label>
         <Switch
           id="scale"
@@ -44,7 +46,7 @@ export default function LayoutSettings({
             onScaleChange(value ? 'distance' : 'illustrated')
           }
         />
-      </div>
+      </SettingRow>
       <p className="model-note layout-note">
         {t(
           ground
@@ -64,14 +66,14 @@ export default function LayoutSettings({
           {t('当前专题使用固定距离模式；返回自由探索后恢复你的偏好。')}
         </p>
       )}
-      <div className="setting-row">
+      <SettingRow icon={TextCursorInput}>
         <label htmlFor="action-labels">{t('操作按钮显示文字')}</label>
         <Switch
           id="action-labels"
           checked={actionLabels}
           onCheckedChange={onActionLabelsChange}
         />
-      </div>
+      </SettingRow>
       <p className="model-note layout-note">
         {t(
           '关闭后，近期天象、天象百科与天体信息按钮只保留图标，为场景让出空间；按钮名称仍保留在悬停提示与读屏软件中。',

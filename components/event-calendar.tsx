@@ -4,7 +4,7 @@ import { CalendarPlus, Download, Share2 } from 'lucide-react';
 import {
   calendarFile,
   googleCalendarUrl,
-  type calendarLabels,
+  type CalendarLabels,
   type CalendarEntry,
 } from '../lib/event-calendar';
 import { useI18n } from '../lib/i18n/provider';
@@ -48,7 +48,7 @@ export function CalendarMenu({
   showLabel = false,
 }: {
   entry: CalendarEntry | null;
-  labels: ReturnType<typeof calendarLabels>;
+  labels: CalendarLabels;
   showLabel?: boolean;
 }) {
   if (!entry) return null;

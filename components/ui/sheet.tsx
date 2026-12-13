@@ -37,13 +37,14 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
 }
 
 function SheetContent({
+  ref,
   className,
   children,
   side = 'right',
   showCloseButton = true,
   closeLabel = 'Close',
   ...props
-}: SheetPrimitive.Popup.Props & {
+}: React.ComponentPropsWithRef<typeof SheetPrimitive.Popup> & {
   side?: 'top' | 'right' | 'bottom' | 'left';
   showCloseButton?: boolean;
   closeLabel?: string;
@@ -52,6 +53,7 @@ function SheetContent({
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Popup
+        ref={ref}
         data-slot="sheet-content"
         data-side={side}
         className={cn(

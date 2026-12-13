@@ -90,6 +90,8 @@ export function calendarLabels(t: Translate) {
   };
 }
 
+export type CalendarLabels = ReturnType<typeof calendarLabels>;
+
 /** A local eclipse window describes a different observation. Only use
  * global contacts when the calculation provides both of them. */
 export function calendarEntry(
