@@ -1,4 +1,13 @@
 {
+  "年龄（约）": "Età stimata",
+  "从光球到日冕": "Dalla fotosfera alla corona",
+  "光球上方是色球层。穿过温度迅速跃升的过渡区，就进入稀薄的日冕。光球约 5,500 °C，日冕却可达百万度。日全食时月球遮住光球，日冕便显露出来。太阳风由日冕向外扩展，形成包围行星的日球层。": "Sopra la fotosfera si trova la cromosfera. La temperatura sale rapidamente nella regione di transizione che conduce alla tenue corona. La fotosfera è a circa 5.500 °C e la corona può raggiungere un milione di gradi. Durante un’eclissi totale, la Luna copre la fotosfera e rende visibile la corona. Il vento solare si espande dalla corona e forma l’eliosfera attorno ai pianeti.",
+  "黑子与太阳磁场周期": "Macchie solari e ciclo magnetico",
+  "黑子是强磁场抑制对流后形成的较冷区域。黑子数量大约每 11 年经历一次由少到多再变少的过程，太阳的整体磁场在活动高峰附近翻转。磁极恢复原来的方向约需两个黑子周期。": "Le macchie sono regioni più fredde in cui intensi campi magnetici ostacolano la convezione. Il loro numero cresce e diminuisce in circa undici anni. Il campo magnetico globale del Sole si inverte in prossimità del massimo di attività. Servono circa due cicli delle macchie perché i poli tornino all’orientamento iniziale.",
+  "如何观测太阳": "Come osserviamo il Sole",
+  "太阳光谱的吸收线可以揭示大气的化学组成。日震学利用表面振荡推断内部结构与自转。太阳动力学天文台用多波段影像观测大气，并测量光球磁场。帕克太阳探测器在近太阳空间直接测量等离子体和磁场。": "Le righe di assorbimento della luce solare rivelano la composizione dell’atmosfera. L’eliosismologia usa le oscillazioni superficiali per dedurre la struttura e la rotazione interne. Il Solar Dynamics Observatory riprende l’atmosfera a più lunghezze d’onda e misura il campo magnetico della fotosfera. Parker Solar Probe misura direttamente il plasma e i campi magnetici vicino al Sole.",
+  "从主序星到白矮星": "Dalla sequenza principale alla nana bianca",
+  "太阳形成至今约 46 亿年，目前处于核心氢聚变的主序阶段。核心氢逐渐耗尽后，外层会膨胀成红巨星。演化晚期，太阳会把外层气体抛入太空，留下逐渐冷却的白矮星。": "Il Sole si è formato circa 4,6 miliardi di anni fa e ora fonde idrogeno nel nucleo. Quando l’idrogeno nel nucleo si esaurirà, gli strati esterni si espanderanno e il Sole diventerà una gigante rossa. Più avanti espellerà l’involucro gassoso nello spazio, lasciando una nana bianca che si raffredderà lentamente.",
   "位置与尺度": "Posizione e scala",
   "三维模型": "Modello 3D",
   "0.39–1.52 AU 对应水星到火星的轨道半长轴。半长轴表示椭圆轨道的大小，各行星的瞬时日心距离会随公转改变。地球约在 1 AU 处，小行星主带位于火星轨道之外。": "L'intervallo di 0,39–1,52 UA corrisponde ai semiassi maggiori di Mercurio e Marte. Il semiasse misura la dimensione dell'ellisse, ma la distanza dal Sole cambia lungo l'orbita. La Terra orbita a circa 1 UA e la fascia principale si trova oltre Marte.",

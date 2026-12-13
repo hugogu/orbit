@@ -1,4 +1,13 @@
 {
+  "年龄（约）": "Yaklaşık yaş",
+  "从光球到日冕": "Fotosferden koronaya",
+  "光球上方是色球层。穿过温度迅速跃升的过渡区，就进入稀薄的日冕。光球约 5,500 °C，日冕却可达百万度。日全食时月球遮住光球，日冕便显露出来。太阳风由日冕向外扩展，形成包围行星的日球层。": "Kromosfer fotosferin üzerinde yer alır. Seyrek koronaya ulaşmadan önce geçiş bölgesinde sıcaklık hızla yükselir. Fotosfer yaklaşık 5.500 °C sıcaklıktadır ve korona bir milyon dereceye ulaşabilir. Tam Güneş tutulmasında Ay fotosferi örter ve korona görünür hâle gelir. Koronadan yayılan Güneş rüzgârı, gezegenleri çevreleyen heliosferi oluşturur.",
+  "黑子与太阳磁场周期": "Güneş lekeleri ve manyetik döngü",
+  "黑子是强磁场抑制对流后形成的较冷区域。黑子数量大约每 11 年经历一次由少到多再变少的过程，太阳的整体磁场在活动高峰附近翻转。磁极恢复原来的方向约需两个黑子周期。": "Güneş lekeleri, güçlü manyetik alanların konveksiyonu baskıladığı daha soğuk bölgelerdir. Sayıları yaklaşık on bir yılda artıp azalır. Güneş’in genel manyetik alanı etkinlik zirvesine yakın yön değiştirir. Manyetik kutupların başlangıçtaki yönüne dönmesi yaklaşık iki leke döngüsü sürer.",
+  "如何观测太阳": "Güneş’i nasıl gözlemleriz?",
+  "太阳光谱的吸收线可以揭示大气的化学组成。日震学利用表面振荡推断内部结构与自转。太阳动力学天文台用多波段影像观测大气，并测量光球磁场。帕克太阳探测器在近太阳空间直接测量等离子体和磁场。": "Güneş ışığındaki soğurma çizgileri atmosferin bileşimini gösterir. Heliosismoloji, yüzey salınımlarından iç yapıyı ve dönmeyi çıkarır. Solar Dynamics Observatory atmosferi farklı dalga boylarında görüntüler ve fotosferin manyetik alanını ölçer. Parker Solar Probe, Güneş’e yakın plazmayı ve manyetik alanları doğrudan ölçer.",
+  "从主序星到白矮星": "Ana kol yıldızından beyaz cüceye",
+  "太阳形成至今约 46 亿年，目前处于核心氢聚变的主序阶段。核心氢逐渐耗尽后，外层会膨胀成红巨星。演化晚期，太阳会把外层气体抛入太空，留下逐渐冷却的白矮星。": "Güneş yaklaşık 4,6 milyar yıl önce oluştu ve bugün çekirdeğinde hidrojen füzyonu gerçekleşiyor. Çekirdekteki hidrojen tükendikçe dış katmanlar genişleyerek bir kırmızı dev oluşturacak. Daha sonra dış gaz katmanları uzaya yayılacak ve geride giderek soğuyan bir beyaz cüce kalacak.",
   "位置与尺度": "Konum ve ölçek",
   "三维模型": "3B model",
   "0.39–1.52 AU 对应水星到火星的轨道半长轴。半长轴表示椭圆轨道的大小，各行星的瞬时日心距离会随公转改变。地球约在 1 AU 处，小行星主带位于火星轨道之外。": "0,39–1,52 AB aralığı Merkür ve Mars'ın yörünge yarı büyük eksenlerine karşılık gelir. Bu eksen elipsin büyüklüğünü verir, anlık Güneş uzaklığı ise hareketle değişir. Dünya yaklaşık 1 AB'de döner, ana kuşak Mars'ın ötesindedir.",

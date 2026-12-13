@@ -113,6 +113,26 @@ const bodyPage = readFileSync(
   'utf8',
 );
 
+void test('solar profile shows the expanded chapters and mission sources in all locales', async () => {
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const html = renderToStaticMarkup(await BodyPage({
+      params: Promise.resolve({ locale: languages[locale].route, id: 'sun' }),
+    }));
+    const t = translator(locale);
+    assert.equal(profileContent.sun.sections.length, 6);
+    for (const { heading, text } of profileContent.sun.sections) {
+      for (const key of [heading, text]) {
+        assert.ok(Object.hasOwn(languages[locale].messages, key), locale + ' ' + key);
+        assert.ok(html.includes(renderToStaticMarkup(t(key))), locale + ' ' + key);
+      }
+    }
+    assert.ok(html.includes(renderToStaticMarkup(t('年龄（约）'))), locale);
+    assert.match(html, /1[.,]99 × 10³⁰ kg/);
+    assert.match(html, /https:\/\/science\.nasa\.gov\/mission\/parker-solar-probe\//);
+    assert.match(html, /https:\/\/science\.nasa\.gov\/mission\/sdo\//);
+  }
+});
+
 void test('Uranus profile identifies listed moons as examples in every locale', async () => {
   for (const locale of Object.keys(languages) as Locale[]) {
     const html = renderToStaticMarkup(await BodyPage({
@@ -547,11 +567,12 @@ void test('structured body properties restate the figures a profile prints', () 
   assert.equal(propertyUnits[earth.get('meanSunDistance')!.unit!].code, 'A12');
   // Venus turns backwards; the page prints the period, not the sign.
   assert.equal(properties('venus').get('rotationPeriod')?.value, 243.03);
-  // The Sun prints no distance, period or mass, so it states none.
+  // The Sun's mass is printed to three significant figures.
   assert.deepEqual(
     [...properties('sun').keys()],
-    ['meanRadius', 'rotationPeriod'],
+    ['meanRadius', 'rotationPeriod', 'mass'],
   );
+  assert.equal(properties('sun').get('mass')?.value, 1.99e30);
   // A derived distance carries no floating-point noise.
   assert.equal(properties('halley').get('perihelionDistance')?.value, 0.5728);
 

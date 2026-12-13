@@ -1,4 +1,13 @@
 {
+  "年龄（约）": "Idade aproximada",
+  "从光球到日冕": "Da fotosfera à coroa",
+  "光球上方是色球层。穿过温度迅速跃升的过渡区，就进入稀薄的日冕。光球约 5,500 °C，日冕却可达百万度。日全食时月球遮住光球，日冕便显露出来。太阳风由日冕向外扩展，形成包围行星的日球层。": "A cromosfera fica acima da fotosfera. A temperatura sobe rapidamente na região de transição que leva à coroa rarefeita. A fotosfera tem cerca de 5.500 °C e a coroa pode atingir um milhão de graus. Durante um eclipse total, a Lua encobre a fotosfera e revela a coroa. O vento solar se expande a partir da coroa e forma a heliosfera ao redor dos planetas.",
+  "黑子与太阳磁场周期": "Manchas solares e ciclo magnético",
+  "黑子是强磁场抑制对流后形成的较冷区域。黑子数量大约每 11 年经历一次由少到多再变少的过程，太阳的整体磁场在活动高峰附近翻转。磁极恢复原来的方向约需两个黑子周期。": "As manchas solares são regiões mais frias onde campos magnéticos intensos inibem a convecção. Sua quantidade aumenta e diminui em cerca de onze anos. O campo magnético global do Sol se inverte perto do máximo de atividade. Os polos magnéticos levam cerca de dois ciclos de manchas para voltar à orientação inicial.",
+  "如何观测太阳": "Como observamos o Sol",
+  "太阳光谱的吸收线可以揭示大气的化学组成。日震学利用表面振荡推断内部结构与自转。太阳动力学天文台用多波段影像观测大气，并测量光球磁场。帕克太阳探测器在近太阳空间直接测量等离子体和磁场。": "As linhas de absorção da luz solar revelam a composição da atmosfera. A heliossismologia usa oscilações da superfície para inferir a estrutura interna e a rotação. O Solar Dynamics Observatory registra imagens da atmosfera em vários comprimentos de onda e mede o campo magnético da fotosfera. A Parker Solar Probe mede diretamente plasma e campos magnéticos perto do Sol.",
+  "从主序星到白矮星": "Da sequência principal à anã branca",
+  "太阳形成至今约 46 亿年，目前处于核心氢聚变的主序阶段。核心氢逐渐耗尽后，外层会膨胀成红巨星。演化晚期，太阳会把外层气体抛入太空，留下逐渐冷却的白矮星。": "O Sol se formou há cerca de 4,6 bilhões de anos e hoje funde hidrogênio no núcleo. Quando o hidrogênio central se esgotar, suas camadas externas se expandirão e ele se tornará uma gigante vermelha. Mais tarde, o Sol lançará seu envoltório gasoso ao espaço e deixará uma anã branca que esfriará gradualmente.",
   "位置与尺度": "Posição e escala",
   "三维模型": "Modelo 3D",
   "0.39–1.52 AU 对应水星到火星的轨道半长轴。半长轴表示椭圆轨道的大小，各行星的瞬时日心距离会随公转改变。地球约在 1 AU 处，小行星主带位于火星轨道之外。": "A faixa de 0,39–1,52 UA corresponde aos semieixos maiores de Mercúrio e Marte. O semieixo mede o tamanho da órbita elíptica, mas a distância ao Sol muda durante a volta. A Terra orbita a cerca de 1 UA e o cinturão principal fica além de Marte.",

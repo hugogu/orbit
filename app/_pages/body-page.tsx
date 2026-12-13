@@ -39,6 +39,7 @@ import {
   asteroidSurfaceNote,
 } from '../../lib/asteroids';
 import { profileContent, type ProfileContent } from '../../lib/profile-content';
+import { sunScaleFacts } from '../../lib/sun-profile';
 import { eventTopics } from '../../lib/event-guide';
 import { dawnTour } from '../../lib/dawn-tour';
 import {
@@ -158,6 +159,15 @@ function coreFacts(entry: CatalogEntry, locale: Locale) {
     ];
   if (entry.kind === 'body') {
     const body = entry.data;
+    if (body.id === 'sun')
+      return [
+        [t('平均半径'), body.radius.toLocaleString(locale) + ' km'],
+        ...sunScaleFacts(locale).map(({ label, value, unit }) => [
+          t(label),
+          value + ' ' + t(unit),
+        ]),
+        profileRotationFact(body, locale),
+      ];
     const orbitalPeriod =
       body.period > 1000
         ? `${(body.period / 365.256).toLocaleString(locale, {
@@ -293,10 +303,12 @@ function BodyFacts({ entry, locale }: { entry: CatalogEntry; locale: Locale }) {
       ))}
       {entry.kind === 'body' && (
         <>
-          <div>
-            <dt>{t(entry.data.id === 'uranus' ? '代表性天然卫星' : '天然卫星')}</dt>
-            <dd>{t(entry.data.moons)}</dd>
-          </div>
+          {entry.data.id !== 'sun' && (
+            <div>
+              <dt>{t(entry.data.id === 'uranus' ? '代表性天然卫星' : '天然卫星')}</dt>
+              <dd>{t(entry.data.moons)}</dd>
+            </div>
+          )}
           {extraFacts(entry.data, locale).map((fact) => (
             <div key={fact.label}>
               <dt>{t(fact.label)}</dt>
@@ -610,7 +622,9 @@ export default async function BodyPage({ params }: PageProps) {
                       ? asteroidModelNote
                       : entry.kind === 'comet'
                         ? cometModelNote
-                        : '半径采用平均值；轨道数据用于介绍天体的尺度与运动。',
+                        : entry.data.id === 'sun'
+                          ? '太阳没有固体表面，温度随层次变化，自转随纬度变化。'
+                          : '半径采用平均值；轨道数据用于介绍天体的尺度与运动。',
                   )}
                 </p>
                 {entry.kind === 'body' &&
@@ -656,7 +670,18 @@ export default async function BodyPage({ params }: PageProps) {
                 </span>
                 <ArrowUpRight className="external-arrow" aria-hidden="true" />
               </a>
-              {!(
+              {entry.data.id === 'sun' ? (
+                <>
+                  <a className="seo-source-link" href="https://science.nasa.gov/mission/sdo/" target="_blank" rel="noreferrer">
+                    NASA · Solar Dynamics Observatory
+                    <ArrowUpRight className="external-arrow" aria-hidden="true" />
+                  </a>
+                  <a className="seo-source-link" href="https://science.nasa.gov/mission/parker-solar-probe/" target="_blank" rel="noreferrer">
+                    NASA · Parker Solar Probe
+                    <ArrowUpRight className="external-arrow" aria-hidden="true" />
+                  </a>
+                </>
+              ) : !(
                 entry.kind === 'asteroid' &&
                 entry.data.sourceName === 'NASA/JPL SBDB'
               ) && (

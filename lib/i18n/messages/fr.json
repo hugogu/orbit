@@ -1,4 +1,13 @@
 {
+  "年龄（约）": "Âge estimé",
+  "从光球到日冕": "De la photosphère à la couronne",
+  "光球上方是色球层。穿过温度迅速跃升的过渡区，就进入稀薄的日冕。光球约 5,500 °C，日冕却可达百万度。日全食时月球遮住光球，日冕便显露出来。太阳风由日冕向外扩展，形成包围行星的日球层。": "Au-dessus de la photosphère se trouve la chromosphère. La température grimpe rapidement dans la région de transition qui mène à la couronne ténue. La photosphère est à environ 5 500 °C et la couronne peut atteindre un million de degrés. Lors d’une éclipse totale, la Lune masque la photosphère et révèle la couronne. Le vent solaire s’étend depuis la couronne et forme l’héliosphère autour des planètes.",
+  "黑子与太阳磁场周期": "Taches solaires et cycle magnétique",
+  "黑子是强磁场抑制对流后形成的较冷区域。黑子数量大约每 11 年经历一次由少到多再变少的过程，太阳的整体磁场在活动高峰附近翻转。磁极恢复原来的方向约需两个黑子周期。": "Les taches sont des régions plus froides où des champs magnétiques intenses freinent la convection. Leur nombre croît et décroît sur environ onze ans, tandis que le champ magnétique global du Soleil s’inverse près du maximum. Il faut environ deux cycles de taches pour retrouver l’orientation initiale des pôles magnétiques.",
+  "如何观测太阳": "Comment on observe le Soleil",
+  "太阳光谱的吸收线可以揭示大气的化学组成。日震学利用表面振荡推断内部结构与自转。太阳动力学天文台用多波段影像观测大气，并测量光球磁场。帕克太阳探测器在近太阳空间直接测量等离子体和磁场。": "Les raies d’absorption de la lumière solaire révèlent la composition de l’atmosphère. L’héliosismologie utilise les oscillations de surface pour déduire la structure et la rotation internes. Le Solar Dynamics Observatory photographie l’atmosphère à plusieurs longueurs d’onde et mesure le champ magnétique de la photosphère. Parker Solar Probe mesure directement le plasma et les champs magnétiques près du Soleil.",
+  "从主序星到白矮星": "De la séquence principale à la naine blanche",
+  "太阳形成至今约 46 亿年，目前处于核心氢聚变的主序阶段。核心氢逐渐耗尽后，外层会膨胀成红巨星。演化晚期，太阳会把外层气体抛入太空，留下逐渐冷却的白矮星。": "Le Soleil s’est formé il y a quelque 4,6 milliards d’années et fusionne actuellement de l’hydrogène dans son cœur. Lorsque l’hydrogène central s’épuisera, les couches externes se dilateront et le Soleil deviendra une géante rouge. Il éjectera ensuite son enveloppe gazeuse, laissant une naine blanche qui refroidira progressivement.",
   "位置与尺度": "Position et échelle",
   "三维模型": "Modèle 3D",
   "0.39–1.52 AU 对应水星到火星的轨道半长轴。半长轴表示椭圆轨道的大小，各行星的瞬时日心距离会随公转改变。地球约在 1 AU 处，小行星主带位于火星轨道之外。": "La plage de 0,39 à 1,52 UA correspond aux demi-grands axes de Mercure et de Mars. Le demi-grand axe mesure la taille de l'ellipse, tandis que la distance au Soleil varie pendant la révolution. La Terre orbite vers 1 UA et la ceinture principale se trouve au-delà de Mars.",

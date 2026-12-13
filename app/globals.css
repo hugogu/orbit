@@ -3086,8 +3086,8 @@ details[open] > .detail-toggle::before {
 .rise-set {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 10px;
 }
 @media (max-width: 700px) {
   .astronomy-button {
@@ -3201,6 +3201,21 @@ details[open] > .detail-toggle::before {
   font-size: 12px;
   color: #8692a1;
 }
+.dossier-highlights {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.dossier-highlights h3 {
+  color: #dfc99f;
+  font-size: 13px;
+}
+.dossier-highlights p {
+  color: #aab7c9;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 3px 0 0;
+}
 .daily-sun {
   display: grid;
   gap: 10px;
@@ -3210,6 +3225,7 @@ details[open] > .detail-toggle::before {
 }
 .daily-sun-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 2px 8px;
@@ -3224,7 +3240,6 @@ details[open] > .detail-toggle::before {
 .concept-hint {
   position: relative;
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
@@ -3264,7 +3279,10 @@ details[open] > .detail-toggle::before {
 .daily-sun-facts {
   border: 0;
   padding: 0;
-  gap: 12px;
+  gap: 8px;
+}
+.daily-sun-facts > div > span {
+  margin-bottom: 3px;
 }
 .daily-sun-facts strong {
   font-variant-numeric: tabular-nums;
@@ -3279,10 +3297,7 @@ details[open] > .detail-toggle::before {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
-}
-.daily-sun-facts > div > span {
-  margin-bottom: 3px;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 .daily-twilight .daily-sun-facts > div {
   min-width: 0;
@@ -3312,8 +3327,8 @@ details[open] > .detail-toggle::before {
   border-top: 1px solid #ffffff0f;
 }
 .observer-line {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px;
   margin: 0;
@@ -3337,8 +3352,8 @@ details[open] > .detail-toggle::before {
 /* The phase readout leads its own tab, where it has the dialog's full width;
    the pair still wraps rather than letting either side be squeezed. */
 .moon-phase-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 18px;
   margin: 4px 0 18px;
@@ -5459,6 +5474,13 @@ html:lang(en) .moon-children button > span:last-child {
   overflow-wrap: anywhere;
   line-height: 1.6;
 }
+.facts > div > .concept-heading {
+  display: flex;
+}
+.facts .concept-hint {
+  width: 24px;
+  height: 24px;
+}
 @media (max-width: 1250px) {
   .header-actions {
     gap: 0;
@@ -5474,13 +5496,6 @@ html:lang(en) .moon-children button > span:last-child {
     padding-block: 8px;
   }
   .settings-tab-panel .model-note {
-.facts > div > .concept-heading {
-  display: flex;
-}
-.facts .concept-hint {
-  width: 24px;
-  height: 24px;
-}
     margin-block: 3px 8px;
     line-height: 1.65;
   }

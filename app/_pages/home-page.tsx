@@ -50,6 +50,7 @@ import PhysicalFacts from '@/components/physical-facts';
 import SunriseSunset from '@/components/sunrise-sunset';
 import CuriosityCard, { CuriositySource } from '@/components/curiosity-card';
 import ConceptHint from '@/components/concept-hint';
+import { sunHighlights, sunScaleFacts } from '@/lib/sun-profile';
 import { pickCuriosities } from '@/lib/curiosities';
 import AstronomyPanel from '@/components/astronomy-panel';
 import type { PlannerTab } from '@/lib/planet-events';
@@ -65,8 +66,8 @@ import { currentLocation } from '@/lib/geolocation';
 import ShareDialog from '@/components/share-dialog';
 import GitHubLink from '@/components/github-link';
 import { StructureDossier } from '@/components/structure-dossier';
-import { rememberEventView, restoreEventView } from '@/lib/event-return';
 import { structureEncyclopedia } from '@/lib/structure-guide';
+import { rememberEventView, restoreEventView } from '@/lib/event-return';
 import { appStoreUrl } from '@/lib/app-store';
 import {
   decodeShareView,
@@ -1134,25 +1135,38 @@ function ObservatoryView() {
             {body.radius.toLocaleString(locale)} <small>km</small>
           </strong>
         </div>
-        <div>
-          <span>{t('平均日距')}</span>
-          <strong>
-            {body.au || '—'} <small>{body.au ? 'AU' : ''}</small>
-          </strong>
-        </div>
-        <div>
-          <span>{t('公转周期')}</span>
-          <strong>
-            {body.period
-              ? body.period > 1000
-                ? (body.period / 365.256).toFixed(1)
-                : body.period.toFixed(1)
-              : '—'}{' '}
-            <small>
-              {body.period ? (body.period > 1000 ? t('年') : t('天')) : ''}
-            </small>
-          </strong>
-        </div>
+        {body.id === 'sun' ? (
+          sunScaleFacts(locale).map(({ label, value, unit }) => (
+            <div key={label}>
+              <span>{t(label)}</span>
+              <strong>
+                {value} <small>{t(unit)}</small>
+              </strong>
+            </div>
+          ))
+        ) : (
+          <>
+            <div>
+              <span>{t('平均日距')}</span>
+              <strong>
+                {body.au || '—'} <small>{body.au ? 'AU' : ''}</small>
+              </strong>
+            </div>
+            <div>
+              <span>{t('公转周期')}</span>
+              <strong>
+                {body.period
+                  ? body.period > 1000
+                    ? (body.period / 365.256).toFixed(1)
+                    : body.period.toFixed(1)
+                  : '—'}{' '}
+                <small>
+                  {body.period ? (body.period > 1000 ? t('年') : t('天')) : ''}
+                </small>
+              </strong>
+            </div>
+          </>
+        )}
         <div>
           <span>{t('自转周期')}</span>
           <strong>
@@ -1160,6 +1174,16 @@ function ObservatoryView() {
           </strong>
         </div>
       </div>
+      {body.id === 'sun' && (
+        <div className="dossier-highlights">
+          {sunHighlights.map(({ heading, text }) => (
+            <section key={heading}>
+              <h3>{t(heading)}</h3>
+              <p>{t(text)}</p>
+            </section>
+          ))}
+        </div>
+      )}
       {body.id === 'pluto' && !sandboxScenario && (
         <section aria-label={t('日心距离')}>
           <button
