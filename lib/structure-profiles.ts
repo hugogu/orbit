@@ -5,14 +5,29 @@ type StructureProfile = {
   detail: string;
   facts: ReadonlyArray<readonly [label: string, value: string, unit?: string]>;
   factSubject?: string;
-  image: {
-    caption: string;
-    width: number;
-    height: number;
-    source: string;
-    credit: string;
-  };
+  image: StructureImage;
+  observation?: StructureImage;
 };
+
+type StructureImage = {
+  caption: string;
+  width: number;
+  height: number;
+  source: string;
+  credit: string;
+  orbitChart?: boolean;
+};
+
+function orbitChart(caption: string): StructureImage {
+  return {
+    caption,
+    width: 1400,
+    height: 960,
+    source: 'https://github.com/cosinekitty/astronomy',
+    credit: 'Orbits Observer · Astronomy Engine',
+    orbitChart: true,
+  };
+}
 
 export const structureProfiles: Record<RegionId, StructureProfile> = {
   inner: {
@@ -24,15 +39,9 @@ export const structureProfiles: Record<RegionId, StructureProfile> = {
       ['水星', '0.39', 'AU'],
       ['火星', '1.52', 'AU'],
     ],
-    image: {
-      caption:
-        '探测器影像拼图。上方依次排列水星、金星、地球和火星，月球位于地球右上方；下方是四颗巨行星。两组分别比较大小。',
-      width: 844,
-      height: 1050,
-      source:
-        'https://science.nasa.gov/photojournal/solar-system-montage-high-resolution-2001-version/',
-      credit: 'NASA/JPL',
-    },
+    image: orbitChart(
+      '从太阳向外依次是水星、金星、地球和火星的轨道。图中放大了天体，便于辨认。',
+    ),
   },
   asteroids: {
     extent:
@@ -43,7 +52,10 @@ export const structureProfiles: Record<RegionId, StructureProfile> = {
       ['谷神星', '2.77', 'AU'],
       ['灶神星', '2.36', 'AU'],
     ],
-    image: {
+    image: orbitChart(
+      '金色点带示意小行星主带，内侧是火星轨道，外侧是木星轨道。点的大小和数量仅供示意。',
+    ),
+    observation: {
       caption:
         '曙光号的增强色影像显示谷神星奥卡托撞击坑内的明亮沉积。色彩用于突出地表差异。',
       width: 1440,
@@ -62,7 +74,10 @@ export const structureProfiles: Record<RegionId, StructureProfile> = {
       ['木星', '5.20', 'AU'],
       ['海王星', '30.1', 'AU'],
     ],
-    image: {
+    image: orbitChart(
+      '从太阳向外依次是木星、土星、天王星和海王星的轨道。图中放大了天体，便于辨认。',
+    ),
+    observation: {
       caption:
         '哈勃太空望远镜的巨行星拼图。从左到右可辨认木星、天王星、土星和海王星。画面经过合成，行星之间的距离为示意。',
       width: 1340,
@@ -81,7 +96,10 @@ export const structureProfiles: Record<RegionId, StructureProfile> = {
       ['海王星', '30.1', 'AU'],
       ['冥王星', '39.5', 'AU'],
     ],
-    image: {
+    image: orbitChart(
+      '蓝色点带示意柯伊伯带主体，蓝线是海王星轨道，金线是冥王星倾斜的椭圆轨道。',
+    ),
+    observation: {
       caption:
         '新视野号在 2019 年飞掠时拍摄的阿罗科特。增强色影像显示红褐色的两个叶瓣及连接处。',
       width: 1280,
@@ -102,15 +120,9 @@ export const structureProfiles: Record<RegionId, StructureProfile> = {
       ['轨道倾角', '≈44°'],
       ['公转周期', '≈557', '年'],
     ],
-    image: {
-      caption:
-        '阋神星和卫星阋卫一的概念插图。阋神星的表面细节与画面尺度均为示意。',
-      width: 1313,
-      height: 1050,
-      source:
-        'https://science.nasa.gov/photojournal/eris-and-dysnomia-artist-concept/',
-      credit: 'NASA/JPL-Caltech',
-    },
+    image: orbitChart(
+      '五条金线示意离散盘天体倾斜、狭长的轨道，亮点标出各自的远日点。蓝色点带代表柯伊伯带，蓝线是海王星轨道。',
+    ),
   },
   heliosphere: {
     extent:
@@ -152,6 +164,9 @@ export const structureProfiles: Record<RegionId, StructureProfile> = {
   },
 };
 
-export function structureImagePath(id: RegionId) {
-  return `/structures/images/${id}.webp`;
+export function structureImagePath(
+  id: RegionId,
+  image = structureProfiles[id].image,
+) {
+  return `/structures/images/${id}${image.orbitChart ? '-orbits' : ''}.webp`;
 }

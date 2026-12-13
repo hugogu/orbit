@@ -257,7 +257,7 @@ function StructureArticle({
 }) {
   const t = translator(locale);
   const summary = structureGuide[region.id];
-  const { extent, detail, facts, factSubject, image } =
+  const { extent, detail, facts, factSubject, image, observation } =
     structureProfiles[region.id];
   const subjects = summary.bodies.flatMap((id) => {
     const body = catalogEntry(id);
@@ -275,6 +275,7 @@ function StructureArticle({
       id: 'observations',
       title: t(structureEvidence),
       paragraphs: [summary.evidence],
+      illustration: observation,
     },
     {
       id: 'model',
@@ -361,7 +362,7 @@ function StructureArticle({
           </nav>
         </aside>
         <div className="profile-reading structure-reading">
-          {chapters.map(({ id, title, paragraphs }) => (
+          {chapters.map(({ id, title, paragraphs, illustration }) => (
             <section
               id={id}
               key={id}
@@ -374,6 +375,24 @@ function StructureArticle({
                   {t(paragraph)}
                 </p>
               ))}
+              {illustration && (
+                <figure className="structure-observation">
+                  <a href={structureImagePath(region.id, illustration)}>
+                    <Image
+                      src={structureImagePath(region.id, illustration)}
+                      alt={t(illustration.caption)}
+                      width={illustration.width}
+                      height={illustration.height}
+                      loading="lazy"
+                      unoptimized
+                    />
+                  </a>
+                  <figcaption>
+                    {t(illustration.caption)}{' '}
+                    <a href={illustration.source}>{illustration.credit}</a>
+                  </figcaption>
+                </figure>
+              )}
             </section>
           ))}
           <section
@@ -393,6 +412,20 @@ function StructureArticle({
               <h3>{t('图像与授权')}</h3>
               <p>
                 <a href={image.source}>{image.credit}</a>
+                {image.orbitChart && (
+                  <>
+                    {' · '}
+                    {t('纹理：')}
+                    <a href="https://www.solarsystemscope.com/textures/">
+                      Solar System Scope
+                    </a>{' '}
+                    (
+                    <a href="https://creativecommons.org/licenses/by/4.0/">
+                      CC BY 4.0
+                    </a>
+                    )
+                  </>
+                )}
               </p>
             </div>
           </section>

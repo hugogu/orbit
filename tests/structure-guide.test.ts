@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp/lib/index.js';
 import { statSync } from 'node:fs';
+import { Vector3 } from 'three';
+import {
+  scatteredOrbits,
+  scatteredPoint,
+} from '../scripts/generate-structure-charts';
 import StructurePage, {
   generateMetadata,
   structureIndexStaticParams,
@@ -45,7 +50,8 @@ void test('the structure index, chapters and related bodies have valid localized
     for (const region of regions) {
       const { slug, dynamics, evidence, bodies, sources } =
         structureGuide[region.id];
-      const { extent, detail, image, facts } = structureProfiles[region.id];
+      const { extent, detail, image, observation, facts } =
+        structureProfiles[region.id];
       const imagePath = structureImagePath(region.id);
       const imageUrl = absoluteSiteUrl(imagePath);
       const path = structureDetailsPath(locale, slug);
@@ -87,6 +93,32 @@ void test('the structure index, chapters and related bodies have valid localized
       assert.ok(html.includes('src="' + imagePath + '"'), path);
       assert.ok(html.includes('href="' + image.source + '"'), path);
       assert.ok(html.includes('id="image-credits"'), path);
+      if (image.orbitChart) {
+        assert.ok(
+          html.includes('https://www.solarsystemscope.com/textures/'),
+          path,
+        );
+        assert.ok(
+          html.includes('https://creativecommons.org/licenses/by/4.0/'),
+          path,
+        );
+      }
+      if (observation) {
+        const photo = structureImagePath(region.id, observation);
+        assert.ok(!index.includes(photo), path);
+        const chapter = html.match(
+          /<section id="observations"[\s\S]*?<\/section>/,
+        )?.[0];
+        assert.ok(chapter, path);
+        assert.ok(chapter.includes('src="' + photo + '"'), path);
+        assert.ok(chapter.includes('href="' + observation.source + '"'), path);
+        assert.ok(
+          chapter.includes(renderToStaticMarkup(t(observation.caption))),
+          path,
+        );
+        if (locale !== 'zh-CN')
+          assert.notEqual(t(observation.caption), observation.caption, path);
+      }
       for (const [, value] of facts) assert.ok(html.includes(value), path);
       assert.equal(html.match(/<h1\b/g)?.length, 1, path);
       for (const key of [
@@ -120,16 +152,51 @@ void test('the structure index, chapters and related bodies have valid localized
   assert.equal(structureIndexStaticParams().length, seoLocales.length);
 });
 
-void test('each profile has a correctly sized and cacheable local cover with attribution', async () => {
+void test('orbital regions use charts for covers and reserve member photos for observations', async () => {
   for (const { id } of regions) {
-    const path = structureImagePath(id);
-    const { image } = structureProfiles[id];
-    const { format, width, height } = await sharp('public' + path).metadata();
-    assert.equal(format, 'webp', path);
-    assert.deepEqual([width, height], [image.width, image.height], path);
-    assert.ok(statSync('public' + path).size < 220_000, path);
-    assert.ok(isPwaAssetPath(path));
-    assert.notEqual(image.credit, '');
-    assert.equal(new URL(image.source).hostname, 'science.nasa.gov');
+    const { image, observation } = structureProfiles[id];
+    const orbital = id !== 'heliosphere' && id !== 'oort';
+    assert.equal(Boolean(image.orbitChart), orbital);
+    assert.equal(structureImagePath(id).endsWith('-orbits.webp'), orbital);
+    assert.equal(
+      Boolean(observation),
+      ['asteroids', 'outer', 'kuiper'].includes(id),
+    );
+    for (const illustration of [image, observation]) {
+      if (!illustration) continue;
+      const path = structureImagePath(id, illustration);
+      const { format, width, height } = await sharp('public' + path).metadata();
+      assert.equal(format, 'webp', path);
+      assert.deepEqual(
+        [width, height],
+        [illustration.width, illustration.height],
+        path,
+      );
+      assert.ok(statSync('public' + path).size < 220_000, path);
+      assert.ok(isPwaAssetPath(path));
+      assert.notEqual(illustration.credit, '');
+      assert.equal(
+        new URL(illustration.source).hostname,
+        illustration.orbitChart ? 'github.com' : 'science.nasa.gov',
+      );
+    }
+  }
+});
+
+void test('scattered disk examples reach well beyond the Kuiper belt on inclined orbits', () => {
+  assert.equal(scatteredOrbits.length, 5);
+  for (const orbit of scatteredOrbits) {
+    const [q, Q, inclination] = orbit;
+    const near = new Vector3(...scatteredPoint(orbit, 0));
+    const far = new Vector3(...scatteredPoint(orbit, Math.PI));
+    assert.ok(q >= 30 && q < 40 && Q > 100);
+    assert.ok(Math.abs(near.length() - q) < 1e-9);
+    assert.ok(Math.abs(far.length() - Q) < 1e-9);
+    const normal = near
+      .cross(new Vector3(...scatteredPoint(orbit, Math.PI / 2)))
+      .normalize();
+    assert.ok(
+      Math.abs((Math.acos(normal.y) * 180) / Math.PI - inclination) < 1e-9,
+    );
   }
 });
