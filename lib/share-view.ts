@@ -66,14 +66,15 @@ export const defaultShareView: ShareView = {
 /** Overview distances stay inside the range the structure tour and reset use. */
 const minView = 1;
 const maxView = 2000;
-/** A pose further outside this than any control allows is treated as corrupt. */
-const minZoom = 0.02;
+// An overview can zoom to one scene unit from thousands of units away.
+const minZoom = 0.0001;
 // Event views include the Sun even around planets drawn at physical sizes.
 const maxZoom = 1e7;
 
-/** Four decimals hold the pose to well under a tenth of a degree. */
-function compact(value: number) {
-  return String(Number(value.toFixed(4)));
+/** A close-up magnifies tiny differences in distance and pan, even when
+ * four decimal places are enough for both angles. */
+function compactCameraPart(value: number, index: number) {
+  return String(Number(value.toFixed(index < 2 ? 4 : 7)));
 }
 
 function readCamera(value: string | null): CameraPose | null {
@@ -140,7 +141,7 @@ export function encodeShareView(view: ShareView) {
         view.camera.zoom,
         ...(view.camera.pan ?? []),
       ]
-        .map(compact)
+        .map(compactCameraPart)
         .join(','),
     );
   if (view.sandbox) params.set('sb', view.sandbox);

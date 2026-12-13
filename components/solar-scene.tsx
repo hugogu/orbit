@@ -1326,7 +1326,7 @@ export default function SolarScene({
         pose: () => {
           const pan = controls.target.clone().sub(newTarget).divideScalar(framingDistance || 1);
           return {
-            ...(pan.lengthSq() > 1e-10 ? { pan: pan.toArray() } : {}),
+            ...(pan.lengthSq() > 1e-14 ? { pan: pan.toArray() } : {}),
             azimuth: controls.getAzimuthalAngle(),
             polar: controls.getPolarAngle(),
             zoom: camera.position.distanceTo(controls.target) / (framingDistance || 1),

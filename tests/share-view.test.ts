@@ -394,6 +394,28 @@ void test('share landing routes re-export the shared page module', () => {
   assert.doesNotMatch(shared, /openGraph: \{\s*type: 'website',\s*url:/);
 });
 
+void test('a close-up inside a large structure survives an event guide visit', () => {
+  const current = new URL('https://orbits.observer/?lang=zh-CN');
+  const view: ShareView = {
+    ...base,
+    region: 'oort',
+    view: 510,
+    camera: {
+      azimuth: 0,
+      polar: 1,
+      zoom: 0.00544,
+      pan: [-0.004321, 0.000003, 0.001],
+    },
+  };
+  const result = eventReturnUrl(
+    current,
+    current.origin + '/zh-CN/events',
+    encodeShareView(view).toString(),
+  );
+  assert.ok(result);
+  assert.deepEqual(decodeShareView(result.searchParams), view);
+});
+
 void test('returning from any guide level restores a panned view and respects explicit destinations', () => {
   const current = new URL('https://orbits.observer/?lang=ja');
   const view: ShareView = {
