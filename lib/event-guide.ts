@@ -580,16 +580,24 @@ export const eventTopics: EventTopic[] = [
     facts: [
       { label: '最常见类型', value: '月掩恒星与月掩行星' },
       { label: '恒星消失过程', value: '几乎在瞬间完成' },
-      { label: '可见带', value: '通常只有数十到数百公里宽' },
+      { label: '可见区域', value: '月掩可跨越广大地区；小行星掩星带通常较窄，需按具体事件确认' },
       { label: '代表性成果', value: '1977 年发现天王星环' },
     ],
     observing: [
-      '掩星只在一条窄带内可见，出发前先确认所在位置。',
+      '掩星可见区域因遮掩天体和事件而异，出发前先确认所在位置。',
       '记录时刻需要精确到秒，手机的网络授时已足够业余使用。',
-      '月掩行星时，行星圆面会在一两秒内逐渐被遮住，与恒星不同。',
+      '月掩恒星通常近乎瞬时；行星圆面从首次接触到完全被遮住需要一段时间，取决于视直径和月缘相对速度。这不同于整次掩星的持续时间。',
     ],
     bodies: ['moon-moon', 'uranus'],
     sources: [
+      {
+        name: 'IOTA — Lunar Occultations',
+        url: 'https://occultations.org/publications/rasc/2026/lunar26.pdf',
+      },
+      {
+        name: 'IOTA — Introduction to Occultations',
+        url: 'https://www.poyntsource.com/IOTAmanual/INTRODUCTION_TO_OCCULTATIONS.pdf',
+      },
       {
         name: 'International Occultation Timing Association',
         url: 'https://occultations.org/',
