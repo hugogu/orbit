@@ -355,8 +355,7 @@ export default function SolarScene({
           asteroid.texture,
           (texture) => asteroidSystem.setTexture(asteroid.id, texture),
           {
-            // Load asteroid maps on focus, then retain them during navigation
-            // so previously visited bodies stay textured in the scene.
+            // Visible asteroids keep their standard maps as the camera moves.
             lazy: true,
             preload: false,
             retainOnNavigation: true,
@@ -1172,6 +1171,12 @@ export default function SolarScene({
       );
       belt.update(camera.position, days);
       renderer.render(scene, camera);
+      asteroidSystem.loadVisible(
+        camera,
+        height,
+        textureManager.loadStandard,
+        transition > 0,
+      );
       starField.project(
         camera,
         width,

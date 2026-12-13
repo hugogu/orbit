@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { asteroidRegolith } from './asteroid-regolith';
 import { AU_SCENE_UNITS } from '@/lib/display-scale';
 
 const COUNT = 1800;
@@ -93,25 +95,45 @@ function rockGeometry(variant: number, detail: number) {
       point.z * (0.82 + (variant % 2) * 0.13),
     );
   }
-  geometry.deleteAttribute('uv');
+  // Average normals across the duplicate vertices of the icosahedron, even
+  // along UV seams. Keep some face normal so the broken edges still read.
+  const surface = new THREE.BufferGeometry();
+  surface.setAttribute('position', positions);
+  const welded = mergeVertices(surface);
+  welded.computeVertexNormals();
   geometry.computeVertexNormals();
+  const normals = geometry.getAttribute('normal');
+  const smooth = welded.getAttribute('normal');
+  const direction = new THREE.Vector3();
+  for (let i = 0; i < normals.count; i++) {
+    direction.fromBufferAttribute(smooth, welded.index!.getX(i));
+    point.fromBufferAttribute(normals, i).lerp(direction, 0.77).normalize();
+    normals.setXYZ(i, point.x, point.y, point.z);
+  }
   geometry.computeBoundingSphere();
   return geometry;
+}
+
+// Keep the texture and instance streams independent of each other and of
+// the scene's seed, which also places every population beyond the belt.
+function appearanceRandom(seed: number) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
 }
 
 /** Decorative population in illustrated scene units, not measured bodies. */
 export function createAsteroidBelt(positionRandom: () => number) {
   const root = new THREE.Group();
   root.name = 'asteroid-belt';
+  const surface = asteroidRegolith(appearanceRandom(1627));
   const material = new THREE.MeshStandardMaterial({
-    // A restrained fill keeps distant and shadowed rocks legible against the
-    // dark sky without turning the schematic population into glowing points.
-    emissive: 0x9a8d78,
-    emissiveIntensity: 0.38,
+    // InstancedMesh supplies instanceColor. Enabling vertexColors would
+    // multiply it by a separate color attribute that these rocks don't have.
+    normalMap: surface,
     roughness: 1,
     metalness: 0,
-    flatShading: true,
-    vertexColors: true,
   });
   // Split whole/fractional days so slow motion stays smooth across 1700–2200.
   // Integer spin turns/day make the fractional-day wrap continuous.
@@ -127,9 +149,30 @@ export function createAsteroidBelt(positionRandom: () => number) {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${motionShader}`)
       .replace(
+        '#include <uv_vertex>',
+        `#include <uv_vertex>
+        vNormalMapUv.x += fract(instanceMatrix[3].x * 7.31);`,
+      )
+      .replace(
         'void main() {',
         'void main() {\nmat4 beltMatrix = beltInstanceMatrix();',
       );
+    // Repeat the relief at grain scale. Mipmaps remove the fine layer first.
+    // The mirrored latitude wrap reverses its north/south slope on odd tiles.
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <normal_fragment_maps>',
+      `vec4 rock = texture2D(normalMap, vNormalMapUv);
+       vec2 grainUv = vNormalMapUv * 6.0;
+       vec4 grit = texture2D(normalMap, grainUv);
+       vec2 gritSlope = grit.xy * 2.0 - 1.0;
+       gritSlope.y *= 1.0 - 2.0 * mod(floor(grainUv.y), 2.0);
+       vec3 slope = rock.xyz * 2.0 - 1.0;
+       slope.xy += gritSlope * 0.58;
+       normal = normalize(tbn * slope);
+       diffuseColor.rgb *= rock.a * (0.44 + grit.a);
+       // A neutral fill keeps unresolved silhouettes legible in the overview.
+       totalEmissiveRadiance += 0.32 * diffuseColor.rgb * smoothstep(8.0, 34.0, length(vViewPosition));`,
+    );
     // Keep positions, lighting normals, and world coordinates on one transform.
     for (const chunk of [
       'defaultnormal_vertex',
@@ -141,7 +184,7 @@ export function createAsteroidBelt(positionRandom: () => number) {
         THREE.ShaderChunk[chunk].replaceAll('instanceMatrix', 'beltMatrix'),
       );
   };
-  material.customProgramCacheKey = () => 'asteroid-belt-motion-v1';
+  material.customProgramCacheKey = () => 'asteroid-belt-regolith-v2';
   const markerGeometry = new THREE.BufferGeometry();
   const markerPositions = new Float32Array(COUNT * 3);
   const markerMotions = new Float32Array(COUNT * 2);
@@ -185,11 +228,11 @@ transformed = beltMarkerRotateY(orbit) * transformed;`,
       '#include <opaque_fragment>',
       `float beltMarkerRadius = distance(gl_PointCoord, vec2(0.5));
 if (beltMarkerRadius > 0.5) discard;
-diffuseColor.a *= smoothstep(0.5, 0.18, beltMarkerRadius);
+diffuseColor.a *= 1.0 - smoothstep(0.18, 0.5, beltMarkerRadius);
 #include <opaque_fragment>`,
     );
   };
-  markerMaterial.customProgramCacheKey = () => 'asteroid-belt-markers-v2';
+  markerMaterial.customProgramCacheKey = () => 'asteroid-belt-markers-v3';
   const markers = new THREE.Points(markerGeometry, markerMaterial);
   markers.name = 'asteroid-belt-subpixel-markers';
   markers.visible = false;
@@ -212,12 +255,7 @@ diffuseColor.a *= smoothstep(0.5, 0.18, beltMarkerRadius);
     root.add(mesh);
     return mesh;
   });
-  // Appearance has its own seed to preserve the outer populations' positions.
-  let seed = 913;
-  const random = () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
+  const random = appearanceRandom(913);
   const transform = new THREE.Object3D();
   const color = new THREE.Color();
   for (let i = 0; i < COUNT; i++) {
@@ -249,18 +287,16 @@ diffuseColor.a *= smoothstep(0.5, 0.18, beltMarkerRadius);
     const mesh = meshes[i % VARIANTS];
     const index = Math.floor(i / VARIANTS);
     mesh.setMatrixAt(index, transform.matrix);
-    const shade = 0.12 + random() * 0.2;
-    const warmth = random();
+    // Vary the linear albedo from cool charcoal to warm stone.
+    const shade = 0.15 + random() * 0.37;
+    const warmth = random() * 2 - 1;
     color.setRGB(
-      shade * (1 + warmth * 0.16),
-      shade,
-      shade * (1 - warmth * 0.18),
+      shade * (0.86 + 0.18 * warmth),
+      shade * 0.96,
+      shade * (1.05 - 0.22 * warmth),
     );
     mesh.setColorAt(index, color);
-    markerColors.set(
-      [0.48 + warmth * 0.08, 0.3 + shade * 0.25, 0.18 + shade * 0.16],
-      i * 3,
-    );
+    color.toArray(markerColors, i * 3);
     // Kepler's third law depends on orbital radius, not the rock's display size.
     const au =
       INNER_AU +
@@ -357,6 +393,7 @@ diffuseColor.a *= smoothstep(0.5, 0.18, beltMarkerRadius);
       });
       markerGeometry.dispose();
       markerMaterial.dispose();
+      surface.dispose();
       material.dispose();
       root.clear();
     },

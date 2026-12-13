@@ -22,7 +22,7 @@ type Slot = {
 const navigationTextureHoldMs = 8000;
 const preloadConcurrency = 2;
 export type RegisterOptions = {
-  /** Defer loading until this map is the selected/focused surface. */
+  /** Defer loading until this map is needed. */
   lazy?: boolean;
   /** Keep opt-in maps out of the idle preload queue. */
   preload?: boolean;
@@ -219,6 +219,15 @@ export function createTextureManager(
           slot,
           texturePath(name, false, renderer.capabilities.maxTextureSize),
         );
+    },
+    async loadStandard(this: void, name: string) {
+      const slot = slots.find((item) => item.name === name);
+      // A focused body may already be loading a higher resolution.
+      if (!slot || slot.path || disposed) return;
+      await request(
+        slot,
+        texturePath(name, false, renderer.capabilities.maxTextureSize),
+      );
     },
     preload() {
       if (disposed) return;

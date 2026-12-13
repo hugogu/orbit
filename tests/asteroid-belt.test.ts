@@ -45,9 +45,10 @@ void test('belt keeps a deterministic sparse population with varied sizes, shape
   const { belt, samples } = population();
   const repeat = population().belt;
   assert.equal(samples, 5400, 'do not perturb the existing outer populations');
-  assert.equal(batches(belt.root).length, 6);
+  const meshes = batches(belt.root);
+  assert.equal(meshes.length, 6);
   assert.equal(
-    batches(belt.root).reduce((sum, mesh) => sum + mesh.count, 0),
+    meshes.reduce((sum, mesh) => sum + mesh.count, 0),
     1800,
   );
   const markerCloud = markers(belt.root);
@@ -57,18 +58,20 @@ void test('belt keeps a deterministic sparse population with varied sizes, shape
   const markerMaterial = markerCloud.material as THREE.PointsMaterial;
   assert.equal(markerMaterial.sizeAttenuation, false);
   assert.ok(markerMaterial.opacity > 0.5 && markerMaterial.opacity < 0.7);
-  const material = batches(belt.root)[0].material as THREE.MeshStandardMaterial;
-  assert.ok(material.emissive.r > 0);
-  assert.ok(
-    material.emissiveIntensity > 0.25 && material.emissiveIntensity < 0.5,
-  );
+  const material = meshes[0].material as THREE.MeshStandardMaterial;
+  assert.equal(material.emissive.getHex(), 0, 'no constant brown glow');
+  assert.equal(material.vertexColors, false, 'geometry has no color attribute');
+  assert.equal(material.flatShading, false);
+  let cool = 0;
+  let warm = 0;
+  const markerColor = markerCloud.geometry.getAttribute('color');
   const scales: number[] = [];
   const colors = new Set<string>();
   const matrix = new THREE.Matrix4();
   const position = new THREE.Vector3();
   const scale = new THREE.Vector3();
   const quaternion = new THREE.Quaternion();
-  for (const [i, mesh] of batches(belt.root).entries()) {
+  for (const [i, mesh] of meshes.entries()) {
     assert.deepEqual(
       mesh.instanceMatrix.array,
       batches(repeat.root)[i].instanceMatrix.array,
@@ -86,6 +89,15 @@ void test('belt keeps a deterministic sparse population with varied sizes, shape
       assert.ok(Math.abs(position.y) <= 1);
       assert.ok(matrix.determinant() > 0);
       scales.push(Math.cbrt(scale.x * scale.y * scale.z));
+      const color = mesh.instanceColor!;
+      if (color.getX(j) > color.getZ(j)) warm++;
+      if (color.getZ(j) > color.getX(j)) cool++;
+      const markerIndex: number = j * meshes.length + i;
+      for (let channel = 0; channel < 3; channel++)
+        assert.equal(
+          markerColor.getComponent(markerIndex, channel),
+          color.getComponent(j, channel),
+        );
       colors.add(
         Array.from(mesh.instanceColor!.array.slice(j * 3, j * 3 + 3)).join(','),
       );
@@ -99,9 +111,10 @@ void test('belt keeps a deterministic sparse population with varied sizes, shape
   );
   assert.ok(scales[900] < scales.at(-1)! * 0.35, 'small rocks should dominate');
   assert.ok(colors.size > 1000);
+  assert.ok(warm > 200 && cool > 200, 'both stone palettes are represented');
   assert.equal(
     new Set(
-      batches(belt.root).map((mesh) =>
+      meshes.map((mesh) =>
         Array.from(mesh.geometry.getAttribute('position').array).join(','),
       ),
     ).size,
@@ -109,6 +122,42 @@ void test('belt keeps a deterministic sparse population with varied sizes, shape
   );
   belt.dispose();
   repeat.dispose();
+});
+
+void test('shared regolith encodes varied reflectance and unit tangent normals with mip filtering', () => {
+  const { belt } = population();
+  const material = batches(belt.root)[0].material as THREE.MeshStandardMaterial;
+  const texture = material.normalMap;
+  assert.ok(texture instanceof THREE.DataTexture);
+  assert.equal(texture.wrapS, THREE.RepeatWrapping);
+  assert.equal(texture.wrapT, THREE.MirroredRepeatWrapping);
+  assert.equal(texture.generateMipmaps, true);
+  assert.equal(texture.minFilter, THREE.LinearMipmapLinearFilter);
+  assert.equal(texture.colorSpace, THREE.NoColorSpace);
+  const { data, width, height } = texture.image;
+  assert.ok(data instanceof Uint8Array);
+  assert.equal(width, height * 2);
+  assert.ok(data.byteLength <= 128 * 1024);
+  let sloped = 0;
+  let dark = 0;
+  let bright = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const x = data[i] / 127.5 - 1;
+    const y = data[i + 1] / 127.5 - 1;
+    const z = data[i + 2] / 127.5 - 1;
+    assert.ok(z > 0 && Math.abs(Math.hypot(x, y, z) - 1) < 0.008);
+    if (Math.abs(x) + Math.abs(y) > 0.4) sloped++;
+    if (data[i + 3] < 110) dark++;
+    if (data[i + 3] > 195) bright++;
+  }
+  assert.ok(sloped > width * height * 0.2);
+  assert.ok(Math.min(bright, dark) > width * height * 0.05);
+  const repeat = population().belt;
+  const copy = batches(repeat.root)[0].material as THREE.MeshStandardMaterial;
+  assert.ok(copy.normalMap instanceof THREE.DataTexture);
+  assert.deepEqual(copy.normalMap.image.data, data);
+  repeat.dispose();
+  belt.dispose();
 });
 
 void test('both detail levels have closed finite rock surfaces and conservative instance bounds', () => {
@@ -125,6 +174,11 @@ void test('both detail levels have closed finite rock surfaces and conservative 
     for (const mesh of batches(belt.root)) {
       const positions = mesh.geometry.getAttribute('position');
       const normals = mesh.geometry.getAttribute('normal');
+      const uv = mesh.geometry.getAttribute('uv');
+      assert.equal(uv.count, positions.count);
+      assert.ok(uv.array.every(Number.isFinite));
+      assert.ok(uv.array.some((v) => v > 0.9));
+      assert.ok(uv.array.some((v) => v < 0.1));
       const edges = new Map<string, number>();
       for (let i = 0; i < positions.count; i += 3) {
         const vertices = [i, i + 1, i + 2].map((j) => {
@@ -248,6 +302,9 @@ void test('scene integration bounds rendering cost, avoids buffer uploads, and r
   let disposedGeometries = 0;
   let disposedMeshes = 0;
   let disposedMaterials = 0;
+  let disposedSurfaces = 0;
+  const material = meshes[0].material as THREE.MeshStandardMaterial;
+  material.normalMap!.addEventListener('dispose', () => disposedSurfaces++);
   let disposedMarkerGeometries = 0;
   let disposedMarkerMaterials = 0;
   for (const geometry of [...far, ...near])
@@ -272,6 +329,7 @@ void test('scene integration bounds rendering cost, avoids buffer uploads, and r
   assert.equal(disposedGeometries, 12);
   assert.equal(disposedMeshes, 6);
   assert.equal(disposedMaterials, 1);
+  assert.equal(disposedSurfaces, 1);
   assert.equal(disposedMarkerGeometries, 1);
   assert.equal(disposedMarkerMaterials, 1);
 });
@@ -383,7 +441,17 @@ void test('GPU motion shares the simulation clock through pause, acceleration, b
     /worldPosition = beltMatrix \* worldPosition/,
   );
   assert.match(shader.vertexShader, /mat3 im = mat3\( beltMatrix \)/);
-  assert.equal(shader.fragmentShader, THREE.ShaderLib.standard.fragmentShader);
+  assert.match(
+    shader.vertexShader,
+    /vNormalMapUv\.x \+= fract\(instanceMatrix/,
+  );
+  assert.match(shader.fragmentShader, /texture2D\(normalMap, vNormalMapUv\)/);
+  assert.match(shader.fragmentShader, /normal = normalize\(tbn \* slope\)/);
+  assert.match(shader.fragmentShader, /diffuseColor\.rgb \*= rock\.a/);
+  assert.match(
+    shader.fragmentShader,
+    /smoothstep\(8\.0, 34\.0, length\(vViewPosition\)\)/,
+  );
   const markerShader = {
     vertexShader: THREE.ShaderLib.points.vertexShader,
     fragmentShader: THREE.ShaderLib.points.fragmentShader,
