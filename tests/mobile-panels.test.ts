@@ -15,7 +15,7 @@ void test('short forms dismiss after a quarter of the sheet, full panels cap the
 });
 
 void test('drag and tab orientation use the same compact breakpoint as the layout', () => {
-  const styles = readFileSync('app/mobile-panels.css', 'utf8');
+  const styles = readFileSync(new URL('../app/mobile-panels.css', import.meta.url), 'utf8');
   assert.ok(styles.includes(`@media ${compactQuery} {`));
 });
 
