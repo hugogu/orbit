@@ -960,7 +960,7 @@ void test("sitemap lists each profile's hero image for direct image discovery", 
   const withImages = entries.filter((entry) => entry.images);
   assert.equal(
     withImages.length,
-    (catalog.length + eventOccurrences.length) * seoLocales.length,
+    (catalog.length + eventOccurrences.length + regions.length) * seoLocales.length,
   );
   assert.match(
     renderSitemap(),

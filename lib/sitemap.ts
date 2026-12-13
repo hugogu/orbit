@@ -17,6 +17,7 @@ import {
 } from './seo';
 import { regions } from './solar';
 import { structureGuide } from './structure-guide';
+import { structureImagePath } from './structure-profiles';
 import { eventTopics } from './event-guide';
 import { eventOccurrences, occurrenceImagePath } from './event-occurrences';
 import { languages, type Locale } from './i18n';
@@ -74,6 +75,7 @@ function routeSpecs(entries: CatalogEntry[]): RouteSpec[] {
     { route: structuresIndexPath },
     ...regions.map(({ id }): RouteSpec => ({
       route: (locale) => structureDetailsPath(locale, structureGuide[id].slug),
+      images: [absoluteSiteUrl(structureImagePath(id))],
     })),
     { route: eventsIndexPath },
     ...eventTopics.map(

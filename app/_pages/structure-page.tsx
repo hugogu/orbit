@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import ProfileShare from '../../components/profile-share';
 import { notFound } from 'next/navigation';
 import LanguagePicker from '../../components/language-picker';
 import {
@@ -13,6 +15,7 @@ import {
   bodyDetailsPath,
   catalogEntry,
   explorerPath,
+  entryImagePath,
   seoLocales,
   serializeJsonLd,
   structureDetailsPath,
@@ -20,6 +23,10 @@ import {
   xDefaultLocale,
 } from '../../lib/seo';
 import { regions } from '../../lib/solar';
+import {
+  structureImagePath,
+  structureProfiles,
+} from '../../lib/structure-profiles';
 import {
   structureDynamics,
   structureEncyclopedia,
@@ -70,6 +77,7 @@ export async function generateMetadata({
   const canonical = absoluteSiteUrl(path(locale));
   const title = t(region?.name ?? structureEncyclopedia);
   const description = t(region?.text ?? structureIndexDescription);
+  const image = region && structureProfiles[region.id].image;
   return {
     title,
     description,
@@ -89,7 +97,25 @@ export async function generateMetadata({
       description,
       url: canonical,
       locale: languages[locale].intl.replace('-', '_'),
-      images: [{ url: absoluteSiteUrl('/og-image.png'), alt: title }],
+      images:
+        region && image
+          ? [
+              {
+                url: absoluteSiteUrl(structureImagePath(region.id)),
+                width: image.width,
+                height: image.height,
+                alt: t(image.caption),
+              },
+            ]
+          : [{ url: absoluteSiteUrl('/og-image.png'), alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: [
+        absoluteSiteUrl(
+          region ? structureImagePath(region.id) : '/og-image.png',
+        ),
+      ],
     },
     robots: { index: true, follow: true },
   };
@@ -142,6 +168,7 @@ export default async function StructurePage({ params }: PageProps) {
         inLanguage: languages[locale].intl,
         ...(region && {
           author: { '@type': 'Organization', name: 'Orbits Observer' },
+          image: absoluteSiteUrl(structureImagePath(region.id)),
         }),
       },
     ],
@@ -171,66 +198,20 @@ export default async function StructurePage({ params }: PageProps) {
           {region && <span aria-hidden="true">/</span>}
           <span aria-current="page">{name}</span>
         </nav>
-        <div className="event-cover">
-          <h1>{name}</h1>
-          {region && <p className="profile-headline">{t(region.range)}</p>}
-          <p className="seo-lead">{description}</p>
-          {region && (
-            <div className="seo-actions">
-              <a
-                className="seo-primary-action"
-                href={explorerPath(locale) + '&structure=' + region.id}
-              >
-                {t('在 3D 观测台中观察')}
-              </a>
-            </div>
-          )}
-        </div>
-        {profile && (
-          <div className="structure-article-sections">
-            <section>
-              <h2>{t(structureDynamics)}</h2>
-              <p>{t(profile.dynamics)}</p>
-            </section>
-            <section>
-              <h2>{t(structureEvidence)}</h2>
-              <p>{t(profile.evidence)}</p>
-            </section>
-            <section>
-              <h2>{t('模型说明与来源')}</h2>
-              <p>{t(structureSceneNote)}</p>
-            </section>
-            <section>
-              <h2>{t('资料来源')}</h2>
-              <ul>
-                {profile.sources.map(({ title, url }) => (
-                  <li key={url}>
-                    <a href={url}>{title}</a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section>
-              <h2>{t('相关天体')}</h2>
-              <ul>
-                {profile.bodies.map((id) => {
-                  const body = catalogEntry(id);
-                  return (
-                    body && (
-                      <li key={id}>
-                        <a href={bodyDetailsPath(locale, id)}>
-                          {t(body.data.name)}
-                        </a>
-                      </li>
-                    )
-                  );
-                })}
-              </ul>
-            </section>
+        {region ? (
+          <StructureArticle
+            region={region}
+            locale={locale}
+            canonical={canonical}
+          />
+        ) : (
+          <div className="event-cover">
+            <h1>{name}</h1>
+            <p className="seo-lead">{description}</p>
           </div>
         )}
         <nav
-          className="structure-article-sections"
+          className="structure-directory"
           aria-label={t(structureEncyclopedia)}
         >
           {region && <h2>{t(structureEncyclopedia)}</h2>}
@@ -238,6 +219,16 @@ export default async function StructurePage({ params }: PageProps) {
             {neighbors.map((item) => (
               <li key={item.id}>
                 <a href={href(item)}>
+                  {!region && (
+                    <Image
+                      src={structureImagePath(item.id)}
+                      width={structureProfiles[item.id].image.width}
+                      height={structureProfiles[item.id].image.height}
+                      alt=""
+                      loading="lazy"
+                      unoptimized
+                    />
+                  )}
                   <strong>{t(item.name)}</strong>
                   <span>{t(item.range)}</span>
                   {!region && <p>{t(item.text)}</p>}
@@ -252,5 +243,184 @@ export default async function StructurePage({ params }: PageProps) {
         />
       </article>
     </main>
+  );
+}
+
+function StructureArticle({
+  region,
+  locale,
+  canonical,
+}: {
+  region: (typeof regions)[number];
+  locale: Locale;
+  canonical: string;
+}) {
+  const t = translator(locale);
+  const summary = structureGuide[region.id];
+  const { extent, detail, facts, factSubject, image } =
+    structureProfiles[region.id];
+  const subjects = summary.bodies.flatMap((id) => {
+    const body = catalogEntry(id);
+    return body ? [body] : [];
+  });
+  const name = t(region.name);
+  const chapters = [
+    { id: 'overview', title: t('位置与尺度'), paragraphs: [extent] },
+    {
+      id: 'formation',
+      title: t(structureDynamics),
+      paragraphs: [summary.dynamics, detail],
+    },
+    {
+      id: 'observations',
+      title: t(structureEvidence),
+      paragraphs: [summary.evidence],
+    },
+    {
+      id: 'model',
+      title: t('三维模型'),
+      paragraphs: [structureSceneNote],
+    },
+  ];
+  const nav = [
+    ...chapters.map(({ id, title }) => ({ id, title })),
+    { id: 'sources', title: t('资料来源') },
+  ];
+
+  return (
+    <>
+      <div className="profile-cover structure-cover">
+        <div className="profile-cover-copy">
+          <div className="profile-cover-title">
+            <p className="seo-eyebrow">{t(structureEncyclopedia)}</p>
+            <h1>{name}</h1>
+          </div>
+          <div className="profile-cover-details">
+            <p className="seo-lead">{t(region.text)}</p>
+            <div className="seo-actions">
+              <a
+                className="seo-primary-action"
+                href={explorerPath(locale) + '&structure=' + region.id}
+              >
+                {t('在 3D 观测台中观察')}
+              </a>
+              <ProfileShare
+                locale={locale}
+                title={name}
+                url={canonical}
+                label={t('分享档案')}
+                copiedLabel={t('链接已复制')}
+                manualLabel={t('请复制下方链接')}
+                copyLinkAriaLabel={t('复制链接')}
+              />
+            </div>
+          </div>
+        </div>
+        <figure className="seo-hero structure-hero">
+          <a href={structureImagePath(region.id)}>
+            <Image
+              src={structureImagePath(region.id)}
+              alt={t(image.caption)}
+              width={image.width}
+              height={image.height}
+              loading="eager"
+              unoptimized
+            />
+          </a>
+          <figcaption>
+            {t(image.caption)} <a href="#image-credits">{t('图像与授权')}</a>
+          </figcaption>
+        </figure>
+      </div>
+      <dl className="profile-key-facts">
+        <div>
+          <dt>{t('日心距离')}</dt>
+          <dd>{t(region.range)}</dd>
+        </div>
+        {facts.map(([label, value, unit]) => (
+          <div key={label}>
+            <dt>
+              {factSubject && <span>{t(factSubject)} · </span>}
+              {t(label)}
+            </dt>
+            <dd>
+              {value}
+              {unit && <small> {t(unit)}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="profile-reading-layout">
+        <aside className="profile-toc">
+          <nav aria-label={t('资料导航')}>
+            {nav.map(({ id, title }) => (
+              <a key={id} href={'#' + id}>
+                {title}
+              </a>
+            ))}
+          </nav>
+        </aside>
+        <div className="profile-reading structure-reading">
+          {chapters.map(({ id, title, paragraphs }) => (
+            <section
+              id={id}
+              key={id}
+              className="seo-section"
+              aria-labelledby={id + '-heading'}
+            >
+              <h2 id={id + '-heading'}>{title}</h2>
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph} className="profile-intro">
+                  {t(paragraph)}
+                </p>
+              ))}
+            </section>
+          ))}
+          <section
+            id="sources"
+            className="seo-section"
+            aria-labelledby="sources-heading"
+          >
+            <h2 id="sources-heading">{t('资料来源')}</h2>
+            <ul className="legal-list">
+              {summary.sources.map(({ title, url }) => (
+                <li key={url}>
+                  <a href={url}>{title}</a>
+                </li>
+              ))}
+            </ul>
+            <div className="profile-chapter" id="image-credits">
+              <h3>{t('图像与授权')}</h3>
+              <p>
+                <a href={image.source}>{image.credit}</a>
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section
+        className="seo-related"
+        aria-labelledby="structure-bodies-heading"
+      >
+        <h2 id="structure-bodies-heading">{t('相关天体')}</h2>
+        <ul>
+          {subjects.map((body) => (
+            <li key={body.data.id}>
+              <a href={bodyDetailsPath(locale, body.data.id)}>
+                <Image
+                  src={entryImagePath(body)}
+                  width={72}
+                  height={72}
+                  alt=""
+                  loading="lazy"
+                  unoptimized
+                />
+                {t(body.data.name)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

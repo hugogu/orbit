@@ -5726,34 +5726,47 @@ html:lang(en) .moon-children button > span:last-child {
   display: inline-flex;
   min-height: 44px;
 }
-.structure-article-sections {
-  max-width: 760px;
-  margin-top: 28px;
+.structure-cover {
+  min-height: 430px;
+  padding-block: 30px;
+  gap: clamp(24px, 4vw, 58px);
 }
-.structure-article-sections > section,
-.structure-article-sections > h2 {
-  border-top: 1px solid #ffffff1c;
-  padding-top: 22px;
+.structure-hero {
+  max-width: none;
 }
-.structure-article-sections > section + section {
-  margin-top: 26px;
+.structure-hero img {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: #020305;
 }
-.structure-article-sections h2 {
+.structure-hero figcaption {
+  text-align: start;
+  margin-top: 10px;
+  color: #a4b1c4;
+}
+.structure-reading p + p {
+  margin-top: 18px;
+}
+.structure-reading #image-credits {
+  scroll-margin-top: 32px;
+}
+.structure-directory {
+  margin-block: 44px 60px;
+}
+.structure-directory h2 {
   color: #e7dfcd;
-  font-size: clamp(18px, 3vw, 23px);
-  margin: 0 0 10px;
+  margin-bottom: 16px;
+  font-size: 23px;
 }
-.structure-article-sections p,
-.structure-article-sections li {
-  color: #bdc9d9;
-  line-height: 1.75;
-}
-.structure-article-sections a {
-  color: #e9d1a5;
-  text-underline-offset: 4px;
-}
-.structure-article-sections section a:hover {
-  text-decoration: underline;
+@media (max-width: 760px) {
+  .structure-cover {
+    min-height: 0;
+    padding-block: 0;
+    gap: 18px;
+  }
+  .structure-cover .profile-cover-details {
+    margin-top: 0;
+  }
 }
 .structure-links {
   display: grid;
@@ -5769,6 +5782,21 @@ html:lang(en) .moon-children button > span:last-child {
   border-radius: 12px;
   border: 1px solid #ffffff1c;
   background: #101721;
+}
+.structure-links img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #020305;
+  margin-bottom: 8px;
+}
+.structure-links a p {
+  color: #bdc9d9;
+  line-height: 1.7;
+  margin: 6px 0 0;
 }
 .structure-links a:hover {
   border-color: #e9d1a582;
