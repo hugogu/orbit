@@ -124,27 +124,39 @@ export default function ObserverLocation({
     </label>
   );
   const offset = utcOffsetLabel(location.utcOffset).slice(3);
+  const latitude = Math.abs(location.latitude).toFixed(4);
+  const longitude = Math.abs(location.longitude).toFixed(4);
+  const northSouth = location.latitude < 0 ? 'S' : 'N';
+  const eastWest = location.longitude < 0 ? 'W' : 'E';
   return (
     <div className="observer-location">
       <p className="little-note observer-line">
         <span className="observer-readout">
-          {t(
-            '观测点：纬度 {{latitude}}° {{northSouth}} · 经度 {{longitude}}° {{eastWest}} · UTC{{offset}}',
-            {
-              latitude: Math.abs(location.latitude).toFixed(4),
-              northSouth: location.latitude < 0 ? 'S' : 'N',
-              longitude: Math.abs(location.longitude).toFixed(4),
-              eastWest: location.longitude < 0 ? 'W' : 'E',
-              offset,
-            },
-          )}
-          <ConceptHint
-            label={t(
-              source === 'fallback'
-                ? '当前使用北京参考坐标，可用右侧按钮定位或手动调整。'
-                : '用于地表星空、日出日落与日月食的当地可见性判断。',
+          <span className="concept-heading">
+            {t('观测地点')}
+            <ConceptHint
+              label={t(
+                source === 'fallback'
+                  ? '当前使用北京参考坐标，可用右侧按钮定位或手动调整。'
+                  : '用于地表星空、日出日落与日月食的当地可见性判断。',
+              )}
+            />
+          </span>
+          <span className="sr-only">
+            {t(
+              '观测点：纬度 {{latitude}}° {{northSouth}} · 经度 {{longitude}}° {{eastWest}} · UTC{{offset}}',
+              { latitude, longitude, northSouth, eastWest, offset },
             )}
-          />
+          </span>
+          <span className="observer-coordinates" aria-hidden="true">
+            <bdi>
+              {latitude}° {northSouth}
+            </bdi>
+            <bdi>
+              {longitude}° {eastWest}
+            </bdi>
+            <bdi>UTC{offset}</bdi>
+          </span>
         </span>
         <span className="observer-actions">
           <button

@@ -188,7 +188,7 @@ export default function LunarPanel({
         </div>
       </div>
       <details className="moon-earthshine">
-        <summary>{t('地照与地球相位')}</summary>
+        <summary className="detail-toggle">{t('地照与地球相位')}</summary>
         <div className="moon-earthshine-comparison">
           <div>
             <MoonPhaseDisc

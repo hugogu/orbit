@@ -109,7 +109,7 @@ export default function GroundControls({
           </p>
         )}
         <details>
-          <summary>
+          <summary className="detail-toggle">
             {t(
               source === 'fallback'
                 ? '参考位置 · 定位与朝向'

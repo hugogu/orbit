@@ -4,6 +4,7 @@ import { moonSemimajorKm } from './satellite-elements';
 import type { CatalogEntry } from './seo';
 import { bodies, type Body } from './solar';
 import { translator, type Locale } from './i18n';
+import { solarMassApproxKg } from './sun-profile';
 
 /**
  * UN/CEFACT common codes (Recommendation 20) for the units a profile prints,
@@ -128,6 +129,14 @@ export function profileProperties(entry: CatalogEntry): ProfileProperty[] {
           ]
         : []),
       profileRotationProperty(body),
+      ...(body.id === 'sun'
+        ? [{
+            id: 'mass',
+            label: '质量（约）',
+            value: solarMassApproxKg,
+            unit: 'kg' as const,
+          }]
+        : []),
       ...(axialTilt !== undefined
         ? [
             {

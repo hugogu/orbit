@@ -50,10 +50,10 @@ export function isExplorerPath(pathname: string) {
 const profileRoutePattern = new RegExp(
   `^\\/(${Object.values(languages)
     .map((l) => l.route)
-    .join('|')})\\/(bodies|events)(\\/[a-z0-9-]+)?\\/?$`,
+    .join('|')})\\/(bodies|events|structures)(\\/[a-z0-9-]+)?\\/?$`,
 );
 
-/** A statically exported content page: a body profile, their index, or the sky-event guide. */
+/** A statically exported content page: a body, sky event, solar system structure, or an index. */
 export function isProfilePath(pathname: string) {
   return profileRoutePattern.test(pathname);
 }
@@ -63,6 +63,7 @@ export function isPwaAssetPath(pathname: string) {
     /^\/(assets|_next\/static)\/.+\.(js|css|woff2?)$/.test(pathname) ||
     /^\/(textures|media)\/.+\.(jpg|jpeg|png|webp)$/.test(pathname) ||
     /^\/events\/sky\/.+\.(webp|svg)$/.test(pathname) ||
+    /^\/structures\/images\/[a-z-]+\.webp$/.test(pathname) ||
     /^\/models\/.+\.bin$/.test(pathname)
   );
 }

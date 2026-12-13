@@ -68,7 +68,7 @@ import {
   profileAxialTilt,
   axialTiltNote,
 } from '../lib/profile-properties';
-import { bodies } from '../lib/solar';
+import { bodies, regions } from '../lib/solar';
 import {
   solarSystemItem,
   wikidataClasses,
@@ -112,6 +112,26 @@ const bodyPage = readFileSync(
   new URL('../app/_pages/body-page.tsx', import.meta.url),
   'utf8',
 );
+
+void test('solar profile shows the expanded chapters and mission sources in all locales', async () => {
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const html = renderToStaticMarkup(await BodyPage({
+      params: Promise.resolve({ locale: languages[locale].route, id: 'sun' }),
+    }));
+    const t = translator(locale);
+    assert.equal(profileContent.sun.sections.length, 6);
+    for (const { heading, text } of profileContent.sun.sections) {
+      for (const key of [heading, text]) {
+        assert.ok(Object.hasOwn(languages[locale].messages, key), locale + ' ' + key);
+        assert.ok(html.includes(renderToStaticMarkup(t(key))), locale + ' ' + key);
+      }
+    }
+    assert.ok(html.includes(renderToStaticMarkup(t('年龄（约）'))), locale);
+    assert.match(html, /1[.,]99 × 10³⁰ kg/);
+    assert.match(html, /https:\/\/science\.nasa\.gov\/mission\/parker-solar-probe\//);
+    assert.match(html, /https:\/\/science\.nasa\.gov\/mission\/sdo\//);
+  }
+});
 
 void test('Uranus profile identifies listed moons as examples in every locale', async () => {
   for (const locale of Object.keys(languages) as Locale[]) {
@@ -547,11 +567,12 @@ void test('structured body properties restate the figures a profile prints', () 
   assert.equal(propertyUnits[earth.get('meanSunDistance')!.unit!].code, 'A12');
   // Venus turns backwards; the page prints the period, not the sign.
   assert.equal(properties('venus').get('rotationPeriod')?.value, 243.03);
-  // The Sun prints no distance, period or mass, so it states none.
+  // The Sun's mass is printed to three significant figures.
   assert.deepEqual(
     [...properties('sun').keys()],
-    ['meanRadius', 'rotationPeriod'],
+    ['meanRadius', 'rotationPeriod', 'mass'],
   );
+  assert.equal(properties('sun').get('mass')?.value, 1.99e30);
   // A derived distance carries no floating-point noise.
   assert.equal(properties('halley').get('perihelionDistance')?.value, 0.5728);
 
@@ -905,10 +926,13 @@ void test('the body index reads as whole sentences in every language', () => {
 void test('sitemap repeats reciprocal hreflang links for every localized page', () => {
   const entries = sitemapEntries();
   const localized = entries.filter((entry) => entry.alternates);
-  // Every profile, sky-event topic, localized home, plus the two indexes above them and
-  // the two standalone legal pages (privacy, about).
+  // Individual profiles, the localized home, three indexes and two legal pages.
   const routes =
-    catalogEntries().length + eventTopics.length + eventOccurrences.length + 5;
+    catalogEntries().length +
+    eventTopics.length +
+    eventOccurrences.length +
+    regions.length +
+    6;
   assert.equal(localized.length, routes * seoLocales.length + 1);
   assert.equal(
     new Set(
@@ -957,7 +981,7 @@ void test("sitemap lists each profile's hero image for direct image discovery", 
   const withImages = entries.filter((entry) => entry.images);
   assert.equal(
     withImages.length,
-    (catalog.length + eventOccurrences.length) * seoLocales.length,
+    (catalog.length + eventOccurrences.length + regions.length) * seoLocales.length,
   );
   assert.match(
     renderSitemap(),

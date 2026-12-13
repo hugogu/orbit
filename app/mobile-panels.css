@@ -119,7 +119,7 @@
   }
 
   /* Keep the header and category switcher in place. Each panel owns its scroll. */
-  .orbit-dialog[role='dialog'] > :is(.settings-tabs, .help-tabs) {
+  .orbit-dialog[role='dialog'] > .settings-tabs {
     display: flex;
     flex: 1;
     min-height: 0;
@@ -296,7 +296,7 @@
     gap: 10px;
     padding: 0;
   }
-  .help-grid > div, .help-dialog .model-explainer section, .help-dialog .source-list > p {
+  .help-grid > div, .help-dialog .source-list > p {
     padding: 14px;
     border-radius: 16px;
     background: var(--panel-group);
@@ -307,7 +307,7 @@
   .help-dialog .help-grid > div:last-child { grid-column: auto; }
   .help-dialog .source-list p + h3 { margin-top: 20px; }
   .help-grid > div:nth-child(2) { grid-column: 1 / -1; order: -1; }
-  .help-grid strong, .help-callouts strong, .help-dialog :is(.source-list h3, .model-explainer h4) {
+  .help-grid strong, .help-callouts strong, .help-dialog .source-list h3 {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -324,10 +324,6 @@
   }
   .help-dialog .help-callouts { margin: 16px 6px 0; gap: 16px; }
   .help-dialog .model-explainer { padding: 0; border: 0; }
-  .help-dialog .model-topics { gap: 0 12px; }
-  .help-dialog .model-topics a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; }
-  .help-dialog .model-explainer section { margin-top: 12px; }
-  .help-dialog .model-explainer h4 { scroll-margin-block-start: 16px; }
 
   .sky-events-dialog .sky-results {
     border-radius: 16px;

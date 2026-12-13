@@ -39,7 +39,7 @@ void test('Mars observation labels and model note exist in every language', () =
     for (const key of [
       '地心距离',
       '近似视直径',
-      '火星至地心近似单程光行时间',
+      '单程光行时间',
       '{{minutes}} 分 {{seconds}} 秒',
       '光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。',
       '按模拟时刻从地心计算；视直径采用火星平均半径的球形近似，与画面放大比例和上方平均日距无关。',
