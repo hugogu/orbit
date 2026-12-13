@@ -392,7 +392,15 @@ void test('GPU motion shares the simulation clock through pause, acceleration, b
   const radii = shader.uniforms.beltRadii.value as THREE.Vector2;
   const sizeScale = shader.uniforms.beltSizeScale.value as number;
   assert.equal(sizeScale, 1);
+  const cloud = markers(belt.root);
+  const dots = cloud.material as THREE.PointsMaterial;
+  const { size, opacity } = dots;
+  belt.setSizeScale(1, true);
+  assert.ok(cloud.visible && dots.size > size && dots.opacity > opacity);
+  assert.equal(shader.uniforms.beltSizeScale.value, 1);
   belt.setSizeScale(0.25);
+  assert.equal(dots.size, size);
+  assert.equal(dots.opacity, opacity);
   assert.equal(shader.uniforms.beltSizeScale.value, 0.25);
   assert.equal(markers(belt.root).visible, false);
   belt.setSizeScale(0.01);

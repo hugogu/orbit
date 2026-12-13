@@ -23,6 +23,8 @@ import {
   type ObservingWindow,
 } from '../lib/lunar-phase';
 import { localDayForTime, type SkyLocation } from '../lib/sky-events';
+import { calendarEntry, calendarLabels } from '../lib/event-calendar';
+import { CalendarBatch, CalendarMenu } from './event-calendar';
 import ConceptHint from './concept-hint';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -291,6 +293,10 @@ export default function LunarPanel({
     </>
   );
 
+  const labels = calendarLabels(t);
+  const phaseEntries = quarters.map((event) =>
+    calendarEntry('phase', {peak:event.time}, t(event.name), locale, t),
+  );
   const quarterTable = (
     <table className="sky-table quarter-table">
       <caption className="sr-only">
@@ -307,7 +313,7 @@ export default function LunarPanel({
         </tr>
       </thead>
       <tbody>
-        {quarters.map((event) => (
+        {quarters.map((event, index) => (
           <tr key={event.time}>
             <th scope="row">
               <span className="quarter-name">
@@ -332,6 +338,7 @@ export default function LunarPanel({
               {utcStamp(event.time)}
             </td>
             <td>
+              <CalendarMenu entry={phaseEntries[index]} labels={labels} />
               <button
                 type="button"
                 className="secondary-action quarter-view"
@@ -514,6 +521,10 @@ export default function LunarPanel({
                   {t('本月月食')}
                 </span>
               </div>
+              <CalendarMenu
+                entry={calendarEntry('lunar', day.eclipse!, t(day.eclipse!.kind), locale, t)}
+                labels={labels}
+              />
               <strong>{localStamp(day.eclipse!.peak)}</strong>
               <p>{t('食甚时间')}</p>
               {!!day.eclipse!.obscuration && (
@@ -627,6 +638,7 @@ export default function LunarPanel({
               </p>
             ) : (
               <>
+                <CalendarBatch entries={phaseEntries} filename="moon-phases-loaded.ics" />
                 {quarterTable}
                 {quarters.length === count ? (
                   <button

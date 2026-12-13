@@ -439,6 +439,8 @@ export type LunarDay = {
   eclipse?: {
     kind: string;
     peak: number;
+    begin: number;
+    end: number;
     obscuration: number;
     altitude: number;
   };
@@ -504,6 +506,8 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
     eclipses.set(localDayForTime(peak, query.utcOffset), {
       kind: '月' + eclipseKinds[eclipse.kind],
       peak,
+      begin: peak - eclipse.sd_penum * 60_000,
+      end: peak + eclipse.sd_penum * 60_000,
       obscuration: eclipse.obscuration,
       altitude: altitude(Body.Moon, peak, observer),
     });

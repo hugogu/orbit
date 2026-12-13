@@ -339,7 +339,8 @@ export const regions = [
     view: 510,
     text: '推测包围太阳系的近球状冰天体云，可能是长周期彗星的来源。尚未被直接观测；边界与规模仍有不确定性。',
   },
-];
+] as const;
+export type RegionId = (typeof regions)[number]['id'];
 export type ScaleMode = 'illustrated' | 'distance';
 export type OrbitalElements = Pick<
   Body,

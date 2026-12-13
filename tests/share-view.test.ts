@@ -28,6 +28,7 @@ import { encode } from 'uqr';
 import { MAX_TIME, MIN_TIME } from '../lib/simulation-time';
 import { catalogEntries, seoLocales } from '../lib/seo';
 import { localePath, translator } from '../lib/i18n';
+import { eventReturnUrl } from '../lib/event-return';
 import { regions, speeds } from '../lib/solar';
 
 const moment = Date.UTC(2026, 8, 18, 12, 34, 56);
@@ -127,6 +128,8 @@ void test('a hand-edited or truncated link falls back to the defaults', () => {
   for (const c of [
     '1,2',
     '1,2,3,4',
+    '1,2,3,4,5,Infinity',
+    '1,2,3,1e99,0,0',
     'a,b,c',
     '99,1,1',
     '1,-0.5,1',
@@ -389,4 +392,60 @@ void test('share landing routes re-export the shared page module', () => {
   // the moment the link carries in its query string.
   assert.match(shared, /alternates: \{ canonical: null \}/);
   assert.doesNotMatch(shared, /openGraph: \{\s*type: 'website',\s*url:/);
+});
+
+void test('a close-up inside a large structure survives an event guide visit', () => {
+  const current = new URL('https://orbits.observer/?lang=zh-CN');
+  const view: ShareView = {
+    ...base,
+    region: 'oort',
+    view: 510,
+    camera: {
+      azimuth: 0,
+      polar: 1,
+      zoom: 0.00544,
+      pan: [-0.004321, 0.000003, 0.001],
+    },
+  };
+  const result = eventReturnUrl(
+    current,
+    current.origin + '/zh-CN/events',
+    encodeShareView(view).toString(),
+  );
+  assert.ok(result);
+  assert.deepEqual(decodeShareView(result.searchParams), view);
+});
+
+void test('returning from any guide level restores a panned view and respects explicit destinations', () => {
+  const current = new URL('https://orbits.observer/?lang=ja');
+  const view: ShareView = {
+    ...base,
+    paused: true,
+    selected: 'mars',
+    camera: { azimuth: 1.78, polar: 1.34, zoom: 0.62, pan: [0.01, -0.3, 0] },
+  };
+  const params = encodeShareView(view);
+  params.set('body', 'mars');
+  const saved = params.toString();
+  for (const path of [
+    '/zh-CN/events',
+    '/ja-JP/events/opposition',
+    '/en-US/events/saturn-opposition-2027-10-18',
+  ]) {
+    const result = eventReturnUrl(current, current.origin + path, saved)!;
+    assert.equal(result.searchParams.get('lang'), 'ja');
+    assert.deepEqual(
+      decodeShareView(result.searchParams, result.hash.slice(1)),
+      view,
+    );
+  }
+  const guide = current.origin + '/zh-CN/events';
+  for (const path of ['/?lang=ja&planner=solar', '/?t=2026-09-18', '/#saturn'])
+    assert.equal(eventReturnUrl(new URL(path, current), guide, saved), null);
+  assert.equal(
+    eventReturnUrl(current, 'https://other.example/en-US/events', saved),
+    null,
+  );
+  assert.equal(eventReturnUrl(current, guide, 'c=invalid'), null);
+  assert.equal(eventReturnUrl(current, '', saved), null);
 });
