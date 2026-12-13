@@ -50,10 +50,10 @@ export function isExplorerPath(pathname: string) {
 const profileRoutePattern = new RegExp(
   `^\\/(${Object.values(languages)
     .map((l) => l.route)
-    .join('|')})\\/(bodies|events)(\\/[a-z0-9-]+)?\\/?$`,
+    .join('|')})\\/(bodies|events|structures)(\\/[a-z0-9-]+)?\\/?$`,
 );
 
-/** A statically exported content page: a body profile, their index, or the sky-event guide. */
+/** A statically exported content page: a body, sky event, solar system structure, or an index. */
 export function isProfilePath(pathname: string) {
   return profileRoutePattern.test(pathname);
 }

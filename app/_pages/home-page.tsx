@@ -64,6 +64,7 @@ import { useDeviceAttitude } from '@/components/use-device-attitude';
 import { currentLocation } from '@/lib/geolocation';
 import ShareDialog from '@/components/share-dialog';
 import GitHubLink from '@/components/github-link';
+import { StructureDossier } from '@/components/structure-dossier';
 import { rememberEventView, restoreEventView } from '@/lib/event-return';
 import { appStoreUrl } from '@/lib/app-store';
 import {
@@ -827,7 +828,15 @@ function ObservatoryView() {
   // address bar so the link can still be reloaded, bookmarked or passed on.
   const applyShareView = useCallback((search: string, hash: string) => {
     const params = new URLSearchParams(search);
-    if (!hasShareView(params)) return;
+    if (!hasShareView(params)) {
+      const region = regions.find((item) => item.id === params.get('structure'));
+      if (region && !bodyFromHash(hash)) {
+        setTab('structure');
+        setRegion(region.id);
+        setView(region.view);
+      }
+      return;
+    }
     const shared = decodeShareView(params, bodyFromHash(hash));
     setEpoch(shared.time);
     setTime(shared.time);
@@ -1808,8 +1817,7 @@ function ObservatoryView() {
                 )}
               />
             </div>
-            <div className="region-range">{t(activeRegion.range)}</div>
-            <p className="description">{t(activeRegion.text)}</p>
+            <StructureDossier region={activeRegion} locale={locale} t={t} />
           </>
         ) : (
           readout
@@ -2710,8 +2718,7 @@ function ObservatoryView() {
           ) : tab === 'structure' && !body ? (
             <>
               <h2>{t(activeRegion.name)}</h2>
-              <p>{t(activeRegion.text)}</p>
-              <span>{t(activeRegion.range)}</span>
+              <StructureDossier region={activeRegion} locale={locale} t={t} />
             </>
           ) : (
             readout

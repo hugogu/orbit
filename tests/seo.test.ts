@@ -68,7 +68,7 @@ import {
   profileAxialTilt,
   axialTiltNote,
 } from '../lib/profile-properties';
-import { bodies } from '../lib/solar';
+import { bodies, regions } from '../lib/solar';
 import {
   solarSystemItem,
   wikidataClasses,
@@ -905,10 +905,13 @@ void test('the body index reads as whole sentences in every language', () => {
 void test('sitemap repeats reciprocal hreflang links for every localized page', () => {
   const entries = sitemapEntries();
   const localized = entries.filter((entry) => entry.alternates);
-  // Every profile, sky-event topic, localized home, plus the two indexes above them and
-  // the two standalone legal pages (privacy, about).
+  // Individual profiles, the localized home, three indexes and two legal pages.
   const routes =
-    catalogEntries().length + eventTopics.length + eventOccurrences.length + 5;
+    catalogEntries().length +
+    eventTopics.length +
+    eventOccurrences.length +
+    regions.length +
+    6;
   assert.equal(localized.length, routes * seoLocales.length + 1);
   assert.equal(
     new Set(

@@ -1,3 +1,4 @@
+import { structureEncyclopedia } from '../../lib/structure-guide';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -24,6 +25,7 @@ import {
   serializeJsonLd,
   seoSiteName,
   seoLocales,
+  structuresIndexPath,
   xDefaultLocale,
   type CatalogEntry,
 } from '../../lib/seo';
@@ -239,6 +241,7 @@ export default async function BodiesPage({ params }: PageProps) {
         ))}
       </article>
       <footer className="seo-page-footer">
+        <a href={structuresIndexPath(locale)}>{t(structureEncyclopedia)}</a>
         <a href={explorerPath(locale)}>{t('返回太阳系观测台')}</a>
         <span className="seo-page-byline">
           ORBIT / orbits.observer

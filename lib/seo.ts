@@ -132,6 +132,14 @@ export function eventDetailsPath(locale: Locale, id: string) {
   return `/${localePath(locale)}/events/${encodeURIComponent(id)}`;
 }
 
+export function structuresIndexPath(locale: Locale) {
+  return `/${localePath(locale)}/structures`;
+}
+
+export function structureDetailsPath(locale: Locale, slug: string) {
+  return `${structuresIndexPath(locale)}/${encodeURIComponent(slug)}`;
+}
+
 export function privacyPath(locale: Locale) {
   return `/${localePath(locale)}/privacy`;
 }

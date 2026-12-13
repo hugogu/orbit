@@ -10,9 +10,13 @@ import {
   homePath,
   privacyPath,
   seoLocales,
+  structureDetailsPath,
+  structuresIndexPath,
   xDefaultLocale,
   type CatalogEntry,
 } from './seo';
+import { regions } from './solar';
+import { structureGuide } from './structure-guide';
 import { eventTopics } from './event-guide';
 import { eventOccurrences, occurrenceImagePath } from './event-occurrences';
 import { languages, type Locale } from './i18n';
@@ -67,6 +71,10 @@ function routeSpecs(entries: CatalogEntry[]): RouteSpec[] {
         images: [absoluteSiteUrl(entryImagePath(entry))],
       }),
     ),
+    { route: structuresIndexPath },
+    ...regions.map(({ id }): RouteSpec => ({
+      route: (locale) => structureDetailsPath(locale, structureGuide[id].slug),
+    })),
     { route: eventsIndexPath },
     ...eventTopics.map(
       (topic): RouteSpec => ({

@@ -5703,3 +5703,77 @@ html:lang(en) .moon-children button > span:last-child {
   gap: 0.4rem;
   text-align: center;
 }
+
+.structure-dossier dl {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff18;
+}
+.structure-dossier dt {
+  color: #e9d1a5;
+  font-size: 13px;
+  font-weight: 600;
+}
+.structure-dossier dd {
+  color: #c3cedf;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 5px;
+}
+.structure-dossier .secondary-action {
+  display: inline-flex;
+  min-height: 44px;
+}
+.structure-article-sections {
+  max-width: 760px;
+  margin-top: 28px;
+}
+.structure-article-sections > section,
+.structure-article-sections > h2 {
+  border-top: 1px solid #ffffff1c;
+  padding-top: 22px;
+}
+.structure-article-sections > section + section {
+  margin-top: 26px;
+}
+.structure-article-sections h2 {
+  color: #e7dfcd;
+  font-size: clamp(18px, 3vw, 23px);
+  margin: 0 0 10px;
+}
+.structure-article-sections p,
+.structure-article-sections li {
+  color: #bdc9d9;
+  line-height: 1.75;
+}
+.structure-article-sections a {
+  color: #e9d1a5;
+  text-underline-offset: 4px;
+}
+.structure-article-sections section a:hover {
+  text-decoration: underline;
+}
+.structure-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.structure-links a {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #ffffff1c;
+  background: #101721;
+}
+.structure-links a:hover {
+  border-color: #e9d1a582;
+}
+.structure-links span {
+  font-size: 13px;
+  color: #aab8cc;
+}
