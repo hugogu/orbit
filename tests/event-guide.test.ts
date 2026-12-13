@@ -10,7 +10,28 @@ import {
 import { catalogEntry, eventAction, eventPlanetPlannerTab } from '../lib/seo';
 import { languages, translator, type Locale } from '../lib/i18n';
 
+void test('occultation guidance separates lunar visibility, asteroid tracks and contact duration in every language', () => {
+  const topic = eventTopic('occultation')!;
+  const fact = topic.facts.find(({ label }) => label === '可见区域')!;
+  assert.match(fact.value, /月掩.*广大地区.*小行星.*较窄/);
+  assert.match(topic.observing[2], /首次接触.*完全被遮住.*整次掩星/);
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const t = translator(locale);
+    for (const source of [fact.label, fact.value, topic.observing[0], topic.observing[2]]) {
+      if (locale !== 'zh-CN') assert.notEqual(t(source), source, `${locale}: ${source}`);
+      assert.doesNotMatch(t(source), /一两秒|a second or two|数十到数百公里/);
+    }
+  }
+});
+
 const codes = Object.keys(languages) as Locale[];
+
+void test('Korean lunar phase summary describes changing illumination', () => {
+  const summary = translator('ko')(eventTopic('moon-phases')!.summary);
+  assert.match(summary, /햇빛.*반구.*지구.*달의 위상/);
+  assert.doesNotMatch(summary, /행성을 가릴|1~2초/);
+});
+
 const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const zhrExplanation =
   'ZHR（天顶每小时出现率）是辐射点位于天顶、天空晴朗且足够黑暗时的标准化峰值率，不是你所在地每小时实际可见的流星数。月光、光污染、云层或较低的辐射点通常会减少可见数量。';
@@ -142,11 +163,11 @@ void test('Korean occultation guide maps each field to its own meaning', () => {
   assert.match(t(topic.sections[1].heading), /측정/);
   assert.match(t(topic.sections[1].text), /1977년.*고리/);
   assert.match(t(topic.facts[0].value), /항성.*행성/);
-  assert.match(t(topic.facts[2].value), /킬로미터/);
+  assert.match(t(topic.facts[2].value), /달.*넓은 지역.*소행성.*더 좁/);
   assert.match(t(topic.facts[3].value), /1977년.*고리/);
-  assert.match(t(topic.observing[0]), /관측 장소/);
+  assert.match(t(topic.observing[0]), /관측 위치/);
   assert.match(t(topic.observing[1]), /휴대전화/);
-  assert.match(t(topic.observing[2]), /행성.*1~2초/);
+  assert.match(t(topic.observing[2]), /행성.*첫 접촉.*전체 지속 시간/);
   assert.match(t(eventTopic('transit')!.observing[0]), /태양 필터/);
 });
 
