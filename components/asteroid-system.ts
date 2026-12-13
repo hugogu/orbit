@@ -221,6 +221,7 @@ export function createAsteroidSystem(
     ) {
       if (
         disposed ||
+        !(camera instanceof THREE.PerspectiveCamera) ||
         !scene.visible ||
         !unseen.size ||
         loading >= backgroundLimit

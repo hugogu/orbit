@@ -419,6 +419,12 @@ void test('visible surfaces stream largest first without selection, including pa
   assert.equal(requests.length, 0);
   assert.deepEqual(maps, []);
   scene.visible = true;
+  scene.updateMatrixWorld();
+  const orthographic = new THREE.OrthographicCamera(-6, 6, 6, -6, 0.1, 1000);
+  system.loadVisible(orthographic, 800, load);
+  assert.equal(requests.length, 0);
+  assert.deepEqual(maps, []);
+
   render();
   render();
   assert.deepEqual(maps, ['asteroid_psyche', 'asteroid_hygiea']);
