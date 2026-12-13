@@ -2005,7 +2005,7 @@
   "返回先前时刻": "Önceki zamana dön",
   "最近一次已发生的凌日": "En son gerçekleşen geçişler",
   "在支持的日期范围内没有更早的凌日。": "Desteklenen tarih aralığında daha önce gerçekleşen geçiş yok.",
-  "火星至地心近似单程光行时间": "Mars’tan Dünya merkezine yaklaşık tek yönlü ışık süresi",
+  "单程光行时间": "Tek yön ışık süresi",
   "{{minutes}} 分 {{seconds}} 秒": "{{minutes}} dk {{seconds}} sn",
   "光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。": "Işık süresi, ışık zamanı düzeltmesi uygulanmış görünen jeosantrik uzaklıktan tahmin edilir. Gerçek bir iletişim bağlantısının gecikmesini veya kullanılabilirliğini göstermez.",
   "实际最高：地球、月球、水星、火星和银河 8K；太阳、木星、土星、金星云层 4K；天王星 4K、海王星 2K；冥王星使用 2K 的 NASA/JPL 科普示意图。": "Gerçek azami çözünürlükler: Dünya, Ay, Merkür, Mars ve Samanyolu 8K; Güneş, Jüpiter, Satürn ve Venüs bulutları 4K; Uranüs 4K, Neptün 2K; Plüton ise 2K boyutunda NASA/JPL eğitici şematik haritasını kullanır.",

@@ -22,6 +22,10 @@ const physicalFacts = readFileSync(
   new URL('../components/physical-facts.tsx', import.meta.url),
   'utf8',
 );
+const detailToggle = readFileSync(
+  new URL('../components/detail-toggle.tsx', import.meta.url),
+  'utf8',
+);
 const styles = readFileSync(
   new URL('../app/globals.css', import.meta.url),
   'utf8',
@@ -107,11 +111,12 @@ void test('archive hints open on tap without horizontal overflow', () => {
   assert.doesNotMatch(hint, /concept-tooltip/);
   assert.match(styles, /\.orbit-dialog \{[\s\S]*overflow-x: hidden;/);
   assert.match(styles, /\.mobile-details \{[\s\S]*overflow-x: hidden;/);
-  assert.match(physicalFacts, /physical-facts-label/);
+  assert.match(physicalFacts, /<DetailToggle/);
+  assert.match(sunrise, /<DetailToggle/);
   // A hint inside the summary must not also toggle the panel it labels.
-  assert.match(physicalFacts, /closest\('\.concept-hint'\)/);
-  assert.match(styles, /\.physical-facts summary::marker/);
-  assert.match(styles, /content: '▸  ';/);
+  assert.match(detailToggle, /closest\('\.concept-hint'\)/);
+  assert.match(styles, /\.detail-toggle::before/);
+  assert.match(styles, /details\[open\] > \.detail-toggle::before/);
   assert.doesNotMatch(styles, /\.concept-tooltip/);
 });
 

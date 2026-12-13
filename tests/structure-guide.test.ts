@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp/lib/index.js';
 import { statSync } from 'node:fs';
 import { Vector3 } from 'three';
+import { StructureDossier } from '../components/structure-dossier';
 import {
   scatteredOrbits,
   scatteredPoint,
@@ -34,6 +35,25 @@ import {
   structureImagePath,
   structureProfiles,
 } from '../lib/structure-profiles';
+
+void test('every structure dossier links to its localized profile as a source', () => {
+  for (const locale of seoLocales) {
+    const t = translator(locale);
+    for (const region of regions) {
+      const html = renderToStaticMarkup(
+        StructureDossier({ region, locale, t }),
+      );
+      const path = structureDetailsPath(locale, structureGuide[region.id].slug);
+      const label = t('阅读{{name}}的完整资料', { name: t(region.name) });
+      assert.ok(
+        html.endsWith(
+          `<a class="source" href="${path}">${renderToStaticMarkup(label)}</a></div>`,
+        ),
+        path,
+      );
+    }
+  }
+});
 
 void test('the structure index, chapters and related bodies have valid localized routes', async () => {
   const maps = new Map(sitemapEntries().map((entry) => [entry.loc, entry]));

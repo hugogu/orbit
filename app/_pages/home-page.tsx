@@ -66,6 +66,7 @@ import ShareDialog from '@/components/share-dialog';
 import GitHubLink from '@/components/github-link';
 import { StructureDossier } from '@/components/structure-dossier';
 import { rememberEventView, restoreEventView } from '@/lib/event-return';
+import { structureEncyclopedia } from '@/lib/structure-guide';
 import { appStoreUrl } from '@/lib/app-store';
 import {
   decodeShareView,
@@ -1268,9 +1269,15 @@ function ObservatoryView() {
                 <small>″</small>
               </strong>
             </div>
-            {' '}{t('光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。')}
             <div>
-              <span>{t('火星至地心近似单程光行时间')}</span>
+              <span className="concept-heading">
+                {t('单程光行时间')}
+                <ConceptHint
+                  label={t(
+                    '光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。',
+                  )}
+                />
+              </span>
               <strong>
                 {(() => {
                   const duration = lightTimeMinutesSeconds(marsView.lightSeconds);
@@ -2676,10 +2683,11 @@ function ObservatoryView() {
           <SheetTitle>
             {sandboxEditing
               ? t(sandboxRun.liveSpec(selected)?.name ?? '沙盘模式')
-              : isComet
-                ? t(activeComet.name)
+              : structure
+                ? t(activeRegion.name)
                 : t(
-                    selectedAsteroid?.name ??
+                    (isComet ? activeComet.name : undefined) ??
+                      selectedAsteroid?.name ??
                       selectedMoon?.name ??
                       body?.name ??
                       '太阳系知识',
@@ -2689,7 +2697,9 @@ function ObservatoryView() {
             {t(
               sandboxEditing
                 ? '调整这颗天体的参数，观察它如何改变轨迹。'
-                : '探索天体的特征与运行规律。',
+                : structure
+                  ? structureEncyclopedia
+                  : '探索天体的特征与运行规律。',
             )}
           </SheetDescription>
           {selected === 'moon-moon' && tab !== 'sandbox' && (
@@ -2715,11 +2725,8 @@ function ObservatoryView() {
               }
               onReset={() => resetSandboxBody(selected)}
             />
-          ) : tab === 'structure' && !body ? (
-            <>
-              <h2>{t(activeRegion.name)}</h2>
-              <StructureDossier region={activeRegion} locale={locale} t={t} />
-            </>
+          ) : structure ? (
+            <StructureDossier region={activeRegion} locale={locale} t={t} />
           ) : (
             readout
           )}

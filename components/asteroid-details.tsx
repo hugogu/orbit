@@ -50,7 +50,7 @@ export default function AsteroidDetails({
         showSource={false}
       />
       <details className="physical-facts">
-        <summary>{t('数据与计算说明')}</summary>
+        <summary className="detail-toggle">{t('数据与计算说明')}</summary>
         <p className="little-note">{t(asteroidModelNote)}</p>
         <p className="little-note">{t(asteroidSurfaceNote)}</p>
         {/* These are public asset documents, not application routes. */}

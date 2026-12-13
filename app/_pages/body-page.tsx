@@ -344,7 +344,7 @@ function ProfileFactGroup({
   ];
   return (
     <details className="profile-fact-group" open={index === 0}>
-      <summary>
+      <summary className="detail-toggle">
         {t(group.heading)}
         <span>{group.indices.length}</span>
       </summary>
@@ -603,7 +603,7 @@ export default async function BodyPage({ params }: PageProps) {
                 </p>
               )}
               <details className="profile-data-note">
-                <summary>{t('数据与计算说明')}</summary>
+                <summary className="detail-toggle">{t('数据与计算说明')}</summary>
                 <p>
                   {t(
                     entry.kind === 'asteroid'

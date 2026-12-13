@@ -439,9 +439,6 @@ body {
   line-height: 1.7;
   margin-top: 16px;
 }
-.profile-data-note summary {
-  cursor: pointer;
-}
 .profile-data-note p {
   margin-top: 12px;
 }
@@ -451,33 +448,13 @@ body {
 .profile-fact-group:last-child {
   border-bottom: 1px solid #ffffff1a;
 }
-.profile-fact-group summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  cursor: pointer;
-  padding: 22px 0;
-  color: #ccd3df;
-  font-size: 17px;
-  list-style: none;
-}
-.profile-fact-group summary::-webkit-details-marker {
-  display: none;
+.profile-fact-group .detail-toggle {
+  padding-block: 16px;
 }
 .profile-fact-group summary span {
   color: #6e829e;
   font-size: 13px;
   margin-left: auto;
-}
-.profile-fact-group summary::after {
-  content: '+';
-  color: #c3ab81;
-  font-size: 22px;
-  width: 18px;
-}
-.profile-fact-group[open] summary::after {
-  content: '−';
 }
 .profile-fact-group ul {
   padding: 0 0 12px 20px;
@@ -2737,18 +2714,32 @@ html[data-native-platform='mac'] .seo-page-header {
   border: 0;
   padding: 0;
 }
-.physical-facts summary {
+.detail-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: #dfc99f;
   cursor: pointer;
   font-size: 14px;
-  list-style-position: inside;
+  line-height: 1.5;
+  padding-block: 4px;
+  list-style: none;
 }
-.physical-facts summary::marker {
-  content: '▸  ';
-  color: #dfc99f;
+.detail-toggle::-webkit-details-marker {
+  display: none;
 }
-.physical-facts[open] summary::marker {
-  content: '▾  ';
+.detail-toggle::before {
+  content: '';
+  flex: none;
+  border-block: 4px solid transparent;
+  border-left: 5px solid currentColor;
+}
+details[open] > .detail-toggle::before {
+  transform: rotate(90deg);
+}
+.detail-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 .physical-facts[open] summary {
   margin-bottom: 14px;
@@ -3095,8 +3086,8 @@ html[data-native-platform='mac'] .seo-page-header {
 .rise-set {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 6px;
 }
 @media (max-width: 700px) {
   .astronomy-button {
@@ -3211,16 +3202,17 @@ html[data-native-platform='mac'] .seo-page-header {
   color: #8692a1;
 }
 .daily-sun {
-  margin: 20px 0 22px;
-  padding: 14px 0 16px;
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 14px 0 12px;
   border-bottom: 1px solid #ffffff12;
 }
 .daily-sun-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 2px 8px;
   color: #dfc99f;
   font-size: 13px;
 }
@@ -3232,6 +3224,7 @@ html[data-native-platform='mac'] .seo-page-header {
 .concept-hint {
   position: relative;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
@@ -3255,14 +3248,6 @@ html[data-native-platform='mac'] .seo-page-header {
 .concept-hint:hover,
 .concept-hint:focus-visible {
   color: #e0c897;
-}
-.physical-facts summary {
-  display: list-item;
-}
-.physical-facts-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 .region-detail-heading {
   gap: 8px;
@@ -3290,13 +3275,13 @@ html[data-native-platform='mac'] .seo-page-header {
   color: #aab7c9;
   font-variant-numeric: tabular-nums;
 }
-.daily-twilight {
-  margin-top: 12px;
-}
 .daily-twilight .daily-sun-facts {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 8px;
+}
+.daily-sun-facts > div > span {
+  margin-bottom: 3px;
   margin-top: 10px;
 }
 .daily-twilight .daily-sun-facts > div {
@@ -3309,37 +3294,34 @@ html[data-native-platform='mac'] .seo-page-header {
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.daily-sun .little-note {
-  margin: 14px 0 0;
-  line-height: 1.7;
+.daily-sun > .little-note {
+  margin: 0;
 }
 .observer-readout {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: 100%;
+  display: grid;
+  min-width: 0;
+}
+.observer-coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-variant-numeric: tabular-nums;
 }
 .observer-location {
-  margin-top: 14px;
-  padding-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid #ffffff0f;
 }
-/* The coordinates and their two controls share one line, and the line wraps
-   before the buttons shrink below a finger's width. */
 .observer-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 10px;
+  gap: 6px;
   margin: 0;
 }
 .observer-actions {
   display: inline-flex;
   flex: 0 0 auto;
   gap: 2px;
-  /* The pair stays against the right edge whether or not the line wraps. */
-  margin-left: auto;
 }
 .observer-actions .icon-button {
   width: 34px;
@@ -3355,8 +3337,8 @@ html[data-native-platform='mac'] .seo-page-header {
 /* The phase readout leads its own tab, where it has the dialog's full width;
    the pair still wraps rather than letting either side be squeezed. */
 .moon-phase-hero {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
   margin: 4px 0 18px;
@@ -5492,6 +5474,13 @@ html:lang(en) .moon-children button > span:last-child {
     padding-block: 8px;
   }
   .settings-tab-panel .model-note {
+.facts > div > .concept-heading {
+  display: flex;
+}
+.facts .concept-hint {
+  width: 24px;
+  height: 24px;
+}
     margin-block: 3px 8px;
     line-height: 1.65;
   }
@@ -5593,9 +5582,6 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-controls-heading strong { color: #e6d2a6; font-size: 15px; }
 .ground-controls-heading > span { color: #a1b2bf; font-size: 11px; margin-left: auto; }
 .ground-controls-heading .icon-button { flex: 0 0 36px; width: 36px; height: 36px; }
-.ground-controls summary { cursor: pointer; padding: 8px 0; color: #a8b9c5; font-size: 12px; }
-.ground-controls .observer-line { flex-wrap: wrap; }
-.ground-controls .observer-readout { flex-basis: 100%; }
 .ground-controls .little-note { font-size: 11px; line-height: 1.6; }
 .ground-guide-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #b7c5ce; font-size: 11px; }
 .ground-guide-legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -5683,14 +5669,6 @@ html:lang(en) .moon-children button > span:last-child {
   border-radius: 0.75rem;
 }
 
-.moon-earthshine summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.moon-earthshine summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
 .moon-earthshine-comparison {
   display: flex;
   flex-wrap: wrap;
@@ -5721,10 +5699,6 @@ html:lang(en) .moon-children button > span:last-child {
   font-size: 14px;
   line-height: 1.6;
   margin: 0 0 5px;
-}
-.structure-dossier .secondary-action {
-  display: inline-flex;
-  min-height: 44px;
 }
 .structure-cover {
   min-height: 430px;

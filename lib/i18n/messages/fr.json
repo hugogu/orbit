@@ -2005,7 +2005,7 @@
   "返回先前时刻": "Revenir à l’heure précédente",
   "最近一次已发生的凌日": "Derniers transits passés",
   "在支持的日期范围内没有更早的凌日。": "Aucun transit antérieur dans la plage de dates prise en charge.",
-  "火星至地心近似单程光行时间": "Temps de parcours approximatif de la lumière de Mars au centre de la Terre (aller simple)",
+  "单程光行时间": "Temps de trajet aller de la lumière",
   "{{minutes}} 分 {{seconds}} 秒": "{{minutes}} min {{seconds}} s",
   "光行时间按光行时修正后的地心视距离估算；不表示实际通信链路的时延或可用性。": "Ce temps est estimé à partir de la distance géocentrique apparente corrigée du temps de parcours de la lumière. Il ne représente ni le délai ni la disponibilité d’une liaison de communication réelle.",
   "实际最高：地球、月球、水星、火星和银河 8K；太阳、木星、土星、金星云层 4K；天王星 4K、海王星 2K；冥王星使用 2K 的 NASA/JPL 科普示意图。": "Limites des sources : Terre, Lune, Mercure, Mars et Voie lactée atteignent 8K ; Soleil, Jupiter, Saturne et nuages de Vénus atteignent 4K ; Uranus atteint 4K et Neptune 2K ; Pluton utilise une carte pédagogique illustrative 2K de la NASA/JPL.",
