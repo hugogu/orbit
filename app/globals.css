@@ -3913,19 +3913,24 @@ details[open] > .detail-toggle::before {
   color: #8a97a8;
   font-size: 13px;
 }
-.orbit-dialog.settings-dialog {
+.orbit-dialog:is(.settings-dialog, .help-dialog) {
   width: calc(100vw - 24px);
-  max-width: 560px !important;
   height: auto;
   max-height: calc(100dvh - 24px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-.settings-dialog > * {
+.orbit-dialog.settings-dialog {
+  max-width: 560px !important;
+}
+.orbit-dialog.help-dialog {
+  max-width: 680px !important;
+}
+:is(.settings-dialog, .help-dialog) > * {
   flex-shrink: 0;
 }
-.settings-dialog > .settings-tabs {
+:is(.settings-dialog, .help-dialog) > .settings-tabs {
   flex: 1;
   min-height: 0;
 }
@@ -4049,35 +4054,6 @@ details[open] > .detail-toggle::before {
   line-height: 1.9;
   color: #8c99ad;
 }
-.help-dialog {
-  max-width: 680px !important;
-  max-height: 85svh;
-  overflow: auto;
-}
-.help-tabs {
-  display: grid;
-  gap: 14px;
-  min-height: 0;
-  margin-top: 8px;
-}
-.help-tabs-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  height: auto !important;
-}
-.help-tabs-list [data-slot='tabs-trigger'] {
-  min-height: 34px;
-  color: #8290a4;
-  font-size: 12px;
-  border-color: #ffffff12;
-}
-.help-tabs-list [data-slot='tabs-trigger'][data-active] {
-  background: #d9c49a18;
-  color: #e3cea1;
-}
-.help-tab-panel {
-  min-height: 0;
-}
 .help-callouts {
   display: grid;
   gap: 10px;
@@ -4133,20 +4109,20 @@ details[open] > .detail-toggle::before {
   font-size: 14px;
   font-weight: 500;
 }
-.model-topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  margin: 12px 0 20px;
+.model-help {
+  border-top: 0;
+  padding-top: 0;
 }
-.model-explainer section {
-  scroll-margin-top: 12px;
+.model-help details + details {
+  border-top: 1px solid #ffffff12;
 }
-.model-explainer h4 {
-  margin: 18px 0 8px;
-  color: #e1d2ac;
-  font-size: 13px;
-  font-weight: 600;
+.model-help .detail-toggle {
+  min-height: 44px;
+}
+.model-help details > p {
+  margin: 0 0 12px;
+  padding-inline-start: 11px;
+  overflow-wrap: anywhere;
 }
 .model-explainer p {
   font-size: 12px;

@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ModelHelp } from '../components/model-help';
+import { translator, languages, type Locale } from '../lib/i18n';
 
 const page = readFileSync(
   new URL('../app/_pages/home-page.tsx', import.meta.url),
@@ -35,56 +38,50 @@ const planner = readFileSync(
   'utf8',
 );
 
-void test('space journey help is split into operation, model and source tabs', () => {
-  assert.match(page, /value="operation"/);
-  assert.match(page, /value="model"/);
-  assert.match(page, /value="sources"/);
-  assert.match(page, /aria-label=\{t\('帮助分类'\)\}/);
+void test('help and settings share the line tab style', () => {
+  const help = page.split('className="orbit-dialog help-dialog"')[1];
+  const settings = page.split('className="orbit-dialog settings-dialog"')[1];
+  assert.ok(help && settings);
+  assert.match(help, /value="operation"/);
+  assert.match(help, /value="model"/);
+  assert.match(help, /value="sources"/);
+  assert.match(
+    help,
+    /<TabsList\s+variant="line"\s+className="settings-tabs-list"\s+aria-label=\{t\('帮助分类'\)\}/,
+  );
+  assert.match(
+    settings,
+    /<TabsList\s+variant="line"\s+className="settings-tabs-list"\s+aria-label=\{t\('设置分类'\)\}/,
+  );
 });
 
-void test('model help has navigable, localized topic sections without hiding its text', () => {
-  const model = page
-    .split('<TabsContent value="model"')[1]
-    .split('<TabsContent value="sources"')[0];
-  for (const id of ['orbits', 'appearance', 'sandbox', 'observation', 'sun']) {
-    assert.match(model, new RegExp(`href="#model-${id}"`));
-    assert.match(
-      model,
-      new RegExp(
-        `<section aria-labelledby="model-${id}">\\s*<h4 id="model-${id}"`,
-      ),
+void test('all model topics render localized, closed, and in one disclosure group', () => {
+  const topics = [
+    '轨道与坐标',
+    '外观与比例',
+    '引力沙盘',
+    '观测与天空',
+    '太阳、星空与食影',
+  ];
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const t = translator(locale);
+    const html = renderToStaticMarkup(ModelHelp({ t }));
+    assert.equal(
+      html.match(/<details name="help-model">/g)?.length,
+      topics.length,
     );
-  }
-  assert.equal((model.match(/<p(?:>| )/g) ?? []).length, 11);
-  for (const locale of [
-    'de',
-    'en',
-    'es',
-    'fr',
-    'it',
-    'ja',
-    'ko',
-    'nl',
-    'pt',
-    'ru',
-    'tr',
-    'zh-CN',
-  ]) {
-    const messages = JSON.parse(
-      readFileSync(
-        new URL(`../lib/i18n/messages/${locale}.json`, import.meta.url),
-        'utf8',
-      ),
-    );
-    for (const key of [
-      '模型主题',
-      '轨道与坐标',
-      '外观与比例',
-      '引力沙盘',
-      '观测与天空',
-      '太阳、星空与食影',
-    ]) {
-      assert.ok(messages[key], `${locale}: ${key}`);
+    assert.equal(html.match(/<p>/g)?.length, 11);
+    assert.equal(html.match(/href="https:\/\//g)?.length, 3);
+    assert.doesNotMatch(html, /<details[^>]*\bopen[\s=>]/);
+    for (const heading of topics) {
+      assert.ok(Object.hasOwn(languages[locale].messages, heading), locale);
+      const summary = renderToStaticMarkup(t(heading));
+      assert.ok(
+        html.includes(
+          '<summary class="detail-toggle">' + summary + '</summary>',
+        ),
+        locale,
+      );
     }
   }
 });
