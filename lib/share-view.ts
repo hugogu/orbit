@@ -16,6 +16,8 @@ export type CameraPose = {
    * apparent size under their own size and distance settings.
    */
   zoom: number;
+  /** Offset of a panned target, measured in framing distances. */
+  pan?: [number, number, number];
 };
 
 /**
@@ -77,13 +79,19 @@ function compact(value: number) {
 function readCamera(value: string | null): CameraPose | null {
   if (!value) return null;
   const parts = value.split(',').map(Number);
-  if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part)))
+  if (
+    (parts.length !== 3 && parts.length !== 6) ||
+    parts.some((part) => !Number.isFinite(part))
+  )
     return null;
   const [azimuth, polar, zoom] = parts;
   if (Math.abs(azimuth) > Math.PI * 2) return null;
   if (polar < 0 || polar > Math.PI) return null;
   if (zoom < minZoom || zoom > maxZoom) return null;
-  return { azimuth, polar, zoom };
+  if (parts.length === 3) return { azimuth, polar, zoom };
+  const [, , , x, y, z] = parts;
+  if (Math.hypot(x, y, z) > maxZoom) return null;
+  return { azimuth, polar, zoom, pan: [x, y, z] };
 }
 
 const shareKeys = ['t', 'p', 's', 'v', 'top', 'cc', 'r', 'c', 'sb'] as const;
@@ -126,7 +134,12 @@ export function encodeShareView(view: ShareView) {
   if (view.camera)
     params.set(
       'c',
-      [view.camera.azimuth, view.camera.polar, view.camera.zoom]
+      [
+        view.camera.azimuth,
+        view.camera.polar,
+        view.camera.zoom,
+        ...(view.camera.pan ?? []),
+      ]
         .map(compact)
         .join(','),
     );

@@ -86,6 +86,7 @@ export default function AstronomyPanel({
   time,
   onEclipse,
   onPlanetEvent,
+  onGuide,
   onSeasonEvent,
   location,
 }: {
@@ -100,6 +101,7 @@ export default function AstronomyPanel({
     body: string,
     kind: 'opposition' | 'transit',
   ) => void;
+  onGuide: () => void;
   onSeasonEvent: (ms: number) => void;
   location: SkyLocation;
 }) {
@@ -557,6 +559,7 @@ export default function AstronomyPanel({
             {edition && (
               <a
                 className="sky-event-guide-link"
+                onClick={onGuide}
                 href={eventDetailsPath(locale, edition.id)}
               >
                 {t('本次事件介绍')}
@@ -636,7 +639,7 @@ export default function AstronomyPanel({
           viewLabel={t('查看{{event}}，{{time}}', { event: title, time: format(event.peak) })}
           onView={() => { onSeasonEvent(event.peak); onOpenChange(false); }}>
           <p>{t('全球事件时刻')} · {new Date(event.peak).toISOString().slice(0, 16).replace('T', ' ')} UTC</p>
-          <a className="sky-event-guide-link" href={eventDetailsPath(locale, 'equinox-solstice')}>{t('阅读二分二至指南')}</a>
+          <a className="sky-event-guide-link" onClick={onGuide} href={eventDetailsPath(locale, 'equinox-solstice')}>{t('阅读二分二至指南')}</a>
         </SkyEventRow>;
       })}</div>
       <p className="little-note">{t('二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。')}</p>

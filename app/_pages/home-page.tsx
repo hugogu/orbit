@@ -64,6 +64,7 @@ import { useDeviceAttitude } from '@/components/use-device-attitude';
 import { currentLocation } from '@/lib/geolocation';
 import ShareDialog from '@/components/share-dialog';
 import GitHubLink from '@/components/github-link';
+import { rememberEventView, restoreEventView } from '@/lib/event-return';
 import { appStoreUrl } from '@/lib/app-store';
 import {
   decodeShareView,
@@ -476,12 +477,12 @@ function ObservatoryView() {
   }
   // The share dialog works from a snapshot, so the running clock cannot move
   // the moment out from under the captured frame and its link.
-  function openShare() {
-    setShareView({
+  function currentView(): ShareView {
+    return {
       // A run's link is anchored to the instant it forked from, not to
       // wherever the simulation has since reached: the recipient replays the
       // recipe from the same start and arrives at the same path.
-      time: sandboxScenario ? sandboxScenario.epoch : (time ?? Date.now()),
+      time: sandboxScenario?.epoch ?? scene.current?.time() ?? time ?? Date.now(),
       paused,
       speedIndex: speed,
       selected,
@@ -491,8 +492,14 @@ function ObservatoryView() {
       region: tab === 'structure' && !selected ? region : null,
       camera: scene.current?.pose() ?? null,
       sandbox: sandboxScenario ? encodeSandbox(sandboxScenario) : null,
-    });
+    };
+  }
+  function openShare() {
+    setShareView(currentView());
     setShare(true);
+  }
+  function openEventGuide() {
+    if (!ground) rememberEventView(currentView());
   }
   function updateObserverLocation(
     next: SkyLocation,
@@ -876,6 +883,7 @@ function ObservatoryView() {
     let live = true;
     queueMicrotask(() => {
       if (!live) return;
+      restoreEventView();
       const { search, hash } = window.location;
       restoreSelection();
       if (new URLSearchParams(search).get('tour') === 'dawn') {
@@ -1744,6 +1752,7 @@ function ObservatoryView() {
         <a
           className="astronomy-button desktop-event-guide"
           href={eventsIndexPath(locale)}
+          onClick={openEventGuide}
           title={t('天象百科')}
         >
           <Sparkles size={18} />
@@ -2061,6 +2070,7 @@ function ObservatoryView() {
           if (!open) setPlannerStart(null);
         }}
         tab={astronomyKind}
+        onGuide={openEventGuide}
         onTabChange={setAstronomyKind}
         onSeasonEvent={(ms) => { seekTime(ms); select('earth'); setTop(false); }}
         time={plannerStart ?? time ?? J2000_MS}

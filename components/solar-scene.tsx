@@ -112,6 +112,7 @@ export type SceneHandle = {
   capture: () => string | null;
   /** Where the camera sits now, relative to whatever it is framing. */
   pose: () => CameraPose;
+  time: () => number;
 };
 export default function SolarScene({
   state,
@@ -1112,8 +1113,10 @@ export default function SolarScene({
           sharedPose.azimuth,
         );
         controls.target.copy(newTarget);
+        if (sharedPose.pan)
+          controls.target.addScaledVector(desired.fromArray(sharedPose.pan), targetDistance);
         camera.position
-          .copy(newTarget)
+          .copy(controls.target)
           .add(desired.setFromSpherical(poseOffset));
         following = newTarget.clone();
         transition = 0;
@@ -1258,14 +1261,16 @@ export default function SolarScene({
             return null;
           }
         },
-        pose: () => ({
-          azimuth: controls.getAzimuthalAngle(),
-          polar: controls.getPolarAngle(),
-          zoom:
-            framingDistance > 0
-              ? camera.position.distanceTo(controls.target) / framingDistance
-              : 1,
-        }),
+        time: () => time,
+        pose: () => {
+          const pan = controls.target.clone().sub(newTarget).divideScalar(framingDistance || 1);
+          return {
+            ...(pan.lengthSq() > 1e-10 ? { pan: pan.toArray() } : {}),
+            azimuth: controls.getAzimuthalAngle(),
+            polar: controls.getPolarAngle(),
+            zoom: camera.position.distanceTo(controls.target) / (framingDistance || 1),
+          };
+        },
       };
     const onContextLost = (e: Event) => {
       e.preventDefault();
