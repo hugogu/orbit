@@ -55,6 +55,19 @@ function previewFacts(entry: CatalogEntry): { type: string; facts: Fact[] } {
   }
 }
 
+export function BodyPortrait({ id }: { id: string }) {
+  return (
+    <BodyImage
+      className="body-portrait"
+      src={portraitPath(id)}
+      alt=""
+      width={36}
+      height={36}
+      unoptimized
+    />
+  );
+}
+
 export default function BodyPreviewCard({
   entry,
   onOpen,
@@ -67,16 +80,7 @@ export default function BodyPreviewCard({
   return (
     <BodySummaryCard
       name={t(entry.data.name)}
-      image={
-        <BodyImage
-          className="body-portrait"
-          src={portraitPath(entry.data.id)}
-          alt=""
-          width={36}
-          height={36}
-          unoptimized
-        />
-      }
+      image={<BodyPortrait id={entry.data.id} />}
       onOpen={onOpen}
     >
       <small>{t(type)}</small>

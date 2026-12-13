@@ -1,11 +1,11 @@
 'use client';
+import PanelTitle, { usePanelFocus } from './panel-title';
 import { useEffect, useRef, useState } from 'react';
 import { LocateFixed, SlidersHorizontal } from 'lucide-react';
 import { useI18n } from '../lib/i18n/provider';
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
 } from './ui/dialog';
 import ConceptHint from './concept-hint';
@@ -32,6 +32,7 @@ export default function ObserverLocation({
   onChange: (location: SkyLocation, source: ChosenLocationSource) => void;
 }) {
   const { t } = useI18n();
+  const panelFocus = usePanelFocus();
   const [open, setOpen] = useState(false),
     [locating, setLocating] = useState(false),
     [message, setMessage] = useState(''),
@@ -179,10 +180,11 @@ export default function ObserverLocation({
       )}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
+          {...panelFocus}
           closeLabel={t('Close')}
           className="orbit-dialog observer-dialog"
         >
-          <DialogTitle>{t('观测地点')}</DialogTitle>
+          <PanelTitle onDismiss={() => setOpen(false)}>{t('观测地点')}</PanelTitle>
           <DialogDescription>
             {t('用于地表星空的方位、日出日落，以及日月食在此地的可见性。')}
           </DialogDescription>

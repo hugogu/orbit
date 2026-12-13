@@ -5399,34 +5399,6 @@ html:lang(en) .moon-children button > span:last-child {
   }
 }
 @media (max-width: 600px), (orientation: landscape) and (max-height: 600px) {
-  .quarter-table {
-    table-layout: fixed;
-  }
-  .quarter-table th,
-  .quarter-table td {
-    padding-inline: 5px;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    vertical-align: top;
-  }
-  .quarter-table tr > :first-child {
-    width: 25%;
-  }
-  .quarter-table tr > :nth-child(2),
-  .quarter-table tr > :nth-child(3) {
-    width: 27%;
-  }
-  .quarter-table tr > :nth-child(4) {
-    width: 21%;
-  }
-  .quarter-view {
-    min-height: 44px;
-    padding-inline: 4px;
-  }
-  .quarter-table .quarter-name {
-    white-space: normal;
-    gap: 5px;
-  }
   .language-picker {
     width: 38px;
     height: 38px;
