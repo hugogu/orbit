@@ -2142,7 +2142,7 @@ function ObservatoryView() {
         tab={astronomyKind}
         onGuide={openEventGuide}
         onTabChange={setAstronomyKind}
-        onSeasonEvent={(ms) => { seekTime(ms); select('earth'); setTop(false); }}
+        onEarthEvent={(ms) => { seekTime(ms); select('earth'); setTop(false); }}
         time={plannerStart ?? time ?? J2000_MS}
         location={timedObserverLocation}
         onPlanetEvent={(ms, body, kind) => {
