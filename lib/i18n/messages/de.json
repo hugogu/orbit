@@ -1737,6 +1737,7 @@
   "已运行": "Verstrichen",
   "积分步长": "Schrittweite",
   "能量漂移": "Energiedrift",
+  "总能量相对当前基准的百分比偏差；每次编辑后重设基准。这是积分误差，不表示与真实星历的偏差。": "Prozentuale Abweichung der Gesamtenergie vom aktuellen Bezugswert; dieser wird nach jeder Änderung zurückgesetzt. Dies misst den Integrationsfehler, nicht die Übereinstimmung mit realen Ephemeriden.",
   "显示原始": "Original anzeigen",
   "显示轨迹": "Bahnen anzeigen",
   "最近事件": "Letzte Ereignisse",

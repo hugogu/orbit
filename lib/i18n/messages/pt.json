@@ -1737,6 +1737,7 @@
   "已运行": "Decorrido",
   "积分步长": "Passo",
   "能量漂移": "Deriva de energia",
+  "总能量相对当前基准的百分比偏差；每次编辑后重设基准。这是积分误差，不表示与真实星历的偏差。": "Desvio percentual da energia total em relação à referência atual; ela é redefinida após cada edição. Isso mede o erro de integração, não a concordância com efemérides reais.",
   "显示原始": "Mostrar original",
   "显示轨迹": "Mostrar trajetórias",
   "最近事件": "Eventos recentes",

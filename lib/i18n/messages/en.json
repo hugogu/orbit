@@ -1737,6 +1737,7 @@
   "已运行": "Elapsed",
   "积分步长": "Step",
   "能量漂移": "Energy drift",
+  "总能量相对当前基准的百分比偏差；每次编辑后重设基准。这是积分误差，不表示与真实星历的偏差。": "Percent deviation of total energy from the current baseline; the baseline resets after each edit. This measures integration error, not agreement with real ephemerides.",
   "显示原始": "Show original",
   "显示轨迹": "Show paths",
   "最近事件": "Recent events",
