@@ -145,6 +145,20 @@ void test('Uranus profile identifies listed moons as examples in every locale', 
   }
 });
 
+void test('Moon orbital period links to the localized phase guide', async () => {
+  const key = '为什么月相周期比绕地球公转周期更长？';
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const route = languages[locale].route;
+    const html = renderToStaticMarkup(await BodyPage({
+      params: Promise.resolve({ locale: route, id: 'moon-moon' }),
+    }));
+    assert.ok(Object.hasOwn(languages[locale].messages, key), locale);
+    assert.ok(html.includes(renderToStaticMarkup(translator(locale)(key))), locale);
+    assert.ok(html.includes(`href="/${route}/events/moon-phases"`), locale);
+    assert.match(html, /27[.,]322/);
+  }
+});
+
 void test('planet profiles link orbital neighbors and every catalogued moon', async () => {
   const cases = {
     uranus: [
