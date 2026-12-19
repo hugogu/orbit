@@ -94,6 +94,7 @@ export default function BodyInterior({
         <div aria-live="polite" aria-atomic="true">
           <h3 style={{ color: layer.color }}>{t(layer.name)}</h3>
           <p>{t(layer.description)}</p>
+          <p>{t(layer.detail)}</p>
         </div>
         <small>{t('分层和颜色为示意，厚度不按比例。')}</small>
       </aside>

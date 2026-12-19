@@ -5891,7 +5891,9 @@ html:lang(en) .moon-children button > span:last-child {
 }
 .interior-guide p {
   color: #c1cbd9;
-  min-height: 5.4em;
+}
+.interior-guide p + p {
+  margin-top: 8px;
 }
 @media (max-width: 900px), (max-height: 600px) {
   .interior-mode {
@@ -5931,8 +5933,5 @@ html:lang(en) .moon-children button > span:last-child {
   .interior-guide {
     grid-area: auto;
     max-height: 36svh;
-  }
-  .interior-guide p {
-    min-height: 3.4em;
   }
 }

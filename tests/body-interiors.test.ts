@@ -10,6 +10,7 @@ import { orbitingMoons } from '../lib/moon-orbits';
 import { serverCatalogs, type Locale } from '../lib/i18n';
 import { I18nProvider } from '../lib/i18n/provider';
 import BodyInterior from '../components/body-interior';
+import { interiorMaterial } from '../components/interior-material';
 import { createInteriorScene } from '../components/interior-scene';
 
 const targets = [...bodies, ...orbitingMoons].filter((b) =>
@@ -41,6 +42,8 @@ void test('interiors cover the Sun, planets and Moon with nested, localized laye
       for (const messages of Object.values(serverCatalogs)) {
         assert.ok(messages[layer.name], layer.name);
         assert.ok(messages[layer.description], layer.description);
+        assert.ok(messages[layer.detail], layer.detail);
+        assert.notEqual(messages[layer.detail], messages[layer.description]);
       }
     }
   }
@@ -69,6 +72,8 @@ void test('the guide renders inline and describes the selected layer in every lo
     assert.ok(
       html.includes(renderToStaticMarkup(messages[layers[2].description])),
     );
+    assert.ok(html.includes(renderToStaticMarkup(messages[layers[2].detail])));
+    assert.ok(!html.includes(renderToStaticMarkup(messages[layers[0].detail])));
     assert.equal(html.match(/aria-pressed="true"/g)?.length, 1);
     assert.match(html, /type="range"/);
     assert.doesNotMatch(html, /dialog|canvas/);
@@ -156,4 +161,40 @@ void test('the main scene swaps a body in place, picks the core and restores the
     assert.equal(root.visible, true);
     assert.equal(scene.children.length, 1);
   }
+});
+
+void test('each material keeps a distinct shader cache key and receives the actual shell bounds', () => {
+  const programs = new Map<string, string>();
+  const details = new Set<string>();
+  for (const { id } of targets) {
+    const layers = interiorLayers(id)!;
+    for (const [index, layer] of layers.entries()) {
+      assert.ok(!details.has(layer.detail), id);
+      details.add(layer.detail);
+      const inner = layers[index + 1]?.radius ?? 0;
+      const material = interiorMaterial(layer, inner);
+      const shader = {
+        vertexShader: THREE.ShaderLib.basic.vertexShader,
+        fragmentShader: THREE.ShaderLib.basic.fragmentShader,
+        uniforms: {} as Record<string, THREE.IUniform>,
+      };
+      material.onBeforeCompile(
+        shader as Parameters<typeof material.onBeforeCompile>[0],
+        {} as THREE.WebGLRenderer,
+      );
+      assert.deepEqual(
+        shader.uniforms.layerBounds.value,
+        new THREE.Vector2(inner, layer.radius),
+      );
+      assert.match(shader.vertexShader, /layerPosition = position/);
+      assert.match(shader.fragmentShader, /#ifndef USE_MAP/);
+      assert.doesNotMatch(shader.fragmentShader, /undefined/);
+      const key = material.customProgramCacheKey();
+      const previous = programs.get(key);
+      if (previous) assert.equal(previous, layer.material);
+      programs.set(key, layer.material);
+      material.dispose();
+    }
+  }
+  assert.equal(details.size, 34);
 });

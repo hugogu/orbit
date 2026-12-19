@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { InteriorLayer } from '../lib/body-interiors';
+import { interiorMaterial } from './interior-material';
 import type { InteriorView } from './body-interior';
 
 export type InteriorState = InteriorView & {
@@ -9,9 +10,7 @@ export type InteriorState = InteriorView & {
   select: (index: number) => void;
 };
 
-// A fixed teaching light keeps the section readable even on the night side.
-// Bake it into the vertices so the scene's sunlight stays unchanged.
-function sphere(radius: number, whole: boolean, inside = false) {
+function sphere(radius: number, whole: boolean) {
   const geometry = whole
     ? new THREE.SphereGeometry(radius, 96, 64)
     : new THREE.SphereGeometry(radius, 96, 64, -Math.PI / 2, Math.PI);
@@ -20,49 +19,27 @@ function sphere(radius: number, whole: boolean, inside = false) {
     const uv = geometry.getAttribute('uv');
     for (let i = 0; i < uv.count; i++) uv.setX(i, 0.25 + 0.5 * uv.getX(i));
   }
-  const normals = geometry.getAttribute('normal');
-  const light = new THREE.Vector3(0.38, 0.8, 0.62).normalize();
-  const normal = new THREE.Vector3();
-  const colors = [];
-  for (let i = 0; i < normals.count; i++) {
-    const dot = normal.fromBufferAttribute(normals, i).dot(light);
-    const shade = inside ? 0.32 - 0.28 * dot : 0.64 + 0.59 * dot;
-    colors.push(shade, shade, shade);
-  }
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
   return geometry;
 }
-const shading = { vertexColors: true, toneMapped: false };
 
 // Each shell opens towards +X. Keep the inner wall even when assembled:
 // once pulled apart the eye can see all the way into the bowl.
-export function interiorShell({ radius, color }: InteriorLayer, inner: number) {
+export function interiorShell(layer: InteriorLayer, inner: number) {
+  const { radius } = layer;
   const group = new THREE.Group();
   const surface = new THREE.Mesh(
     sphere(radius, !inner),
-    new THREE.MeshBasicMaterial({ color, ...shading }),
+    interiorMaterial(layer, inner),
   );
   group.add(surface);
   if (inner) {
     const wall = new THREE.Mesh(
-      sphere(inner, false, true),
-      new THREE.MeshBasicMaterial({ color, ...shading, side: THREE.BackSide }),
+      sphere(inner, false),
+      interiorMaterial(layer, inner, THREE.BackSide),
     );
-    const face = new THREE.RingGeometry(inner, radius, 128, 24);
-    const colors = [];
-    const base = new THREE.Color(color);
-    const point = new THREE.Vector3();
-    const positions = face.getAttribute('position');
-    for (let i = 0; i < positions.count; i++) {
-      const t =
-        (point.fromBufferAttribute(positions, i).length() - inner) /
-        (radius - inner);
-      const intensity = 0.55 + 0.55 * Math.sin(Math.PI * t) + 0.28 * (1 - t);
-      colors.push(base.r * intensity, base.g * intensity, base.b * intensity);
-    }
-    face.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    const face = new THREE.RingGeometry(inner, radius, 128);
     face.rotateY(Math.PI / 2);
-    group.add(wall, new THREE.Mesh(face, new THREE.MeshBasicMaterial(shading)));
+    group.add(wall, new THREE.Mesh(face, interiorMaterial(layer, inner)));
   }
   const rim = new THREE.Mesh(
     inner
