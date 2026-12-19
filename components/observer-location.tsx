@@ -3,15 +3,11 @@ import PanelTitle, { usePanelFocus } from './panel-title';
 import { useEffect, useRef, useState } from 'react';
 import { LocateFixed, SlidersHorizontal } from 'lucide-react';
 import { useI18n } from '../lib/i18n/provider';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-} from './ui/dialog';
+import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import ConceptHint from './concept-hint';
 import { currentLocation } from '../lib/geolocation';
 import { locateTimeZone, utcOffsetLabel } from '../lib/observer-time';
-import { parseObserverLocationDraft } from '../lib/observer-location-draft';
+import { parseObserverLocationDrafts } from '../lib/observer-location-draft';
 import type {
   ChosenLocationSource,
   ObserverLocationSource,
@@ -84,11 +80,7 @@ export default function ObserverLocation({
       if (pending === request.current) setLocating(false);
     }
   }
-  const field = (
-    label: string,
-    key: keyof Omit<SkyLocation, 'timeZone'>,
-    range: { min: number; max: number },
-  ) => (
+  const field = (label: string, key: keyof Omit<SkyLocation, 'timeZone'>) => (
     <label>
       {t(label)}
       <input
@@ -99,30 +91,27 @@ export default function ObserverLocation({
           setMessage('');
           setDrafts((current) => ({ ...current, [key]: e.target.value }));
         }}
-        onBlur={() => {
-          const value = parseObserverLocationDraft(drafts[key], range);
-          if (value === undefined) {
-            setMessage('请检查经纬度、海拔和 UTC 时差。');
-            setDrafts((current) => ({
-              ...current,
-              [key]: String(location[key]),
-            }));
-            return;
-          }
-          setMessage('');
-          const next = { ...location, [key]: value };
-          if (key === 'utcOffset') delete next.timeZone;
-          onChange(
-            key === 'latitude' || key === 'longitude'
-              ? locateTimeZone(next, time)
-              : next,
-            'manual',
-          );
-          setDrafts((current) => ({ ...current, [key]: String(value) }));
-        }}
       />
     </label>
   );
+  function applyDraft() {
+    const parsed = parseObserverLocationDrafts(drafts);
+    if (!parsed) {
+      setMessage('请检查经纬度、海拔和 UTC 时差。');
+      return;
+    }
+    const coordinatesChanged =
+      parsed.latitude !== location.latitude ||
+      parsed.longitude !== location.longitude;
+    const next = { ...location, ...parsed };
+    if (coordinatesChanged) onChange(locateTimeZone(next, time), 'manual');
+    else {
+      if (parsed.utcOffset !== location.utcOffset) delete next.timeZone;
+      onChange(next, 'manual');
+    }
+    setMessage('');
+    setOpen(false);
+  }
   const offset = utcOffsetLabel(location.utcOffset).slice(3);
   const latitude = Math.abs(location.latitude).toFixed(4);
   const longitude = Math.abs(location.longitude).toFixed(4);
@@ -196,7 +185,9 @@ export default function ObserverLocation({
           closeLabel={t('Close')}
           className="orbit-dialog observer-dialog"
         >
-          <PanelTitle onDismiss={() => setOpen(false)}>{t('观测地点')}</PanelTitle>
+          <PanelTitle onDismiss={() => setOpen(false)}>
+            {t('观测地点')}
+          </PanelTitle>
           <DialogDescription>
             {t('用于地表星空的方位、日出日落，以及日月食在此地的可见性。')}
           </DialogDescription>
@@ -204,18 +195,31 @@ export default function ObserverLocation({
             {message && (
               <output className="wide little-note">{t(message, values)}</output>
             )}
-            {field('纬度（北正南负）', 'latitude', { min: -90, max: 90 })}
-            {field('经度（东正西负）', 'longitude', { min: -180, max: 180 })}
-            {field('海拔（米）', 'height', { min: -500, max: 10000 })}
-            {field('UTC 时差（小时）', 'utcOffset', {
-              min: -12,
-              max: 14,
-            })}
+            {field('纬度（北正南负）', 'latitude')}
+            {field('经度（东正西负）', 'longitude')}
+            {field('海拔（米）', 'height')}
+            {field('UTC 时差（小时）', 'utcOffset')}
             <p className="wide little-note">
               {t(
                 '经纬度采用 WGS84（不是国内地图的偏移坐标），只在本页计算使用。时区按坐标估算，边界附近请核对；手动时差需包含当日夏令时。当地可见性不考虑地形、建筑和实际天气。',
               )}
             </p>
+          </div>
+          <div className="observer-dialog-actions">
+            <button
+              type="button"
+              className="secondary-action"
+              onClick={() => setOpen(false)}
+            >
+              {t('取消')}
+            </button>
+            <button
+              type="button"
+              className="primary-action"
+              onClick={applyDraft}
+            >
+              {t('应用')}
+            </button>
           </div>
         </DialogContent>
       </Dialog>

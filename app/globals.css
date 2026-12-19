@@ -2797,6 +2797,12 @@ details[open] > .detail-toggle::before {
 .observer-dialog .astro-form {
   margin-top: 18px;
 }
+.observer-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 /* The list is long enough to scroll past its own switch, so the dialog holds
    the title and the switch and lets only the list move, as settings does. */
 .orbit-dialog.astronomy-dialog {

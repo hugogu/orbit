@@ -9,6 +9,30 @@ import { orbitingMoons } from '../lib/moon-orbits';
 import CuriosityCard, { CuriositySource } from '../components/curiosity-card';
 import { localizedCuriosity } from '../app/_pages/body-page';
 import { languages, type Locale } from '../lib/i18n';
+import es from '../lib/i18n/messages/es.json';
+
+void test('Spanish Sun and comet facts retain the meaning of their source entries', () => {
+  const meanings: Record<string, RegExp[]> = {
+    sun: [/fusión nuclear/i, /hidrógeno.*helio/i, /99,8/i, /5\.500/i, /15 millones/i,
+      /fotosfera/i, /corona/i, /eclipse.*corona/i, /manchas solares/i, /11 años/i,
+      /ecuatorial.*polares/i, /viento solar.*partículas/i, /fulguraciones.*radio/i,
+      /eyecciones.*plasma/i, /auroras.*atmósfera/i, /8 minutos.*20 segundos/i,
+      /4\.600 millones/i, /gigante roja/i, /supernova/i, /enana blanca/i,
+      /hidrógeno y helio/i, /espectro.*composición/i, /granulación.*convección/i,
+      /Vía Láctea/i, /doscientos millones/i],
+    halley: [/primero.*periódica/i, /Edmond Halley.*observaciones/i, /perihelio.*1986/i,
+      /perihelio.*2061/i, /retrógrado/i, /Giotto.*1986/i, /irregular.*oscuro/i,
+      /Eta Acuáridas/i, /Oriónidas/i, /76 años.*planetas/i],
+    encke: [/3,3 años/i, /Johann Encke.*órbita/i, /1786.*Pierre Méchain/i,
+      /distintos años.*mismo objeto/i],
+  };
+  for (const [body, patterns] of Object.entries(meanings)) {
+    for (const [index, pattern] of patterns.entries()) {
+      const source = curiosities[body][index].text as keyof typeof es;
+      assert.match(es[source], pattern, `${body} fact ${index + 1}: ${source}`);
+    }
+  }
+});
 
 void test('planets, moons and comets have distinct sourced knowledge entries', () => {
   for (const body of [...bodies, ...comets, ...orbitingMoons]) {

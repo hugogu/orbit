@@ -4,11 +4,7 @@ import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-} from './ui/dialog';
+import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import {
   mergeEvents,
@@ -25,6 +21,7 @@ import {
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
 import type { SeasonEvent } from '../lib/season-events';
+import type { EarthApsis } from '../lib/earth-apsides';
 import {
   calendarEntry,
   calendarLabels,
@@ -36,13 +33,15 @@ import { CalendarBatch, CalendarMenu } from './event-calendar';
 import AstronomyWorker from '../workers/astronomy.worker?worker';
 
 type Kind = 'solar' | 'lunar';
-type PlannerList = EclipseList & PlanetEventList & { seasons: SeasonEvent[] };
+type PlannerList = EclipseList &
+  PlanetEventList & { seasons: SeasonEvent[]; apsides: EarthApsis[] };
 type Loaded = PlanetEventList & {
   /** The moment and place these events answer. */
   query: EclipseQuery;
   solar: SkyEvent[];
   lunar: SkyEvent[];
   seasons: SeasonEvent[];
+  apsides: EarthApsis[];
   next: Record<Kind, number | null>;
 };
 const samePlace = (a: SkyLocation, b: SkyLocation) =>
@@ -66,6 +65,7 @@ function stillAnswers(
     loaded.opposition[0]?.peak ?? Infinity,
     loaded.transit[0]?.peak ?? Infinity,
     loaded.seasons[0]?.peak ?? Infinity,
+    loaded.apsides[0]?.peak ?? Infinity,
   );
   return start >= loaded.query.start && start <= first;
 }
@@ -79,7 +79,7 @@ export default function AstronomyPanel({
   onEclipse,
   onPlanetEvent,
   onGuide,
-  onSeasonEvent,
+  onEarthEvent,
   location,
 }: {
   open: boolean;
@@ -94,7 +94,7 @@ export default function AstronomyPanel({
     kind: 'opposition' | 'transit',
   ) => void;
   onGuide: () => void;
-  onSeasonEvent: (ms: number) => void;
+  onEarthEvent: (ms: number) => void;
   location: SkyLocation;
 }) {
   const { t, locale } = useI18n();
@@ -167,6 +167,7 @@ export default function AstronomyPanel({
           transit: list.transit,
           pastTransit: list.pastTransit,
           seasons: list.seasons,
+          apsides: list.apsides,
           next: { solar: list.solar.next, lunar: list.lunar.next },
         }),
       );
@@ -604,7 +605,7 @@ export default function AstronomyPanel({
                   time: format(event.peak),
                 })}
                 onView={() => {
-                  onSeasonEvent(event.peak);
+                  onEarthEvent(event.peak);
                   onOpenChange(false);
                 }}
               >
@@ -627,6 +628,58 @@ export default function AstronomyPanel({
             );
           })}
         </div>
+        <h3>{t('地球轨道近日点与远日点')}</h3>
+        <div className="sky-results">
+          {loaded.apsides.map((event) => {
+            const title = t(
+              event.kind === 'perihelion' ? '地球近日点' : '地球远日点',
+            );
+            return (
+              <SkyEventRow
+                key={event.peak}
+                kind="seasons"
+                title={title}
+                peak={event.peak}
+                timeLabel={`${format(event.peak)} · UTC${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`}
+                viewLabel={t('查看{{event}}，{{time}}', {
+                  event: title,
+                  time: format(event.peak),
+                })}
+                onView={() => {
+                  onEarthEvent(event.peak);
+                  onOpenChange(false);
+                }}
+              >
+                <p>
+                  {t('地心到日心距离：{{distance}} 公里', {
+                    distance: Math.round(event.distanceKm).toLocaleString(
+                      locale,
+                    ),
+                  })}
+                </p>
+                <p>
+                  {new Date(event.peak)
+                    .toISOString()
+                    .slice(0, 16)
+                    .replace('T', ' ')}{' '}
+                  UTC
+                </p>
+                <a
+                  className="sky-event-guide-link"
+                  onClick={onGuide}
+                  href={eventDetailsPath(locale, 'perihelion-aphelion')}
+                >
+                  {t('阅读近日点与远日点指南')}
+                </a>
+              </SkyEventRow>
+            );
+          })}
+        </div>
+        <p className="little-note">
+          {t(
+            '距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。',
+          )}
+        </p>
         <p className="little-note">
           {t(
             '二分二至是全球同一瞬间，并非当地可见性预测。时刻由 Astronomy Engine 计算，远期历表与地球自转模型有近似误差；仅列出 1700—2200 年内的事件。当地时间使用固定 UTC 偏移，不自动应用历史时区或夏令时。',
@@ -648,7 +701,9 @@ export default function AstronomyPanel({
         closeLabel={t('Close')}
         className="orbit-dialog astronomy-dialog sky-events-dialog"
       >
-        <PanelTitle onDismiss={() => onOpenChange(false)}>{t('近期天象')}</PanelTitle>
+        <PanelTitle onDismiss={() => onOpenChange(false)}>
+          {t('近期天象')}
+        </PanelTitle>
         <DialogDescription>
           {loaded
             ? t('从 {{date}} 起的天象，均为观测地点的当地时间。', {
