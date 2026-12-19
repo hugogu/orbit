@@ -276,6 +276,18 @@ void test('a symplectic step keeps the total energy bounded over a century', () 
   assert.ok(run.variant.every((body) => body.position.every(Number.isFinite)));
 });
 
+void test('an edit resets the energy drift baseline to the edited system', () => {
+  const run = createRun(forkScenario(J2000_MS));
+  run.advance(100);
+  run.apply({ kind: 'set', id: 'jupiter', field: 'mass', value: 9.5e28 });
+  run.advance(0.001);
+  const reference = systemEnergy(run.variant);
+  run.advance(1);
+  const expected = Math.abs(systemEnergy(run.variant) - reference) /
+    (Math.abs(reference) || 1);
+  assert.ok(Math.abs(run.energyDrift - expected) < 1e-8);
+});
+
 void test('the baseline tracks the untouched system while edits move the variant', () => {
   const run = createRun(forkScenario(J2000_MS));
   run.apply({ kind: 'set', id: 'jupiter', field: 'mass', value: 9.5e28 });
@@ -1229,6 +1241,9 @@ void test('the event log lists every event oldest first, so rows never shift', (
   // happened: a new event is appended at the foot rather than pushing every
   // earlier row down by one.
   const log = html.slice(html.indexOf('sandbox-events'));
+  assert.match(html, /aria-describedby="sandbox-energy-drift-help"/);
+  assert.match(html, /id="sandbox-energy-drift-help"/);
+  assert.match(html, /baseline resets after each edit/);
   const positions = [
     'Saturn',
     'Pluto',

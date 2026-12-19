@@ -269,9 +269,14 @@ export default function SandboxPanel({
         </div>
         <div>
           <dt>{t('能量漂移')}</dt>
-          <dd>{(run.energyDrift * 100).toExponential(1)}%</dd>
+          <dd aria-describedby="sandbox-energy-drift-help">
+            {(run.energyDrift * 100).toExponential(1)}%
+          </dd>
         </div>
       </dl>
+      <p id="sandbox-energy-drift-help" className="sandbox-note">
+        {t('总能量相对当前基准的百分比偏差；每次编辑后重设基准。这是积分误差，不表示与真实星历的偏差。')}
+      </p>
       {run.throttled && (
         <p className="sandbox-note">
           {t('设备跟不上所选流速，演算正在放慢。步长不变，精度不受影响。')}

@@ -1737,6 +1737,7 @@
   "已运行": "Geçen süre",
   "积分步长": "Zaman adımı",
   "能量漂移": "Enerji kayması",
+  "总能量相对当前基准的百分比偏差；每次编辑后重设基准。这是积分误差，不表示与真实星历的偏差。": "Toplam enerjinin geçerli başlangıç değerinden yüzde sapması; bu değer her düzenlemeden sonra sıfırlanır. Bu, integrasyon hatasını ölçer; gerçek gök günceleriyle uyumu göstermez.",
   "显示原始": "Orijinali göster",
   "显示轨迹": "Yörüngeleri göster",
   "最近事件": "Son olaylar",
