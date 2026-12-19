@@ -60,6 +60,8 @@ export function renderSurface(
         : small
           ? 0.34
           : 0.365);
+  // Frame Herschel on the lit side of Mimas in the static portrait.
+  const center = id === 'moon-mimas' ? 0.23 : id === 'earth' ? 0.52 : 0.58;
   const tilt = ring ? -0.3 : id === 'uranus' ? 1.4 : -0.13;
   const ct = Math.cos(tilt),
     st = Math.sin(tilt);
@@ -101,8 +103,7 @@ export function renderSurface(
         const z = Math.sqrt(1 - q);
         surfaceZ = z;
         const longitude = Math.atan2(x / ax, z);
-        const u =
-          0.5 + longitude / (2 * Math.PI) + (id === 'earth' ? 0.02 : 0.08);
+        const u = center + longitude / (2 * Math.PI);
         const v = 0.5 - Math.asin(y / ay) / Math.PI;
         const surface = sampleSurface(map, u, v);
         const norm = Math.hypot(x / (ax * ax), y / (ay * ay), z);

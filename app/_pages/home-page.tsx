@@ -2566,6 +2566,18 @@ function ObservatoryView() {
                   </a>
                   。{t('纹理含增强色彩及未测绘区域的示意填充。')}
                 </p>
+                <p>
+                  <a
+                    href="/textures/satellites/CREDITS.md"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t('卫星影像来源与许可（冥卫一南部灰色区域缺少观测数据）')}
+                  </a>
+                  {
+                    ' · USGS · NASA/JPL-Caltech/Space Science Institute · New Horizons (NASA/JHUAPL/SwRI/LPI)'
+                  }
+                </p>
                 <h3>{t('真实地形：')}</h3>
                 <p>
                   <a

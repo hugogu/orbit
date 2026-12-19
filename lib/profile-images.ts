@@ -3,15 +3,15 @@ import type { CatalogEntry } from './seo';
 import { texturePath } from './texture-quality';
 
 // Versioned paths let crawlers distinguish redesigned images from cached cards.
-export const profileImageVersion = 'v3';
+const profileImageVersion = (id: string) => (mosaicCredits[id] ? 'v4' : 'v3');
 export function portraitPath(id: string) {
-  return `/media/${profileImageVersion}/bodies/${encodeURIComponent(id)}.webp`;
+  return `/media/${profileImageVersion(id)}/bodies/${encodeURIComponent(id)}.webp`;
 }
 export function squareImagePath(id: string) {
-  return `/media/${profileImageVersion}/bodies/${encodeURIComponent(id)}.jpg`;
+  return `/media/${profileImageVersion(id)}/bodies/${encodeURIComponent(id)}.jpg`;
 }
 export function wideImagePath(locale: Locale, id: string) {
-  return `/og/${profileImageVersion}/${localePath(locale)}/bodies/${encodeURIComponent(id)}.jpg`;
+  return `/og/${profileImageVersion(id)}/${localePath(locale)}/bodies/${encodeURIComponent(id)}.jpg`;
 }
 export function entryTexturePath(entry: CatalogEntry): string | null {
   const texture =
@@ -25,16 +25,7 @@ export function entryTexturePath(entry: CatalogEntry): string | null {
   return texture ? texturePath(texture, false, 2048) : null;
 }
 
-const illustrativeIds = new Set([
-  'pluto',
-  'moon-europa',
-  'moon-callisto',
-  'moon-enceladus',
-  'moon-mimas',
-  'moon-iapetus',
-  'moon-charon',
-  'moon-nereid',
-]);
+const illustrativeIds = new Set(['pluto', 'moon-nereid']);
 export function isIllustrativePortrait(entry: CatalogEntry) {
   return (
     entry.kind === 'comet' ||
@@ -47,7 +38,48 @@ export type PortraitCredit = {
   url: string;
   license: string;
 };
+// USGS records include the use constraints for each individual mosaic.
+const mosaicCredits: Record<string, PortraitCredit> = {
+  'moon-europa': {
+    name: 'Tammy Becker et al. / USGS Astrogeology, NASA Galileo & Voyager',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m',
+  },
+  'moon-callisto': {
+    name: 'USGS Astrogeology Science Center / NASA Galileo & Voyager',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km',
+  },
+  'moon-enceladus': {
+    name: 'Cassini Team / NASA/JPL-Caltech/Space Science Institute',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/enceladus_cassini_global_mosaic_110m',
+  },
+  'moon-iapetus': {
+    name: 'Cassini Team / NASA/JPL-Caltech/Space Science Institute, Voyager',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/iapetus_cassini_voyager_global_mosaic_803m',
+  },
+  'moon-charon': {
+    name: 'New Horizons Team / NASA/JHUAPL/SwRI/LPI',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/charon_new_horizons_lorri_mvic_global_mosaic_300m',
+  },
+  'moon-mimas': {
+    name: 'NASA/JPL-Caltech/Space Science Institute',
+    url: 'https://www.jpl.nasa.gov/images/pia17214-mimas-global-map-june-2017/',
+    license: 'https://www.jpl.nasa.gov/jpl-image-use-policy/',
+  },
+};
+
 export function portraitCredit(entry: CatalogEntry): PortraitCredit {
+  const mosaic = mosaicCredits[entry.data.id];
+  if (mosaic) return mosaic;
   if (entry.kind === 'comet') {
     if (entry.data.texture)
       return {
