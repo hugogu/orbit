@@ -1,4 +1,9 @@
 'use client';
+import { interiorLayers } from '@/lib/body-interiors';
+import BodyInterior, {
+  InteriorButton,
+  type InteriorView,
+} from '@/components/body-interior';
 import SettingRow from '@/components/setting-row';
 import PanelTitle from '@/components/panel-title';
 import { I18nProvider, useI18n } from '../../lib/i18n/provider';
@@ -283,6 +288,17 @@ function ObservatoryView() {
     },
     [],
   );
+  const [interior, setInterior] = useState<InteriorView | null>(null);
+  const interiorSpace = useRef<HTMLDivElement>(null);
+  const layers =
+    selected && !ground && tab !== 'sandbox'
+      ? interiorLayers(selected)
+      : undefined;
+  const inspecting = !!interior && !!layers;
+  function openInterior() {
+    setDetails(false);
+    setInterior({ selected: 0, amount: 0, reset: 0 });
+  }
   const scene = useRef<SceneHandle | null>(null);
   const reportTime = useCallback((value: number) => {
     setTime(value);
@@ -694,6 +710,7 @@ function ObservatoryView() {
     [sandboxRun, applyToRun],
   );
   const select = useCallback((id: string) => {
+    setInterior(null);
     const tour = new URLSearchParams(window.location.search).get('tour') === 'dawn';
     const tourStep = dawnTourStep(id);
     if (tour && tourStep < 0) {
@@ -749,6 +766,7 @@ function ObservatoryView() {
     setSelected(null);
   }, []);
   const home = useCallback(() => {
+    setInterior(null);
     setGround(false);
     setObserverView(null);
     setSandboxScenario(null);
@@ -935,6 +953,10 @@ function ObservatoryView() {
   }, [select, home, applyShareView]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (inspecting) {
+        if (e.key === 'Escape') setInterior(null);
+        return;
+      }
       if (
         e.target instanceof HTMLElement &&
         (e.target.matches('input,select,button,[role="slider"]') ||
@@ -951,7 +973,7 @@ function ObservatoryView() {
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [overview, sandboxRun]);
+  }, [overview, sandboxRun, inspecting]);
   useEffect(() => {
     const f = () => setFullscreen(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange', f);
@@ -1124,6 +1146,7 @@ function ObservatoryView() {
   ) : selectedMoon ? (
     <MoonDetails
       moon={selectedMoon}
+      onInterior={layers ? openInterior : undefined}
       curiosityIndex={curiosityPicks[selectedMoon.id]}
       onSelect={select}
     />
@@ -1137,6 +1160,7 @@ function ObservatoryView() {
         <h2>{t(body.name)}</h2>
         <span className="type-chip">{t(body.type)}</span>
       </div>
+      {layers && <InteriorButton onOpen={openInterior} />}
       <p className="description">{t(body.description)}</p>
       <div className="facts">
         <div>
@@ -1458,6 +1482,7 @@ function ObservatoryView() {
   return (
     <main
       className="observatory"
+      data-interior={inspecting}
       data-eclipse-active={!!eclipse.event}
       data-sandbox={tab === 'sandbox'}
       data-moon-card={!!moonCard && !usesDetailsSheet}
@@ -1470,7 +1495,17 @@ function ObservatoryView() {
         state={{
           locale,
           speed: speeds[speed],
-          paused,
+          paused: inspecting || paused,
+          interior:
+            interior && layers
+              ? {
+                  ...interior,
+                  layers,
+                  space: interiorSpace,
+                  select: (index) =>
+                    setInterior({ ...interior, selected: index }),
+                }
+              : null,
           orbits,
           orbitLineWidth,
           labels,
@@ -1523,6 +1558,16 @@ function ObservatoryView() {
         sceneRef={scene}
       />
       <div className="vignette" />
+      {interior && layers && body && (
+        <BodyInterior
+          name={selectedMoon?.name ?? body.name}
+          layers={layers}
+          view={interior}
+          space={interiorSpace}
+          onChange={setInterior}
+          onExit={() => setInterior(null)}
+        />
+      )}
       {ground && (
         <GroundControls
           direction={groundDirection}

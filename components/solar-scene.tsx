@@ -56,6 +56,7 @@ import { createSunEffects } from './sun-effects';
 import { createObserverMarker, observerViewDirection } from './observer-marker';
 import { createSceneLabel, createSceneLabelOcclusion } from './scene-label';
 import { createStarField } from './star-field';
+import { createInteriorScene, type InteriorState } from './interior-scene';
 import { createGroundSky } from './ground-sky';
 import type { TextureQuality } from '@/lib/texture-quality';
 import type { SkyLocation } from '@/lib/sky-events';
@@ -81,6 +82,7 @@ export type SceneState = {
   region: RegionId | null;
   scale: ScaleMode;
   selected: string | null;
+  interior: InteriorState | null;
   view: number;
   reset: number;
   top: boolean;
@@ -516,6 +518,8 @@ export default function SolarScene({
       () => wakeScene.current(),
       (direction) => latest.current.onGroundDirection?.(direction),
     );
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let interior: ReturnType<typeof createInteriorScene> | undefined;
     const raycaster = new THREE.Raycaster(),
       pointer = new THREE.Vector2();
     let downX = 0,
@@ -533,6 +537,11 @@ export default function SolarScene({
         (-(e.clientY - r.top) / r.height) * 2 + 1,
       );
       raycaster.setFromCamera(pointer, camera);
+      if (interior) {
+        const index = interior.pick(raycaster);
+        if (index !== undefined) latest.current.state.interior?.select(index);
+        return;
+      }
       const hit = raycaster.intersectObjects([...meshes.values()])[0];
       if (hit) latest.current.onSelect(hit.object.userData.id);
     };
@@ -568,7 +577,7 @@ export default function SolarScene({
     window.addEventListener('deviceorientation', wakeGround);
     window.addEventListener('deviceorientationabsolute', wakeGround);
     const onKey = (e: KeyboardEvent) => {
-      if (latest.current.state.ground) return;
+      if (latest.current.state.ground || latest.current.state.interior) return;
       if (
         e.target instanceof HTMLElement &&
         (e.target.matches('input,button,[role="slider"]') ||
@@ -662,6 +671,7 @@ export default function SolarScene({
       poseOffset = new THREE.Spherical();
     controls.addEventListener('start', () => {
       wake();
+      if (interior) return;
       transition = 0;
       sharedPose = null;
     });
@@ -691,13 +701,21 @@ export default function SolarScene({
         awakeUntil = now + WAKE_MS;
       }
       const running = s.sandbox ? !s.sandbox.paused : !s.paused;
-      if (!running && transition <= 0 && now > awakeUntil)
+      if (!running && (interior || transition <= 0) && now > awakeUntil)
         sleeping = setTimeout(() => {
           sleeping = undefined;
           frame = requestAnimationFrame(animate);
         }, IDLE_FRAME_MS);
       else frame = requestAnimationFrame(animate);
       if (document.hidden) return;
+      if (
+        interior &&
+        (!s.interior || !s.selected || roots.get(s.selected) !== interior.root)
+      ) {
+        interior.dispose();
+        interior = undefined;
+        lastFramingKey = '';
+      }
       const compactEclipse =
         s.eclipseView && !!s.activeEclipse && width <= 600 && height < 720;
       const framingKey = `${s.region}-${compactEclipse}-${width}-${height}`;
@@ -843,7 +861,7 @@ export default function SolarScene({
       }
       starField.update(renderer.getPixelRatio(), {
         stars: s.stars,
-        figures: s.stars && s.constellations && !s.region,
+        figures: s.stars && s.constellations && !s.region && !s.interior,
         galaxy: s.galaxy,
         // Proper motion is published per Julian year, which is also how the
         // simulation counts days away from J2000.
@@ -1008,6 +1026,32 @@ export default function SolarScene({
         s.cometTails,
         s.orbitLineWidth,
       );
+      // Inspect the actual body in the shared scene. Keep ordinary navigation
+      // suspended until its camera pose and the original root are restored.
+      if (s.interior && s.selected) {
+        interior ??= createInteriorScene(
+          roots.get(s.selected)!,
+          meshes.get(s.selected)!,
+          s.interior.layers,
+          camera,
+          controls,
+          displayRadius(s.selected, s.scale, s.realSizes),
+        );
+        interior.update(
+          s.interior,
+          width,
+          height,
+          reduceMotion.matches ? 1 : dt * 3,
+        );
+        sunEffects?.update(
+          days,
+          camera,
+          meshes.get('sun')!.parent!.quaternion,
+          s.solarActivity,
+        );
+        interior.render(renderer, scene);
+        return;
+      }
       const cometKey = `${s.cometId}/${s.cometClose}`;
       const eventView =
         !sandbox &&
@@ -1313,10 +1357,12 @@ export default function SolarScene({
       handle.current = {
         capture: () => {
           try {
-            renderer.render(
-              scene,
-              latest.current.state.ground ? groundSky.camera : camera,
-            );
+            if (interior) interior.render(renderer, scene);
+            else
+              renderer.render(
+                scene,
+                latest.current.state.ground ? groundSky.camera : camera,
+              );
             return renderer.domElement.toDataURL('image/png');
           } catch {
             return null;
@@ -1355,6 +1401,7 @@ export default function SolarScene({
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('deviceorientation', wakeGround);
       window.removeEventListener('deviceorientationabsolute', wakeGround);
+      interior?.dispose();
       controls.dispose();
       sandboxSystem.dispose();
       eclipseSystem.dispose();
