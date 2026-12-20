@@ -40,6 +40,29 @@ export type PortraitCredit = {
 };
 // USGS records include the use constraints for each individual mosaic.
 const surfaceCredits: Record<string, PortraitCredit> = {
+  'moon-tethys': {
+    name: 'Roatsch, Kersten, Hoffmeister & Wählisch / NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m',
+  },
+  'moon-dione': {
+    name: 'Cassini Imaging Team / NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/dione_cassini_voyager_global_mosaic_154m',
+  },
+  'moon-rhea': {
+    name: 'Roatsch, Kersten, Hoffmeister & Wählisch / NASA/JPL-Caltech/Space Science Institute',
+    url: '/textures/satellites/CREDITS.md',
+    license:
+      'https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m',
+  },
+  'moon-phoebe': {
+    name: 'NASA/JPL/Space Science Institute',
+    url: 'https://www.jpl.nasa.gov/images/pia07775-map-of-phoebe-december-2005/',
+    license: 'https://www.jpl.nasa.gov/jpl-image-use-policy/',
+  },
   pluto: {
     name: 'New Horizons Team / NASA/JHUAPL/SwRI/LPI',
     url: 'https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m',

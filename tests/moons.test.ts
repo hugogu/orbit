@@ -42,7 +42,7 @@ void test('satellite prime meridians face the parent without rolling over the or
         continue;
       }
       const meridian = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
-      if (moon.en !== 'Nereid')
+      if (moon.en !== 'Nereid' && moon.en !== 'Phoebe')
         assert.ok(meridian.dot(offset.normalize()) < -0.999999, moon.id);
       const pole = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
       firstPole ??= pole;
@@ -65,6 +65,25 @@ void test('Nereid spins independently of its long eccentric orbit', () => {
     orient(days, new THREE.Vector3(1, 0, 0), new THREE.Quaternion());
   assert.ok(pose(0).angleTo(pose(11.594 / 48)) > Math.PI - 1e-6);
   assert.ok(pose(0).angleTo(pose(11.594 / 24)) < 1e-6);
+});
+
+void test('Phoebe rotates independently of its retrograde orbit', () => {
+  const phoebe = orbitingMoons.find((m) => m.en === 'Phoebe')!;
+  const orient = createMoonOrientation(phoebe);
+  const a = moonDisplayOffset(phoebe, 0, 'distance', true);
+  const b = moonDisplayOffset(phoebe, 0.1, 'distance', true);
+  const north = new THREE.Vector3(0, 1, 0).applyQuaternion(
+    bodyOrientation('saturn', 0),
+  );
+  assert.ok(a.clone().cross(b).dot(north) < 0);
+  const initial = orient(0, a, new THREE.Quaternion());
+  assert.ok(
+    orient(180 / 931.639, a, new THREE.Quaternion()).angleTo(initial) >
+      Math.PI - 1e-6,
+  );
+  assert.ok(
+    orient(360 / 931.639, b, new THREE.Quaternion()).angleTo(initial) < 1e-6,
+  );
 });
 
 void test('every published moon has a unique orbit and stays outside its parent', () => {

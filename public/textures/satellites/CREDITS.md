@@ -32,7 +32,8 @@ drop that mask before any resampling, and are re-encoded as JPEG at 4K and
 
 ## Spacecraft mosaics
 
-Both `2k_<name>.jpg` and `4k_<name>.jpg` use the same observed terrain.
+The standard and high-resolution files use the same observed terrain.
+Phoebe's high-resolution file is `phoebe.jpg` at its native cropped width of 2880 pixels.
 The links below give the product-level terms. USGS records list them
 under **Contact and Distribution**. Keep the author credits with both
 the maps and their renders.
@@ -45,20 +46,36 @@ the maps and their renders.
 - [Charon](https://astrogeology.usgs.gov/search/map/charon_new_horizons_lorri_mvic_global_mosaic_300m) — New Horizons Team / NASA/JHUAPL/SwRI/LPI. USGS (cite authors).
 - [Mimas](https://www.jpl.nasa.gov/images/pia17214-mimas-global-map-june-2017/) — NASA/JPL-Caltech/Space Science Institute. Cassini PIA17214, unlabeled edition. The [JPL Image Use Policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) allows commercial use subject to its exceptions. Retain the credit, omit logos and do not imply endorsement. The caption identifies no separate copyright holder.
 
+- [Tethys](https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m) — Roatsch, Kersten, Hoffmeister & Wählisch / NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology. Cassini PIA14931, 293 m/pixel. USGS lists public domain and asks reusers to cite the authors.
+- [Dione](https://astrogeology.usgs.gov/search/map/dione_cassini_voyager_global_mosaic_154m) — Cassini Imaging Team / NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology. Cassini and Voyager mosaic, 154 m/pixel. USGS lists public domain and asks reusers to cite the authors.
+- [Rhea](https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m) — Roatsch, Kersten, Hoffmeister & Wählisch / NASA/JPL-Caltech/Space Science Institute. Cassini and Voyager PIA14928, 417 m/pixel. USGS lists public domain and asks reusers to cite the authors.
+- [Phoebe](https://www.jpl.nasa.gov/images/pia07775-map-of-phoebe-december-2005/) — NASA/JPL/Space Science Institute. Cassini PIA07775, 233 m/pixel. The [JPL Image Use Policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) allows commercial use without a fee, subject to its exceptions. Retain the credit and avoid implying endorsement. The JPL caption identifies no separate copyright holder.
+
+Rhea uses the [PIA14928 TIFF](https://science.nasa.gov/photojournal/map-of-rhea-march-2012/)
+from NASA Photojournal. The USGS record names this product, but its download URL
+points to a different Voyager mosaic. Phoebe's actual map is the 2880 × 1440
+region from pixel (191, 183) in PIA07775. The crop follows the 180° and ±90°
+ticks and excludes the labels, ruler and frame. On Phoebe, JPEG values at
+or below 5 in the upper third and bottom sixth mark missing polar imagery.
+These near-black pixels receive a flat tone before resampling. The four maps are
+already centred on 0°, with east to the right.
+
 These are single-band spacecraft mosaics. Brightness and subtle display
 tints are illustrative. The source imagery varies in sharpness, season
 and lighting. A constant tone replaces GeoTIFF no-data pixels, especially
 across southern Pluto and Charon. There is no invented relief in the missing regions.
 
 The maps are north-up, east to the right, with longitude zero at the
-centre facing the parent body. Europa, Callisto and Pluto required a half-width wrap. Pluto's source map centres the New Horizons encounter hemisphere at 180°E. Charon's raster already centres the encounter hemisphere at 0°,
+centre. The renderer turns synchronous moons toward their parent at this
+meridian. Phoebe follows the independent spin of the NAIF PCK model.
+Europa, Callisto and Pluto required a half-width wrap. Pluto's source map centres the New Horizons encounter hemisphere at 180°E. Charon's raster already centres the encounter hemisphere at 0°,
 as in [Schenk et al., Fig. 1](https://www2.boulder.swri.edu/~layoung/eprint/Schenk%2B2018_Icarus_315_124.pdf#page=2).
 The Enceladus, Iapetus and Mimas rasters were also already centred. The scene's poles
 and rotations remain approximate.
 
 To reproduce `mosaic-v1`, use the downloads and SHA-256 values in
 [`source-manifest.json`](../source-manifest.json). Replace zeroes only in
-the TIFFs before resizing to 4096 × 2048 (Lanczos3). Apply the longitude
+the TIFFs before resizing to 4096 × 2048 (Lanczos3). Keep the cropped Phoebe master at 2880 × 1440. Apply the longitude
 wrap, then clamp intensity × gain + offset to 0–255, multiply by the RGB
 factors and round. Resize this RGB buffer for 2048 × 1024. Encode each
 size independently with sharp at JPEG quality 91.
@@ -71,6 +88,10 @@ size independently with sharp at JPEG quality 91.
 | Iapetus   | 120          | 1.10 | 7      | 1, 0.965, 0.91 |
 | Charon    | 94           | 1.03 | 6      | 1, 0.985, 0.97 |
 | Pluto     | 91           | 1    | 0      | 1, 1, 1        |
+| Tethys    | 109          | 1.43 | 18     | 1, 1, 1        |
+| Dione     | 108          | 1.34 | 14     | 1, 1, 1        |
+| Rhea      | 103          | 1.30 | 10     | 1, 1, 1        |
+| Phoebe    | 63           | 0.93 | 0      | 1, 1, 1        |
 | Mimas     | —            | 1.18 | 14     | 0.985, 0.99, 1 |
 
 ## Nereid and legacy assets

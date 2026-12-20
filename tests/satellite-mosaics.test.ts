@@ -21,6 +21,10 @@ const surfaces = [
   'mimas',
   'enceladus',
   'iapetus',
+  'tethys',
+  'dione',
+  'rhea',
+  'phoebe',
   'charon',
 ];
 const manifest = JSON.parse(
@@ -35,7 +39,6 @@ const manifest = JSON.parse(
 
 void test('each spacecraft mosaic has its own pixels and provenance at both resolutions', async () => {
   for (const high of [false, true]) {
-    const width = high ? 4096 : 2048;
     const pixels = new Set<string>();
     for (const name of [...surfaces, 'asteroid_surface']) {
       const path = texturePath(name, high, 4096);
@@ -52,9 +55,11 @@ void test('each spacecraft mosaic has its own pixels and provenance at both reso
       );
       pixels.add(sample.toString('hex'));
       if (name === 'asteroid_surface') continue;
+      const nativePhoebe = high && name === 'phoebe';
+      const width = high ? (nativePhoebe ? 2880 : 4096) : 2048;
       assert.equal(
         path,
-        `/textures/satellites/${width / 1024}k_${name}.jpg?v=mosaic-v1`,
+        `/textures/satellites/${nativePhoebe ? '' : high ? '4k_' : '2k_'}${name}.jpg?v=mosaic-v1`,
       );
       const record = manifest.find((r) => r.filename === filename)!;
       assert.equal(record.bytes, bytes.length);

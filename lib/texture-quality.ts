@@ -94,6 +94,30 @@ export const highResolutionTextures: Record<
     standardFile: 'satellites/2k_mimas.jpg',
     revision: 'mosaic-v1',
   },
+  tethys: {
+    file: 'satellites/4k_tethys.jpg',
+    width: 4096,
+    standardFile: 'satellites/2k_tethys.jpg',
+    revision: 'mosaic-v1',
+  },
+  dione: {
+    file: 'satellites/4k_dione.jpg',
+    width: 4096,
+    standardFile: 'satellites/2k_dione.jpg',
+    revision: 'mosaic-v1',
+  },
+  rhea: {
+    file: 'satellites/4k_rhea.jpg',
+    width: 4096,
+    standardFile: 'satellites/2k_rhea.jpg',
+    revision: 'mosaic-v1',
+  },
+  phoebe: {
+    file: 'satellites/phoebe.jpg',
+    width: 2880,
+    standardFile: 'satellites/2k_phoebe.jpg',
+    revision: 'mosaic-v1',
+  },
   iapetus: {
     file: 'satellites/4k_iapetus.jpg',
     width: 4096,
