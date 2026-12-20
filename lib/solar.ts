@@ -20,6 +20,7 @@ export type Body = {
   inc: number;
   phase: number;
   size: number;
+  /** Illustrated semimajor axis. Leave room at both apsides for the whole moon system. */
   distance: number;
   description: string;
   fact: string;
@@ -71,7 +72,7 @@ export const bodies: Body[] = [
     inc: 7,
     phase: 2.4,
     size: 0.55,
-    distance: 12,
+    distance: 24,
     description:
       '距离太阳最近、体积最小的行星。岩石表面布满撞击坑，稀薄的外逸层几乎无法保存热量，昼夜温差极大。',
     fact: '水星自转 3 圈的时间，恰好接近绕太阳公转 2 圈。',
@@ -99,7 +100,7 @@ export const bodies: Body[] = [
     inc: 3.39,
     phase: 4.9,
     size: 0.95,
-    distance: 17,
+    distance: 36,
     description:
       '与地球大小相近，却被浓厚的二氧化碳大气包裹。强烈的温室效应让它成为太阳系表面最热的行星。',
     fact: '金星缓慢地逆向自转，一次自转比它的一年还长。',
@@ -127,7 +128,7 @@ export const bodies: Body[] = [
     inc: 0,
     phase: 0.8,
     size: 1,
-    distance: 23,
+    distance: 49,
     description:
       '我们的蓝色家园，也是目前唯一已知存在生命的星球。液态海洋、保护性大气和磁场，共同造就了适宜生命的环境。',
     fact: '地轴倾斜约 23.4°，让地球在公转过程中经历四季。',
@@ -155,7 +156,7 @@ export const bodies: Body[] = [
     inc: 1.85,
     phase: 3.8,
     size: 0.73,
-    distance: 30,
+    distance: 65,
     description:
       '铁氧化物让地表呈现红色。这里拥有巨大的火山、峡谷和极地冰盖，古老河道记录了它曾经更湿润的过去。',
     fact: '火星上的奥林帕斯山是太阳系最大的火山之一。',
@@ -179,7 +180,7 @@ export const bodies: Body[] = [
     inc: 1.3,
     phase: 5.6,
     size: 2.8,
-    distance: 46,
+    distance: 101,
     description:
       '太阳系最大的行星，以氢和氦为主。云带之间的巨大风暴持续翻涌，强大的磁场笼罩着丰富的卫星系统。',
     fact: '伽利略卫星包括木卫一、木卫二、木卫三和木卫四。',
@@ -203,7 +204,7 @@ export const bodies: Body[] = [
     inc: 2.49,
     phase: 2.5,
     size: 2.35,
-    distance: 62,
+    distance: 161,
     description:
       '明亮的环由无数冰与岩石颗粒组成。土星是一颗低密度的气态巨行星，拥有包括土卫六在内的庞大卫星家族。',
     fact: '土卫六拥有浓厚大气，表面存在液态甲烷和乙烷的湖泊。',
@@ -227,7 +228,7 @@ export const bodies: Body[] = [
     inc: 0.77,
     phase: 4.0,
     size: 1.65,
-    distance: 77,
+    distance: 225,
     description:
       '大气中的甲烷吸收红光，赋予它蓝绿色外观。极端倾斜的自转轴让它像“躺着”一样绕太阳运行。',
     fact: '天王星的轴倾角约 98°，极地会经历漫长的白昼与黑夜。',
@@ -251,7 +252,7 @@ export const bodies: Body[] = [
     inc: 1.77,
     phase: 0.6,
     size: 1.6,
-    distance: 92,
+    distance: 290,
     description:
       '八大行星中距离太阳最远的一颗。它的寒冷大气仍充满强劲风暴；深蓝色常见影像经过增强，真实颜色较浅。',
     fact: '自 1846 年被发现以来，海王星到 2011 年才完成第一次公转。',
@@ -274,7 +275,7 @@ export const bodies: Body[] = [
     inc: 17.16,
     phase: 5.1,
     size: 0.48,
-    distance: 108,
+    distance: 450,
     description:
       '柯伊伯带中的冰质世界，拥有明显倾斜的椭圆轨道。2006 年被归入矮行星，其最大卫星为卡戎。',
     fact: '太阳系公认的五颗矮行星：谷神星、冥王星、妊神星、鸟神星和阋神星。',

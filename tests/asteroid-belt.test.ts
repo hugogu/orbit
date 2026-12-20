@@ -11,6 +11,9 @@ import { advanceTime, DAY_MS, J2000_MS } from '../lib/simulation-time';
 import { kmToScene } from '../lib/display-scale';
 import { AU_KM } from '../lib/eclipse-shadows';
 
+const [innerRadius, outerRadius] = ASTEROID_BELT_ILLUSTRATED_RADII;
+const beltCenter = (innerRadius + outerRadius) / 2;
+
 function population() {
   let seed = 71;
   let samples = 0;
@@ -84,7 +87,8 @@ void test('belt keeps a deterministic sparse population with varied sizes, shape
       mesh.getMatrixAt(j, matrix);
       matrix.decompose(position, quaternion, scale);
       assert.ok(
-        position.length() >= 35 - 1e-5 && position.length() <= 40 + 1e-5,
+        position.length() >= innerRadius - 1e-5 &&
+          position.length() <= outerRadius + 1e-5,
       );
       assert.ok(Math.abs(position.y) <= 1);
       assert.ok(matrix.determinant() > 0);
@@ -168,7 +172,7 @@ void test('both detail levels have closed finite rock surfaces and conservative 
   let largestRock = 0;
   for (const camera of [
     new THREE.Vector3(0, 115, 170),
-    new THREE.Vector3(37, 2, 0),
+    new THREE.Vector3(beltCenter, 2, 0),
   ]) {
     belt.update(camera, 0);
     for (const mesh of batches(belt.root)) {
@@ -266,7 +270,7 @@ void test('scene integration bounds rendering cost, avoids buffer uploads, and r
   ]);
   assert.equal(new Set(meshes.map((mesh) => mesh.material)).size, 1);
   assert.equal(triangleCount(belt.root), 36000);
-  belt.update(new THREE.Vector3(37, 0, 0), 0);
+  belt.update(new THREE.Vector3(beltCenter, 0, 0), 0);
   const near = meshes.map((mesh) => mesh.geometry);
   for (let i = 0; i < meshes.length; i++)
     assert.equal(
@@ -275,18 +279,18 @@ void test('scene integration bounds rendering cost, avoids buffer uploads, and r
     );
   assert.equal(triangleCount(belt.root), 144000);
   // Distance is measured to the belt, including the far side of the Sun.
-  belt.update(new THREE.Vector3(-37, 21, 0), 0);
+  belt.update(new THREE.Vector3(-beltCenter, 21, 0), 0);
   assert.equal(meshes[0].geometry, near[0]);
-  belt.update(new THREE.Vector3(-37, 27, 0), 0);
+  belt.update(new THREE.Vector3(-beltCenter, 27, 0), 0);
   assert.equal(meshes[0].geometry, far[0]);
-  belt.update(new THREE.Vector3(-37, 21, 0), 0);
+  belt.update(new THREE.Vector3(-beltCenter, 21, 0), 0);
   assert.equal(meshes[0].geometry, far[0], 'hysteresis avoids LOD flicker');
   belt.root.visible = false;
-  belt.update(new THREE.Vector3(37, 0, 0), 0);
+  belt.update(new THREE.Vector3(beltCenter, 0, 0), 0);
   assert.equal(meshes[0].geometry, far[0]);
   belt.root.visible = true;
   for (let i = 0; i < 1000; i++)
-    belt.update(new THREE.Vector3(37, 0, 0), i * 10);
+    belt.update(new THREE.Vector3(beltCenter, 0, 0), i * 10);
   assert.deepEqual(
     meshes.map((mesh) => [
       mesh.instanceMatrix.version,
@@ -339,7 +343,7 @@ void test('distance mode remaps the annulus and keeps its LOD near the physical 
   belt.setRadiusRange(...ASTEROID_BELT_DISTANCE_RADII);
   belt.update(new THREE.Vector3(8, 0, 0), 0);
   assert.equal(triangleCount(belt.root), 144000);
-  belt.update(new THREE.Vector3(37, 0, 0), 0);
+  belt.update(new THREE.Vector3(beltCenter, 0, 0), 0);
   assert.equal(triangleCount(belt.root), 36000);
   belt.dispose();
 });
@@ -357,7 +361,9 @@ void test('orbital rates follow Kepler spacing while spin rates vary independent
     for (let i = 0; i < mesh.count; i++) {
       mesh.getMatrixAt(i, matrix);
       center.setFromMatrixPosition(matrix);
-      const au = 2.1 + ((center.length() - 35) / 5) * 1.2;
+      const au =
+        2.1 +
+        ((center.length() - innerRadius) / (outerRadius - innerRadius)) * 1.2;
       const periodYears = 1 / (motion.getX(i) * 365.256);
       assert.ok(Math.abs(periodYears ** 2 / au ** 3 - 1) < 2e-6);
       orbits.push({ radius: center.length(), rate: motion.getX(i) });
@@ -369,8 +375,13 @@ void test('orbital rates follow Kepler spacing while spin rates vary independent
   }
   orbits.sort((a, b) => a.radius - b.radius);
   assert.ok(orbits[0].rate / orbits.at(-1)!.rate > 1.9);
-  for (let i = 1; i < orbits.length; i++)
-    assert.ok(orbits[i].rate <= orbits[i - 1].rate);
+  // The GPU stores the center in Float32, so nearly coincident radii can
+  // trade places when reconstructed from the three rounded coordinates.
+  const radiusPrecision = outerRadius * 2 ** -23;
+  for (let i = 1; i < orbits.length; i++) {
+    if (orbits[i].radius - orbits[i - 1].radius > radiusPrecision)
+      assert.ok(orbits[i].rate <= orbits[i - 1].rate);
+  }
   assert.ok(spins.size >= 6);
   assert.ok([...spins].every((rate) => Number.isInteger(rate) && rate > 0));
   belt.dispose();
@@ -414,7 +425,7 @@ void test('GPU motion shares the simulation clock through pause, acceleration, b
   assert.deepEqual(radii.toArray(), [...ASTEROID_BELT_ILLUSTRATED_RADII]);
   belt.setRadiusRange(...ASTEROID_BELT_DISTANCE_RADII);
   assert.deepEqual(radii.toArray(), [...ASTEROID_BELT_DISTANCE_RADII]);
-  const camera = new THREE.Vector3(37, 0, 0);
+  const camera = new THREE.Vector3(beltCenter, 0, 0);
   let ms = J2000_MS + 1000.25 * DAY_MS;
   const update = () => belt.update(camera, (ms - J2000_MS) / DAY_MS);
   update();
@@ -501,7 +512,7 @@ void test('culling bounds enclose every orbit and spin phase in either detail le
   const point = new THREE.Vector3();
   for (const camera of [
     new THREE.Vector3(0, 115, 170),
-    new THREE.Vector3(37, 0, 0),
+    new THREE.Vector3(beltCenter, 0, 0),
   ]) {
     for (const days of [-109572.125, 0.4, 365.75, 73048.3]) {
       belt.update(camera, days);

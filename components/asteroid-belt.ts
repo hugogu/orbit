@@ -5,8 +5,8 @@ import { AU_SCENE_UNITS } from '@/lib/display-scale';
 
 const COUNT = 1800;
 const VARIANTS = 6;
-const INNER_RADIUS = 35;
-const OUTER_RADIUS = 40;
+const INNER_RADIUS = 76;
+const OUTER_RADIUS = 83;
 const MARKER_SIZE = 2.4;
 const MARKER_OPACITY = 0.58;
 const SPIN_TURNS_PER_DAY = [2, 3, 4, 6, 8, 12];

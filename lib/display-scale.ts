@@ -22,11 +22,25 @@ export const AU_SCENE_UNITS = AU_KM * kmToScene('distance');
 // to scale they belong at the heliocentric distances their own region cards
 // quote. The Oort cloud is deliberately absent: it starts near 2,000 AU, so no
 // placement in this scene is honest and it stays illustrated-only.
+// Scale the thickness along with the radii so the AU layout keeps its shape.
+const outerScale = 3.6;
 export const outerStructures = {
-  kuiper: { illustrated: [99, 128], au: [30, 50] },
-  scattered: { illustrated: [130, 166], au: [50, 100] },
-  heliosphere: { illustrated: [167, 167], au: [120, 120] },
+  kuiper: {
+    illustrated: [99 * outerScale, 128 * outerScale],
+    height: 8 * outerScale,
+    au: [30, 50],
+  },
+  scattered: {
+    illustrated: [130 * outerScale, 166 * outerScale],
+    height: 65 * outerScale,
+    au: [50, 100],
+  },
+  heliosphere: {
+    illustrated: [167 * outerScale, 167 * outerScale],
+    au: [120, 120],
+  },
 } as const;
+export const oortRadii = [190 * outerScale, 228 * outerScale] as const;
 export type OuterStructure = keyof typeof outerStructures;
 /** Uniform scale that moves an authored band onto its physical distance. */
 export function outerStructureScale(id: OuterStructure, scale: ScaleMode) {

@@ -473,7 +473,7 @@ export default function SolarScene({
     const kuiper = points(
         2200,
         ...outerStructures.kuiper.illustrated,
-        8,
+        outerStructures.kuiper.height,
         0xa7c5d6,
         0.34,
         false,
@@ -482,7 +482,7 @@ export default function SolarScene({
       scattered = points(
         750,
         ...outerStructures.scattered.illustrated,
-        65,
+        outerStructures.scattered.height,
         0x9eb7ce,
         0.3,
         false,
@@ -1095,7 +1095,8 @@ export default function SolarScene({
                   (displaySystemExtent(body.id, s.scale, s.realSizes) * 2.8) /
                     Math.min(1, camera.aspect),
                 )
-              : s.view;
+              // Keep overview zoom relative to the expanded planetary layout.
+              : s.view * (s.scale === 'illustrated' ? 2.5 : 1);
         if (s.region) {
           targetDistance = regionDistance(
             s.region,

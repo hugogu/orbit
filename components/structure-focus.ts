@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { outerStructures } from '../lib/display-scale';
+import { oortRadii, outerStructures } from '../lib/display-scale';
 import { bodies, type RegionId } from '../lib/solar';
 import { ASTEROID_BELT_ILLUSTRATED_RADII } from './asteroid-belt';
 
-export const oortRadii = [190, 228] as const;
+export { oortRadii };
 const orbit = (id: string) => bodies.find((body) => body.id === id)!.distance;
 
 // The structure tour uses the illustrated layout. Keep each highlight tied

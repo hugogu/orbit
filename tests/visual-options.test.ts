@@ -9,6 +9,7 @@ import { orbitingMoons } from '../lib/moon-orbits';
 import {
   AU_SCENE_UNITS,
   displayRadius,
+  displaySystemExtent,
   moonDisplayOffset,
   outerStructures,
   outerStructureScale,
@@ -24,6 +25,70 @@ import { createRun } from '../lib/sandbox/run';
 import { forkScenario } from '../lib/sandbox/scenario';
 import { AU_KM } from '../lib/eclipse-shadows';
 import { sandboxGroundOrientation } from '../lib/sandbox/ground-sky';
+import { planetPosition } from '../lib/ephemeris';
+import { ASTEROID_BELT_ILLUSTRATED_RADII } from '../components/asteroid-belt';
+import { oortRadii } from '../components/structure-focus';
+
+void test('illustrated planetary systems clear neighboring orbits and the main belt', () => {
+  let outerEdge = 0;
+  for (const body of bodies) {
+    if (body.id === 'jupiter') {
+      const [inner, outer] = ASTEROID_BELT_ILLUSTRATED_RADII;
+      assert.ok(outerEdge < inner, 'Mars and its moons clear the main belt');
+      outerEdge = outer;
+    }
+    const extent = Math.max(
+      body.size,
+      displaySystemExtent(body.id, 'illustrated', false),
+    );
+    if (body.au) {
+      assert.ok(body.distance * (1 - body.e) - extent > outerEdge, body.id);
+    }
+    outerEdge = body.distance * (1 + body.e) + extent;
+  }
+  const { kuiper, scattered, heliosphere } = outerStructures;
+  const pluto = bodies.find((body) => body.id === 'pluto')!;
+  assert.ok(kuiper.illustrated[0] < pluto.distance);
+  assert.ok(pluto.distance < kuiper.illustrated[1]);
+  assert.ok(kuiper.illustrated[1] < scattered.illustrated[0]);
+  assert.ok(scattered.illustrated[1] < heliosphere.illustrated[0]);
+  assert.ok(heliosphere.illustrated[0] < oortRadii[0]);
+});
+
+void test('dated illustrated paths leave room for Phoebe and Nereid at both apsides', () => {
+  for (const name of ['Phoebe', 'Nereid']) {
+    const moon = orbitingMoons.find((item) => item.en === name)!;
+    const index = bodies.findIndex((body) => body.id === moon.parentId);
+    const parent = bodies[index];
+    let reach = 0;
+    for (let step = 0; step < 128; step++) {
+      const offset = moonDisplayOffset(
+        moon,
+        (moon.period * step) / 128,
+        'illustrated',
+        false,
+      );
+      reach = Math.max(reach, offset.length() + moon.size);
+    }
+    // The scene traces each orbit over its own period. Compare the full radial
+    // ranges, including alignments that a single snapshot would miss.
+    const radii = (body: typeof parent) =>
+      Array.from({ length: 256 }, (_, step) =>
+        Math.hypot(
+          ...planetPosition(body, (body.period * step) / 256, 'illustrated'),
+        ),
+      );
+    const path = radii(parent);
+    assert.ok(
+      Math.max(...radii(bodies[index - 1])) < Math.min(...path) - reach,
+      name,
+    );
+    assert.ok(
+      Math.max(...path) + reach < Math.min(...radii(bodies[index + 1])),
+      name,
+    );
+  }
+});
 
 void test('true sizes preserve all Sun/planet/moon radius ratios in either distance mode', () => {
   for (const scale of ['illustrated', 'distance'] as const) {
