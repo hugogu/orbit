@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import sharp from 'sharp/lib/index.js';
-import { moonTextureNames } from '../lib/moon-orbits';
 import {
   entryTexturePath,
   isIllustrativePortrait,
@@ -15,7 +14,15 @@ import { texturePath } from '../lib/texture-quality';
 import { renderPortrait } from '../scripts/lib/render-portrait';
 import { imageAttribution } from '../scripts/lib/share-card';
 
-const moons = ['Europa', 'Callisto', 'Mimas', 'Enceladus', 'Iapetus', 'Charon'];
+const surfaces = [
+  'pluto',
+  'europa',
+  'callisto',
+  'mimas',
+  'enceladus',
+  'iapetus',
+  'charon',
+];
 const manifest = JSON.parse(
   readFileSync('public/textures/source-manifest.json', 'utf8'),
 ) as {
@@ -30,8 +37,8 @@ void test('each spacecraft mosaic has its own pixels and provenance at both reso
   for (const high of [false, true]) {
     const width = high ? 4096 : 2048;
     const pixels = new Set<string>();
-    for (const moon of [...moons, 'Nereid']) {
-      const path = texturePath(moonTextureNames[moon], high, 4096);
+    for (const name of [...surfaces, 'asteroid_surface']) {
+      const path = texturePath(name, high, 4096);
       const filename = path.split('?')[0].slice('/textures/'.length);
       const bytes = readFileSync('public/textures/' + filename);
       const sample = await sharp(bytes)
@@ -41,11 +48,10 @@ void test('each spacecraft mosaic has its own pixels and provenance at both reso
         .toBuffer();
       assert.ok(
         !pixels.has(sample.toString('hex')),
-        moon + ' duplicates a surface',
+        name + ' duplicates a surface',
       );
       pixels.add(sample.toString('hex'));
-      if (moon === 'Nereid') continue;
-      const name = moon.toLowerCase();
+      if (name === 'asteroid_surface') continue;
       assert.equal(
         path,
         `/textures/satellites/${width / 1024}k_${name}.jpg?v=mosaic-v1`,
@@ -63,14 +69,14 @@ void test('each spacecraft mosaic has its own pixels and provenance at both reso
   }
 });
 
-void test('satellite portraits render the scene map and carry the original credit', async () => {
+void test('spacecraft mosaic portraits render the scene map and carry the original credit', async () => {
   const entries = catalogEntries();
-  for (const moon of moons) {
-    const id = 'moon-' + moon.toLowerCase();
+  for (const name of surfaces) {
+    const id = name === 'pluto' ? name : 'moon-' + name;
     const entry = entries.find((e) => e.data.id === id)!;
     assert.equal(isIllustrativePortrait(entry), false);
     assert.match(portraitPath(id), /^\/media\/v4\//);
-    const path = texturePath(moonTextureNames[moon], false, 2048);
+    const path = texturePath(name, false, 2048);
     assert.equal(entryTexturePath(entry), path);
     const record = manifest.find((r) =>
       path.startsWith('/textures/' + r.filename + '?'),
@@ -87,10 +93,21 @@ void test('satellite portraits render the scene map and carry the original credi
     assert.ok(xmp.includes(record.record));
     assert.ok(!xmp.includes('cubicApocalypse'));
   }
-  for (const id of ['pluto', 'moon-nereid']) {
-    assert.equal(
-      isIllustrativePortrait(entries.find((e) => e.data.id === id)!),
-      true,
-    );
-  }
+});
+
+void test('Nereid renders a uniform observed-brightness material without a generic map', async () => {
+  const entry = catalogEntries().find((e) => e.data.id === 'moon-nereid')!;
+  assert.equal(isIllustrativePortrait(entry), true);
+  assert.equal(entryTexturePath(entry), null);
+  const credit = portraitCredit(entry);
+  assert.equal(credit.url, 'https://doi.org/10.1093/mnras/stw081');
+  const portrait = await renderPortrait(entry, 100);
+  const pixel = await portrait
+    .extract({ left: 50, top: 50, width: 1, height: 1 })
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  assert.ok(pixel[0] > 100 && pixel[0] < 145);
+  assert.equal(pixel[0], pixel[1]);
+  assert.equal(pixel[1], pixel[2]);
 });

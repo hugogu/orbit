@@ -426,7 +426,7 @@
     "url": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1993a082ee6307c0df7fdc0828eb117a0e8e9958/textures/hires/asteroid.jpg",
     "license": "CC BY 4.0",
     "path": "satellites/4k_asteroid.jpg",
-    "note": "Illustrative small-body surface for Nereid and Pluto"
+    "note": "Generic illustrative surface retained for old asset references"
   },
   {
     "filename": "asteroids/4k_ceres.jpg",
@@ -811,5 +811,33 @@
     "license": "NASA/JPL-Caltech source imagery",
     "path": "comets/wild-2.jpg",
     "derived": "ORBIT registered partial map"
+  },
+  {
+    "filename": "satellites/4k_pluto.jpg",
+    "width": 4096,
+    "height": 2048,
+    "bytes": 1378380,
+    "url": "https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+    "license": "Public domain (USGS; cite authors)",
+    "path": "satellites/4k_pluto.jpg",
+    "derived": "mosaic-v1",
+    "credit": "New Horizons Team / NASA/JHUAPL/SwRI/LPI",
+    "record": "https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m",
+    "sourceSha256": "592b7fb0f88cafa0bedf9f33bb71e983952a250ee8577edf2abfe814b473356b",
+    "sha256": "2b0c70fcabb6a5d6550c4b70a7326694d3878e62cd514fa6a9c3733b76ba152b"
+  },
+  {
+    "filename": "satellites/2k_pluto.jpg",
+    "width": 2048,
+    "height": 1024,
+    "bytes": 403875,
+    "url": "https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+    "license": "Public domain (USGS; cite authors)",
+    "path": "satellites/2k_pluto.jpg",
+    "derived": "mosaic-v1",
+    "credit": "New Horizons Team / NASA/JHUAPL/SwRI/LPI",
+    "record": "https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m",
+    "sourceSha256": "592b7fb0f88cafa0bedf9f33bb71e983952a250ee8577edf2abfe814b473356b",
+    "sha256": "3f70cf02a6d91cf6643177f854cbb1ef23556ecec581f6338f4cf2be8bffe7ed"
   }
 ]

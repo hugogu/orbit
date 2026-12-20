@@ -30,19 +30,18 @@ export const highResolutionTextures: Record<
     width: 2048,
     standardFile: '2k_uranus.jpg',
   },
-  // No observed global map is bundled for Pluto.
-  // Reuse the CC BY 4.0 illustrative small-body surface and label it as such.
   pluto: {
-    file: 'satellites/4k_asteroid.jpg',
+    file: 'satellites/4k_pluto.jpg',
     width: 4096,
-    standardFile: 'satellites/2k_asteroid.jpg',
+    standardFile: 'satellites/2k_pluto.jpg',
+    revision: 'mosaic-v1',
   },
   // Satellite surface maps. Most originals are 4K; Uranian moon maps
   // are published at 2K and intentionally keep that native resolution. The
   // Voyager maps for Ariel, Miranda, Umbriel, Titania, Oberon and Triton have
   // unmapped regions. Their local files use a mirrored, low-frequency fill so
   // the teaching globe remains continuous instead of showing a flat half.
-  // The six mosaic-v1 maps use USGS and JPL spacecraft imagery.
+  // The mosaic-v1 maps use USGS and JPL spacecraft imagery.
   // Io and Titan are
   // published as RGBA PNGs whose alpha is Celestia's specular mask, not
   // opacity; their local JPEGs keep only the colour.
@@ -265,13 +264,6 @@ export const highResolutionTextures: Record<
     width: 4096,
     standardFile: 'satellites/2k_charon.jpg',
     revision: 'mosaic-v1',
-  },
-  // No complete albedo map is available for Nereid. This openly licensed,
-  // pitted small-body surface is clearly labeled as a teaching illustration.
-  nereid: {
-    file: 'satellites/4k_asteroid.jpg',
-    width: 4096,
-    standardFile: 'satellites/2k_asteroid.jpg',
   },
   // Kept for compatibility with old saved asset references; the comet scene
   // now uses neutral per-body materials beside its body-specific meshes.

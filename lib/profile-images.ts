@@ -3,7 +3,7 @@ import type { CatalogEntry } from './seo';
 import { texturePath } from './texture-quality';
 
 // Versioned paths let crawlers distinguish redesigned images from cached cards.
-const profileImageVersion = (id: string) => (mosaicCredits[id] ? 'v4' : 'v3');
+const profileImageVersion = (id: string) => (surfaceCredits[id] ? 'v4' : 'v3');
 export function portraitPath(id: string) {
   return `/media/${profileImageVersion(id)}/bodies/${encodeURIComponent(id)}.webp`;
 }
@@ -25,7 +25,7 @@ export function entryTexturePath(entry: CatalogEntry): string | null {
   return texture ? texturePath(texture, false, 2048) : null;
 }
 
-const illustrativeIds = new Set(['pluto', 'moon-nereid']);
+const illustrativeIds = new Set(['moon-nereid']);
 export function isIllustrativePortrait(entry: CatalogEntry) {
   return (
     entry.kind === 'comet' ||
@@ -39,7 +39,18 @@ export type PortraitCredit = {
   license: string;
 };
 // USGS records include the use constraints for each individual mosaic.
-const mosaicCredits: Record<string, PortraitCredit> = {
+const surfaceCredits: Record<string, PortraitCredit> = {
+  pluto: {
+    name: 'New Horizons Team / NASA/JHUAPL/SwRI/LPI',
+    url: 'https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m',
+    license:
+      'https://www.usgs.gov/media/images/pluto-global-mosaic-new-horizons-july-2017',
+  },
+  'moon-nereid': {
+    name: 'Kiss et al. (2016), Nereid photometry and thermal modelling',
+    url: 'https://doi.org/10.1093/mnras/stw081',
+    license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  },
   'moon-europa': {
     name: 'Tammy Becker et al. / USGS Astrogeology, NASA Galileo & Voyager',
     url: '/textures/satellites/CREDITS.md',
@@ -78,8 +89,8 @@ const mosaicCredits: Record<string, PortraitCredit> = {
 };
 
 export function portraitCredit(entry: CatalogEntry): PortraitCredit {
-  const mosaic = mosaicCredits[entry.data.id];
-  if (mosaic) return mosaic;
+  const surface = surfaceCredits[entry.data.id];
+  if (surface) return surface;
   if (entry.kind === 'comet') {
     if (entry.data.texture)
       return {
@@ -241,9 +252,8 @@ export function portraitCredit(entry: CatalogEntry): PortraitCredit {
           )
         ? 'https://creativecommons.org/licenses/by/3.0/'
         : 'https://creativecommons.org/licenses/by/4.0/';
-  const name = isIllustrativePortrait(entry)
-    ? 'cubicApocalypse / CelestiaContent'
-    : (contributors[entry.data.id] ??
-      `ItzImcool; Paul Schenk; NASA/JPL/Ted Stryk${entry.data.id === 'moon-umbriel' ? '; Phil Stooke' : ''}`);
+  const name =
+    contributors[entry.data.id] ??
+    `ItzImcool; Paul Schenk; NASA/JPL/Ted Stryk${entry.data.id === 'moon-umbriel' ? '; Phil Stooke' : ''}`;
   return { name, url: '/textures/satellites/CREDITS.md', license };
 }

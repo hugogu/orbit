@@ -36,7 +36,7 @@ import {
 import { createCometSystem } from './comet-system';
 import { createMoonSystem } from './moon-system';
 import { createSandboxSystem } from './sandbox-system';
-import { moonTextureNames, orbitingMoons } from '@/lib/moon-orbits';
+import { orbitingMoons } from '@/lib/moon-orbits';
 import {
   displayRadius,
   displaySystemExtent,
@@ -334,10 +334,11 @@ export default function SolarScene({
       textureManager,
     );
     for (const moon of orbitingMoons) {
+      if (!moon.texture) continue;
       const material = meshes.get(moon.id)!
         .material as THREE.MeshStandardMaterial;
       const fallbackColor = material.color.getHex();
-      applyMap(material, moonTextureNames[moon.en], {
+      applyMap(material, moon.texture, {
         lazy: moon.en !== 'Moon',
         // Two stops of display gain for the dark Martian satellite maps.
         mapGain: moon.parentId === 'mars' ? 4 : 1,

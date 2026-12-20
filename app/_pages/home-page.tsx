@@ -2572,7 +2572,7 @@ function ObservatoryView() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {t('卫星影像来源与许可（冥卫一南部灰色区域缺少观测数据）')}
+                    {t('卫星与冥王星的表面来源（冥王星和冥卫一南部缺测，海卫二为均匀灰色示意）')}
                   </a>
                   {
                     ' · USGS · NASA/JPL-Caltech/Space Science Institute · New Horizons (NASA/JHUAPL/SwRI/LPI)'

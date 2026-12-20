@@ -25,12 +25,12 @@ const parameters: Record<
   Titania: [8.706, 0.32, 6.8, '#bbb3a5'],
   Oberon: [13.463, 0.31, 8.3, '#a6968c'],
   Triton: [5.877, 0.38, 4.1, '#dbc6c4', 157],
-  Nereid: [360.13, 0.15, 20, '#aaa6a1', 7, 0.751],
+  // Uniform gray approximates Nereid's measured geometric albedo (~0.25).
+  Nereid: [360.13, 0.15, 20, '#898989', 7, 0.751],
   Charon: [6.387, 0.23, 2.1, '#aaa6a2'],
 };
-/** Surface map key used by the renderer. Nereid uses the openly licensed
- * small-body illustration because no complete global albedo map is available. */
-export const moonTextureNames: Record<string, string> = {
+/** Nereid has no resolved map and uses its uniform material colour. */
+export const moonTextureNames: Partial<Record<string, string>> = {
   Moon: 'moon',
   Phobos: 'phobos',
   Deimos: 'deimos',
@@ -48,7 +48,6 @@ export const moonTextureNames: Record<string, string> = {
   Titania: 'titania',
   Oberon: 'oberon',
   Triton: 'triton',
-  Nereid: 'nereid',
   Charon: 'charon',
 };
 
@@ -76,7 +75,7 @@ export const orbitingMoons = Object.entries(moonSystems).flatMap(
         color,
         inc,
         e,
-        texture: moonTextureNames[moon.en] ?? 'nereid',
+        texture: moonTextureNames[moon.en],
         ...(moon.en === 'Moon' ? lunarTerrain : {}),
         phase: 0.7 + index * 1.7,
         au: 0,
