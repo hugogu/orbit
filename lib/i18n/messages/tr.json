@@ -2117,5 +2117,9 @@
   "地球远日点": "Dünya günötesi",
   "地心到日心距离：{{distance}} 公里": "Dünya ve Güneş merkezleri arası uzaklık: {{distance}} km",
   "阅读近日点与远日点指南": "Günberi ve günötesi rehberini oku",
-  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Uzaklıklar yüzeyden değil, merkezler arasındaki yaklaşık model değerleridir; tarihler yerel görünürlüğü veya sıcaklığı tahmin etmez."
+  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Uzaklıklar yüzeyden değil, merkezler arasındaki yaklaşık model değerleridir; tarihler yerel görünürlüğü veya sıcaklığı tahmin etmez.",
+  "从地球看金星盈亏": "Dünya’dan görülen Venüs evreleri",
+  "地心受照比例": "Dünya’dan görülen aydınlık oran",
+  "金星处相位角": "Venüs’teki evre açısı",
+  "金星盘面为方向示意。数值为地心模型结果；当地可见性取决于地平线和太阳位置。切勿用未正确防护的光学设备朝向太阳。": "Venüs diskinin yönü şematiktir. Değerler Dünya merkezli model sonuçlarıdır; yerel görünürlük ufka ve Güneş’in konumuna bağlıdır. Uygun koruması olmayan optik cihazları asla Güneş’e doğrultmayın."
 }

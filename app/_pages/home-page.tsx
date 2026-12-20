@@ -56,6 +56,7 @@ import MoonGuide from '@/components/moon-guide';
 import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
+import VenusPhase from '@/components/venus-phase';
 import BodyPreviewCard, { BodyPortrait } from '@/components/body-preview-card';
 import { useCompactLayout } from '@/hooks/use-compact-layout';
 import BodyNavigation from '@/components/body-navigation';
@@ -1138,6 +1139,9 @@ function ObservatoryView() {
         <span className="type-chip">{t(body.type)}</span>
       </div>
       <p className="description">{t(body.description)}</p>
+      {body.id === 'venus' && tab !== 'sandbox' && time !== null && (
+        <VenusPhase time={time} />
+      )}
       <div className="facts">
         <div>
           <span>{t('平均半径')}</span>

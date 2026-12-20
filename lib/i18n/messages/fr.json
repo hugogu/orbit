@@ -2117,5 +2117,9 @@
   "地球远日点": "Aphélie terrestre",
   "地心到日心距离：{{distance}} 公里": "Distance centre Terre–centre Soleil : {{distance}} km",
   "阅读近日点与远日点指南": "Lire le guide du périhélie et de l’aphélie",
-  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Les distances sont des approximations du modèle entre centres, non depuis la surface ; les dates ne prédisent ni visibilité locale ni température."
+  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Les distances sont des approximations du modèle entre centres, non depuis la surface ; les dates ne prédisent ni visibilité locale ni température.",
+  "从地球看金星盈亏": "Phases de Vénus vues de la Terre",
+  "地心受照比例": "Fraction éclairée vue de la Terre",
+  "金星处相位角": "Angle de phase sur Vénus",
+  "金星盘面为方向示意。数值为地心模型结果；当地可见性取决于地平线和太阳位置。切勿用未正确防护的光学设备朝向太阳。": "Le disque de Vénus indique une orientation schématique. Les valeurs proviennent d’un modèle géocentrique ; la visibilité locale dépend de l’horizon et de la position du Soleil. Ne dirigez jamais un instrument optique non protégé vers le Soleil."
 }

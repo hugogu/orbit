@@ -5764,3 +5764,32 @@ html:lang(en) .moon-children button > span:last-child {
   font-size: 13px;
   color: #aab8cc;
 }
+.venus-phase {
+  margin: 1rem 0;
+}
+
+.venus-phase h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.venus-phase-reading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.venus-phase-reading .facts {
+  flex: 1;
+  min-width: 0;
+}
+
+.venus-phase-reading svg {
+  flex: none;
+}
+
+@media (max-width: 600px) {
+  .venus-phase-reading .facts {
+    grid-template-columns: 1fr;
+  }
+}

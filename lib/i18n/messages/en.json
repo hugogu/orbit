@@ -2117,5 +2117,9 @@
   "地球远日点": "Earth aphelion",
   "地心到日心距离：{{distance}} 公里": "Earth–Sun center distance: {{distance}} km",
   "阅读近日点与远日点指南": "Read the perihelion and aphelion guide",
-  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Distances are approximate center-to-center model values, not surface distances; dates do not predict local visibility or temperature."
+  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Distances are approximate center-to-center model values, not surface distances; dates do not predict local visibility or temperature.",
+  "从地球看金星盈亏": "Phases of Venus from Earth",
+  "地心受照比例": "Illuminated fraction from Earth",
+  "金星处相位角": "Phase angle at Venus",
+  "金星盘面为方向示意。数值为地心模型结果；当地可见性取决于地平线和太阳位置。切勿用未正确防护的光学设备朝向太阳。": "The Venus disc shows a schematic orientation. Values are geocentric model results; local visibility depends on the horizon and Sun position. Never point unprotected optical equipment at the Sun."
 }

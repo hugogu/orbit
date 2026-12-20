@@ -2117,5 +2117,9 @@
   "地球远日点": "Aphel der Erde",
   "地心到日心距离：{{distance}} 公里": "Abstand Erdmittelpunkt–Sonnenmittelpunkt: {{distance}} km",
   "阅读近日点与远日点指南": "Leitfaden zu Perihel und Aphel lesen",
-  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Die Abstände sind Näherungswerte des Modells zwischen den Mittelpunkten, nicht von der Oberfläche; die Daten sagen weder lokale Sichtbarkeit noch Temperatur voraus."
+  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Die Abstände sind Näherungswerte des Modells zwischen den Mittelpunkten, nicht von der Oberfläche; die Daten sagen weder lokale Sichtbarkeit noch Temperatur voraus.",
+  "从地球看金星盈亏": "Venusphasen von der Erde aus",
+  "地心受照比例": "Beleuchteter Anteil von der Erde aus",
+  "金星处相位角": "Phasenwinkel an der Venus",
+  "金星盘面为方向示意。数值为地心模型结果；当地可见性取决于地平线和太阳位置。切勿用未正确防护的光学设备朝向太阳。": "Die Venusscheibe zeigt eine schematische Ausrichtung. Die Werte stammen aus einem geozentrischen Modell; die Sichtbarkeit vor Ort hängt vom Horizont und der Sonnenposition ab. Richten Sie ungeschützte optische Geräte niemals auf die Sonne."
 }
