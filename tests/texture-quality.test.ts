@@ -77,7 +77,7 @@ void test('surface colour maps are opaque and keep their colour at both qualitie
   // resizers, which is how a 2K derivative once lost all of Io's colour.
   const names = new Set([
     ...bodies.flatMap((body) => (body.texture ? [body.texture] : [])),
-    ...Object.values(moonTextureNames),
+    ...Object.values(moonTextureNames).filter((name) => name !== undefined),
     ...asteroids.flatMap((asteroid) =>
       asteroid.texture ? [asteroid.texture] : [],
     ),

@@ -380,6 +380,15 @@ void test('ground sky explains the geometric horizon and local obstructions in e
       ),
     );
     assert.ok(html.includes(translated), locale);
+    assert.ok(
+      html.includes(`<strong>${translator(locale)('手机操作')}</strong>`),
+      locale,
+    );
+    assert.ok(
+      html.includes(`<strong>${translator(locale)('桌面操作')}</strong>`),
+      locale,
+    );
+    assert.ok(html.includes(translator(locale)('方向键转向')), locale);
     if (locale !== defaultLocale) assert.notEqual(translated, note, locale);
   }
   assert.match(translator('en')(note), /geometric horizon/);

@@ -30,22 +30,19 @@ export const highResolutionTextures: Record<
     width: 2048,
     standardFile: '2k_uranus.jpg',
   },
-  // No separately licensed global maps are bundled for Pluto or Charon.
-  // Reuse the CC BY 4.0 illustrative small-body surface and label it as such.
   pluto: {
-    file: 'satellites/4k_asteroid.jpg',
+    file: 'satellites/4k_pluto.jpg',
     width: 4096,
-    standardFile: 'satellites/2k_asteroid.jpg',
+    standardFile: 'satellites/2k_pluto.jpg',
+    revision: 'mosaic-v1',
   },
-  // CelestiaContent surface maps. Most originals are 4K; Uranian moon maps
+  // Satellite surface maps. Most originals are 4K; Uranian moon maps
   // are published at 2K and intentionally keep that native resolution. The
   // Voyager maps for Ariel, Miranda, Umbriel, Titania, Oberon and Triton have
   // unmapped regions. Their local files use a mirrored, low-frequency fill so
   // the teaching globe remains continuous instead of showing a flat half.
-  // Europa, Callisto, Enceladus, Mimas, Iapetus, and Charon use the CC BY 4.0
-  // asteroid surface as an explicitly illustrative fallback because the
-  // former bundled sources did not provide clear commercial redistribution
-  // terms. The same fallback is used for Pluto below. Io and Titan are
+  // The mosaic-v1 maps use USGS and JPL spacecraft imagery.
+  // Io and Titan are
   // published as RGBA PNGs whose alpha is Celestia's specular mask, not
   // opacity; their local JPEGs keep only the colour.
   phobos: {
@@ -67,6 +64,7 @@ export const highResolutionTextures: Record<
     file: 'satellites/4k_europa.jpg',
     width: 4096,
     standardFile: 'satellites/2k_europa.jpg',
+    revision: 'mosaic-v1',
   },
   ganymede: {
     file: 'satellites/4k_ganymede.jpg',
@@ -77,6 +75,7 @@ export const highResolutionTextures: Record<
     file: 'satellites/4k_callisto.jpg',
     width: 4096,
     standardFile: 'satellites/2k_callisto.jpg',
+    revision: 'mosaic-v1',
   },
   titan: {
     file: 'satellites/4k_titan.jpg',
@@ -87,16 +86,43 @@ export const highResolutionTextures: Record<
     file: 'satellites/4k_enceladus.jpg',
     width: 4096,
     standardFile: 'satellites/2k_enceladus.jpg',
+    revision: 'mosaic-v1',
   },
   mimas: {
     file: 'satellites/4k_mimas.jpg',
     width: 4096,
     standardFile: 'satellites/2k_mimas.jpg',
+    revision: 'mosaic-v1',
+  },
+  tethys: {
+    file: 'satellites/4k_tethys.jpg',
+    width: 4096,
+    standardFile: 'satellites/2k_tethys.jpg',
+    revision: 'mosaic-v1',
+  },
+  dione: {
+    file: 'satellites/4k_dione.jpg',
+    width: 4096,
+    standardFile: 'satellites/2k_dione.jpg',
+    revision: 'mosaic-v1',
+  },
+  rhea: {
+    file: 'satellites/4k_rhea.jpg',
+    width: 4096,
+    standardFile: 'satellites/2k_rhea.jpg',
+    revision: 'mosaic-v1',
+  },
+  phoebe: {
+    file: 'satellites/phoebe.jpg',
+    width: 2880,
+    standardFile: 'satellites/2k_phoebe.jpg',
+    revision: 'mosaic-v1',
   },
   iapetus: {
     file: 'satellites/4k_iapetus.jpg',
     width: 4096,
     standardFile: 'satellites/2k_iapetus.jpg',
+    revision: 'mosaic-v1',
   },
   miranda: {
     file: 'satellites/4k_miranda.jpg',
@@ -258,16 +284,10 @@ export const highResolutionTextures: Record<
     standardFile: 'comets/hartley-2.jpg',
   },
   charon: {
-    file: 'satellites/4k_asteroid.jpg',
+    file: 'satellites/4k_charon.jpg',
     width: 4096,
-    standardFile: 'satellites/2k_asteroid.jpg',
-  },
-  // No complete albedo map is available for Nereid. This openly licensed,
-  // pitted small-body surface is clearly labeled as a teaching illustration.
-  nereid: {
-    file: 'satellites/4k_asteroid.jpg',
-    width: 4096,
-    standardFile: 'satellites/2k_asteroid.jpg',
+    standardFile: 'satellites/2k_charon.jpg',
+    revision: 'mosaic-v1',
   },
   // Kept for compatibility with old saved asset references; the comet scene
   // now uses neutral per-body materials beside its body-specific meshes.

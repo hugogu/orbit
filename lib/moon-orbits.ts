@@ -17,6 +17,10 @@ const parameters: Record<
   Titan: [15.945, 0.52, 10.7, '#d6a04e'],
   Enceladus: [1.37, 0.2, 7, '#edf6ff'],
   Mimas: [0.942, 0.17, 6.1, '#c6c6cb'],
+  Tethys: [1.887802, 0.29, 8.1, '#d4d7db', 1.1, 0.001],
+  Dione: [2.736916, 0.3, 9.2, '#c2c6cb', 0, 0.002],
+  Rhea: [4.517503, 0.35, 10.1, '#bcc0c4', 0.3, 0.001],
+  Phoebe: [550.30391, 0.13, 26, '#555358', 175.2, 0.164],
   Iapetus: [79.321, 0.28, 14, '#9e9588'],
   // Leave room for the epsilon ring inside Miranda's illustrated orbit.
   Miranda: [1.413, 0.17, 3.7, '#b3b0a8'],
@@ -25,12 +29,12 @@ const parameters: Record<
   Titania: [8.706, 0.32, 6.8, '#bbb3a5'],
   Oberon: [13.463, 0.31, 8.3, '#a6968c'],
   Triton: [5.877, 0.38, 4.1, '#dbc6c4', 157],
-  Nereid: [360.13, 0.15, 20, '#aaa6a1', 7, 0.751],
+  // Uniform gray approximates Nereid's measured geometric albedo (~0.25).
+  Nereid: [360.13, 0.15, 20, '#898989', 7, 0.751],
   Charon: [6.387, 0.23, 2.1, '#aaa6a2'],
 };
-/** Surface map key used by the renderer. Nereid uses the openly licensed
- * small-body illustration because no complete global albedo map is available. */
-export const moonTextureNames: Record<string, string> = {
+/** Nereid has no resolved map and uses its uniform material colour. */
+export const moonTextureNames: Partial<Record<string, string>> = {
   Moon: 'moon',
   Phobos: 'phobos',
   Deimos: 'deimos',
@@ -42,13 +46,16 @@ export const moonTextureNames: Record<string, string> = {
   Enceladus: 'enceladus',
   Mimas: 'mimas',
   Iapetus: 'iapetus',
+  Tethys: 'tethys',
+  Dione: 'dione',
+  Rhea: 'rhea',
+  Phoebe: 'phoebe',
   Miranda: 'miranda',
   Ariel: 'ariel',
   Umbriel: 'umbriel',
   Titania: 'titania',
   Oberon: 'oberon',
   Triton: 'triton',
-  Nereid: 'nereid',
   Charon: 'charon',
 };
 
@@ -76,7 +83,7 @@ export const orbitingMoons = Object.entries(moonSystems).flatMap(
         color,
         inc,
         e,
-        texture: moonTextureNames[moon.en] ?? 'nereid',
+        texture: moonTextureNames[moon.en],
         ...(moon.en === 'Moon' ? lunarTerrain : {}),
         phase: 0.7 + index * 1.7,
         au: 0,

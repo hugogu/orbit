@@ -1,7 +1,7 @@
 /**
  * The satellites a sandbox run can carry.
  *
- * The large moons of the catalogue, every one over 500 km in radius. The run
+ * Keep the original set of moons so shared runs replay with the same bodies. The run
  * shares one step, set by its tightest orbit, so the smallest moons would
  * cost the most while mattering least: Mimas, Enceladus and Miranda weigh
  * 10¹⁹–10²⁰ kg, too little to move anything around them, yet their day-long

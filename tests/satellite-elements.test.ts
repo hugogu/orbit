@@ -102,6 +102,24 @@ void test('mean satellite orbits track independent Horizons directions in 1970, 
   }
 });
 
+void test('new Saturn moons track independent Horizons directions near the present epoch', () => {
+  const jd = 2461386.5;
+  const time = AstroTime.FromTerrestrialTime(jd - 2451545).ut;
+  const vectors = {
+    Tethys: [241629, 140230, -93824],
+    Dione: [-136145, -307004, 173849],
+    Rhea: [512094, 81720, -91358],
+    Phoebe: [-3826829, -10055145, 513228],
+  };
+  for (const [name, [x, y, z]] of Object.entries(vectors)) {
+    const moon = orbitingMoons.find((item) => item.en === name)!;
+    const position = moonVectorKm(moon, time);
+    const expected = new Vector3(x, z, -y);
+    assert.ok(position.angleTo(expected) < (5 * Math.PI) / 180, name);
+    assert.ok(Math.abs(position.length() / expected.length() - 1) < 0.03, name);
+  }
+});
+
 void test('all five Uranian moons follow the retrograde spin in each display mode', () => {
   const north = new Vector3(0, 1, 0).applyQuaternion(
     bodyOrientation('uranus', 0),

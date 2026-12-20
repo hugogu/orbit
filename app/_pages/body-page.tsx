@@ -594,6 +594,13 @@ export default async function BodyPage({ params }: PageProps) {
               <p className="seo-section-number">02 / {t('关键数据')}</p>
               <h2 id="profile-data-heading">{t('核心参数')}</h2>
               <BodyFacts entry={entry} locale={locale} />
+              {entry.kind === 'moon' && entry.data.id === 'moon-moon' && (
+                <p>
+                  <a href={eventDetailsPath(locale, 'moon-phases')}>
+                    {t('为什么月相周期比绕地球公转周期更长？')}
+                  </a>
+                </p>
+              )}
               {entry.kind === 'body' &&
                 hasGiantEscapeVelocityNote(entry.data) && (
                   <p className="profile-escape-note">

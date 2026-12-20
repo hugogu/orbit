@@ -335,7 +335,7 @@ void test('the Moon replaces and restores only its focused terrain geometry', as
     textures,
     () => fieldFrom(Array(32).fill(1), 8),
   );
-  textures.update('standard', moon.texture, false, false, true, [
+  textures.update('standard', moon.texture ?? null, false, false, true, [
     moon.heightTexture!,
   ]);
   const texture = new THREE.Texture();
@@ -343,7 +343,7 @@ void test('the Moon replaces and restores only its focused terrain geometry', as
   await new Promise((resolve) => setImmediate(resolve));
   const dense = mesh.geometry;
   assert.notEqual(dense, base);
-  textures.update('standard', moon.texture, false, false, true, []);
+  textures.update('standard', moon.texture ?? null, false, false, true, []);
   assert.equal(mesh.geometry, base);
   surface.dispose();
   textures.dispose();

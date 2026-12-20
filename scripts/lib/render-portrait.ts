@@ -60,6 +60,8 @@ export function renderSurface(
         : small
           ? 0.34
           : 0.365);
+  // Frame the observed hemispheres around Herschel and Sputnik Planitia.
+  const center = { 'moon-mimas': 0.23, pluto: 0.02, earth: 0.52 }[id] ?? 0.58;
   const tilt = ring ? -0.3 : id === 'uranus' ? 1.4 : -0.13;
   const ct = Math.cos(tilt),
     st = Math.sin(tilt);
@@ -101,8 +103,7 @@ export function renderSurface(
         const z = Math.sqrt(1 - q);
         surfaceZ = z;
         const longitude = Math.atan2(x / ax, z);
-        const u =
-          0.5 + longitude / (2 * Math.PI) + (id === 'earth' ? 0.02 : 0.08);
+        const u = center + longitude / (2 * Math.PI);
         const v = 0.5 - Math.asin(y / ay) / Math.PI;
         const surface = sampleSurface(map, u, v);
         const norm = Math.hypot(x / (ax * ax), y / (ay * ay), z);
@@ -168,10 +169,14 @@ async function loadMap(path: string): Promise<SurfaceMap> {
     .toBuffer({ resolveWithObject: true });
   return { data, width: info.width, height: info.height };
 }
-function bodyColorMap(id: string): SurfaceMap {
+function bodyColorMap(entry: CatalogEntry): SurfaceMap {
+  const id = entry.data.id;
   const asteroid = asteroids.find((item) => item.id === id);
   const comet = comets.find((item) => item.id === id);
-  const color = asteroid?.color ?? comet?.surfaceColor ?? '#ffffff';
+  const color =
+    entry.kind === 'moon'
+      ? entry.data.color
+      : (asteroid?.color ?? comet?.surfaceColor ?? '#ffffff');
   return {
     width: 1,
     height: 1,
@@ -285,7 +290,7 @@ export function renderAsteroidModel(
 
 export async function renderPortrait(entry: CatalogEntry, size = 1000) {
   const texture = entryTexturePath(entry);
-  const map = texture ? await loadMap(texture) : bodyColorMap(entry.data.id);
+  const map = texture ? await loadMap(texture) : bodyColorMap(entry);
   if (
     (entry.kind === 'asteroid' || entry.kind === 'comet') &&
     entry.data.shapeModel

@@ -119,12 +119,44 @@ export const moonSystems: Record<string, MoonSystem> = {
         source: 'saturn/moons/mimas',
       },
       {
+        name: '土卫三',
+        en: 'Tethys',
+        highlight: '巨坑与横跨冰面的峡谷',
+        description:
+          '土卫三主要由水冰组成。它的两个地标是约 400 公里宽的奥德修斯撞击坑，以及延伸约 2,000 公里的伊萨卡峡谷。',
+        source: 'saturn/moons/tethys',
+      },
+      {
+        name: '土卫四',
+        en: 'Dione',
+        highlight: '显露明亮水冰的断崖',
+        description:
+          '土卫四表面布满撞击坑，背向公转方向的一侧有成组的明亮条纹。卡西尼号近照显示，这些条纹是冰质断崖。',
+        source: 'saturn/moons/dione',
+      },
+      {
+        name: '土卫五',
+        en: 'Rhea',
+        highlight: '记录长期撞击的冰质卫星',
+        description:
+          '土卫五是土星第二大卫星。它的低密度表明成分以水冰为主，表面保留着大量撞击坑。',
+        source: 'saturn/moons/rhea',
+      },
+      {
         name: '土卫八',
         en: 'Iapetus',
         highlight: '一半明亮，一半暗淡',
         description:
           '两个半球亮度相差很大，赤道附近还隆起一条奇特山脊。它展示了冰、尘埃与日照共同改变表面的过程。',
         source: 'saturn/moons/iapetus',
+      },
+      {
+        name: '土卫九',
+        en: 'Phoebe',
+        highlight: '遥远的逆行卫星',
+        description:
+          '土卫九是暗色、布满撞击坑的不规则卫星，绕土星逆向公转。它的轨道特征支持被土星引力俘获的解释。',
+        source: 'saturn/moons/phoebe',
       },
     ],
   },

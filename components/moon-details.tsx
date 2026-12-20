@@ -1,4 +1,5 @@
 'use client';
+import { InteriorButton } from './body-interior';
 import { useI18n } from '../lib/i18n/provider';
 import { ArrowUpRight } from 'lucide-react';
 import type { OrbitingMoon } from '../lib/moon-orbits';
@@ -12,10 +13,12 @@ export default function MoonDetails({
   moon,
   curiosityIndex,
   onSelect,
+  onInterior,
 }: {
   moon: OrbitingMoon;
   curiosityIndex?: number;
   onSelect: (id: string) => void;
+  onInterior?: () => void;
 }) {
   const { t, locale } = useI18n();
   const parent = bodies.find((b) => b.id === moon.parentId)!;
@@ -36,6 +39,7 @@ export default function MoonDetails({
           )}
         />
       </div>
+      {onInterior && <InteriorButton onOpen={onInterior} />}
       <p className="description">{t(moon.description)}</p>
       <div className="facts">
         <div>

@@ -1,5 +1,5 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
-import { bodyOrientation } from './ephemeris';
+import { bodyOrientation, sceneDirection } from './ephemeris';
 import type { OrbitingMoon } from './moon-orbits';
 import { datedMoonOffset } from './satellite-elements';
 
@@ -21,6 +21,28 @@ export function moonShape(name: string) {
 /** The lunar globe uses its ephemeris. Other poles are schematic, fixed to
  * the epoch orbit plane so a world-up singularity cannot roll the map. */
 export function createMoonOrientation(moon: OrbitingMoon) {
+  if (moon.en === 'Phoebe') {
+    // NAIF pck00011, body 609. This distant moon is not tidally locked.
+    const rad = Math.PI / 180;
+    const ra = 356.9 * rad;
+    const dec = 77.8 * rad;
+    const pole = new Vector3(
+      ...sceneDirection(
+        Math.cos(dec) * Math.cos(ra),
+        Math.cos(dec) * Math.sin(ra),
+        Math.sin(dec),
+      ),
+    );
+    const node = new Vector3(...sceneDirection(-Math.sin(ra), Math.cos(ra), 0));
+    const basis = new Matrix4().makeBasis(node, pole, node.clone().cross(pole));
+    const initial = new Quaternion().setFromRotationMatrix(basis);
+    const up = new Vector3(0, 1, 0);
+    return (days: number, _offset: Vector3, rotation: Quaternion) =>
+      rotation
+        .setFromAxisAngle(up, ((178.58 + 931.639 * days) % 360) * rad)
+        .premultiply(initial);
+  }
+
   if (moon.en === 'Moon')
     return (days: number, _offset: Vector3, rotation: Quaternion) =>
       rotation.copy(bodyOrientation(moon.id, days));

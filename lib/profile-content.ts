@@ -559,6 +559,68 @@ export const profileContent: Record<string, ProfileContent> = {
       },
     ],
   },
+  'moon-tethys': {
+    headline: '巨坑与横跨冰面的峡谷',
+    intro:
+      '低密度表明土卫三含有大量水冰。不同区域的撞击坑密度和大型断裂，记录了冰壳受到撞击与地质改造的历史。',
+    sections: [],
+    groups: [
+      { heading: '这个世界的独特之处', indices: [1, 2, 3, 4, 5] },
+      { heading: '地表与观察', indices: [0] },
+      {
+        heading: '尺度与轨道',
+        indices: curiosities['moon-tethys']
+          .slice(6)
+          .map((_, index) => index + 6),
+      },
+    ],
+  },
+  'moon-dione': {
+    headline: '显露明亮水冰的断崖',
+    intro:
+      '旅行者号最早拍到了土卫四的明亮细纹。卡西尼号随后从更近处拍摄，显示断层切过较老的撞击地形，暴露出更明亮的水冰。',
+    sections: [],
+    groups: [
+      { heading: '这个世界的独特之处', indices: [1, 2, 3, 4, 5] },
+      { heading: '地表与观察', indices: [0] },
+      {
+        heading: '尺度与轨道',
+        indices: curiosities['moon-dione']
+          .slice(6)
+          .map((_, index) => index + 6),
+      },
+    ],
+  },
+  'moon-rhea': {
+    headline: '记录长期撞击的冰质卫星',
+    intro:
+      '近距离影像可见相互叠加的撞击坑、明亮的喷出物和部分断裂地形。比较这些结构的交切关系，可以判断哪些地貌先形成。',
+    sections: [],
+    groups: [
+      { heading: '这个世界的独特之处', indices: [1, 2, 3, 4, 5] },
+      { heading: '地表与观察', indices: [0] },
+      {
+        heading: '尺度与轨道',
+        indices: curiosities['moon-rhea'].slice(6).map((_, index) => index + 6),
+      },
+    ],
+  },
+  'moon-phoebe': {
+    headline: '遥远的逆行卫星',
+    intro:
+      '土卫九平均距土星约 1,293 万公里，一圈公转约 550 天，自转一圈约 9 小时 16 分。2004 年卡西尼号飞掠拍到了撞击坑中明暗相间的地表。',
+    sections: [],
+    groups: [
+      { heading: '这个世界的独特之处', indices: [1, 2, 3, 4, 5] },
+      { heading: '地表与观察', indices: [0] },
+      {
+        heading: '尺度与轨道',
+        indices: curiosities['moon-phoebe']
+          .slice(6)
+          .map((_, index) => index + 6),
+      },
+    ],
+  },
   'moon-iapetus': {
     headline: '一半明亮，一半幽暗',
     intro:

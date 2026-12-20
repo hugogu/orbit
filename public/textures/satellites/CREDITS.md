@@ -3,7 +3,8 @@
 This directory contains texture files used by ORBIT. The license for each
 source is part of the asset record; the ORBIT code license does not change any
 of these terms. Every source listed below permits use in a commercial product
-when its attribution and any share-alike requirement are followed.
+subject to the terms below, including attribution and any share-alike or
+non-endorsement requirements.
 
 ## CelestiaContent sources
 
@@ -29,25 +30,82 @@ seas), not opacity. ORBIT's `opaque-rgb-v1` files keep the colour channels,
 drop that mask before any resampling, and are re-encoded as JPEG at 4K and
 2K; the manifest records both.
 
-## Commercially safe illustrative fallback
+## Spacecraft mosaics
 
-The upstream files for Europa, Callisto, Enceladus, Mimas, and Iapetus did
-not include a clear machine-readable redistribution license. Charon's former
-file was CC BY-NC-SA 3.0. To keep the repository usable in a commercial
-product, ORBIT replaced those pixels, plus the former Pluto teaching map, with
-the openly licensed `asteroid.jpg` surface. The files keep their body-specific
-names for stable application paths, but are explicitly illustrative and are
-not cartographic maps of those bodies.
+The standard and high-resolution files use the same observed terrain.
+Phoebe's high-resolution file is `phoebe.jpg` at its native cropped width of 2880 pixels.
+The links below give the product-level terms. USGS records list them
+under **Contact and Distribution**. Keep the author credits with both
+the maps and their renders.
 
-| Files                                                                                                                                      | Source / attribution                                             | License                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------- |
-| `4k_asteroid.jpg`, `2k_asteroid.jpg` and the body-named fallback copies for Europa, Callisto, Enceladus, Mimas, Iapetus, Charon, and Pluto | cubicApocalypse; source file from CelestiaContent revision above | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+- [Europa](https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m) — Tammy Becker et al. / USGS Astrogeology, NASA Galileo & Voyager. USGS (no use constraints).
+- [Callisto](https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km) — USGS Astrogeology Science Center / NASA Galileo & Voyager. Public domain (USGS).
+- [Enceladus](https://astrogeology.usgs.gov/search/map/enceladus_cassini_global_mosaic_110m) — Cassini Team / NASA/JPL-Caltech/Space Science Institute. Public domain (cite authors).
+- [Iapetus](https://astrogeology.usgs.gov/search/map/iapetus_cassini_voyager_global_mosaic_803m) — Cassini Team / NASA/JPL-Caltech/Space Science Institute, Voyager. Public domain (cite authors).
+- [Pluto](https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m) — New Horizons Team / NASA/JHUAPL/SwRI/LPI. [Public domain](https://www.usgs.gov/media/images/pluto-global-mosaic-new-horizons-july-2017); cite the authors.
+- [Charon](https://astrogeology.usgs.gov/search/map/charon_new_horizons_lorri_mvic_global_mosaic_300m) — New Horizons Team / NASA/JHUAPL/SwRI/LPI. USGS (cite authors).
+- [Mimas](https://www.jpl.nasa.gov/images/pia17214-mimas-global-map-june-2017/) — NASA/JPL-Caltech/Space Science Institute. Cassini PIA17214, unlabeled edition. The [JPL Image Use Policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) allows commercial use subject to its exceptions. Retain the credit, omit logos and do not imply endorsement. The caption identifies no separate copyright holder.
 
-Nereid uses this same surface as a schematic teaching texture because a
-complete global albedo map is unavailable. Comet nuclei no longer reference
-this fallback in the scene or profile renderer; their shape assets and the
-limits of their surface data are documented in
-`../../models/comets/CREDITS.md`.
+- [Tethys](https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m) — Roatsch, Kersten, Hoffmeister & Wählisch / NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology. Cassini PIA14931, 293 m/pixel. USGS lists public domain and asks reusers to cite the authors.
+- [Dione](https://astrogeology.usgs.gov/search/map/dione_cassini_voyager_global_mosaic_154m) — Cassini Imaging Team / NASA/JPL-Caltech/Space Science Institute; USGS Astrogeology. Cassini and Voyager mosaic, 154 m/pixel. USGS lists public domain and asks reusers to cite the authors.
+- [Rhea](https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m) — Roatsch, Kersten, Hoffmeister & Wählisch / NASA/JPL-Caltech/Space Science Institute. Cassini and Voyager PIA14928, 417 m/pixel. USGS lists public domain and asks reusers to cite the authors.
+- [Phoebe](https://www.jpl.nasa.gov/images/pia07775-map-of-phoebe-december-2005/) — NASA/JPL/Space Science Institute. Cassini PIA07775, 233 m/pixel. The [JPL Image Use Policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) allows commercial use without a fee, subject to its exceptions. Retain the credit and avoid implying endorsement. The JPL caption identifies no separate copyright holder.
+
+Rhea uses the [PIA14928 TIFF](https://science.nasa.gov/photojournal/map-of-rhea-march-2012/)
+from NASA Photojournal. The USGS record names this product, but its download URL
+points to a different Voyager mosaic. Phoebe's actual map is the 2880 × 1440
+region from pixel (191, 183) in PIA07775. The crop follows the 180° and ±90°
+ticks and excludes the labels, ruler and frame. On Phoebe, JPEG values at
+or below 5 in the upper third and bottom sixth mark missing polar imagery.
+These near-black pixels receive a flat tone before resampling. The four maps are
+already centred on 0°, with east to the right.
+
+These are single-band spacecraft mosaics. Brightness and subtle display
+tints are illustrative. The source imagery varies in sharpness, season
+and lighting. A constant tone replaces GeoTIFF no-data pixels, especially
+across southern Pluto and Charon. There is no invented relief in the missing regions.
+
+The maps are north-up, east to the right, with longitude zero at the
+centre. The renderer turns synchronous moons toward their parent at this
+meridian. Phoebe follows the independent spin of the NAIF PCK model.
+Europa, Callisto and Pluto required a half-width wrap. Pluto's source map centres the New Horizons encounter hemisphere at 180°E. Charon's raster already centres the encounter hemisphere at 0°,
+as in [Schenk et al., Fig. 1](https://www2.boulder.swri.edu/~layoung/eprint/Schenk%2B2018_Icarus_315_124.pdf#page=2).
+The Enceladus, Iapetus and Mimas rasters were also already centred. The scene's poles
+and rotations remain approximate.
+
+To reproduce `mosaic-v1`, use the downloads and SHA-256 values in
+[`source-manifest.json`](../source-manifest.json). Replace zeroes only in
+the TIFFs before resizing to 4096 × 2048 (Lanczos3). Keep the cropped Phoebe master at 2880 × 1440. Apply the longitude
+wrap, then clamp intensity × gain + offset to 0–255, multiply by the RGB
+factors and round. Resize this RGB buffer for 2048 × 1024. Encode each
+size independently with sharp at JPEG quality 91.
+
+| Map       | No-data fill | Gain | Offset | RGB factors    |
+| --------- | ------------ | ---- | ------ | -------------- |
+| Europa    | 150          | 1.22 | −8     | 1, 0.95, 0.87  |
+| Callisto  | 56           | 1.56 | 12     | 1, 0.96, 0.91  |
+| Enceladus | 104          | 1.58 | 22     | 0.94, 0.98, 1  |
+| Iapetus   | 120          | 1.10 | 7      | 1, 0.965, 0.91 |
+| Charon    | 94           | 1.03 | 6      | 1, 0.985, 0.97 |
+| Pluto     | 91           | 1    | 0      | 1, 1, 1        |
+| Tethys    | 109          | 1.43 | 18     | 1, 1, 1        |
+| Dione     | 108          | 1.34 | 14     | 1, 1, 1        |
+| Rhea      | 103          | 1.30 | 10     | 1, 1, 1        |
+| Phoebe    | 63           | 0.93 | 0      | 1, 1, 1        |
+| Mimas     | —            | 1.18 | 14     | 0.985, 0.99, 1 |
+
+## Nereid and legacy assets
+
+Voyager 2's [PIA00054](https://www.jpl.nasa.gov/images/pia00054-nereid/)
+samples Nereid at 43 km per pixel. The scene and portrait use a flat
+sRGB gray (#898989, about 0.25 in linear sRGB), informed by the geometric
+albedo estimate of [Kiss et al. (2016)](https://doi.org/10.1093/mnras/stw081).
+This is a display approximation using the paper's photometry, with no
+ground features or spacecraft image pixels. The render is under Apache-2.0.
+
+`4k_asteroid.jpg` and `2k_asteroid.jpg` remain available for old asset
+references under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+credited to cubicApocalypse from the CelestiaContent revision above.
 
 ## Other bundled sources
 
@@ -73,17 +131,16 @@ they are bundled inside a larger application.
 
 ## Rendered profile and sharing images
 
-The build creates `/media/v2/bodies/*.webp` (page portraits),
-`/media/v2/bodies/*.jpg` (square previews), and
-`/og/v2/{locale}/bodies/*.jpg` (landscape share cards). These are ORBIT
+The build creates `/media/{version}/bodies/*.webp` (page portraits),
+`/media/{version}/bodies/*.jpg` (square previews), and
+`/og/{version}/{locale}/bodies/*.jpg` (landscape share cards). These are ORBIT
 adaptations of the source textures listed above, using spherical or schematic
 ellipsoidal projection, simulated lighting, and, for Saturn, the Solar System
 Scope ring texture. They are illustrations, not current observations.
 
 The rendered images of Miranda, Ariel, Umbriel, Titania, and Oberon remain
-**CC BY-SA 4.0**. Other rendered images are offered under the same CC BY or
-CC0 license as their source texture, as identified above. The ORBIT source
-code's noncommercial license does **not** apply to these images. Planetary
+**CC BY-SA 4.0**. The spacecraft mosaics above retain their source terms.
+Other CC BY and CC0 renders retain their respective licenses. Planetary
 renders use Solar System Scope's CC BY 4.0 material; the Sun's view and glow
 are illustrative. Comet portraits use the documented body-specific meshes,
 but their neutral albedo and activity effects remain schematic.
