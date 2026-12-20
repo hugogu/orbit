@@ -40,7 +40,9 @@ export const outerStructures = {
     au: [120, 120],
   },
 } as const;
-export const oortRadii = [190 * outerScale, 228 * outerScale] as const;
+// Leave a visible gulf after the heliopause even in the compressed tour.
+// These radii are illustrative, not an AU conversion for the Oort Cloud.
+export const oortRadii = [700 * outerScale, 850 * outerScale] as const;
 export type OuterStructure = keyof typeof outerStructures;
 /** Uniform scale that moves an authored band onto its physical distance. */
 export function outerStructureScale(id: OuterStructure, scale: ScaleMode) {

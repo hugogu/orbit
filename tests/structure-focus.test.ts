@@ -46,6 +46,17 @@ void test('the structure tour illuminates one population at its actual scene rad
   assert.deepEqual(visible(), []);
 });
 
+void test('the illustrated Oort Cloud stays visibly remote while its shell fits the tour camera', () => {
+  const heliopause = outerStructures.heliosphere.illustrated[0];
+  assert.ok(oortRadii[0] >= heliopause * 4);
+  assert.ok(oortRadii[1] > oortRadii[0]);
+  for (const [width, height] of [[1280, 800], [390, 844], [844, 390]]) {
+    const distance = regionDistance('oort', width, height, 47, false);
+    assert.ok(distance > oortRadii[1]);
+    assert.ok(distance + oortRadii[1] < 20000, `${width}x${height}: outside camera far plane`);
+  }
+});
+
 void test('framing keeps tilted discs and spherical shells between the navigation and playback controls', () => {
   const scene = new THREE.Scene();
   const focus = createStructureFocus(scene);
