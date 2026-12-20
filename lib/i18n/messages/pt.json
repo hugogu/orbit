@@ -2117,5 +2117,7 @@
   "地球远日点": "Afélio da Terra",
   "地心到日心距离：{{distance}} 公里": "Distância entre os centros da Terra e do Sol: {{distance}} km",
   "阅读近日点与远日点指南": "Ler o guia sobre periélio e afélio",
-  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "As distâncias são aproximações do modelo entre centros, não distâncias da superfície; as datas não preveem visibilidade local nem temperatura."
+  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "As distâncias são aproximações do modelo entre centros, não distâncias da superfície; as datas não preveem visibilidade local nem temperatura.",
+  "反本影与环食": "Antumbra e eclipse anular",
+  "月球较远时，本影锥尖止于地球之前。锥尖之后延伸的区域称为反本影；它落到地面时，其中的观察者看到月球视直径小于太阳，太阳边缘仍有一圈亮光，即环食。": "Quando a Lua está mais distante, a ponta do cone de umbra termina antes de chegar à Terra. A região que se prolonga além dessa ponta chama-se antumbra. Onde ela atinge o solo, a Lua parece menor que o Sol e deixa um anel luminoso: um eclipse anular."
 }

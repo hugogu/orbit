@@ -618,6 +618,23 @@ void test('solar eclipse types include local and event-wide partial eclipses', (
   }
 });
 
+void test('annular eclipse guide explains the antumbra in every language', () => {
+  const topic = eventTopic('solar-eclipse')!;
+  const section = topic.sections.find(({ heading }) => heading === '反本影与环食')!;
+  assert.ok(section);
+  assert.match(section.text, /本影锥尖止于地球之前.*反本影.*地面.*月球视直径小于太阳.*环食/);
+  for (const locale of codes) {
+    const messages = languages[locale].messages;
+    assert.ok(Object.hasOwn(messages, section.heading), `${locale}: missing heading`);
+    assert.ok(Object.hasOwn(messages, section.text), `${locale}: missing explanation`);
+    if (locale !== 'zh-CN') {
+      assert.notEqual(translator(locale)(section.heading), section.heading);
+      assert.notEqual(translator(locale)(section.text), section.text);
+    }
+  }
+  assert.match(translator('en')(section.text), /umbral cone.*before reaching Earth.*antumbra.*ground.*annular eclipse/);
+});
+
 void test('Ursids guidance qualifies circumpolar viewing by latitude and darkness', () => {
   const ursids = eventTopic('ursids');
   assert.ok(ursids);

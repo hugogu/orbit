@@ -2117,5 +2117,7 @@
   "地球远日点": "Aphel der Erde",
   "地心到日心距离：{{distance}} 公里": "Abstand Erdmittelpunkt–Sonnenmittelpunkt: {{distance}} km",
   "阅读近日点与远日点指南": "Leitfaden zu Perihel und Aphel lesen",
-  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Die Abstände sind Näherungswerte des Modells zwischen den Mittelpunkten, nicht von der Oberfläche; die Daten sagen weder lokale Sichtbarkeit noch Temperatur voraus."
+  "距离为地心到日心的模型近似值，不是地表距离；日期不预测当地可见性或气温。": "Die Abstände sind Näherungswerte des Modells zwischen den Mittelpunkten, nicht von der Oberfläche; die Daten sagen weder lokale Sichtbarkeit noch Temperatur voraus.",
+  "反本影与环食": "Antumbra und ringförmige Sonnenfinsternis",
+  "月球较远时，本影锥尖止于地球之前。锥尖之后延伸的区域称为反本影；它落到地面时，其中的观察者看到月球视直径小于太阳，太阳边缘仍有一圈亮光，即环食。": "Ist der Mond weiter entfernt, endet die Spitze seines Kernschattenkegels vor der Erde. Der Bereich jenseits dieser Spitze heißt Antumbra. Wo er die Erdoberfläche erreicht, erscheint der Mond kleiner als die Sonne; ein heller Ring bleibt sichtbar: eine ringförmige Sonnenfinsternis."
 }
