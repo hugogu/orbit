@@ -161,14 +161,26 @@ void test('Moon orbital period links to the localized phase guide', async () => 
 
 void test('planet profiles link orbital neighbors and every catalogued moon', async () => {
   const cases = {
+    saturn: [
+      'jupiter',
+      'uranus',
+      'moon-mimas',
+      'moon-enceladus',
+      'moon-tethys',
+      'moon-dione',
+      'moon-rhea',
+      'moon-titan',
+      'moon-iapetus',
+      'moon-phoebe',
+    ],
     uranus: [
       'saturn',
       'neptune',
-      'moon-miranda',
       'moon-ariel',
       'moon-umbriel',
       'moon-titania',
       'moon-oberon',
+      'moon-miranda',
     ],
     earth: ['venus', 'mars', 'moon-moon'],
   };

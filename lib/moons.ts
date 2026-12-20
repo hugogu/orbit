@@ -95,12 +95,12 @@ export const moonSystems: Record<string, MoonSystem> = {
       '从拥有浓厚大气的土卫六，到喷出冰粒的土卫二，土星的卫星世界远不止壮观的光环。',
     moons: [
       {
-        name: '土卫六',
-        en: 'Titan',
-        highlight: '甲烷湖泊与浓厚大气',
+        name: '土卫一',
+        en: 'Mimas',
+        highlight: '巨大的赫歇尔撞击坑',
         description:
-          '太阳系第二大卫星，拥有以氮为主的浓厚大气。表面的液态甲烷和乙烷形成河流、湖泊与海洋。',
-        source: 'saturn/moons/titan',
+          '体积很小，却有一个占据显著表面积的巨大撞击坑。一次古老撞击给它留下了醒目的外貌。',
+        source: 'saturn/moons/mimas',
       },
       {
         name: '土卫二',
@@ -109,14 +109,6 @@ export const moonSystems: Record<string, MoonSystem> = {
         description:
           '冰壳下存在全球性海洋。南极裂缝喷出的水汽和冰粒，为研究内部环境提供了窗口，也补充着土星 E 环。',
         source: 'saturn/moons/enceladus',
-      },
-      {
-        name: '土卫一',
-        en: 'Mimas',
-        highlight: '巨大的赫歇尔撞击坑',
-        description:
-          '体积很小，却有一个占据显著表面积的巨大撞击坑。一次古老撞击给它留下了醒目的外貌。',
-        source: 'saturn/moons/mimas',
       },
       {
         name: '土卫三',
@@ -143,6 +135,14 @@ export const moonSystems: Record<string, MoonSystem> = {
         source: 'saturn/moons/rhea',
       },
       {
+        name: '土卫六',
+        en: 'Titan',
+        highlight: '甲烷湖泊与浓厚大气',
+        description:
+          '太阳系第二大卫星，拥有以氮为主的浓厚大气。表面的液态甲烷和乙烷形成河流、湖泊与海洋。',
+        source: 'saturn/moons/titan',
+      },
+      {
         name: '土卫八',
         en: 'Iapetus',
         highlight: '一半明亮，一半暗淡',
@@ -164,14 +164,6 @@ export const moonSystems: Record<string, MoonSystem> = {
     summary:
       '五颗主要卫星由内向外是天卫五、天卫一、天卫二、天卫三和天卫四。名字来自莎士比亚和蒲柏的文学作品。',
     moons: [
-      {
-        name: '天卫五',
-        en: 'Miranda',
-        highlight: '拼接般的地形',
-        description:
-          '五颗主要卫星中最小、最靠内的一颗。断崖、沟槽与不同年龄的地形交错，记录了复杂的地质变化。',
-        source: 'uranus/moons/miranda',
-      },
       {
         name: '天卫一',
         en: 'Ariel',
@@ -203,6 +195,14 @@ export const moonSystems: Record<string, MoonSystem> = {
         description:
           '天王星第二大卫星，古老表面密布撞击坑。一些撞击坑底部覆盖着暗色物质。',
         source: 'uranus/moons/oberon',
+      },
+      {
+        name: '天卫五',
+        en: 'Miranda',
+        highlight: '拼接般的地形',
+        description:
+          '五颗主要卫星中最小、最靠内的一颗。断崖、沟槽与不同年龄的地形交错，记录了复杂的地质变化。',
+        source: 'uranus/moons/miranda',
       },
     ],
   },
