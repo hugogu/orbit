@@ -10,7 +10,10 @@
  * like every other catalog in `lib/`.
  */
 import {
+  ApsisKind,
   Body,
+  NextLunarApsis,
+  SearchLunarApsis,
   Equator,
   Horizon,
   Illumination,
@@ -225,6 +228,56 @@ export function moonQuarters(
     quarter = NextMoonQuarter(quarter);
   }
   return events;
+}
+
+export type LunarApsisComparison = {
+  perigee: { time: number; distanceKm: number };
+  apogee: { time: number; distanceKm: number };
+  fullMoon: { time: number; distanceKm: number };
+  separationDays: number;
+};
+
+/** Nearby geocentric apsides and the full moon nearest the perigee. */
+export function lunarApsisComparison(
+  time: number,
+): LunarApsisComparison | null {
+  if (!validTime(time)) throw new Error('请选择 1700—2200 年内的有效日期。');
+  const start = Math.max(MIN_TIME, time - 32 * DAY_MS);
+  let apsis = SearchLunarApsis(new Date(start));
+  const events: { kind: ApsisKind; time: number; distanceKm: number }[] = [];
+  for (let i = 0; i < 6; i++) {
+    const at = apsis.time.date.getTime();
+    if (at > MAX_TIME) break;
+    events.push({ kind: apsis.kind, time: at, distanceKm: apsis.dist_km });
+    apsis = NextLunarApsis(apsis);
+  }
+  const nearest = (kind: ApsisKind) =>
+    events
+      .filter((event) => event.kind === kind)
+      .sort((a, b) => Math.abs(a.time - time) - Math.abs(b.time - time))[0];
+  const perigee = nearest(ApsisKind.Pericenter);
+  const apogee = nearest(ApsisKind.Apocenter);
+  if (!perigee || !apogee) return null;
+  const before = SearchMoonPhase(180, new Date(perigee.time), -40);
+  const after = SearchMoonPhase(180, new Date(perigee.time), 40);
+  const fullTime = [before, after]
+    .map((event) => event?.date.getTime())
+    .filter(
+      (at): at is number =>
+        at !== undefined && at >= MIN_TIME && at <= MAX_TIME,
+    )
+    .sort((a, b) => Math.abs(a - perigee.time) - Math.abs(b - perigee.time))[0];
+  if (fullTime === undefined) return null;
+  return {
+    perigee,
+    apogee,
+    fullMoon: {
+      time: fullTime,
+      distanceKm:
+        Illumination(Body.Moon, new Date(fullTime)).geo_dist * KM_PER_AU,
+    },
+    separationDays: Math.abs(fullTime - perigee.time) / DAY_MS,
+  };
 }
 
 export type ObservingWindow = {

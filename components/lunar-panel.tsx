@@ -8,6 +8,7 @@ import {
   QUARTER_LIST_SIZE,
   compassPoint,
   earthElongationFromMoon,
+  lunarApsisComparison,
   lunarMonth,
   monthForTime,
   moonMomentAt,
@@ -104,6 +105,14 @@ export default function LunarPanel({
         phase: moonMomentAt(anchor.time, anchor.place),
         window: moonObservingWindow(anchor.time, anchor.place),
       };
+    } catch {
+      return null;
+    }
+  }, [anchor]);
+  const apsides = useMemo(() => {
+    if (!anchor) return null;
+    try {
+      return lunarApsisComparison(anchor.time);
     } catch {
       return null;
     }
@@ -250,6 +259,43 @@ export default function LunarPanel({
         {fact('赤经', rightAscensionLabel(moment.phase.ra))}
         {fact('赤纬', `${number(moment.phase.dec)}\u00b0`)}
       </div>
+      <details className="moon-earthshine">
+        <summary className="detail-toggle">{t('近远地点与满月')}</summary>
+        {apsides ? (
+          <div className="facts moon-phase-facts">
+            {(
+              [
+                ['近地点', apsides.perigee],
+                ['远地点', apsides.apogee],
+                ['最近的满月', apsides.fullMoon],
+              ] as const
+            ).map(([label, event]) => (
+              <div key={label}>
+                <span>{t(label)}</span>
+                <strong>
+                  {localStamp(event.time)} (UTC{offsetLabel}) ·{' '}
+                  {Math.round(event.distanceKm).toLocaleString(locale)} km
+                </strong>
+              </div>
+            ))}
+            <div>
+              <span>{t('满月与近地点相隔')}</span>
+              <strong>
+                {t('相隔 {{days}} 天', {
+                  days: number(apsides.separationDays, 2),
+                })}
+              </strong>
+            </div>
+          </div>
+        ) : (
+          <p>{t('在支持的日期范围内未找到下一次。')}</p>
+        )}
+        <p className="little-note">
+          {t(
+            '均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。',
+          )}
+        </p>
+      </details>
       <div className="moon-window">
         <span className="concept-heading">
           {t('今晚观月窗口')}
@@ -295,7 +341,7 @@ export default function LunarPanel({
 
   const labels = calendarLabels(t);
   const phaseEntries = quarters.map((event) =>
-    calendarEntry('phase', {peak:event.time}, t(event.name), locale, t),
+    calendarEntry('phase', { peak: event.time }, t(event.name), locale, t),
   );
   const quarterTable = (
     <table className="sky-table quarter-table">
@@ -522,7 +568,13 @@ export default function LunarPanel({
                 </span>
               </div>
               <CalendarMenu
-                entry={calendarEntry('lunar', day.eclipse!, t(day.eclipse!.kind), locale, t)}
+                entry={calendarEntry(
+                  'lunar',
+                  day.eclipse!,
+                  t(day.eclipse!.kind),
+                  locale,
+                  t,
+                )}
                 labels={labels}
               />
               <strong>{localStamp(day.eclipse!.peak)}</strong>
@@ -638,7 +690,10 @@ export default function LunarPanel({
               </p>
             ) : (
               <>
-                <CalendarBatch entries={phaseEntries} filename="moon-phases-loaded.ics" />
+                <CalendarBatch
+                  entries={phaseEntries}
+                  filename="moon-phases-loaded.ics"
+                />
                 {quarterTable}
                 {quarters.length === count ? (
                   <button

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Body, Observer, SearchRiseSet } from 'astronomy-engine';
 import {
   earthElongationFromMoon,
+  lunarApsisComparison,
   lunarMonth,
   monthForTime,
   moonMomentAt,
@@ -88,17 +89,35 @@ void test('the phase-time table wraps all readings on phones and keeps its acces
     new URL('../app/mobile-panels.css', import.meta.url),
     'utf8',
   ).replace(/\s+/g, ' ');
-  assert.match(phone, /\.quarter-table tr \{[^}]*grid-template-columns: minmax\(0, 1fr\) auto/);
-  assert.match(phone, /\.quarter-table :is\(th, ?td\) \{[^}]*white-space: normal/);
-  assert.match(quarterTable, /className="quarter-zone"[^>]*>\s*UTC\{offsetLabel\}/);
+  assert.match(
+    phone,
+    /\.quarter-table tr \{[^}]*grid-template-columns: minmax\(0, 1fr\) auto/,
+  );
+  assert.match(
+    phone,
+    /\.quarter-table :is\(th, ?td\) \{[^}]*white-space: normal/,
+  );
+  assert.match(
+    quarterTable,
+    /className="quarter-zone"[^>]*>\s*UTC\{offsetLabel\}/,
+  );
   assert.match(quarterTable, /className="quarter-zone"[^>]*>\s*UTC\s*<\/span>/);
 });
 
 void test('principal phase actions seek the exact computed instant and retain Moon selection', () => {
-  const home = readFileSync(new URL('../app/_pages/home-page.tsx', import.meta.url), 'utf8');
+  const home = readFileSync(
+    new URL('../app/_pages/home-page.tsx', import.meta.url),
+    'utf8',
+  );
   assert.match(quarterTable, /onSeek\(event\.time\);\s*onOpenChange\(false\)/);
-  assert.match(home, /onSeek=\{\(ms\) => \{\s*seekTime\(ms\);\s*select\('moon-moon'\)/);
-  assert.match(quarterTable, /aria-label=\{t\('查看\{\{event\}\}，\{\{time\}\}'/);
+  assert.match(
+    home,
+    /onSeek=\{\(ms\) => \{\s*seekTime\(ms\);\s*select\('moon-moon'\)/,
+  );
+  assert.match(
+    quarterTable,
+    /aria-label=\{t\('查看\{\{event\}\}，\{\{time\}\}'/,
+  );
   const events = moonQuarters(Date.parse('2026-11-01T00:00:00Z'));
   assert.ok(events.some(({ time }) => time % 60000 !== 0));
   assert.ok(events.every(({ time }) => time >= MIN_TIME && time <= MAX_TIME));
@@ -512,4 +531,20 @@ void test('Earth phase complements the Moon phase at principal phases', () => {
   assert.equal(earthElongationFromMoon(90, 90), 270);
   assert.equal(earthElongationFromMoon(180, 0), 0);
   assert.equal(earthElongationFromMoon(270, 90), 90);
+});
+
+void test('lunar apsides pair independent geocentric instants with the nearest full moon', () => {
+  const comparison = lunarApsisComparison(Date.UTC(2024, 3, 8));
+  assert.ok(comparison);
+  assert.ok(comparison.perigee.distanceKm < comparison.apogee.distanceKm);
+  assert.ok(
+    Math.abs(comparison.fullMoon.time - Date.UTC(2024, 2, 25, 7)) < 60 * 60000,
+  );
+  assert.ok(comparison.separationDays > 0);
+  assert.ok(comparison.separationDays < 15);
+  assert.equal(
+    (lunarApsisComparison(Date.UTC(2199, 11, 20))?.perigee.time ?? Infinity) <=
+      MAX_TIME,
+    true,
+  );
 });
