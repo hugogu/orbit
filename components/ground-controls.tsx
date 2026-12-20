@@ -93,7 +93,9 @@ export default function GroundControls({
           </span>
         </section>
         <p className="little-note ground-guide-note">
-          {t('黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。')}
+          {t(
+            '黄道线采用固定 J2000 黄道参考平面，仅供识别天空方向，并非太阳的精密视运动轨迹。',
+          )}
         </p>
         {twilight ? (
           <output className="little-note ground-twilight-status">
@@ -151,12 +153,24 @@ export default function GroundControls({
               />
             </label>
           )}
+          {sandbox && (
+            <p className="little-note">
+              {t(
+                '天空随模拟地球的位置、自转和轴倾角变化，不对应真实星空。自转按模拟时间计算，高流速下可能快于屏幕刷新。',
+              )}
+            </p>
+          )}
+          {!sandbox && (
+            <p className="little-note">
+              <strong>{t('手机操作')}</strong> ·{' '}
+              {t(
+                '手机背面朝向要看的天空。可用已知星体微调方位；指南针精度受设备和周围磁场影响。拖动转向，双指或滚轮缩放。',
+              )}
+            </p>
+          )}
           <p className="little-note">
-            {t(
-              sandbox
-                ? '天空随模拟地球的位置、自转和轴倾角变化，不对应真实星空。自转按模拟时间计算，高流速下可能快于屏幕刷新。'
-                : '手机背面朝向要看的天空。可用已知星体微调方位；指南针精度受设备和周围磁场影响。拖动转向，双指或滚轮缩放。',
-            )}
+            <strong>{t('桌面操作')}</strong> · {t('拖动转向')} · {t('滚轮缩放')}{' '}
+            · {t('方向键转向')}
           </p>
           <p className="little-note">
             {t(
