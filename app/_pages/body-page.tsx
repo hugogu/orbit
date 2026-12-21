@@ -24,6 +24,7 @@ import {
   profileRotationFact,
   profileProperties,
   axialTiltNote,
+  uranusTiltNote,
   axialTiltSource,
 } from '../../lib/profile-properties';
 import {
@@ -653,6 +654,9 @@ export default async function BodyPage({ params }: PageProps) {
                       </a>
                     </p>
                   )}
+                {entry.kind === 'body' && entry.data.id === 'uranus' && (
+                  <p>{t(uranusTiltNote)}</p>
+                )}
               </details>
             </section>
             <CuriosityList entry={entry} locale={locale} />

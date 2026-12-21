@@ -44,6 +44,8 @@ export const axialTiltSource =
   'https://nssdc.gsfc.nasa.gov/planetary/factsheet/';
 export const axialTiltNote =
   '轴倾角是自转轴与自身轨道平面法线的夹角（0–180°）；轨道倾角是轨道平面与黄道面的夹角。轴倾角采用 NASA/NSSDC 的固定科普近似值，不随模拟日期更新；金星与冥王星使用资料值，不直接使用场景的姿态参数。';
+export const uranusTiltNote =
+  '天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。';
 
 export function profileAxialTilt(body: Body): number | undefined {
   if (body.id === 'venus') return 177.36;

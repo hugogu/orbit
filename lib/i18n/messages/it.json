@@ -1,4 +1,5 @@
 {
+  "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "I 97,77° di Urano sono l’obliquità orbitale NASA/NSSDC, con il polo definito dal verso di rotazione; oltre 90° la rotazione è retrograda. Gli 82,23° di inclinazione equatoriale nella stessa scheda sono l’angolo supplementare con un’altra convenzione del polo; non indicano un orientamento diverso.",
   "为什么月相周期比绕地球公转周期更长？": "Perché il ciclo delle fasi lunari dura più di un’orbita attorno alla Terra?",
   "年龄（约）": "Età stimata",
   "从光球到日冕": "Dalla fotosfera alla corona",
@@ -2254,5 +2255,14 @@
   "土卫九的可见光反照率约为 6%，比土星的许多冰质卫星暗得多。": "Febe ha un albedo visibile di circa il 6 % ed è molto più scura di molte lune ghiacciate di Saturno.",
   "旅行者 2 号在 1981 年曾远距离拍摄土卫九。": "Voyager 2 fotografò Febe da lontano nel 1981.",
   "反本影与环食": "Antombra ed eclissi anulare",
-  "月球较远时，本影锥尖止于地球之前。锥尖之后延伸的区域称为反本影；它落到地面时，其中的观察者看到月球视直径小于太阳，太阳边缘仍有一圈亮光，即环食。": "Quando la Luna è più lontana, la punta del suo cono d’ombra termina prima di raggiungere la Terra. La regione che si estende oltre si chiama antombra. Dove raggiunge il suolo, la Luna appare più piccola del Sole e lascia un anello luminoso: un’eclissi anulare."
+  "月球较远时，本影锥尖止于地球之前。锥尖之后延伸的区域称为反本影；它落到地面时，其中的观察者看到月球视直径小于太阳，太阳边缘仍有一圈亮光，即环食。": "Quando la Luna è più lontana, la punta del suo cono d’ombra termina prima di raggiungere la Terra. La regione che si estende oltre si chiama antombra. Dove raggiunge il suolo, la Luna appare più piccola del Sole e lascia un anello luminoso: un’eclissi anulare.",
+  "近远地点与满月": "Perigeo, apogeo e luna piena",
+  "近地点": "Perigeo",
+  "远地点": "Apogeo",
+  "最近的满月": "Luna piena più vicina",
+  "满月与近地点相隔": "Intervallo tra luna piena e perigeo",
+  "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Sono tutti eventi geocentrici. Perigeo e luna piena avvengono in momenti diversi. Astronomy Engine calcola fasi e distanze; nessuna singola soglia di distanza definisce una superluna.",
+  "相隔 {{days}} 天": "{{days}} giorni di differenza",
+  "距{{name}}距离": "Distanza da {{name}}",
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Un nuovo corpo parte su un’orbita circolare nel piano dell’eclittica attorno al corpo centrale attuale. La velocità iniziale viene calcolata automaticamente: è una condizione iniziale semplificata."
 }

@@ -61,9 +61,11 @@ import { createSandboxTrail, smoothed } from '../components/sandbox-trail.ts';
 import { createSandboxSystem } from '../components/sandbox-system.ts';
 import { isOrbitLine, type OrbitLine } from '../components/orbit-line.ts';
 import SandboxPanel, {
+  additionDistanceLabel,
   foldedLabel,
   nextColor,
 } from '../components/sandbox-panel.tsx';
+
 import { translator } from '../lib/i18n/index.ts';
 import SandboxBodyEditor from '../components/sandbox-body-editor.tsx';
 import { I18nProvider } from '../lib/i18n/provider.tsx';
@@ -96,6 +98,26 @@ import {
   type Centre,
   type SandboxField,
 } from '../lib/sandbox/edits.ts';
+
+void test('addition distance names the current central body and keeps circular relative motion', () => {
+  const run = createRun(forkScenario(J2000_MS));
+  const t = translator('en');
+  assert.equal(additionDistanceLabel(run, t), 'Distance from Sun');
+  run.apply({ kind: 'remove', id: 'sun' });
+  const centre = centralBody(run.variant)!;
+  assert.equal(additionDistanceLabel(run, t), `Distance from ${t(run.facts.find((body) => body.id === centre.id)!.name)}`);
+  const origin = centreOf(centre);
+  const added = createdBody({ name: 'Test', mass: 1e21, radius: 500, distance: 3, color: '#fff' }, 0, origin, 'test');
+  const relative = added.position.map((value, axis) => value - origin.position[axis]);
+  assert.ok(Math.abs(Math.hypot(...relative) - 3) < 1e-10);
+  assert.ok(Math.abs(relative[1]) < 1e-10);
+  assert.ok(Math.abs(added.velocity[0] - origin.velocity[0]) + Math.abs(added.velocity[1] - origin.velocity[1]) + Math.abs(added.velocity[2] - origin.velocity[2]) > 0);
+  for (const locale of ['zh-CN', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'ru', 'tr']) {
+    const messages = JSON.parse(readFileSync(new URL(`../lib/i18n/messages/${locale}.json`, import.meta.url), 'utf8'));
+    assert.ok(messages['距{{name}}距离']?.includes('{{name}}'));
+    assert.ok(messages['新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。']);
+  }
+});
 
 void test('sandbox fork label keeps the UTC minute across midnight', () => {
   const beforeMidnight = Date.UTC(2026, 9, 7, 23, 59, 42);
