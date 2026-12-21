@@ -6,6 +6,7 @@ import { useI18n } from '../lib/i18n/provider';
 import type { SandboxEvent, SandboxRun } from '../lib/sandbox/run';
 import {
   fieldSpec,
+  centralBody,
   nextAddition,
   typedDistance,
   type NewBody,
@@ -51,6 +52,13 @@ export function nextColor(run: SandboxRun) {
 function bodyName(run: SandboxRun, id: string, t: Translate) {
   const spec = run.facts.find((body) => body.id === id);
   return spec ? t(spec.name) : id;
+}
+
+export function additionDistanceLabel(run: SandboxRun, t: Translate) {
+  const centre = centralBody(run.variant);
+  return t('距{{name}}距离', {
+    name: centre ? bodyName(run, centre.id, t) : t('太阳'),
+  });
 }
 
 function eventLabel(
@@ -401,7 +409,7 @@ export default function SandboxPanel({
               </div>
             </fieldset>
             <label>
-              {t('日心距离')}
+              {additionDistanceLabel(run, t)}
               <span className="sandbox-unit">
                 <input
                   type="number"
@@ -415,6 +423,9 @@ export default function SandboxPanel({
                 <em>{t('AU')}</em>
               </span>
             </label>
+            <p className="sandbox-quiet">
+              {t('新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。')}
+            </p>
             <div className="sandbox-actions">
               <button type="submit" className="primary-action">
                 {t('添加')}

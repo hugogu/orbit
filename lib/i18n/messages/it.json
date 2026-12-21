@@ -2254,5 +2254,7 @@
   "土卫九的可见光反照率约为 6%，比土星的许多冰质卫星暗得多。": "Febe ha un albedo visibile di circa il 6 % ed è molto più scura di molte lune ghiacciate di Saturno.",
   "旅行者 2 号在 1981 年曾远距离拍摄土卫九。": "Voyager 2 fotografò Febe da lontano nel 1981.",
   "反本影与环食": "Antombra ed eclissi anulare",
-  "月球较远时，本影锥尖止于地球之前。锥尖之后延伸的区域称为反本影；它落到地面时，其中的观察者看到月球视直径小于太阳，太阳边缘仍有一圈亮光，即环食。": "Quando la Luna è più lontana, la punta del suo cono d’ombra termina prima di raggiungere la Terra. La regione che si estende oltre si chiama antombra. Dove raggiunge il suolo, la Luna appare più piccola del Sole e lascia un anello luminoso: un’eclissi anulare."
+  "月球较远时，本影锥尖止于地球之前。锥尖之后延伸的区域称为反本影；它落到地面时，其中的观察者看到月球视直径小于太阳，太阳边缘仍有一圈亮光，即环食。": "Quando la Luna è più lontana, la punta del suo cono d’ombra termina prima di raggiungere la Terra. La regione che si estende oltre si chiama antombra. Dove raggiunge il suolo, la Luna appare più piccola del Sole e lascia un anello luminoso: un’eclissi anulare.",
+  "距{{name}}距离": "Distanza da {{name}}",
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Un nuovo corpo parte su un’orbita circolare nel piano dell’eclittica attorno al corpo centrale attuale. La velocità iniziale viene calcolata automaticamente: è una condizione iniziale semplificata."
 }
