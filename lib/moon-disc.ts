@@ -1,14 +1,16 @@
-/** Orthographic near-side projection of the existing equirectangular Moon map.
- * North stays up; libration and the observer's parallactic rotation are omitted.
- */
-export function projectMoonTexture(
+/** Orthographic projection centred on the given east longitude and latitude. */
+export function projectDiscTexture(
   texture: { width: number; height: number; data: Uint8ClampedArray },
   size: number,
+  latitude = 0,
+  longitude = 0,
 ) {
   const albedo = new Float32Array(size * size * 3);
   const normals = new Float32Array(size * size * 3);
   const coverage = new Float32Array(size * size);
   const radius = size / 2;
+  const sin = Math.sin((latitude * Math.PI) / 180);
+  const cos = Math.cos((latitude * Math.PI) / 180);
   for (let row = 0; row < size; row++) {
     for (let col = 0; col < size; col++) {
       const x = (col + 0.5 - radius) / radius;
@@ -19,9 +21,18 @@ export function projectMoonTexture(
       if (!coverage[pixel]) continue;
       const z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
       normals.set([x, y, z], pixel * 3);
-      const u = 0.5 + Math.atan2(x, z) / (2 * Math.PI);
-      const v = Math.acos(Math.max(-1, Math.min(1, y))) / Math.PI;
-      const tx = Math.min(texture.width - 1, Math.floor(u * texture.width));
+      // Tilt the surface toward the sub-observer latitude, leaving the
+      // normals in screen coordinates for lighting. Wrap at the date line.
+      const u =
+        0.5 +
+        longitude / 360 +
+        Math.atan2(x, z * cos - y * sin) / (2 * Math.PI);
+      const v =
+        Math.acos(Math.max(-1, Math.min(1, y * cos + z * sin))) / Math.PI;
+      const tx = Math.min(
+        texture.width - 1,
+        Math.floor((u - Math.floor(u)) * texture.width),
+      );
       const ty = Math.min(texture.height - 1, Math.floor(v * texture.height));
       for (let channel = 0; channel < 3; channel++) {
         const srgb =
@@ -37,25 +48,26 @@ export function projectMoonTexture(
 /** Sun–Moon–Earth angle: 0 at full Moon, 180 at new Moon. */
 export function moonLightDirection(phaseAngle: number, waxing: boolean) {
   const angle = (phaseAngle * Math.PI) / 180;
-  return [Math.sin(angle) * (waxing ? 1 : -1), 0, Math.cos(angle)];
+  return [Math.sin(angle) * (waxing ? 1 : -1), 0, Math.cos(angle)] as const;
 }
 
-export function shadeMoonDisc(
-  projection: ReturnType<typeof projectMoonTexture>,
-  phaseAngle: number,
-  waxing: boolean,
+export function shadeDisc(
+  projection: ReturnType<typeof projectDiscTexture>,
+  [sx, sy, sz]: readonly [number, number, number],
+  ambient = 0.006,
 ) {
   const { size, albedo, normals, coverage } = projection;
-  const [sx, , sz] = moonLightDirection(phaseAngle, waxing);
   const pixels = new Uint8ClampedArray(size * size * 4);
   for (let pixel = 0; pixel < coverage.length; pixel++) {
     if (!coverage[pixel]) continue;
     const sunlight = Math.max(
       0,
-      normals[pixel * 3] * sx + normals[pixel * 3 + 2] * sz,
+      normals[pixel * 3] * sx +
+        normals[pixel * 3 + 1] * sy +
+        normals[pixel * 3 + 2] * sz,
     );
-    // A small illustrative earthshine floor keeps the unlit limb legible.
-    const light = 0.006 + 0.994 * sunlight;
+    // An illustrative ambient floor keeps the unlit limb legible.
+    const light = ambient + (1 - ambient) * sunlight;
     for (let channel = 0; channel < 3; channel++) {
       const linear = albedo[pixel * 3 + channel] * light;
       const srgb =

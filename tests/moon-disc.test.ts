@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp/lib/index.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
-import MoonPhaseDisc from '../components/moon-phase-disc.tsx';
-import { projectMoonTexture, shadeMoonDisc } from '../lib/moon-disc.ts';
+import MoonPhaseDisc, { PhaseDisc } from '../components/moon-phase-disc.tsx';
+import {
+  projectDiscTexture,
+  shadeDisc,
+  moonLightDirection,
+} from '../lib/moon-disc.ts';
 
 const white = {
   width: 1,
@@ -13,9 +17,9 @@ const white = {
 };
 
 void test('sphere sunlight matches phase fractions and waxing direction', () => {
-  const sphere = projectMoonTexture(white, 256);
+  const sphere = projectDiscTexture(white, 256);
   for (const angle of [0, 30, 60, 90, 120, 150, 180]) {
-    const pixels = shadeMoonDisc(sphere, angle, true);
+    const pixels = shadeDisc(sphere, moonLightDirection(angle, true));
     let lit = 0;
     let total = 0;
     for (let p = 0; p < sphere.coverage.length; p++) {
@@ -30,8 +34,8 @@ void test('sphere sunlight matches phase fractions and waxing direction', () => 
       `${angle}: ${lit / total}`,
     );
   }
-  const waxing = shadeMoonDisc(sphere, 90, true);
-  const waning = shadeMoonDisc(sphere, 90, false);
+  const waxing = shadeDisc(sphere, moonLightDirection(90, true));
+  const waning = shadeDisc(sphere, moonLightDirection(90, false));
   const left = (128 * 256 + 64) * 4;
   const right = (128 * 256 + 191) * 4;
   assert.ok(waxing[right] > waxing[left] * 4);
@@ -44,7 +48,7 @@ void test('shipped texture projects recognisable near-side maria and stays fixed
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const sphere = projectMoonTexture(
+  const sphere = projectDiscTexture(
     {
       width: info.width,
       height: info.height,
@@ -52,7 +56,7 @@ void test('shipped texture projects recognisable near-side maria and stays fixed
     },
     192,
   );
-  const full = shadeMoonDisc(sphere, 0, true);
+  const full = shadeDisc(sphere, moonLightDirection(0, true));
   const luminance = (x: number, y: number) => full[(y * 192 + x) * 4];
   assert.ok(
     luminance(115, 55) < luminance(110, 135),
@@ -60,10 +64,10 @@ void test('shipped texture projects recognisable near-side maria and stays fixed
   );
   assert.deepEqual(
     full,
-    shadeMoonDisc(sphere, 0, false),
+    shadeDisc(sphere, moonLightDirection(0, false)),
     'waxing changes the light, not the surface map',
   );
-  const quarter = shadeMoonDisc(sphere, 90, true);
+  const quarter = shadeDisc(sphere, moonLightDirection(90, true));
   assert.ok(quarter[(96 * 192 + 145) * 4] > quarter[(96 * 192 + 45) * 4]);
 });
 
@@ -82,4 +86,31 @@ void test('all phase views keep their dimensions and rotate southern surfaces wi
     assert.match(markup, /rotate\(180deg\)/);
     assert.match(markup, /aria-hidden="true"/);
   }
+});
+
+void test('Earth projection centres the sublunar point, wraps longitude and lights the northern limb', async () => {
+  const { data, info } = await sharp('public/textures/2k_earth_daymap.jpg')
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const texture = { ...info, data: new Uint8ClampedArray(data) };
+  const earth = projectDiscTexture(texture, 101, 22, 14);
+  const noon = shadeDisc(earth, [0, 0, 1]);
+  // The centre should sample the Sahara, not an equatorial ocean.
+  const centre = (50 * 101 + 50) * 4;
+  assert.ok(noon[centre] > noon[centre + 2]);
+  assert.deepEqual(
+    earth.albedo,
+    projectDiscTexture(texture, 101, 22, -346).albedo,
+  );
+  const polar = shadeDisc(projectDiscTexture(white, 101), [0, 1, 0]);
+  assert.ok(polar[(20 * 101 + 50) * 4] > polar[(80 * 101 + 50) * 4] * 4);
+  const markup = renderToStaticMarkup(
+    createElement(PhaseDisc, {
+      size: 88,
+      light: [0, 1, 0],
+      earth: { latitude: 22, longitude: 14, label: 'Earth from the Moon' },
+    }),
+  );
+  assert.match(markup, /role="img" aria-label="Earth from the Moon"/);
 });

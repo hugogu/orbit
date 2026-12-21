@@ -363,15 +363,19 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 3px 6px;
-    padding: 12px;
+    padding: 8px 10px;
   }
   .lunar-dialog .quarter-table tr:first-child { border-top: 0; }
   .lunar-dialog .quarter-table :is(th,td) { white-space: normal; padding: 0; }
   .lunar-dialog .quarter-name { font-size: 15px; white-space: normal; }
   .lunar-dialog .quarter-zone { display: inline-block; min-width: 7ch; color: var(--panel-muted); margin-right: 6px; }
-  .lunar-dialog .quarter-table td:last-child { grid-area: 1 / 2 / 4 / 3; }
-  .lunar-dialog .quarter-view { min-width: 52px; max-width: 28vw; margin: 0; color: var(--panel-accent); }
-  .lunar-dialog .moon-earthshine { margin: 6px 0; padding-block: 4px; }
+  .lunar-dialog .quarter-table td:last-child { grid-area: 1 / 2 / 4 / 3; width: auto; }
+  .lunar-dialog .quarter-table td { overflow-wrap: anywhere; }
+  .lunar-dialog .lunar-overview { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lunar-dialog .lunar-overview > * { padding: 10px 12px; background: var(--panel-group); }
+  .lunar-dialog .moon-earthshine { padding-top: 0; }
+  .lunar-dialog .earth-phase { margin-top: 0; }
+  .lunar-dialog .sky-event-batch .secondary-action { font-size: 13px; }
   .lunar-days { position: relative; border-radius: 16px; background: var(--panel-group); overflow: hidden; }
   .lunar-days details + details { border-top: 1px solid var(--panel-rule); }
   .lunar-days summary {
@@ -393,7 +397,7 @@
   .lunar-days dt, .lunar-days summary svg { color: var(--panel-muted); font-size: 12px; }
   .lunar-days dd { font-variant-numeric: tabular-nums; }
   .lunar-dialog .lunar-navigation { gap: 6px; }
-  .lunar-dialog .moon-phase-hero { padding: 14px; background: #080b11; border-radius: 16px; }
+  .lunar-dialog .moon-phase-hero, .lunar-dialog .earth-phase { gap: 12px; }
 
   .navigation-sheet > .body-tree { padding-top: 0; display: block; }
   .navigation-sheet .body-branch-row, .navigation-sheet .small-body-expander {

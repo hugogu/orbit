@@ -3,14 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Body, Observer, SearchRiseSet } from 'astronomy-engine';
 import {
-  earthElongationFromMoon,
+  earthViewFromMoon,
   lunarMonth,
   monthForTime,
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
   observingNotes,
-  phaseDiscPath,
   phaseName,
   phaseNames,
   quarterNames,
@@ -210,34 +209,6 @@ void test('the quarter series stays ordered and stops at the end of the supporte
   assert.ok(span > 78 && span < 84, `span ${span}`);
   assert.equal(moonQuarters(MAX_TIME - DAY_MS, QUARTER_LIST_SIZE).length, 0);
   assert.throws(() => moonQuarters(MIN_TIME - DAY_MS));
-});
-
-void test('the drawn disc encloses exactly the illuminated fraction, mirrored when waning', () => {
-  const radius = 100;
-  const area = (elongation: number) => {
-    const { path } = phaseDiscPath(elongation, radius);
-    // Semicircle plus or minus the terminator's half-ellipse, as drawn.
-    const width = Number(path.split('A')[2].trim().split(' ')[0]);
-    const sweep = Number(path.split('A')[2].trim().split(' ')[4]);
-    const half = (Math.PI * radius * radius) / 2;
-    const lens = (Math.PI * width * radius) / 2;
-    return (half + (sweep === 1 ? lens : -lens)) / (Math.PI * radius * radius);
-  };
-  for (let elongation = 0; elongation < 360; elongation += 7.5) {
-    const expected = (1 - Math.cos((elongation * Math.PI) / 180)) / 2;
-    assert.ok(
-      Math.abs(area(elongation) - expected) < 0.002,
-      `${elongation}°: ${area(elongation)} vs ${expected}`,
-    );
-  }
-  // The quarters collapse the terminator to a straight line, which SVG draws
-  // for a zero-width arc.
-  assert.match(phaseDiscPath(90, radius).path, /A 0 100 0 0 0 0 -100/);
-  assert.match(phaseDiscPath(270, radius).path, /A 0 100 0 0 0 0 -100/);
-  // A waning Moon reuses the waxing shape; only the flag flips it.
-  assert.equal(phaseDiscPath(60, radius).path, phaseDiscPath(300, radius).path);
-  assert.equal(phaseDiscPath(60, radius).waxing, true);
-  assert.equal(phaseDiscPath(300, radius).waxing, false);
 });
 
 void test('the observing window is the Moon above the horizon inside the coming night', () => {
@@ -507,9 +478,17 @@ void test('a high-latitude month still answers, and every value stays finite', (
   assert.ok(window.nightEnd > window.nightStart);
 });
 
-void test('Earth phase complements the Moon phase at principal phases', () => {
-  assert.equal(earthElongationFromMoon(0, 180), 180);
-  assert.equal(earthElongationFromMoon(90, 90), 270);
-  assert.equal(earthElongationFromMoon(180, 0), 0);
-  assert.equal(earthElongationFromMoon(270, 90), 90);
+void test('the Moon sees a rotating Earth with opposite phases and the correct bright limb', () => {
+  const events = moonQuarters(Date.UTC(2026, 11, 1), 4);
+  for (const { time, quarter } of events) {
+    const view = earthViewFromMoon(time);
+    const moon = moonMomentAt(time, beijing);
+    assert.ok(Math.abs(view.illumination + moon.illumination - 1) < 0.003);
+    assert.ok(Math.abs(Math.hypot(...view.light) - 1) < 1e-10);
+    if (quarter === 1) assert.ok(view.light[0] < -0.8);
+    if (quarter === 3) assert.ok(view.light[0] > 0.8);
+    const later = earthViewFromMoon(time + DAY_MS / 4);
+    const westward = (view.longitude - later.longitude + 360) % 360;
+    assert.ok(westward > 83 && westward < 90);
+  }
 });

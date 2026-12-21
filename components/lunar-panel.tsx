@@ -1,19 +1,18 @@
 'use client';
 import { useCompactLayout } from '@/hooks/use-compact-layout';
 import PanelTitle from './panel-title';
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../lib/i18n/provider';
 import {
   QUARTER_LIST_SIZE,
   compassPoint,
-  earthElongationFromMoon,
+  earthViewFromMoon,
   lunarMonth,
   monthForTime,
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
-  phaseDiscPath,
   rightAscensionLabel,
   shiftMonth,
   type LunarDay,
@@ -28,7 +27,7 @@ import { CalendarBatch, CalendarMenu } from './event-calendar';
 import ConceptHint from './concept-hint';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import MoonPhaseDisc from './moon-phase-disc';
+import MoonPhaseDisc, { PhaseDisc } from './moon-phase-disc';
 
 type Tab = 'now' | 'quarters' | 'calendar';
 /** The moment and place the open panel answers; the clock keeps running behind it. */
@@ -96,11 +95,13 @@ export default function LunarPanel({
   // answers the anchored moment rather than the running clock, like both lists.
   const moment = useMemo<{
     phase: MoonMoment;
+    earth: ReturnType<typeof earthViewFromMoon>;
     window: ObservingWindow;
   } | null>(() => {
     if (!anchor) return null;
     try {
       return {
+        earth: earthViewFromMoon(anchor.time),
         phase: moonMomentAt(anchor.time, anchor.place),
         window: moonObservingWindow(anchor.time, anchor.place),
       };
@@ -143,16 +144,6 @@ export default function LunarPanel({
     });
   const offsetLabel = `${place.utcOffset >= 0 ? '+' : ''}${place.utcOffset}`;
   const today = anchor ? localDayForTime(anchor.time, place.utcOffset) : '';
-  const earthDisc = moment
-    ? phaseDiscPath(
-        earthElongationFromMoon(
-          moment.phase.elongation,
-          moment.phase.phaseAngle,
-        ),
-        40,
-      )
-    : null;
-
   const fact = (label: string, value: string, unit?: string) => (
     <div key={label}>
       <span>{t(label)}</span>
@@ -165,66 +156,104 @@ export default function LunarPanel({
     `${clock(from)} \u2013 ${clock(to)}`;
   const nowTab = moment && (
     <>
-      <div className="moon-phase-hero">
-        <MoonPhaseDisc
-          elongation={moment.phase.elongation}
-          phaseAngle={moment.phase.phaseAngle}
-          flip={place.latitude < 0}
-          size={96}
-        />
-        <div className="moon-phase-summary">
-          <strong>{t(moment.phase.phase)}</strong>
-          <p>
-            {t('照明 {{percent}}% · 月龄 {{age}} 天', {
-              percent: number(moment.phase.illumination * 100),
-              age: number(moment.phase.age),
-            })}
-          </p>
-          <p className="little-note">
-            {t('本轮朔望月 {{length}} 天', {
-              length: number(moment.phase.lunation, 2),
-            })}
-          </p>
-        </div>
-      </div>
-      <details className="moon-earthshine">
-        <summary className="detail-toggle">{t('地照与地球相位')}</summary>
-        <div className="moon-earthshine-comparison">
-          <div>
+      <div className="lunar-overview">
+        <div>
+          <div className="moon-phase-hero">
             <MoonPhaseDisc
               elongation={moment.phase.elongation}
               phaseAngle={moment.phase.phaseAngle}
               flip={place.latitude < 0}
-              size={64}
+              size={96}
             />
-            <span>{t('从地球看月球')}</span>
+            <div className="moon-phase-summary">
+              <span>{t('从地球看月球')}</span>
+              <strong>{t(moment.phase.phase)}</strong>
+              <p>
+                {t('照明 {{percent}}% · 月龄 {{age}} 天', {
+                  percent: number(moment.phase.illumination * 100),
+                  age: number(moment.phase.age),
+                })}
+              </p>
+              <p className="little-note">
+                {t('本轮朔望月 {{length}} 天', {
+                  length: number(moment.phase.lunation, 2),
+                })}
+              </p>
+            </div>
           </div>
-          <div>
-            <svg viewBox="0 0 100 100" width="64" height="64">
-              <title>{t('从月球看地球的示意相位')}</title>
-              <circle cx="50" cy="50" r="40" fill="#263a43" />
-              {earthDisc && (
-                <path
-                  d={earthDisc.path}
-                  fill="#9fc2be"
-                  transform={`translate(50 50) scale(${earthDisc.waxing ? 1 : -1} 1)`}
-                />
-              )}
-            </svg>
-            <span>{t('从月球看地球')}</span>
+          <div className="moon-window">
+            <span className="concept-heading">
+              {t('今晚观月窗口')}
+              <ConceptHint
+                label={t(
+                  '取当前所在或即将到来的一夜，从日落到次日日出之间月亮位于地平线以上的时段；天文暗夜指太阳低于地平线 18\u00b0 的时间。不考虑地形、建筑和天气。',
+                )}
+              />
+            </span>
+            {moment.window.start !== null && moment.window.end !== null ? (
+              <>
+                <strong>{span(moment.window.start, moment.window.end)}</strong>
+                {moment.window.best && (
+                  <p>
+                    {t(
+                      '最高在 {{time}}，高度 {{altitude}}\u00b0（{{direction}}）',
+                      {
+                        time: clock(moment.window.best.time),
+                        altitude: number(moment.window.best.altitude),
+                        direction: t(compassPoint(moment.window.best.azimuth)),
+                      },
+                    )}
+                  </p>
+                )}
+                {moment.window.darkStart !== null &&
+                  moment.window.darkEnd !== null && (
+                    <p>
+                      {t('天文暗夜 {{span}}', {
+                        span: span(
+                          moment.window.darkStart,
+                          moment.window.darkEnd,
+                        ),
+                      })}
+                    </p>
+                  )}
+              </>
+            ) : (
+              <strong>{t('今夜无观月窗口')}</strong>
+            )}
+            {moment.window.note && (
+              <p className="little-note">{t(moment.window.note)}</p>
+            )}
           </div>
         </div>
-        <p>
-          {t(
-            '太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。',
-          )}
-        </p>
-        <p className="little-note">
-          {t(
-            '示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。',
-          )}
-        </p>
-      </details>
+        <details className="moon-earthshine" open>
+          <summary className="detail-toggle">{t('地照与地球相位')}</summary>
+          <div className="earth-phase">
+            <PhaseDisc
+              size={88}
+              light={moment.earth.light}
+              earth={{ ...moment.earth, label: t('从月球看地球的示意相位') }}
+            />
+            <div>
+              <span>{t('从月球看地球')}</span>
+              <strong>
+                {t('照明 {{percent}}%', {
+                  percent: number(moment.earth.illumination * 100),
+                })}
+              </strong>
+            </div>
+          </div>
+          <p>
+            {t(
+              '太阳光经地球反射到月球暗面，再到达观察者；细月牙附近，从月球看地球接近满相，满月附近则接近新相。',
+            )}
+          </p>
+          <p className="little-note">
+            {t(
+              '示意采用月心与地心视角，忽略地表位置与日月食遮挡；暗面亮度不是实测或可见性预测。月球低于地平线或靠近太阳时，不保证能看到地照；不要用光学仪器直视太阳。',
+            )}
+          </p>
+        </details>
+      </div>
       <div className="facts moon-phase-facts">
         {/* Two different angles, each under its own name: the elongation is
             what the phase name and the drawn disc follow, while the phase
@@ -250,52 +279,12 @@ export default function LunarPanel({
         {fact('赤经', rightAscensionLabel(moment.phase.ra))}
         {fact('赤纬', `${number(moment.phase.dec)}\u00b0`)}
       </div>
-      <div className="moon-window">
-        <span className="concept-heading">
-          {t('今晚观月窗口')}
-          <ConceptHint
-            label={t(
-              '取当前所在或即将到来的一夜，从日落到次日日出之间月亮位于地平线以上的时段；天文暗夜指太阳低于地平线 18\u00b0 的时间。不考虑地形、建筑和天气。',
-            )}
-          />
-        </span>
-        {moment.window.start !== null && moment.window.end !== null ? (
-          <>
-            <strong>{span(moment.window.start, moment.window.end)}</strong>
-            {moment.window.best && (
-              <p>
-                {t(
-                  '最高在 {{time}}，高度 {{altitude}}\u00b0（{{direction}}）',
-                  {
-                    time: clock(moment.window.best.time),
-                    altitude: number(moment.window.best.altitude),
-                    direction: t(compassPoint(moment.window.best.azimuth)),
-                  },
-                )}
-              </p>
-            )}
-            {moment.window.darkStart !== null &&
-              moment.window.darkEnd !== null && (
-                <p>
-                  {t('天文暗夜 {{span}}', {
-                    span: span(moment.window.darkStart, moment.window.darkEnd),
-                  })}
-                </p>
-              )}
-          </>
-        ) : (
-          <strong>{t('今夜无观月窗口')}</strong>
-        )}
-        {moment.window.note && (
-          <p className="little-note">{t(moment.window.note)}</p>
-        )}
-      </div>
     </>
   );
 
   const labels = calendarLabels(t);
   const phaseEntries = quarters.map((event) =>
-    calendarEntry('phase', {peak:event.time}, t(event.name), locale, t),
+    calendarEntry('phase', { peak: event.time }, t(event.name), locale, t),
   );
   const quarterTable = (
     <table className="sky-table quarter-table">
@@ -309,7 +298,9 @@ export default function LunarPanel({
             {t('当地时间')} (UTC{offsetLabel})
           </th>
           <th scope="col">UTC</th>
-          <th scope="col">{t('查看')}</th>
+          <th scope="col">
+            <span className="sr-only">{t('查看')}</span>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -338,21 +329,24 @@ export default function LunarPanel({
               {utcStamp(event.time)}
             </td>
             <td>
-              <CalendarMenu entry={phaseEntries[index]} labels={labels} />
-              <button
-                type="button"
-                className="secondary-action quarter-view"
-                aria-label={t('查看{{event}}，{{time}}', {
-                  event: t(event.name),
-                  time: localStamp(event.time),
-                })}
-                onClick={() => {
-                  onSeek(event.time);
-                  onOpenChange(false);
-                }}
-              >
-                {t('查看')}
-              </button>
+              <div className="quarter-actions">
+                <CalendarMenu entry={phaseEntries[index]} labels={labels} />
+                <button
+                  type="button"
+                  className="secondary-action quarter-view"
+                  title={t('查看')}
+                  aria-label={t('查看{{event}}，{{time}}', {
+                    event: t(event.name),
+                    time: localStamp(event.time),
+                  })}
+                  onClick={() => {
+                    onSeek(event.time);
+                    onOpenChange(false);
+                  }}
+                >
+                  <Eye size={17} aria-hidden="true" />
+                </button>
+              </div>
             </td>
           </tr>
         ))}
@@ -618,6 +612,12 @@ export default function LunarPanel({
               <TabsTrigger value="quarters">{t('四相时刻')}</TabsTrigger>
               <TabsTrigger value="calendar">{t('每日月历')}</TabsTrigger>
             </TabsList>
+            {tab === 'quarters' && (
+              <CalendarBatch
+                entries={phaseEntries}
+                filename="moon-phases-loaded.ics"
+              />
+            )}
             {tab === 'calendar' && calendarNav}
           </div>
           <TabsContent value="now" className="settings-tab-panel">
@@ -638,7 +638,6 @@ export default function LunarPanel({
               </p>
             ) : (
               <>
-                <CalendarBatch entries={phaseEntries} filename="moon-phases-loaded.ics" />
                 {quarterTable}
                 {quarters.length === count ? (
                   <button

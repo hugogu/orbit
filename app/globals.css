@@ -3055,7 +3055,7 @@ details[open] > .detail-toggle::before {
   display: flex;
 }
 .sky-event .sky-event-view,
-.quarter-table .sky-event-calendar,
+.quarter-actions .secondary-action,
 .sky-event .sky-event-calendar {
   width: 44px;
   height: 44px;
@@ -3355,18 +3355,74 @@ details[open] > .detail-toggle::before {
 .observer-actions .icon-button[aria-busy='true'] {
   color: #ead4ac;
 }
-/* The phase readout leads its own tab, where it has the dialog's full width;
-   the pair still wraps rather than letting either side be squeezed. */
-.moon-phase-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
-  margin: 4px 0 18px;
+.lunar-overview {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px;
 }
-.moon-phase-summary {
-  flex: 1 1 150px;
+.lunar-overview > div {
+  display: grid;
+  align-content: center;
+}
+@media (min-width: 901px) and (min-height: 601px) {
+  .lunar-overview:has(.moon-earthshine:not([open])) {
+    grid-template-columns: 1fr;
+  }
+  .lunar-overview:has(.moon-earthshine:not([open])) > div {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .lunar-overview:has(.moon-earthshine:not([open])) .moon-window {
+    margin: 0;
+    padding: 0 0 0 20px;
+    border: 0;
+    border-left: 1px solid #ffffff0f;
+  }
+}
+.lunar-overview > * {
   min-width: 0;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #09121d;
+}
+.moon-phase-hero, .earth-phase {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.moon-phase-hero {
+  padding-block: 4px;
+}
+.moon-phase-summary, .earth-phase > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.moon-phase-summary span, .earth-phase span {
+  display: block;
+  font-size: 12px;
+  color: #a4b4c9;
+  margin-bottom: 3px;
+}
+.earth-phase strong {
+  font-size: 17px;
+  font-weight: 500;
+  color: #c1e0f9;
+  font-variant-numeric: tabular-nums;
+}
+.moon-earthshine {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c4cfde;
+}
+.moon-earthshine > p, .earth-phase {
+  margin-top: 6px;
+}
+.lunar-dialog .little-note {
+  color: #94a5bc;
+  line-height: 1.55;
+  margin-top: 8px;
 }
 .moon-phase-summary strong {
   display: block;
@@ -3391,15 +3447,30 @@ details[open] > .detail-toggle::before {
   background: #101218;
 }
 .moon-phase-facts {
-  border-top: 0;
-  margin-top: 4px;
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  margin: 12px 0 2px;
+  border: 1px solid #ffffff14;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff14;
+}
+.moon-phase-facts > div {
+  background: #111b28;
+  padding: 9px 14px;
+}
+.moon-phase-facts span {
+  margin-bottom: 2px;
+  color: #9eafc5;
 }
 .moon-phase-facts strong {
   font-variant-numeric: tabular-nums;
 }
 .moon-window {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid #ffffff0f;
   font-size: 13px;
   color: #9eafc5;
@@ -3416,8 +3487,8 @@ details[open] > .detail-toggle::before {
   font-variant-numeric: tabular-nums;
 }
 .moon-window p {
-  margin: 6px 0 0;
-  line-height: 1.7;
+  margin: 3px 0 0;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 /* The almanac needs more width than the eclipse list: eleven columns of it. */
@@ -3455,7 +3526,7 @@ details[open] > .detail-toggle::before {
   opacity: 0.35;
   cursor: not-allowed;
 }
-@media (orientation: landscape) and (min-width: 600px) {
+@media (min-width: 901px), (orientation: landscape) and (min-width: 600px) {
   .lunar-navigation {
     flex-direction: row;
     align-items: center;
@@ -3493,9 +3564,25 @@ details[open] > .detail-toggle::before {
   background: #09121d;
   overflow: hidden;
 }
-.quarter-view {
-  min-height: 36px;
-  padding: 5px 9px;
+.quarter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.quarter-actions .quarter-view {
+  color: #efd4a2;
+}
+.quarter-table tbody :is(th, td) {
+  padding-block: 4px;
+}
+.quarter-table td:last-child {
+  width: 1%;
+}
+.lunar-navigation .sky-event-batch {
+  margin: 0;
+}
+.lunar-navigation .sky-event-batch .secondary-action {
+  padding: 4px 10px;
 }
 .sky-table th,
 .sky-table td {
@@ -5629,26 +5716,6 @@ html:lang(en) .moon-children button > span:last-child {
 .dawn-tour-actions button:disabled { opacity: .45; }
 @media (max-width: 760px) {
   .dawn-tour { top: auto; bottom: 112px; right: 12px; left: auto; transform: none; max-height: min(48vh, 360px); overflow-y: auto; }
-}
-
-.moon-earthshine {
-  margin: 0.8rem 0;
-  padding: 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-}
-
-.moon-earthshine-comparison {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin: 1rem 0;
-}
-.moon-earthshine-comparison > div {
-  display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  text-align: center;
 }
 
 .structure-dossier dl {

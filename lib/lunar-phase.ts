@@ -12,6 +12,8 @@
 import {
   Body,
   Equator,
+  GeoMoon,
+  GeoVector,
   Horizon,
   Illumination,
   KM_PER_AU,
@@ -19,12 +21,17 @@ import {
   NextLunarEclipse,
   NextMoonQuarter,
   Observer,
+  RotateVector,
+  Rotation_EQJ_EQD,
+  Rotation_EQJ_HOR,
   SearchAltitude,
   SearchHourAngle,
   SearchLunarEclipse,
   SearchMoonPhase,
   SearchMoonQuarter,
   SearchRiseSet,
+  SiderealTime,
+  SphereFromVector,
 } from 'astronomy-engine';
 import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
 import { moonRadii } from './eclipse-shadows';
@@ -44,12 +51,26 @@ const DARKNESS_ALTITUDE = -18;
 /** One screen of principal phases: three lunations, the span a planner reads. */
 export const QUARTER_LIST_SIZE = 12;
 
-/** Approximate Earth phase in the Moon's sky, complementary to the lunar phase. */
-export function earthElongationFromMoon(
-  moonElongation: number,
-  moonPhaseAngle: number,
-) {
-  return moonElongation < 180 ? 360 - moonPhaseAngle : moonPhaseAngle;
+/** Earth seen from the Moon's centre, with terrestrial north up. */
+export function earthViewFromMoon(time: number) {
+  const date = new Date(time);
+  const moon = SphereFromVector(
+    RotateVector(Rotation_EQJ_EQD(date), GeoMoon(date)),
+  );
+  const longitude = moon.lon - 15 * SiderealTime(date);
+  // At the sublunar point the horizon axes are north, west, toward the Moon.
+  const sun = RotateVector(
+    Rotation_EQJ_HOR(date, new Observer(moon.lat, longitude, 0)),
+    GeoVector(Body.Sun, date, true),
+  );
+  const length = sun.Length();
+  const light = [-sun.y / length, sun.x / length, sun.z / length] as const;
+  return {
+    latitude: moon.lat,
+    longitude,
+    light,
+    illumination: (1 + light[2]) / 2,
+  };
 }
 
 /** The eight conventional phase names, in the order a lunation runs through them. */
@@ -575,31 +596,5 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
     days,
     previous: shiftMonth(query.month, -1),
     next: shiftMonth(query.month, 1),
-  };
-}
-
-/**
- * The lit region of the disc as an SVG path, in a box centred on the origin.
- *
- * The terminator is the projected edge of the lit hemisphere, so it is a
- * semi-ellipse whose width is the cosine of the elongation: it coincides with
- * the limb at new and full moon and collapses to a straight line at the
- * quarters. The path therefore encloses exactly the illuminated fraction at
- * every angle, which is why no artwork is needed.
- *
- * The lit limb is drawn on the right, as a waxing Moon appears from the
- * northern hemisphere; a waning Moon reuses the same shape mirrored.
- */
-export function phaseDiscPath(elongation: number, radius: number) {
-  const waxing = elongation < 180;
-  const angle = ((waxing ? elongation : 360 - elongation) * Math.PI) / 180;
-  const width = Math.abs(radius * Math.cos(angle));
-  // The terminator bulges toward the lit limb while the Moon is a crescent and
-  // away from it once it is gibbous; that is the sign of the cosine.
-  const sweep = Math.cos(angle) > 0 ? 0 : 1;
-  const round = (value: number) => Number(value.toFixed(3));
-  return {
-    waxing,
-    path: `M 0 ${-radius} A ${radius} ${radius} 0 0 1 0 ${radius} A ${round(width)} ${radius} 0 0 ${sweep} 0 ${-radius} Z`,
   };
 }
