@@ -67,6 +67,7 @@ import {
   profileRotationFact,
   profileAxialTilt,
   axialTiltNote,
+  uranusTiltNote,
 } from '../lib/profile-properties';
 import { bodies, regions } from '../lib/solar';
 import {
@@ -142,6 +143,10 @@ void test('Uranus profile identifies listed moons as examples in every locale', 
     assert.ok(html.includes(renderToStaticMarkup(t('代表性天然卫星'))), locale);
     assert.ok(html.includes(renderToStaticMarkup(t('例如天卫三、天卫四'))), locale);
     assert.ok(!html.includes(renderToStaticMarkup(t('包括天卫三、天卫四'))), locale);
+    assert.ok(Object.hasOwn(languages[locale].messages, uranusTiltNote), locale);
+    assert.ok(html.includes(renderToStaticMarkup(t(uranusTiltNote))), locale);
+    assert.match(html, /97[.,]77°/);
+    assert.match(html, /82[.,]23°/);
   }
 });
 
