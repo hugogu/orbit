@@ -138,6 +138,11 @@ export function portraitCredit(entry: CatalogEntry): PortraitCredit {
   }
   if (entry.kind === 'asteroid') {
     const credits: Record<string, PortraitCredit> = {
+      phaethon: {
+        name: 'ORBIT schematic sphere; orbit data NASA/JPL SBDB',
+        url: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3200',
+        license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      },
       ceres: {
         name: 'NASA Dawn / USGS; CelestiaContent',
         url: 'https://sbn.psi.edu/pds/resource/dawn/dwncfcshape.html',

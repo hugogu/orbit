@@ -2264,5 +2264,7 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Todos são eventos geocêntricos. O perigeu e a lua cheia ocorrem em momentos diferentes. Astronomy Engine calcula fases e distâncias; nenhum limite único de distância define uma superlua.",
   "相隔 {{days}} 天": "{{days}} dias de diferença",
   "距{{name}}距离": "Distância de {{name}}",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Um novo corpo começa em uma órbita circular no plano da eclíptica em torno do corpo central atual. A velocidade inicial é calculada automaticamente; esta é uma condição inicial simplificada."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Um novo corpo começa em uma órbita circular no plano da eclíptica em torno do corpo central atual. A velocidade inicial é calculada automaticamente; esta é uma condição inicial simplificada.",
+  "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Corpo progenitor das Gemínidas. A esfera cinzenta é esquemática, não uma forma ou superfície medida.",
+  "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "A órbita de Faetonte é muito excêntrica, com periélio a cerca de 0,14 UA. Ainda se estuda como liberta meteoroides. A órbita é uma aproximação de dois corpos baseada em elementos JPL de uma época definida e não serve para prever aproximações à Terra ou chuvas de meteoros."
 }

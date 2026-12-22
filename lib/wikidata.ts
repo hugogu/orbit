@@ -66,6 +66,7 @@ export const wikidataEntities: Record<
   '67p': { item: 'Q844672', class: 'comet' },
   'hale-bopp': { item: 'Q69854', class: 'comet' },
   ceres: { item: 'Q596', class: 'dwarfPlanet' },
+  phaethon: { item: 'Q18944', class: 'asteroid' },
   pallas: { item: 'Q3002', class: 'asteroid' },
   juno: { item: 'Q3009', class: 'asteroid' },
   vesta: { item: 'Q3030', class: 'asteroid' },

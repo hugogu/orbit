@@ -2264,5 +2264,7 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Alle gebeurtenissen zijn geocentrisch. Perigeum en volle maan vallen op verschillende tijdstippen. Astronomy Engine berekent fasen en afstanden; één afstandsgrens definieert geen supermaan.",
   "相隔 {{days}} 天": "{{days}} dagen verschil",
   "距{{name}}距离": "Afstand tot {{name}}",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Een nieuw hemellichaam begint in een cirkelbaan in het eclipticavlak rond het huidige centrale lichaam. De beginsnelheid wordt automatisch berekend; dit is een vereenvoudigde beginvoorwaarde."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Een nieuw hemellichaam begint in een cirkelbaan in het eclipticavlak rond het huidige centrale lichaam. De beginsnelheid wordt automatisch berekend; dit is een vereenvoudigde beginvoorwaarde.",
+  "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Moederlichaam van de Geminiden. De grijze bol is schematisch en geen gemeten vorm of oppervlak.",
+  "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "De baan van Phaethon is sterk excentrisch, met een perihelium rond 0,14 AE. Hoe meteoroïden vrijkomen wordt nog onderzocht. De baan is een tweelichamenbenadering op basis van JPL-elementen voor een bepaald tijdstip, niet geschikt voor voorspellingen van nauwe passages of meteorenregens."
 }

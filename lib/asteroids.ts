@@ -778,6 +778,44 @@ export const asteroids: Asteroid[] = [
       period: 1185.196942073384,
     },
   },
+  // JPL SBDB solution 1070, retrieved 2026-12-22; epoch JD(TDB), J2000
+  // ecliptic elements, a in AU, angles in degrees, period in days.
+  // https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=3200&full-prec=true&phys-par=true
+  {
+    id: 'phaethon',
+    number: 3200,
+    name: 'Phaethon',
+    en: 'PHAETHON',
+    type: '近地小行星',
+    color: '#777d82',
+    radius: 3.125,
+    diameter: 6.25,
+    rotationHours: 3.604,
+    axes: [1, 1, 1],
+    size: 0.2,
+    surface: 'round',
+    spectral: 'B',
+    shapeModel: null,
+    texture: null,
+    albedo: 0.1066,
+    roughness: 0.98,
+    metalness: 0,
+    visualSource: 'Schematic sphere; no body-specific shape or surface map',
+    source: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3200',
+    sourceName: 'NASA/JPL SBDB',
+    description: '双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。',
+    intro: '法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。',
+    orbit: {
+      epoch: 2461200.5,
+      au: 1.271464620521101,
+      e: 0.889672282859719,
+      inc: 22.31052711973057,
+      node: 265.0988062136178,
+      peri: 322.3001681113099,
+      mean: 301.4858241786039,
+      period: 523.6665662300912,
+    },
+  },
 ];
 
 export const asteroidModelNote =

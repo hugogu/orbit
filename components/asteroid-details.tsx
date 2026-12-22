@@ -51,7 +51,8 @@ export default function AsteroidDetails({
       />
       <details className="physical-facts">
         <summary className="detail-toggle">{t('数据与计算说明')}</summary>
-        <p className="little-note">{t(asteroidModelNote)}</p>
+        <p className="little-note">{t(asteroid.id === 'phaethon' ? asteroid.intro : asteroidModelNote)}</p>
+        {asteroid.id === 'phaethon' && <p className="little-note">JPL SBDB #1070 · J2000 · JD(TDB) 2461200.5 · AU / ° / d</p>}
         <p className="little-note">{t(asteroidSurfaceNote)}</p>
         {/* These are public asset documents, not application routes. */}
         {/* oxlint-disable-next-line nextjs/no-html-link-for-pages */}
