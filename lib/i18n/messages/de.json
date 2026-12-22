@@ -2264,5 +2264,7 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Alle Ereignisse beziehen sich auf den Erdmittelpunkt. Erdnähe und Vollmond finden zu verschiedenen Zeiten statt. Phasen und Entfernungen werden mit Astronomy Engine berechnet; ein einzelner Entfernungsgrenzwert definiert keinen Supermond.",
   "相隔 {{days}} 天": "{{days}} Tage Abstand",
   "距{{name}}距离": "Abstand zu {{name}}",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Ein neuer Körper startet auf einer Kreisbahn in der Ekliptikebene um den aktuellen Zentralkörper. Die Anfangsgeschwindigkeit wird automatisch berechnet; dies ist eine vereinfachte Anfangsbedingung."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Ein neuer Körper startet auf einer Kreisbahn in der Ekliptikebene um den aktuellen Zentralkörper. Die Anfangsgeschwindigkeit wird automatisch berechnet; dies ist eine vereinfachte Anfangsbedingung.",
+  "低亮红色模式": "Gedämpfter Rotmodus",
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verringere die Bildschirmhelligkeit selbst. Dieser Modus ändert nur Orbit, nicht das System oder andere Apps, und garantiert keine Dunkeladaption."
 }

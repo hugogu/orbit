@@ -99,6 +99,8 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
       setCorrection: () => {},
     } satisfies Parameters<typeof GroundControls>[0]['sensor'],
     live: false,
+    nightVision: false,
+    onNightVisionChange: () => {},
   };
   const render = (sandbox: boolean) =>
     renderToStaticMarkup(
@@ -109,10 +111,14 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
       ),
     );
   const real = render(false);
+  assert.match(real, /aria-label="Dim red mode"[^>]*aria-pressed="false"/);
   assert.match(real, /Sun centre altitude/);
   assert.match(real, /Azimuth 42°/);
   assert.match(real, /Local horizon/);
-  assert.match(real, /<section class="ground-guide-legend" aria-label="Sky reference lines"/);
+  assert.match(
+    real,
+    /<section class="ground-guide-legend" aria-label="Sky reference lines"/,
+  );
   assert.match(real, /Ecliptic reference line/);
   assert.match(real, /fixed J2000 ecliptic reference plane/);
   assert.match(real, /Unrefracted geometric altitude/);

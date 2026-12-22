@@ -33,8 +33,18 @@ export default async function LocalizedLayout({
   const locale = resolveLocalePath(localeParam);
   if (!locale || localePath(locale) !== localeParam) notFound();
   return (
-    <html lang={languages[locale].intl} className="dark">
+    <html
+      lang={languages[locale].intl}
+      className="dark"
+      suppressHydrationWarning
+    >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(JSON.parse(localStorage.getItem('orbit-observatory-preferences-v1')||'{}').nightVision===true)document.documentElement.classList.add('night-vision')}catch{}",
+          }}
+        />
         <RootProviders>{children}</RootProviders>
       </body>
     </html>

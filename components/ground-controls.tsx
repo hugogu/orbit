@@ -1,6 +1,6 @@
 'use client';
 import { useId, useState } from 'react';
-import { ChevronLeft, ChevronRight, Compass } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Compass, Moon } from 'lucide-react';
 import { useI18n } from '../lib/i18n/provider';
 import ObserverLocation from './observer-location';
 import type {
@@ -21,6 +21,8 @@ export default function GroundControls({
   direction,
   live,
   sandbox = false,
+  nightVision,
+  onNightVisionChange,
 }: {
   time: number;
   location: SkyLocation;
@@ -30,6 +32,8 @@ export default function GroundControls({
   direction: { azimuth: number; altitude: number };
   live: boolean;
   sandbox?: boolean;
+  nightVision: boolean;
+  onNightVisionChange: (value: boolean) => void;
 }) {
   const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
@@ -61,6 +65,15 @@ export default function GroundControls({
             {t(sandbox ? '沙盘天空' : live ? '实时天空' : '模拟天空')}
           </span>
           <button
+            className={`icon-button ${nightVision ? 'active' : ''}`}
+            aria-label={t('低亮红色模式')}
+            title={t('低亮红色模式')}
+            aria-pressed={nightVision}
+            onClick={() => onNightVisionChange(!nightVision)}
+          >
+            <Moon size={18} />
+          </button>
+          <button
             className={`icon-button ${sensor.enabled ? 'active' : ''}`}
             aria-label={t(sensor.enabled ? '关闭朝向感应' : '开启朝向感应')}
             title={t(sensor.enabled ? '关闭朝向感应' : '开启朝向感应')}
@@ -72,6 +85,13 @@ export default function GroundControls({
             <Compass size={18} />
           </button>
         </div>
+        {nightVision && (
+          <p className="little-note">
+            {t(
+              '请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。',
+            )}
+          </p>
+        )}
         <output className="little-note ground-sensor-status">
           {t(sensor.status)}
         </output>

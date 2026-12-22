@@ -23,6 +23,7 @@ export type ObservatoryPreferences = {
   realTerrain: boolean;
   textureQuality: TextureQuality;
   actionLabels: boolean;
+  nightVision: boolean;
   observerLocation: SkyLocation;
   observerLocationSource: ChosenLocationSource;
 };
@@ -44,6 +45,7 @@ const booleanKeys = [
   'realSurface',
   'realTerrain',
   'actionLabels',
+  'nightVision',
 ] as const;
 
 export function sanitizePreferences(value: unknown): StoredPreferences {

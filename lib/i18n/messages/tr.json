@@ -2264,5 +2264,7 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Tüm olaylar yer merkezlidir. Yerberi ve dolunay farklı zamanlarda gerçekleşir. Evreler ve uzaklıklar Astronomy Engine ile hesaplanır; tek bir uzaklık eşiği süper ayı tanımlamaz.",
   "相隔 {{days}} 天": "{{days}} gün arayla",
   "距{{name}}距离": "{{name}} mesafesi",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Yeni bir cisim, mevcut merkez cismin çevresinde ekliptik düzlemindeki dairesel bir yörüngede başlar. İlk hızı otomatik hesaplanır; bu basitleştirilmiş bir başlangıç koşuludur."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Yeni bir cisim, mevcut merkez cismin çevresinde ekliptik düzlemindeki dairesel bir yörüngede başlar. İlk hızı otomatik hesaplanır; bu basitleştirilmiş bir başlangıç koşuludur.",
+  "低亮红色模式": "Loş kırmızı mod",
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Cihaz ekranının parlaklığını kendiniz azaltın. Bu mod yalnızca Orbit görünümünü değiştirir; sistemi veya diğer uygulamaları kontrol etmez ve karanlığa uyumu garanti etmez."
 }

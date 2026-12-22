@@ -2264,5 +2264,7 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Todos son eventos geocéntricos. El perigeo y la luna llena ocurren en momentos distintos. Astronomy Engine calcula las fases y distancias; ningún umbral único de distancia define una superluna.",
   "相隔 {{days}} 天": "{{days}} días de diferencia",
   "距{{name}}距离": "Distancia a {{name}}",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Un cuerpo nuevo comienza en una órbita circular en el plano de la eclíptica alrededor del cuerpo central actual. Su velocidad inicial se calcula automáticamente; es una condición inicial simplificada."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Un cuerpo nuevo comienza en una órbita circular en el plano de la eclíptica alrededor del cuerpo central actual. Su velocidad inicial se calcula automáticamente; es una condición inicial simplificada.",
+  "低亮红色模式": "Modo rojo tenue",
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Baja tú mismo el brillo del dispositivo. Este modo solo cambia Orbit, no el sistema ni otras apps, y no garantiza la adaptación a la oscuridad."
 }
