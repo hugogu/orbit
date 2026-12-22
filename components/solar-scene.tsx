@@ -639,7 +639,7 @@ export default function SolarScene({
       lastFramingKey = '',
       lastPlanetEventView = '',
       lastComet = '',
-      highResolutionReadyAt = 0,
+      navigationStartedAt = 0,
       transition = 0;
     let lastCameraState: SceneState | null = null;
     const navigationTextureGraceMs = 5000;
@@ -810,9 +810,12 @@ export default function SolarScene({
       const comet = comets.find((c) => c.id === s.cometId);
       const navigationChanged =
         s.selected !== lastSelected || s.reset !== lastReset;
-      if (navigationChanged)
-        highResolutionReadyAt = now + navigationTextureGraceMs;
-      const navigating = transition > 0 || now < highResolutionReadyAt;
+      if (navigationChanged) navigationStartedAt = now;
+      const dwell = now - navigationStartedAt;
+      const navigating = transition > 0 || dwell < navigationTextureGraceMs;
+      // A low frame rate can stretch a flight well beyond five seconds.
+      // Let a stable lunar selection upgrade ahead of the background.
+      const lunarFocus = selectedMoon?.heightTexture && dwell >= 750;
       if (compactScreen.matches !== compactSignal) {
         compactSignal = compactScreen.matches;
         compactChangedAt = now;
@@ -830,7 +833,7 @@ export default function SolarScene({
         !!connection?.saveData,
         s.galaxy,
         activeBodyTextures,
-        navigating,
+        navigating && lunarFocus ? 'background' : navigating,
       );
       const seek = s.epoch !== epoch;
       if (seek) {

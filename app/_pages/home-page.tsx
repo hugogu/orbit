@@ -16,7 +16,7 @@ import {
   useRef,
   type CSSProperties,
 } from 'react';
-import { flushSync } from 'react-dom';
+import { flushSync, preload } from 'react-dom';
 import { registerObservatoryTools } from '@/lib/observatory-tools';
 import {
   Orbit,
@@ -136,6 +136,7 @@ import {
 import {
   isTextureQuality,
   textureQualityLabels,
+  texturePath,
   type TextureQuality,
 } from '@/lib/texture-quality';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -308,6 +309,26 @@ function ObservatoryView() {
   }, []);
   const capture = useCallback(() => scene.current?.capture() ?? null, []);
   const selectedMoon = orbitingMoons.find((m) => m.id === selected);
+  // Start the lunar surface before the scene queues the rest of the catalogue.
+  if (
+    preferencesReady &&
+    !ground &&
+    tab !== 'sandbox' &&
+    selectedMoon?.heightTexture
+  ) {
+    for (const name of [
+      selectedMoon.texture,
+      realSurface && selectedMoon.surfaceTexture,
+      realTerrain && selectedMoon.heightTexture,
+    ]) {
+      if (name)
+        preload(texturePath(name, false, 2048), {
+          as: 'image',
+          crossOrigin: 'anonymous',
+          fetchPriority: 'high',
+        });
+    }
+  }
   const selectedAsteroid = asteroids.find((item) => item.id === selected);
   const body = bodies.find(
     (b) => b.id === (selectedMoon?.parentId ?? selected),
