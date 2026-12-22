@@ -6032,3 +6032,6 @@ html:lang(en) .moon-children button > span:last-child {
     grid-template-columns: 1fr;
   }
 }
+
+html.night-vision { background: #070000; filter: grayscale(1) sepia(1) saturate(8) hue-rotate(308deg) brightness(.42); }
+html.night-vision :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }

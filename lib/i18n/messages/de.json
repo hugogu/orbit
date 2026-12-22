@@ -1,4 +1,5 @@
 {
+  "25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。": "25,40 Tage sind die in der Szene verwendete einheitliche Näherung für die Rotationsperiode, nicht die Periode aller Sonnenbreiten. Das Sonnenplasma rotiert unterschiedlich schnell: am Äquator in etwa 25 Tagen, nahe den Polen in etwa 36 Tagen.",
   "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "Die 97,77° von Uranus sind die Bahnneigung der Rotationsachse nach NASA/NSSDC, mit dem durch die Drehrichtung definierten Pol. Ein Wert über 90° bedeutet rückläufige Rotation. Die 82,23° Äquatorneigung im selben Datenblatt sind der Ergänzungswinkel bei anderer Polkonvention; sie beschreiben keine andere Ausrichtung.",
   "为什么月相周期比绕地球公转周期更长？": "Warum dauert der Mondphasenzyklus länger als ein Umlauf um die Erde?",
   "年龄（约）": "Geschätztes Alter",
@@ -2264,5 +2265,9 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Alle Ereignisse beziehen sich auf den Erdmittelpunkt. Erdnähe und Vollmond finden zu verschiedenen Zeiten statt. Phasen und Entfernungen werden mit Astronomy Engine berechnet; ein einzelner Entfernungsgrenzwert definiert keinen Supermond.",
   "相隔 {{days}} 天": "{{days}} Tage Abstand",
   "距{{name}}距离": "Abstand zu {{name}}",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Ein neuer Körper startet auf einer Kreisbahn in der Ekliptikebene um den aktuellen Zentralkörper. Die Anfangsgeschwindigkeit wird automatisch berechnet; dies ist eine vereinfachte Anfangsbedingung."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Ein neuer Körper startet auf einer Kreisbahn in der Ekliptikebene um den aktuellen Zentralkörper. Die Anfangsgeschwindigkeit wird automatisch berechnet; dies ist eine vereinfachte Anfangsbedingung.",
+  "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Mutterkörper der Geminiden. Die graue Kugel ist schematisch und zeigt keine vermessene Form oder Oberfläche.",
+  "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethons Bahn ist stark exzentrisch; sein Perihel liegt bei etwa 0,14 AE. Wie er Meteoroiden freisetzt, wird noch erforscht. Die Bahn ist eine Zweikörpernäherung aus JPL-Elementen einer bestimmten Epoche und eignet sich nicht für Vorhersagen von Erdannäherungen oder Meteorschauern.",
+  "低亮红色模式": "Gedämpfter Rotmodus",
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verringere die Bildschirmhelligkeit selbst. Dieser Modus ändert nur Orbit, nicht das System oder andere Apps, und garantiert keine Dunkeladaption."
 }

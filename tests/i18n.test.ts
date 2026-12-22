@@ -376,10 +376,21 @@ void test('ground sky explains the geometric horizon and local obstructions in e
             status: '拖动查看天空',
           } as React.ComponentProps<typeof GroundControls>['sensor'],
           live: false,
+          nightVision: true,
+          onNightVisionChange: () => {},
         }),
       ),
     );
     assert.ok(html.includes(translated), locale);
+    assert.ok(html.includes(translator(locale)('低亮红色模式')), locale);
+    assert.ok(
+      html.includes(
+        translator(locale)(
+          '请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。',
+        ),
+      ),
+      locale,
+    );
     assert.ok(
       html.includes(`<strong>${translator(locale)('手机操作')}</strong>`),
       locale,

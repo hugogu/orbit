@@ -266,6 +266,7 @@ function ObservatoryView() {
     [systemView, setSystemView] = useState(false),
     [textureQuality, setTextureQuality] = useState<TextureQuality>('auto'),
     [actionLabels, setActionLabels] = useState(true),
+    [nightVision, setNightVision] = useState(false),
     [curiosityPicks, setCuriosityPicks] = useState<Record<string, number>>({}),
     [details, setDetails] = useState(false),
     [plutoCompare, setPlutoCompare] = useState(false),
@@ -423,6 +424,8 @@ function ObservatoryView() {
         setRealTerrain(preferences.realTerrain);
       if (preferences.textureQuality !== undefined)
         setTextureQuality(preferences.textureQuality);
+      if (preferences.nightVision !== undefined)
+        setNightVision(preferences.nightVision);
       if (preferences.actionLabels !== undefined)
         setActionLabels(preferences.actionLabels);
       const savedLocation = preferences.observerLocation;
@@ -459,6 +462,10 @@ function ObservatoryView() {
   }, []);
   useEffect(() => {
     if (!preferencesReady) return;
+    document.documentElement.classList.toggle('night-vision', nightVision);
+  }, [nightVision, preferencesReady]);
+  useEffect(() => {
+    if (!preferencesReady) return;
     const preferences: StoredPreferences = {
       orbits,
       orbitLineWidth,
@@ -477,6 +484,7 @@ function ObservatoryView() {
       realTerrain,
       textureQuality,
       actionLabels,
+      nightVision,
     };
     if (
       observerLocationSource === 'device' ||
@@ -505,6 +513,7 @@ function ObservatoryView() {
     realTerrain,
     textureQuality,
     actionLabels,
+    nightVision,
     observerLocation,
     observerLocationSource,
   ]);
@@ -1586,6 +1595,8 @@ function ObservatoryView() {
           sensor={sensor}
           live={!sandboxRun && !paused && speed === 0 && nearNow}
           sandbox={!!sandboxRun}
+          nightVision={nightVision}
+          onNightVisionChange={setNightVision}
         />
       )}
       {!ground && eclipse.event && time !== null && (

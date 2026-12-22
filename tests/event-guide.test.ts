@@ -189,6 +189,7 @@ void test('opposition guide qualifies viewing hours and closest approach in ever
 
 void test('Geminids guide separates parent association from the unresolved release mechanism', () => {
   const topic = eventTopic('geminids')!;
+  assert.deepEqual(topic.bodies, ['phaethon']);
   const explanation = topic.sections[0].text;
   assert.match(explanation, /3200 法厄同.*0\.14 AU.*仍在研究/);
   assert.match(explanation, /钠气体.*未检出相应的尘埃.*不能排除/);

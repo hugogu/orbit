@@ -51,6 +51,7 @@ void test('preferences are validated and persisted as one versioned record', () 
         realTerrain: true,
         labels: true,
         actionLabels: false,
+        nightVision: true,
         orbitLineWidth: 4.5,
         observerLocation: {
           latitude: 31.23,
@@ -74,6 +75,7 @@ void test('preferences are validated and persisted as one versioned record', () 
     realTerrain: true,
     labels: true,
     actionLabels: false,
+    nightVision: true,
     orbitLineWidth: 4.5,
     observerLocation: {
       latitude: 31.23,
@@ -97,6 +99,10 @@ void test('preferences are validated and persisted as one versioned record', () 
   );
   assert.deepEqual(sanitizePreferences({ observerLocationSource: 'device' }), {
     observerLocationSource: 'device',
+  });
+  assert.deepEqual(sanitizePreferences({ nightVision: 'true' }), {});
+  assert.deepEqual(sanitizePreferences({ nightVision: false }), {
+    nightVision: false,
   });
   assert.deepEqual(
     sanitizePreferences({ observerLocationSource: 'remote' }),

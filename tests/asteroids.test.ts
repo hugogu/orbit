@@ -11,7 +11,7 @@ import {
 } from '../lib/asteroids';
 import { displayRadius, kmToScene } from '../lib/display-scale';
 import { bodyFromHash } from '../lib/body-navigation';
-import { catalogEntry, bodyDetailsPath, seoLocales } from '../lib/seo';
+import { catalogEntry, bodyDetailsPath, eventDetailsPath, seoLocales } from '../lib/seo';
 import { texturePath } from '../lib/texture-quality';
 import { existsSync, readFileSync } from 'node:fs';
 import {
@@ -46,6 +46,10 @@ void test('asteroid profiles show each snapshot epoch in every locale', async ()
         ),
         `${asteroid.id} ${locale}`,
       );
+      if (asteroid.id === 'phaethon') {
+        assert.ok(html.includes(eventDetailsPath(locale, 'geminids')));
+        assert.ok(!html.includes(translator(locale)('地球每年穿过哈雷彗星先前留下的碎屑，彗核无需同时靠近地球；下列季节是常年参考，并非精确预报。')));
+      }
     }
   }
 });
@@ -103,8 +107,17 @@ void test('asteroid snapshots use their own epochs, preserve orbital planes, and
   }
 });
 
+void test('Phaethon uses the JPL solution 1070 snapshot and a schematic surface', () => {
+  const body = asteroids.find((item) => item.id === 'phaethon')!;
+  assert.equal(body.orbit.epoch, 2461200.5);
+  assert.ok(Math.abs(body.orbit.au * (1 - body.orbit.e) - 0.1402777890067267) < 1e-12);
+  assert.equal(body.shapeModel, null);
+  assert.equal(body.texture, null);
+  assert.match(body.intro, /二体近似.*不用于/);
+});
+
 void test('every asteroid is addressable from navigation, profiles, textures, and browser tools', () => {
-  assert.equal(asteroids.length, 19);
+  assert.equal(asteroids.length, 20);
   assert.equal(
     new Set(asteroids.map((item) => item.id)).size,
     asteroids.length,
@@ -135,7 +148,7 @@ void test('every asteroid is addressable from navigation, profiles, textures, an
         existsSync(`public${texturePath(asteroid.normalTexture, false, 2048)}`),
       );
     assert.equal(
-      asteroid.shapeModel === null ? asteroid.id === 'ceres' : true,
+      asteroid.shapeModel === null ? ['ceres', 'phaethon'].includes(asteroid.id) : true,
       true,
     );
     for (const locale of seoLocales) {
@@ -182,7 +195,7 @@ void test('mission shape exports and surface sources stay body-specific', () => 
     assert.notEqual(asteroid.texture, 'asteroid_surface', asteroid.id);
     if (asteroid.texture) textures.add(asteroid.texture);
     if (!asteroid.shapeModel) {
-      assert.equal(asteroid.id, 'ceres');
+      assert.ok(['ceres', 'phaethon'].includes(asteroid.id));
       continue;
     }
     models.add(asteroid.shapeModel);

@@ -433,10 +433,9 @@ export default async function BodyPage({ params }: PageProps) {
   const content = profileContent[entry.data.id];
   const credit = portraitCredit(entry);
   const related = relatedEntries(entry);
-  const relatedEvents =
-    entry.data.id === 'halley'
-      ? eventTopics.filter((topic) => topic.bodies.includes(entry.data.id))
-      : [];
+  const relatedEvents = ['halley', 'phaethon'].includes(entry.data.id)
+    ? eventTopics.filter((topic) => topic.bodies.includes(entry.data.id))
+    : [];
   const jsonLd = profileJsonLd({
     entry,
     locale,
@@ -595,6 +594,12 @@ export default async function BodyPage({ params }: PageProps) {
               <p className="seo-section-number">02 / {t('关键数据')}</p>
               <h2 id="profile-data-heading">{t('核心参数')}</h2>
               <BodyFacts entry={entry} locale={locale} />
+              {entry.kind === 'body' && entry.data.id === 'sun' && (
+                <p className="profile-rotation-note">
+                  {t('25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。')}{' '}
+                  <a href="https://science.nasa.gov/sun/facts/">NASA</a>
+                </p>
+              )}
               {entry.kind === 'moon' && entry.data.id === 'moon-moon' && (
                 <p>
                   <a href={eventDetailsPath(locale, 'moon-phases')}>
@@ -624,10 +629,11 @@ export default async function BodyPage({ params }: PageProps) {
               )}
               <details className="profile-data-note">
                 <summary className="detail-toggle">{t('数据与计算说明')}</summary>
+                {entry.data.id === 'phaethon' && <p>JPL SBDB #1070 · J2000 · JD(TDB) 2461200.5 · AU / ° / d</p>}
                 <p>
                   {t(
                     entry.kind === 'asteroid'
-                      ? asteroidModelNote
+                      ? entry.data.id === 'phaethon' ? entry.data.intro : asteroidModelNote
                       : entry.kind === 'comet'
                         ? cometModelNote
                         : entry.data.id === 'sun'
@@ -789,7 +795,9 @@ export default async function BodyPage({ params }: PageProps) {
               <div className="event-related">
                 <h3>{t('流星雨')}</h3>
                 <p>
-                  {t('地球每年穿过哈雷彗星先前留下的碎屑，彗核无需同时靠近地球；下列季节是常年参考，并非精确预报。')}
+                  {t(entry.kind === 'asteroid' && entry.data.id === 'phaethon'
+                    ? entry.data.intro
+                    : '地球每年穿过哈雷彗星先前留下的碎屑，彗核无需同时靠近地球；下列季节是常年参考，并非精确预报。')}
                 </p>
                 <ul>
                   {relatedEvents.map((topic) => (

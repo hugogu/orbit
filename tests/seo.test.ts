@@ -128,6 +128,11 @@ void test('solar profile shows the expanded chapters and mission sources in all 
       }
     }
     assert.ok(html.includes(renderToStaticMarkup(t('年龄（约）'))), locale);
+    const rotationNote = '25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。';
+    assert.ok(Object.hasOwn(languages[locale].messages, rotationNote), locale);
+    assert.ok(html.includes(renderToStaticMarkup(t(rotationNote))), locale);
+    assert.match(html, /class="profile-rotation-note"/);
+    assert.match(html, /href="https:\/\/science\.nasa\.gov\/sun\/facts\/"/);
     assert.match(html, /1[.,]99 × 10³⁰ kg/);
     assert.match(html, /https:\/\/science\.nasa\.gov\/mission\/parker-solar-probe\//);
     assert.match(html, /https:\/\/science\.nasa\.gov\/mission\/sdo\//);
@@ -1268,7 +1273,7 @@ void test('site origins normalize scheme-less hosts and discard paths safely', (
 
 void test('root layouts emit the route locale before client hydration', () => {
   assert.match(explorerLayout, /<html lang="en"/);
-  assert.match(localizedLayout, /<html lang=\{languages\[locale\]\.intl\}/);
+  assert.match(localizedLayout, /<html\s+lang=\{languages\[locale\]\.intl\}/);
   assert.match(localizedLayout, /generateStaticParams/);
   assert.match(explorerPage, /homeJsonLd\(\)/);
 });

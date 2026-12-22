@@ -332,7 +332,7 @@ export const eventTopics: EventTopic[] = [
       '流星偏慢、轨迹较长，适合固定机位的星野拍摄。',
       '躺下平视天顶附近，视野比追着辐射点更有效率。',
     ],
-    bodies: [],
+    bodies: ['phaethon'],
     sources: [
       nasaShower('geminids', 'Geminids'),
       {

@@ -36,9 +36,8 @@ export function createAsteroidSystem(
     root.name = asteroid.id;
     scene.add(root);
     roots.set(asteroid.id, root);
-    // Keep a small placeholder while the mission/PDS mesh is fetched. Ceres
-    // deliberately stays near-spherical because its observed shape is close
-    // to hydrostatic equilibrium and no bundled mesh is needed for it.
+    // Keep a placeholder while a model is fetched. Ceres is near-spherical;
+    // Phaethon has no body-specific model here, so its sphere is schematic.
     const geometry: THREE.BufferGeometry = asteroid.shapeModel
       ? new THREE.SphereGeometry(1, 32, 20)
       : new THREE.SphereGeometry(1, 128, 80);

@@ -1,4 +1,5 @@
 {
+  "25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。": "25,40 gün, sahnede kullanılan tek bir yaklaşık dönme süresidir; Güneş'in tüm enlemleri için ortak bir süre değildir. Güneş plazması farklı hızlarda döner: ekvatorda yaklaşık 25 günde, kutuplara yakın bölgelerde ise 36 günde.",
   "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "Uranüs için 97,77°, NASA/NSSDC’nin dönüş yönüyle tanımlanan kutbu kullanan yörünge eğikliğidir; 90° üstü ters yönde dönüşü gösterir. Aynı veri sayfasındaki 82,23° ekvator eğikliği, başka bir kutup uzlaşımındaki bütünler açıdır; farklı bir yönelimi anlatmaz.",
   "为什么月相周期比绕地球公转周期更长？": "Ay evreleri döngüsü neden Ay’ın Dünya çevresindeki yörünge süresinden daha uzundur?",
   "年龄（约）": "Yaklaşık yaş",
@@ -2264,5 +2265,9 @@
   "均为地心事件；近地点与满月发生在不同时刻。月相与距离由 Astronomy Engine 计算，不能用单一距离阈值判定超级月亮。": "Tüm olaylar yer merkezlidir. Yerberi ve dolunay farklı zamanlarda gerçekleşir. Evreler ve uzaklıklar Astronomy Engine ile hesaplanır; tek bir uzaklık eşiği süper ayı tanımlamaz.",
   "相隔 {{days}} 天": "{{days}} gün arayla",
   "距{{name}}距离": "{{name}} mesafesi",
-  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Yeni bir cisim, mevcut merkez cismin çevresinde ekliptik düzlemindeki dairesel bir yörüngede başlar. İlk hızı otomatik hesaplanır; bu basitleştirilmiş bir başlangıç koşuludur."
+  "新天体从当前中心天体周围的黄道面圆轨道起步，初始速度自动计算；这是简化的初始条件。": "Yeni bir cisim, mevcut merkez cismin çevresinde ekliptik düzlemindeki dairesel bir yörüngede başlar. İlk hızı otomatik hesaplanır; bu basitleştirilmiş bir başlangıç koşuludur.",
+  "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "İkizler meteor yağmurunun ana gövdesi. Gri küre şematiktir; ölçülmüş şekli veya yüzeyi göstermez.",
+  "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethon’un yörüngesi çok dışmerkezlidir ve günberi uzaklığı yaklaşık 0,14 AB’dir. Göktaşı parçacıklarını nasıl saldığı hâlâ araştırılıyor. Yörünge, belirli bir çağdaki JPL öğelerine dayalı iki cisim yaklaşımıdır; Dünya’ya yakın geçişleri veya meteor yağmurlarını öngörmek için uygun değildir.",
+  "低亮红色模式": "Loş kırmızı mod",
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Cihaz ekranının parlaklığını kendiniz azaltın. Bu mod yalnızca Orbit görünümünü değiştirir; sistemi veya diğer uygulamaları kontrol etmez ve karanlığa uyumu garanti etmez."
 }
