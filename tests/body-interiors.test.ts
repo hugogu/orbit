@@ -52,31 +52,40 @@ void test('interiors cover the Sun, planets and Moon with nested, localized laye
 void test('the guide renders inline and describes the selected layer in every locale', () => {
   for (const [code, messages] of Object.entries(serverCatalogs)) {
     const layers = interiorLayers('earth')!;
-    const html = renderToStaticMarkup(
-      createElement(
-        I18nProvider,
-        {
-          initialLocale: code as Locale,
-          initialMessages: messages,
-        },
-        createElement(BodyInterior, {
-          name: '地球',
-          layers,
-          view: { amount: 45, selected: 2, reset: 0 },
-          space: { current: null },
-          onExit() {},
-          onChange() {},
-        }),
-      ),
-    );
-    assert.ok(
-      html.includes(renderToStaticMarkup(messages[layers[2].description])),
-    );
-    assert.ok(html.includes(renderToStaticMarkup(messages[layers[2].detail])));
-    assert.ok(!html.includes(renderToStaticMarkup(messages[layers[0].detail])));
-    assert.equal(html.match(/aria-pressed="true"/g)?.length, 1);
-    assert.match(html, /type="range"/);
-    assert.doesNotMatch(html, /dialog|canvas/);
+    for (const compact of [true, false]) {
+      const html = renderToStaticMarkup(
+        createElement(
+          I18nProvider,
+          {
+            initialLocale: code as Locale,
+            initialMessages: messages,
+          },
+          createElement(BodyInterior, {
+            name: '地球',
+            layers,
+            view: { amount: 45, selected: 2, reset: 0 },
+            panel: { current: null },
+            compact,
+            onExit() {},
+            onChange() {},
+          }),
+        ),
+      );
+      assert.ok(
+        html.includes(renderToStaticMarkup(messages[layers[2].description])),
+      );
+      assert.ok(
+        html.includes(renderToStaticMarkup(messages[layers[2].detail])),
+      );
+      assert.ok(
+        !html.includes(renderToStaticMarkup(messages[layers[0].detail])),
+      );
+      assert.equal(html.match(/aria-pressed="true"/g)?.length, 1);
+      assert.match(html, /type="range"/);
+      assert.doesNotMatch(html, /dialog|canvas|interior-space/);
+      assert.ok(html.includes(compact ? 'interior-compact' : 'info-panel'));
+      assert.equal(html.includes('<details>'), compact);
+    }
   }
 });
 
@@ -108,27 +117,44 @@ void test('the main scene swaps a body in place, picks the core and restores the
       camera,
       controls,
       radius,
+      [new THREE.AmbientLight()],
     );
-    const space = {
-      current: {
-        clientWidth: 900,
-        clientHeight: 600,
-        offsetLeft: 0,
-        offsetTop: 0,
-      } as HTMLDivElement,
-    };
     const state = {
       layers,
-      space,
+      panel: { current: null },
+      compact: false,
       amount: 0,
       selected: 0,
       select() {},
       reset: 0,
     };
+    const material = mesh.material;
+    material.addEventListener('dispose', () =>
+      assert.fail('shared surface released'),
+    );
+    interior.update(state, 900, 600, 0);
+    assert.ok(camera.position.distanceTo(before) < 1e-8);
+    const plane = material.clippingPlanes![0];
+    assert.ok(
+      Math.abs(plane.distanceToPoint(root.position) / radius - 1) < 1e-8,
+    );
+    interior.update(state, 900, 600, 0.6);
+    const cut = plane.distanceToPoint(root.position) / radius;
+    assert.ok(cut > 0 && cut < 1);
+    const model = scene.children[1].children[0];
+    const face = (
+      model.children[0].children[2] as THREE.Mesh<THREE.RingGeometry>
+    ).geometry;
+    const edge = new THREE.Vector3().fromBufferAttribute(
+      face.getAttribute('position'),
+      face.parameters.thetaSegments + 1,
+    );
+    assert.ok(Math.abs(edge.x - cut) < 1e-6);
+    assert.ok(Math.abs(edge.length() - 1) < 1e-6);
     interior.update(state, 900, 600);
+    assert.ok(Math.abs(plane.distanceToPoint(root.position)) < 1e-8);
     scene.updateMatrixWorld();
     camera.updateMatrixWorld();
-    const model = scene.children[1];
     assert.equal(root.visible, false);
     assert.deepEqual(model.position, root.position);
     assert.equal(model.scale.x, radius);
@@ -143,7 +169,8 @@ void test('the main scene swaps a body in place, picks the core and restores the
       map,
     );
     const ray = new THREE.Raycaster();
-    ray.setFromCamera(new THREE.Vector2(), camera);
+    const origin = root.position.clone().project(camera);
+    ray.setFromCamera(new THREE.Vector2(origin.x, origin.y), camera);
     assert.equal(interior.pick(ray), layers.length - 1);
     interior.update({ ...state, amount: 100 }, 900, 600);
     scene.updateMatrixWorld();
@@ -154,8 +181,18 @@ void test('the main scene swaps a body in place, picks the core and restores the
       ray.setFromCamera(new THREE.Vector2(point.x, point.y), camera);
       assert.equal(interior.pick(ray), index, id);
     }
+    root.position.add(new THREE.Vector3(-3, 0, 5));
+    mesh.rotation.y = 1.4;
+    interior.update({ ...state, amount: 30 }, 390, 844);
+    assert.deepEqual(model.position, root.position);
+    assert.deepEqual(controls.target, root.position);
+    const orientation = model.children[0].children[0].getWorldQuaternion(
+      new THREE.Quaternion(),
+    );
+    assert.ok(orientation.angleTo(mesh.quaternion) < 1e-6);
     interior.dispose();
     assert.ok(camera.position.distanceTo(before) < 1e-8);
+    assert.equal(material.clippingPlanes, null);
     assert.equal(camera.near, 0.01);
     assert.equal(controls.enablePan, true);
     assert.equal(root.visible, true);

@@ -189,9 +189,9 @@ export default function SolarScene({
     controls.maxDistance = 10000;
     controls.maxPolarAngle = Math.PI * 0.97;
     controls.enablePan = true;
-    spaceScene.add(new THREE.AmbientLight(0x8098c4, 0.65));
+    const ambient = new THREE.AmbientLight(0x8098c4, 0.65);
     const sunlight = new THREE.PointLight(0xffead0, 3.5, 0, 0);
-    spaceScene.add(sunlight);
+    spaceScene.add(ambient, sunlight);
     const textureManager = createTextureManager(renderer, (message) =>
       latest.current.onAssetStatus(message),
     );
@@ -1037,20 +1037,27 @@ export default function SolarScene({
           camera,
           controls,
           displayRadius(s.selected, s.scale, s.realSizes),
+          [ambient, sunlight],
         );
-        interior.update(
+        const animating = interior.update(
           s.interior,
           width,
           height,
-          reduceMotion.matches ? 1 : dt * 3,
+          reduceMotion.matches ? 1 : dt,
         );
+        if (animating) wake();
         sunEffects?.update(
           days,
           camera,
           meshes.get('sun')!.parent!.quaternion,
           s.solarActivity,
         );
+        newTarget.copy(interior.root.position);
         interior.render(renderer, scene);
+        if (now - lastReport > 350) {
+          latest.current.onTime(time);
+          lastReport = now;
+        }
         return;
       }
       const cometKey = `${s.cometId}/${s.cometClose}`;

@@ -32,6 +32,10 @@ function modeContext(paused: boolean, observerLocationSource = 'manual') {
   const context = {
     Error,
     ground: false,
+    inspecting: true,
+    setInterior: (value: unknown) => {
+      context.inspecting = value !== null;
+    },
     selected: null as string | null,
     observerView: null as { latitude: number; longitude: number } | null,
     time: Date.parse('2024-04-08T18:17:15Z'),
@@ -107,6 +111,7 @@ for (const paused of [true, false]) {
     };
     toggle();
     assert.equal(context.ground, true);
+    assert.equal(context.inspecting, false);
     toggle();
     assert.equal(context.ground, false);
     assert.deepEqual(
