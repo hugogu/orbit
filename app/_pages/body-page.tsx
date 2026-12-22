@@ -595,6 +595,12 @@ export default async function BodyPage({ params }: PageProps) {
               <p className="seo-section-number">02 / {t('关键数据')}</p>
               <h2 id="profile-data-heading">{t('核心参数')}</h2>
               <BodyFacts entry={entry} locale={locale} />
+              {entry.kind === 'body' && entry.data.id === 'sun' && (
+                <p className="profile-rotation-note">
+                  {t('25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。')}{' '}
+                  <a href="https://science.nasa.gov/sun/facts/">NASA</a>
+                </p>
+              )}
               {entry.kind === 'moon' && entry.data.id === 'moon-moon' && (
                 <p>
                   <a href={eventDetailsPath(locale, 'moon-phases')}>

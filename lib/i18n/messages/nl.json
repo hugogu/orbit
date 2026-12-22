@@ -1,4 +1,5 @@
 {
+  "25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。": "25,40 dagen is de enkele benaderde rotatieperiode die de scène gebruikt, niet een periode die voor alle zonnebreedten geldt. Zonneplasma draait met verschillende snelheden: ongeveer 25 dagen aan de evenaar en 36 dagen bij de polen.",
   "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "De 97,77° van Uranus is de baanhelling volgens NASA/NSSDC, met de pool bepaald door de draairichting; boven 90° betekent retrograde rotatie. De 82,23° helling van de evenaar in hetzelfde gegevensblad is de supplementaire hoek volgens een andere poolconventie; dit is geen andere stand.",
   "为什么月相周期比绕地球公转周期更长？": "Waarom duurt de maanfasecyclus langer dan een omloop om de aarde?",
   "年龄（约）": "Geschatte leeftijd",

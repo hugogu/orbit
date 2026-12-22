@@ -1,4 +1,5 @@
 {
+  "25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。": "25,40 días es el período de rotación aproximado y único que utiliza la escena, no un período común a todas las latitudes solares. El plasma solar gira a distintas velocidades: unos 25 días en el ecuador y 36 días cerca de los polos.",
   "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "Los 97,77° de Urano son la oblicuidad orbital de NASA/NSSDC, con el polo definido por el sentido de rotación; superar 90° indica rotación retrógrada. Los 82,23° de inclinación ecuatorial de la misma ficha son el ángulo suplementario con otra convención de polo; no describen otra orientación.",
   "为什么月相周期比绕地球公转周期更长？": "¿Por qué el ciclo de fases lunares dura más que una órbita alrededor de la Tierra?",
   "年龄（约）": "Edad aproximada",
