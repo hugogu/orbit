@@ -5,7 +5,7 @@ import {
   type HeightField,
   type TerrainParameters,
 } from '../lib/planet-terrain';
-import type { createTextureManager } from './texture-manager';
+import { deferredBodyMap, type createTextureManager } from './texture-manager';
 
 export function readHeightField(texture: THREE.Texture): HeightField {
   const image = texture.image as HTMLImageElement;
@@ -82,10 +82,14 @@ export function registerPlanetSurface(
   };
   updateAppearance();
   if (body.texture)
-    textures.register(body.texture, (texture) => {
-      colorMap = texture;
-      updateAppearance();
-    });
+    textures.register(
+      body.texture,
+      (texture) => {
+        colorMap = texture;
+        updateAppearance();
+      },
+      body.id === 'earth' ? undefined : deferredBodyMap(body.texture),
+    );
   if (body.surfaceTexture)
     textures.register(
       body.surfaceTexture,

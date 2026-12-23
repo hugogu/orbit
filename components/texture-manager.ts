@@ -18,6 +18,7 @@ type Slot = {
   version: number;
   downgradeTimer: ReturnType<typeof setTimeout> | null;
   navigationHold: boolean;
+  requestedByVisibility: boolean;
 };
 const navigationTextureHoldMs = 8000;
 const preloadConcurrency = 2;
@@ -34,6 +35,14 @@ export type RegisterOptions = {
   /** Clear the material map when a lazy surface is released. */
   clear?: () => void;
 };
+export function deferredBodyMap(name: string): RegisterOptions {
+  return {
+    lazy: true,
+    preload: name === 'moon' || name === 'mars',
+    retainOnNavigation: true,
+  };
+}
+
 export function createTextureManager(
   renderer: THREE.WebGLRenderer,
   onStatus: (message: string) => void,
@@ -46,6 +55,7 @@ export function createTextureManager(
     preloadQueue: string[] = [],
     queuedPreloads = new Set<string>();
   const retryAt = new Map<string, number>();
+  const visibleRequests = new Set<string>();
   let disposed = false,
     activePreloads = 0;
   const configure = (
@@ -174,6 +184,7 @@ export function createTextureManager(
       slot.downgradeTimer = null;
     }
     slot.navigationHold = false;
+    slot.requestedByVisibility = false;
     slot.version++;
     retryAt.delete(slot.path);
     slot.path = '';
@@ -226,6 +237,7 @@ export function createTextureManager(
         version: 0,
         downgradeTimer: null,
         navigationHold: false,
+        requestedByVisibility: false,
       };
       slots.push(slot);
       if (!slot.lazy)
@@ -242,6 +254,33 @@ export function createTextureManager(
         slot,
         texturePath(name, false, renderer.capabilities.maxTextureSize),
       );
+    },
+    loadVisible(names: readonly string[]) {
+      if (disposed) return;
+      for (const name of names) {
+        if (visibleRequests.size >= preloadConcurrency) break;
+        if (visibleRequests.has(name)) continue;
+        const slot = slots.find((item) => item.name === name);
+        if (!slot?.lazy || slot.texture) continue;
+        const path = texturePath(
+          name,
+          false,
+          renderer.capabilities.maxTextureSize,
+        );
+        if (slot.path) {
+          const retry = retryAt.get(path);
+          if (
+            !slot.requestedByVisibility ||
+            retry === undefined ||
+            performance.now() < retry
+          )
+            continue;
+          slot.path = '';
+        }
+        slot.requestedByVisibility = true;
+        visibleRequests.add(name);
+        void request(slot, path).finally(() => visibleRequests.delete(name));
+      }
     },
     preload() {
       if (disposed) return;
@@ -272,6 +311,7 @@ export function createTextureManager(
       galaxy = true,
       activeTextures: readonly string[] = [],
       deferHighResolution: boolean | 'background' = false,
+      visibleTextures: readonly string[] = [],
     ) {
       if (disposed) return;
       const now = performance.now();
@@ -292,24 +332,22 @@ export function createTextureManager(
             renderer.capabilities.maxTextureSize,
           );
         if (deferHighResolution) slot.navigationHold = true;
-        if (
-          slot.lazy &&
-          !activeTextures.includes(slot.name) &&
-          slot.name !== focus
-        ) {
-          const visited =
-            slot.retainOnNavigation && (slot.texture || slot.path);
-          if (!visited && !textureCache.has(standardPath)) {
-            release(slot);
-            continue;
-          }
-        }
         const eligible =
           slot.name === focus ||
           activeTextures.includes(slot.name) ||
           (slot.name === 'stars_milky_way' && galaxy) ||
           (slot.name === 'earth_nightmap' && focus === 'earth_daymap') ||
           (slot.name === 'saturn_ring_alpha' && focus === 'saturn');
+        if (eligible) slot.requestedByVisibility = false;
+        if (slot.lazy && !eligible) {
+          const visited =
+            slot.retainOnNavigation &&
+            (slot.texture || (slot.path && !slot.requestedByVisibility));
+          if (!visited && !textureCache.has(standardPath)) {
+            if (!visibleTextures.includes(slot.name)) release(slot);
+            continue;
+          }
+        }
         if (!eligible && highPath !== standardPath) retryAt.delete(highPath);
         const alreadyHigh = slot.path === highPath && highPath !== standardPath;
         const upgrade = eligible && (alreadyHigh ? keepHigh : high);

@@ -183,7 +183,7 @@ The guide lists recurring concepts. Dated forecasts have their own UTC identitie
 
 On the HTTPS site, use your browser's **Install app** action, or **Share → Add to Home Screen** in Safari on iPhone/iPad. ORBIT opens in its own window and remembers the same language and display preferences.
 
-After the first online visit finishes saving the app (about 9 MiB), the simulator, basic planet textures and astronomy calculations work offline. Visited profiles and additional textures/models are cached as you browse, with storage limits; assets you have not loaded still need a connection. Browser storage cleanup can remove offline content. Updates take effect after all ORBIT windows/tabs are closed and reopened. See [PWA build and verification](docs/deployment.md#progressive-web-app-pwa).
+After the first online visit finishes saving the app, the simulator, Earth, Sun and Milky Way textures, and astronomy calculations work offline. Visited profiles and additional textures/models are cached as you browse, with storage limits; assets you have not loaded still need a connection. Browser storage cleanup can remove offline content. Updates take effect after all ORBIT windows/tabs are closed and reopened. See [PWA build and verification](docs/deployment.md#progressive-web-app-pwa).
 
 ## Accuracy and model boundaries
 
