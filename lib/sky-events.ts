@@ -80,6 +80,10 @@ export type SkyEvent = {
   /** A lunar eclipse's penumbral span. */
   begin?: number;
   end?: number;
+  /** First and last contact with Earth's umbra, when the Moon enters it. */
+  umbral?: { begin: number; end: number };
+  /** The span during which the Moon is fully inside Earth's umbra. */
+  totality?: { begin: number; end: number };
   /** The Moon's altitude at peak, for a lunar eclipse. */
   altitude?: number;
   obscuration?: number;
@@ -331,15 +335,22 @@ export function calculateEclipseList(q: EclipseQuery): EclipseList {
   let moon = SearchLunarEclipse(new Date(q.start));
   while (lunar.length < count && moon.peak.date.getTime() <= MAX_TIME) {
     const peak = moon.peak.date.getTime();
-    if (peak >= q.start)
+    if (peak >= q.start) {
+      // Astronomy Engine gives each lunar phase as minutes on either side of maximum.
+      const span = (minutes: number) => ({
+        begin: peak - minutes * 60_000,
+        end: peak + minutes * 60_000,
+      });
       lunar.push({
         kind: '月' + eclipseKinds[moon.kind],
         peak,
-        begin: peak - moon.sd_penum * 60000,
-        end: peak + moon.sd_penum * 60000,
+        ...span(moon.sd_penum),
+        umbral: moon.sd_partial > 0 ? span(moon.sd_partial) : undefined,
+        totality: moon.sd_total > 0 ? span(moon.sd_total) : undefined,
         altitude: altitude(Body.Moon, peak, observer),
         obscuration: moon.obscuration,
       });
+    }
     moon = NextLunarEclipse(moon.peak);
   }
   const lunarNext =

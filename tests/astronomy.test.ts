@@ -139,6 +139,48 @@ void test('global eclipse peaks agree with NASA catalogs after converting TD to 
   assert.equal(b[0].kind, '月全食');
   assert.ok(Math.abs(b[0].peak - Date.parse('2025-03-14T06:58:41Z')) < 30000);
 });
+void test('lunar contacts follow the global eclipse type and agree with NASA predictions', () => {
+  const eclipse = (date: string, utcOffset = 0) =>
+    calculateEclipseList({
+      ...query,
+      start: Date.parse(date),
+      count: 1,
+      page: true,
+      utcOffset,
+    }).lunar.events[0];
+  const total = eclipse('2025-03-01');
+  const penumbral = eclipse('2027-02-01');
+  const partial = eclipse('2028-01-01');
+
+  assert.equal(total.kind, '月全食');
+  assert.ok(total.umbral && total.totality);
+  assert.equal(partial.kind, '月偏食');
+  assert.ok(partial.umbral);
+  assert.equal(partial.totality, undefined);
+  assert.equal(penumbral.kind, '月半影食');
+  assert.equal(penumbral.umbral, undefined);
+  assert.equal(penumbral.totality, undefined);
+  assert.ok(penumbral.begin! < penumbral.peak && penumbral.peak < penumbral.end!);
+  assert.notEqual(new Date(penumbral.begin!).getUTCDate(), new Date(penumbral.end!).getUTCDate());
+
+  const totalContacts = [
+    total.begin!, total.umbral.begin, total.totality.begin, total.peak,
+    total.totality.end, total.umbral.end, total.end!,
+  ];
+  assert.ok(totalContacts.every((instant, i) => i === 0 || instant > totalContacts[i - 1]));
+
+  // The models use different shadow radii. Compare the total contacts to NASA's
+  // minute-rounded table and allow three minutes for the shallow partial event.
+  // https://eclipse.gsfc.nasa.gov/OH/OH2025.html
+  const nasaTotal = ['03:57', '05:10', '06:26', '06:59', '07:31', '08:48', '10:00'];
+  for (const [i, instant] of totalContacts.entries()) {
+    assert.ok(Math.abs(instant - Date.parse(`2025-03-14T${nasaTotal[i]}:00Z`)) < 120_000);
+  }
+  // https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2028Jan12P.pdf
+  assert.ok(Math.abs(partial.umbral.begin - Date.parse('2028-01-12T03:45:00Z')) < 180_000);
+  assert.ok(Math.abs(partial.umbral.end - Date.parse('2028-01-12T04:41:00Z')) < 180_000);
+  assert.deepEqual(eclipse('2028-01-01', -5).umbral, partial.umbral);
+});
 void test('local solar eclipse horizon wording follows sunrise or sunset, not peak altitude alone', () => {
   const cape = calculateEclipseList({
     latitude: -33.9249,
