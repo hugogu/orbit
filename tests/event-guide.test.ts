@@ -10,6 +10,25 @@ import {
 import { catalogEntry, eventAction, eventPlanetPlannerTab } from '../lib/seo';
 import { languages, translator, type Locale } from '../lib/i18n';
 
+void test('Leonids guide distinguishes comet returns from meteor storms in every language', () => {
+  const topic = eventTopic('leonids')!;
+  assert.match(topic.headline, /33 年.*并非定期/);
+  assert.match(topic.intro, /1833 年.*1966 年.*不保证/);
+  assert.match(topic.sections[0].text, /历次回归.*1999 至 2002 年.*不能据此推断/);
+  for (const locale of codes) {
+    const t = translator(locale);
+    for (const source of [topic.headline, topic.intro, topic.sections[0].text]) {
+      const copy = t(source);
+      assert.ok(copy.length > 10, locale);
+      if (locale !== 'zh-CN') assert.notEqual(copy, source, locale);
+    }
+  }
+  const en = translator('en');
+  assert.match(en(topic.headline), /not periodic/);
+  assert.match(en(topic.intro), /does not guarantee/);
+  assert.match(en(topic.sections[0].text), /different returns/);
+});
+
 void test('occultation guidance separates lunar visibility, asteroid tracks and contact duration in every language', () => {
   const topic = eventTopic('occultation')!;
   const fact = topic.facts.find(({ label }) => label === '可见区域')!;
