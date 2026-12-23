@@ -43,7 +43,15 @@ import {
   outerStructures,
   outerStructureScale,
 } from '@/lib/display-scale';
-import { createTextureManager, type RegisterOptions } from './texture-manager';
+import {
+  createTextureManager,
+  deferredBodyMap,
+  type RegisterOptions,
+} from './texture-manager';
+import {
+  createTextureVisibility,
+  type TextureVisibilityCandidate,
+} from './texture-visibility';
 import { registerPlanetSurface } from './planet-surface';
 import { oblateScale } from '@/lib/planet-terrain';
 import { createUranusRings } from './uranus-rings';
@@ -216,6 +224,7 @@ export default function SolarScene({
       orbitLines = new Map<string, OrbitLine>(),
       labels = new Map<string, HTMLButtonElement>(),
       projectLabels = new Map<string, ReturnType<typeof createSceneLabel>>();
+    const textureCandidates: TextureVisibilityCandidate[] = [];
     const planetSurfaces: ReturnType<typeof registerPlanetSurface>[] = [];
     let sunEffects: ReturnType<typeof createSunEffects> | null = null,
       uranusRings: ReturnType<typeof createUranusRings> | null = null,
@@ -287,10 +296,12 @@ export default function SolarScene({
             textureManager,
           ),
         );
-      else if (body.texture) applyMap(material, body.texture);
+      else if (body.texture) applyMap(material, body.texture, { mapGain: 1 });
       mesh.userData.id = body.id;
       pivot.add(mesh);
       meshes.set(body.id, mesh);
+      if (body.texture && body.id !== 'earth' && body.id !== 'sun')
+        textureCandidates.push({ name: body.texture, mesh });
       if (body.id === 'sun') {
         sunEffects = createSunEffects(
           body.size,
@@ -300,7 +311,16 @@ export default function SolarScene({
       }
       if (body.id === 'saturn') {
         const rings = createSaturnRings(body, mesh, sunlight);
-        textureManager.register('saturn_ring_alpha', rings.setMap);
+        textureManager.register(
+          'saturn_ring_alpha',
+          rings.setMap,
+          deferredBodyMap('saturn_ring_alpha'),
+        );
+        textureCandidates.push({
+          name: 'saturn_ring_alpha',
+          mesh: rings.mesh,
+          waitsForTexture: true,
+        });
         pivot.add(rings.mesh);
       }
       if (body.id === 'uranus') {
@@ -337,11 +357,12 @@ export default function SolarScene({
     );
     for (const moon of orbitingMoons) {
       if (!moon.texture) continue;
-      const material = meshes.get(moon.id)!
-        .material as THREE.MeshStandardMaterial;
+      const mesh = meshes.get(moon.id)!;
+      const material = mesh.material as THREE.MeshStandardMaterial;
+      textureCandidates.push({ name: moon.texture, mesh });
       const fallbackColor = material.color.getHex();
       applyMap(material, moon.texture, {
-        lazy: moon.en !== 'Moon',
+        ...deferredBodyMap(moon.texture),
         // Two stops of display gain for the dark Martian satellite maps.
         mapGain: moon.parentId === 'mars' ? 4 : 1,
         clear: () => {
@@ -642,6 +663,9 @@ export default function SolarScene({
       navigationStartedAt = 0,
       transition = 0;
     let lastCameraState: SceneState | null = null;
+    const visibleTextureNames = createTextureVisibility();
+    let visibleTextures: string[] = [];
+    let lastTextureScan = -Infinity;
     const navigationTextureGraceMs = 5000;
     let targetDistance = 205,
       framingDistance = 205;
@@ -834,6 +858,7 @@ export default function SolarScene({
         s.galaxy,
         activeBodyTextures,
         navigating && lunarFocus ? 'background' : navigating,
+        s.ground ? [] : visibleTextures,
       );
       const seek = s.epoch !== epoch;
       if (seek) {
@@ -1289,6 +1314,24 @@ export default function SolarScene({
         cloud.material.opacity = focus ? 0.92 : s.region ? 0.26 : opacity;
       }
       renderer.render(scene, camera);
+      if (navigationChanged || now - lastTextureScan >= 180) {
+        visibleTextures = visibleTextureNames(
+          camera,
+          height,
+          textureCandidates,
+          transition > 0 ? 8 : 2,
+          sandbox
+            ? (mesh) => {
+                const id = mesh.userData.id as string | undefined;
+                return id?.startsWith('moon-')
+                  ? (sandboxSystem.meshOf(id) ?? null)
+                  : mesh;
+              }
+            : undefined,
+        );
+        lastTextureScan = now;
+      }
+      textureManager.loadVisible(visibleTextures);
       asteroidSystem.loadVisible(
         camera,
         height,

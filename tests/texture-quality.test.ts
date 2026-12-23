@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import sharp from 'sharp/lib/index.js';
 import { readFileSync, existsSync } from 'node:fs';
-import { createTextureManager } from '../components/texture-manager';
+import {
+  createTextureManager,
+  deferredBodyMap,
+} from '../components/texture-manager';
 import { bodies } from '../lib/solar';
 import { orbitingMoons, moonTextureNames } from '../lib/moon-orbits';
 import { asteroids } from '../lib/asteroids';
@@ -852,5 +855,68 @@ void test('lunar maps recover from a transient failure and stop retrying persist
   assert.equal(normal.mock.callCount(), 1);
   assert.equal(color.mock.callCount(), 3);
   assert.equal(notice.mock.callCount(), 1);
+  manager.dispose();
+});
+
+void test('visible body maps start at standard quality with bounded concurrency and release stale arrivals', async (t) => {
+  const pending = new Map<string, (texture: THREE.Texture) => void>();
+  t.mock.method(
+    THREE.TextureLoader.prototype,
+    'loadAsync',
+    (path: string) =>
+      new Promise<THREE.Texture>((resolve) => pending.set(path, resolve)),
+  );
+  const renderer = {
+    capabilities: { maxTextureSize: 8192, getMaxAnisotropy: () => 4 },
+  } as THREE.WebGLRenderer;
+  const manager = createTextureManager(renderer, () => assert.fail());
+  const apply = t.mock.fn();
+  const clear = t.mock.fn();
+  for (const name of ['mercury', 'jupiter', 'saturn'])
+    manager.register(name, apply, { ...deferredBodyMap(name), clear });
+  manager.preload();
+  assert.equal(pending.size, 0);
+
+  const firstView = ['jupiter', 'mercury', 'saturn'];
+  const standard = (name: string) => texturePath(name, false, 8192);
+  const update = (visible: string[]) =>
+    manager.update('ultra', null, false, false, false, [], false, visible);
+  update(firstView);
+  manager.loadVisible(firstView);
+  assert.deepEqual(
+    [...pending.keys()],
+    [standard('jupiter'), standard('mercury')],
+  );
+
+  const nextView = ['mercury', 'saturn'];
+  update(nextView);
+  manager.loadVisible(nextView);
+  assert.equal(clear.mock.callCount(), 1);
+  assert.equal(
+    pending.size,
+    2,
+    'stale transfers still count against the budget',
+  );
+  const stale = new THREE.Texture();
+  const dispose = t.mock.method(stale, 'dispose');
+  pending.get(standard('jupiter'))!(stale);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(dispose.mock.callCount(), 1);
+  assert.equal(apply.mock.callCount(), 0);
+
+  manager.loadVisible(nextView);
+  assert.ok(pending.has(standard('saturn')));
+  const retained = new THREE.Texture();
+  pending.get(standard('mercury'))!(retained);
+  await new Promise((resolve) => setImmediate(resolve));
+  update([]);
+  assert.deepEqual(
+    apply.mock.calls.map(({ arguments: args }) => args),
+    [[retained]],
+  );
+  assert.equal(clear.mock.callCount(), 2);
+
+  manager.update('ultra', 'mercury', false, false, false);
+  assert.ok(pending.has(texturePath('mercury', true, 8192)));
   manager.dispose();
 });
