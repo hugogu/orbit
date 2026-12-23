@@ -10,6 +10,7 @@ import {
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
+  nearPrincipalPhase,
   observingNotes,
   phaseName,
   phaseNames,
@@ -124,6 +125,16 @@ void test('principal phase actions seek the exact computed instant and retain Mo
 });
 
 void test('a phase name never contradicts the illuminated fraction beside it', () => {
+  for (const [angle, expected] of [
+    [0, true],
+    [7.4, true],
+    [7.6, false],
+    [352.4, false],
+    [352.6, true],
+    [359.9, true],
+  ] as const) {
+    assert.equal(nearPrincipalPhase(angle), expected, `${angle}°`);
+  }
   // The principal phases keep their names for the days around the instant.
   assert.equal(phaseName(0), '新月');
   assert.equal(phaseName(359.9), '新月');

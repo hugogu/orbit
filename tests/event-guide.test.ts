@@ -38,11 +38,15 @@ const zhrExplanation =
 
 void test('supermoon compares the nearest and farthest full Moons without fixed distances', () => {
   const topic = eventTopic('supermoon')!;
+  assert.equal(topic.season, '因定义而异（仅计满月）');
   assert.match(topic.intro, /最近与最远的满月.*最多约大 14%.*最多约高 30%/);
   assert.deepEqual(topic.facts.map(({ value }) => value), ['每次不同', '每次不同', '最多约 14%', '最多约 30%']);
   assert.ok(topic.sources.some(({ url }) => url === 'https://science.nasa.gov/moon/supermoons/'));
   for (const locale of codes) {
     const t = translator(locale);
+    assert.ok(Object.hasOwn(languages[locale].messages, topic.season), `${locale}: missing recurrence translation`);
+    assert.ok(t(topic.season).length > 10, `${locale}: missing full-Moon qualification`);
+    if (locale !== 'zh-CN') assert.notEqual(t(topic.season), topic.season, locale);
     assert.ok(t(topic.intro).length > 100, locale);
     for (const { value } of topic.facts) {
       assert.ok(Object.hasOwn(languages[locale].messages, value), `${locale}: missing fact translation for ${value}`);

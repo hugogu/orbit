@@ -328,6 +328,11 @@
   "半影食始": "Yarı gölgeli tutulma başlangıcı",
   "复圆": "Son temas",
   "半影食终": "Yarı gölgeli tutulma bitişi",
+  "全球月食各阶段的预计时刻（UTC{{offset}}）。": "Ay tutulmasının dünya genelindeki evreleri için tahmini saatler (UTC{{offset}}).",
+  "月偏食开始": "Parçalı tutulma başlar",
+  "月全食开始": "Tam tutulma başlar",
+  "月全食结束": "Tam tutulma biter",
+  "月偏食结束": "Parçalı tutulma biter",
   "食甚遮掩太阳面积约 {{percent}}%": "Maksimum anda Güneş'in yaklaşık %{{percent}} kadarı örtülür",
   "此地点食甚时月亮在": "Maksimum anda Ay burada ",
   "地平线上方": "ufkun üzerinde",
@@ -1440,7 +1445,7 @@
   "满月时正面照明，反差最低，反而不利于看细节。": "Dolunay karşıdan aydınlatılır; bu da en düşük kontrastı ve ayrıntıların en kötü görünümünü verir.",
   "朔之后两三天的蛾眉月常伴随地照，能看到月球的暗部。": "Yeni aydan iki veya üç gün sonraki hilal genellikle Dünya aydınlatmasını (yerışığı) taşır ve karanlık kenarı gösterir.",
   "超级月亮": "Süper Ay",
-  "一年约三到四次": "Yılda üç veya dört kez",
+  "因定义而异（仅计满月）": "Tanıma göre değişir (yalnızca dolunaylar)",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "Yerberiye yakın bir zamana denk gelen ve bu nedenle daha büyük ve parlak görünen bir dolunay.",
   "近地点满月的另一个名字": "Yerberi dolunayının bir başka adı",
   "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "Ay’ın yer merkezli uzaklığı yerberi ve yerötede her seferinde değişir; dolunay da bu noktalardan biriyle tam olarak çakışmayabilir. NASA, bir yılın Dünya’ya en yakın ve en uzak dolunaylarını karşılaştırır: yakındaki dolunay görünür çap bakımından en fazla yaklaşık %14 daha büyük, parlaklık bakımından en fazla yaklaşık %30 daha parlak görünebilir. Bu, aynı evrede yapılan ideal bir karşılaştırmadır; yerberiye yakın her dolunay için sabit bir fark değildir. Atmosfer de yerden görünümü etkiler. “Süper Ay” yaygın bir addır, resmî bir astronomi terimi değildir.",
@@ -2269,5 +2274,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "İkizler meteor yağmurunun ana gövdesi. Gri küre şematiktir; ölçülmüş şekli veya yüzeyi göstermez.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethon’un yörüngesi çok dışmerkezlidir ve günberi uzaklığı yaklaşık 0,14 AB’dir. Göktaşı parçacıklarını nasıl saldığı hâlâ araştırılıyor. Yörünge, belirli bir çağdaki JPL öğelerine dayalı iki cisim yaklaşımıdır; Dünya’ya yakın geçişleri veya meteor yağmurlarını öngörmek için uygun değildir.",
   "低亮红色模式": "Loş kırmızı mod",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Cihaz ekranının parlaklığını kendiniz azaltın. Bu mod yalnızca Orbit görünümünü değiştirir; sistemi veya diğer uygulamaları kontrol etmez ve karanlığa uyumu garanti etmez."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Cihaz ekranının parlaklığını kendiniz azaltın. Bu mod yalnızca Orbit görünümünü değiştirir; sistemi veya diğer uygulamaları kontrol etmez ve karanlığa uyumu garanti etmez.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Ana evre adları kesin anın çevresindeki bir aralığı belirtir; kesin saatler için “{{tab}}” bölümüne bakın."
 }

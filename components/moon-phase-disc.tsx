@@ -12,6 +12,8 @@ function discTexture(src: string) {
   if (cached) return cached;
   const pending = new Promise<ImageData>((resolve, reject) => {
     const image = new Image();
+    // Match Three.js ImageLoader so the card and the globe share one request.
+    image.crossOrigin = 'anonymous';
     image.onload = () => {
       try {
         const canvas = document.createElement('canvas');

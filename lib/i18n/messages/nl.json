@@ -328,6 +328,11 @@
   "半影食始": "Begin penumbrale eclips",
   "复圆": "Laatste contact",
   "半影食终": "Einde penumbrale eclips",
+  "全球月食各阶段的预计时刻（UTC{{offset}}）。": "Voorspelde wereldwijde fasen van de maansverduistering (UTC{{offset}}).",
+  "月偏食开始": "Gedeeltelijke verduistering begint",
+  "月全食开始": "Totaliteit begint",
+  "月全食结束": "Totaliteit eindigt",
+  "月偏食结束": "Gedeeltelijke verduistering eindigt",
   "食甚遮掩太阳面积约 {{percent}}%": "Ongeveer {{percent}}% van de Zon is verduisterd bij het maximum",
   "此地点食甚时月亮在": "Bij het maximum staat de Maan hier ",
   "地平线上方": "boven de horizon",
@@ -1440,7 +1445,7 @@
   "满月时正面照明，反差最低，反而不利于看细节。": "Een volle maan wordt frontaal verlicht, wat het laagste contrast en het slechtste zicht op reliëfdetails oplevert.",
   "朔之后两三天的蛾眉月常伴随地照，能看到月球的暗部。": "De maansikkel twee tot drie dagen na nieuwe maan vertoont vaak asgrauw schijnsel (aardschijn), waardoor het donkere deel zichtbaar wordt.",
   "超级月亮": "Supermaan",
-  "一年约三到四次": "Drie tot vier keer per jaar",
+  "因定义而异（仅计满月）": "Afhankelijk van de definitie (alleen volle manen)",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "Een volle maan die samenvalt met het perigeum en daardoor groter en helderder oogt.",
   "近地点满月的另一个名字": "Een andere benaming voor een perigeum-volle maan",
   "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "De geocentrische afstand van de maan bij perigeum en apogeum varieert, en volle maan valt niet noodzakelijk precies met een van beide samen. NASA vergelijkt de dichtstbijzijnde en verste volle maan van een jaar: de dichtstbijzijnde kan tot ongeveer 14% groter in schijnbare diameter en tot ongeveer 30% helderder lijken. Dit is een geïdealiseerde vergelijking bij dezelfde maanfase, geen vast verschil voor elke volle maan nabij perigeum. De atmosfeer beïnvloedt ook het uitzicht vanaf de grond. ‘Supermaan’ is een populaire naam, geen officiële astronomische term.",
@@ -2269,5 +2274,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Moederlichaam van de Geminiden. De grijze bol is schematisch en geen gemeten vorm of oppervlak.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "De baan van Phaethon is sterk excentrisch, met een perihelium rond 0,14 AE. Hoe meteoroïden vrijkomen wordt nog onderzocht. De baan is een tweelichamenbenadering op basis van JPL-elementen voor een bepaald tijdstip, niet geschikt voor voorspellingen van nauwe passages of meteorenregens.",
   "低亮红色模式": "Gedimde rode modus",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verlaag zelf de schermhelderheid. Deze modus verandert alleen Orbit, niet het systeem of andere apps, en garandeert geen gewenning aan het donker."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verlaag zelf de schermhelderheid. Deze modus verandert alleen Orbit, niet het systeem of andere apps, en garandeert geen gewenning aan het donker.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "De namen van de hoofdfasen duiden een periode rond het exacte tijdstip aan; zie “{{tab}}” voor de precieze tijden."
 }

@@ -4,6 +4,7 @@ import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
+import LunarEclipseContacts from './lunar-eclipse-contacts';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import {
@@ -229,17 +230,15 @@ export default function AstronomyPanel({
       }}
       actions={entry && <CalendarMenu entry={entry} labels={labels} />}
     >
-      <p>{kind === 'solar' ? t('全球食甚') : t('食甚时间')}</p>
-      {event.begin !== undefined &&
-        event.end !== undefined &&
-        isCalendarDate(event.begin) &&
-        isCalendarDate(event.end) && (
-          <p>
-            {t('半影食始')} {format(event.begin)}
-            <br />
-            {t('半影食终')} {format(event.end)}
-          </p>
-        )}
+      {kind === 'solar' ? (
+        <p>{t('全球食甚')}</p>
+      ) : (
+        <LunarEclipseContacts
+          event={event}
+          format={format}
+          utcOffset={answered.utcOffset}
+        />
+      )}
       {!!event.obscuration && (
         <p>
           {t('食甚遮掩月面约 {{percent}}%', {

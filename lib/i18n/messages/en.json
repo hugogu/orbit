@@ -328,6 +328,11 @@
   "半影食始": "Penumbral eclipse begins",
   "复圆": "Last contact",
   "半影食终": "Penumbral eclipse ends",
+  "全球月食各阶段的预计时刻（UTC{{offset}}）。": "Predicted global lunar eclipse phases (UTC{{offset}}).",
+  "月偏食开始": "Partial eclipse begins",
+  "月全食开始": "Totality begins",
+  "月全食结束": "Totality ends",
+  "月偏食结束": "Partial eclipse ends",
   "食甚遮掩太阳面积约 {{percent}}%": "About {{percent}}% of the Sun is obscured at maximum",
   "此地点食甚时月亮在": "At maximum, the Moon here is ",
   "地平线上方": "above the horizon",
@@ -1440,7 +1445,7 @@
   "满月时正面照明，反差最低，反而不利于看细节。": "A full Moon is lit head-on, giving the lowest contrast and the poorest view of detail.",
   "朔之后两三天的蛾眉月常伴随地照，能看到月球的暗部。": "The crescent two or three days after new Moon often carries earthshine, showing the dark limb.",
   "超级月亮": "Supermoon",
-  "一年约三到四次": "Three or four times a year",
+  "因定义而异（仅计满月）": "Varies by definition (full Moons only)",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "A full Moon that falls near perigee, and so looks larger and brighter.",
   "近地点满月的另一个名字": "Another name for a perigee full Moon",
   "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "The Moon’s geocentric distance at perigee and apogee varies, and a full Moon need not coincide exactly with either. NASA compares the year’s nearest and farthest full Moons: the nearer one can appear up to about 14% wider and 30% brighter. This is an idealized comparison at the same phase, not a fixed difference for every perigee full Moon; atmospheric conditions also affect the view from the ground. “Supermoon” is a popular label, not an astronomical term.",
@@ -2269,5 +2274,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Parent body of the Geminids. The gray sphere is schematic, not a measured shape or surface.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethon has a highly eccentric orbit, reaching about 0.14 AU at perihelion. How it releases meteoroids remains under study. Its orbit is a two-body approximation from JPL elements at a specified epoch, unsuitable for close-approach or meteor-shower predictions.",
   "低亮红色模式": "Dim red mode",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Dim your device screen yourself. This mode changes only Orbit, not the system or other apps, and cannot guarantee dark adaptation."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Dim your device screen yourself. This mode changes only Orbit, not the system or other apps, and cannot guarantee dark adaptation.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Principal phase names describe a window around the exact instant; see “{{tab}}” for exact times."
 }

@@ -16,7 +16,7 @@ import {
   useRef,
   type CSSProperties,
 } from 'react';
-import { flushSync } from 'react-dom';
+import { flushSync, preload } from 'react-dom';
 import { registerObservatoryTools } from '@/lib/observatory-tools';
 import {
   Orbit,
@@ -136,6 +136,7 @@ import {
 import {
   isTextureQuality,
   textureQualityLabels,
+  texturePath,
   type TextureQuality,
 } from '@/lib/texture-quality';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -291,7 +292,7 @@ function ObservatoryView() {
     [],
   );
   const [interior, setInterior] = useState<InteriorView | null>(null);
-  const interiorSpace = useRef<HTMLDivElement>(null);
+  const interiorPanel = useRef<HTMLElement>(null);
   const layers =
     selected && !ground && tab !== 'sandbox'
       ? interiorLayers(selected)
@@ -308,6 +309,26 @@ function ObservatoryView() {
   }, []);
   const capture = useCallback(() => scene.current?.capture() ?? null, []);
   const selectedMoon = orbitingMoons.find((m) => m.id === selected);
+  // Start the lunar surface before the scene queues the rest of the catalogue.
+  if (
+    preferencesReady &&
+    !ground &&
+    tab !== 'sandbox' &&
+    selectedMoon?.heightTexture
+  ) {
+    for (const name of [
+      selectedMoon.texture,
+      realSurface && selectedMoon.surfaceTexture,
+      realTerrain && selectedMoon.heightTexture,
+    ]) {
+      if (name)
+        preload(texturePath(name, false, 2048), {
+          as: 'image',
+          crossOrigin: 'anonymous',
+          fetchPriority: 'high',
+        });
+    }
+  }
   const selectedAsteroid = asteroids.find((item) => item.id === selected);
   const body = bodies.find(
     (b) => b.id === (selectedMoon?.parentId ?? selected),
@@ -848,6 +869,7 @@ function ObservatoryView() {
     requestObserverLocation(0, setObserverView);
   }
   function enterGround() {
+    setInterior(null);
     setObserverView(null);
     if (ground) {
       setGround(false);
@@ -963,8 +985,12 @@ function ObservatoryView() {
   }, [select, home, applyShareView]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (inspecting) {
-        if (e.key === 'Escape') setInterior(null);
+      if (
+        inspecting &&
+        e.key === 'Escape' &&
+        !document.querySelector('[role="dialog"]')
+      ) {
+        setInterior(null);
         return;
       }
       if (
@@ -1472,6 +1498,7 @@ function ObservatoryView() {
   const eclipse = useEclipseProgress(time);
   const moonCard =
     tab !== 'sandbox' &&
+    !inspecting &&
     !ground &&
     selected === 'moon-moon' &&
     time !== null &&
@@ -1484,10 +1511,22 @@ function ObservatoryView() {
       />
     ) : null;
   const bodyPreview =
+    !inspecting &&
     previewEntry &&
     (moonCard ?? (
       <BodyPreviewCard entry={previewEntry} onOpen={() => setDetails(true)} />
     ));
+  const interiorGuide = interior && layers && body && (
+    <BodyInterior
+      name={selectedMoon?.name ?? body.name}
+      layers={layers}
+      view={interior}
+      panel={interiorPanel}
+      compact={usesDetailsSheet}
+      onChange={setInterior}
+      onExit={() => setInterior(null)}
+    />
+  );
   const eclipseCard = !!eclipse.event || (eclipse.error && eclipseView);
   // Hiding a label must not take the name away from a screen reader, so the
   // text stays in the button and only leaves the picture.
@@ -1496,7 +1535,7 @@ function ObservatoryView() {
     <main
       className="observatory"
       data-interior={inspecting}
-      data-eclipse-active={!!eclipse.event}
+      data-eclipse-active={!inspecting && !!eclipse.event}
       data-sandbox={tab === 'sandbox'}
       data-moon-card={!!moonCard && !usesDetailsSheet}
       data-action-labels={actionLabels}
@@ -1508,13 +1547,14 @@ function ObservatoryView() {
         state={{
           locale,
           speed: speeds[speed],
-          paused: inspecting || paused,
+          paused,
           interior:
             interior && layers
               ? {
                   ...interior,
                   layers,
-                  space: interiorSpace,
+                  panel: interiorPanel,
+                  compact: usesDetailsSheet,
                   select: (index) =>
                     setInterior({ ...interior, selected: index }),
                 }
@@ -1571,16 +1611,6 @@ function ObservatoryView() {
         sceneRef={scene}
       />
       <div className="vignette" />
-      {interior && layers && body && (
-        <BodyInterior
-          name={selectedMoon?.name ?? body.name}
-          layers={layers}
-          view={interior}
-          space={interiorSpace}
-          onChange={setInterior}
-          onExit={() => setInterior(null)}
-        />
-      )}
       {ground && (
         <GroundControls
           direction={groundDirection}
@@ -1599,7 +1629,7 @@ function ObservatoryView() {
           onNightVisionChange={setNightVision}
         />
       )}
-      {!ground && eclipse.event && time !== null && (
+      {!inspecting && !ground && eclipse.event && time !== null && (
         <EclipseProgressPanel
           key={eclipse.event.id}
           event={eclipse.event}
@@ -1613,7 +1643,7 @@ function ObservatoryView() {
           }}
         />
       )}
-      {eclipse.error && eclipseView && (
+      {!inspecting && eclipse.error && eclipseView && (
         <button className="eclipse-retry panel" onClick={eclipse.retry}>
           {t('天象进度计算失败，点击重试')}
         </button>
@@ -1632,6 +1662,7 @@ function ObservatoryView() {
         <Tabs
           value={tab}
           onValueChange={(v) => {
+            setInterior(null);
             setTab(String(v));
             if (v === 'structure') goRegion(region);
             else if (v === 'explore') home();
@@ -1865,7 +1896,7 @@ function ObservatoryView() {
                 : t('距离单位 AU ≈ 1.496 亿公里')}
           </div>
         </section>
-        {!bodyPreview && (
+        {!inspecting && !bodyPreview && (
           <button
             className="mobile-info glass phone-body-info"
             title={structure ? t(activeRegion.name) : t('天体信息')}
@@ -1894,38 +1925,44 @@ function ObservatoryView() {
       {eclipseCard && bodyPreview && (
         <div className="body-preview beside-eclipse">{bodyPreview}</div>
       )}
-      <aside className="info-panel glass">
-        {/* While a run is on, this column edits the selected body instead of
+      {inspecting ? (
+        !usesDetailsSheet && interiorGuide
+      ) : (
+        <aside className="info-panel glass">
+          {/* While a run is on, this column edits the selected body instead of
             reciting catalogue figures the simulation has already left behind. */}
-        {sandboxEditing ? (
-          <SandboxBodyEditor
-            run={sandboxRun}
-            selected={selected}
-            onChange={(field, value) => editSandboxBody(selected, field, value)}
-            onReset={() => resetSandboxBody(selected)}
-          />
-        ) : tab === 'structure' && !body ? (
-          <>
-            <div className="eyebrow">
-              {t('结构档案 /')}
-              {activeRegion.en}
-            </div>
-            <div className="detail-heading region-detail-heading">
-              <h2 className="region-heading">{t(activeRegion.name)}</h2>
-              <ConceptHint
-                label={t(
-                  '区域边界为示意，并非硬边界；奥尔特云为推测结构。尘埃粒子数量与密度经过艺术化处理。',
-                )}
-              />
-            </div>
-            <StructureDossier region={activeRegion} locale={locale} t={t} />
-          </>
-        ) : (
-          readout
-        )}
-      </aside>
+          {sandboxEditing ? (
+            <SandboxBodyEditor
+              run={sandboxRun}
+              selected={selected}
+              onChange={(field, value) =>
+                editSandboxBody(selected, field, value)
+              }
+              onReset={() => resetSandboxBody(selected)}
+            />
+          ) : tab === 'structure' && !body ? (
+            <>
+              <div className="eyebrow">
+                {t('结构档案 /')}
+                {activeRegion.en}
+              </div>
+              <div className="detail-heading region-detail-heading">
+                <h2 className="region-heading">{t(activeRegion.name)}</h2>
+                <ConceptHint
+                  label={t(
+                    '区域边界为示意，并非硬边界；奥尔特云为推测结构。尘埃粒子数量与密度经过艺术化处理。',
+                  )}
+                />
+              </div>
+              <StructureDossier region={activeRegion} locale={locale} t={t} />
+            </>
+          ) : (
+            readout
+          )}
+        </aside>
+      )}
       <div className="side-rail rail-end">
-        {!bodyPreview && (
+        {!inspecting && !bodyPreview && (
           <button
             className="mobile-info glass"
             title={t('天体信息')}
@@ -1957,6 +1994,7 @@ function ObservatoryView() {
               setGround(false);
               setObserverView(null);
               locationTicket.current++;
+              setInterior(null);
               setTop((v) => !v);
             }}
           >
@@ -1979,6 +2017,7 @@ function ObservatoryView() {
         </div>
       </div>
       <div className="bottom-area">
+        {usesDetailsSheet && interiorGuide}
         {!eclipseCard && bodyPreview && (
           <div className="body-preview">{bodyPreview}</div>
         )}
@@ -2263,8 +2302,14 @@ function ObservatoryView() {
                 distanceLocked={!ground && (isComet || tab === 'structure')}
                 ground={ground}
                 actionLabels={actionLabels}
-                onRealSizesChange={setRealSizes}
-                onScaleChange={setScale}
+                onRealSizesChange={(value) => {
+                  setInterior(null);
+                  setRealSizes(value);
+                }}
+                onScaleChange={(value) => {
+                  setInterior(null);
+                  setScale(value);
+                }}
                 onActionLabelsChange={setActionLabels}
               />
             </TabsContent>

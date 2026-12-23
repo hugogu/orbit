@@ -328,6 +328,11 @@
   "半影食始": "Inicio del eclipse penumbral",
   "复圆": "Último contacto",
   "半影食终": "Fin del eclipse penumbral",
+  "全球月食各阶段的预计时刻（UTC{{offset}}）。": "Fases previstas del eclipse lunar global (UTC{{offset}}).",
+  "月偏食开始": "Comienza el eclipse parcial",
+  "月全食开始": "Comienza la totalidad",
+  "月全食结束": "Termina la totalidad",
+  "月偏食结束": "Termina el eclipse parcial",
   "食甚遮掩太阳面积约 {{percent}}%": "Aproximadamente el {{percent}}% del Sol queda oscurecido en el máximo",
   "此地点食甚时月亮在": "En el máximo, la Luna aquí está ",
   "地平线上方": "sobre el horizonte",
@@ -1440,7 +1445,7 @@
   "满月时正面照明，反差最低，反而不利于看细节。": "La Luna llena recibe iluminación frontal, lo que minimiza el contraste y dificulta distinguir detalles de relieve.",
   "朔之后两三天的蛾眉月常伴随地照，能看到月球的暗部。": "El fino creciente dos o tres días tras la luna nueva a menudo muestra luz cenicienta, haciendo visible el hemisferio nocturno.",
   "超级月亮": "Superluna",
-  "一年约三到四次": "Tres o cuatro veces al año",
+  "因定义而异（仅计满月）": "Varía según la definición (solo lunas llenas)",
   "满月恰好发生在月球接近近地点时，看起来更大、更亮。": "Una luna llena que coincide cerca del perigeo, viéndose más grande y luminosa.",
   "近地点满月的另一个名字": "Otro término para la luna llena de perigeo",
   "月球近地点和远地点的地心距离每次都会变化，满月也不一定恰好落在两者之一。NASA 比较一年中距离地球最近与最远的满月：前者的视直径最多约大 14%，亮度最多约高 30%。这是理想化的同月相比较，不代表每次近地点满月都达到该差异；地面观感还受大气影响。“超级月亮”是流行说法，而非天文学术语。": "La distancia geocéntrica de la Luna en el perigeo y el apogeo varía, y la luna llena no tiene por qué coincidir exactamente con ninguno de ellos. La NASA compara la luna llena más cercana y la más lejana de un año: la primera puede parecer hasta un 14 % mayor en diámetro aparente y hasta un 30 % más brillante. Es una comparación idealizada de la misma fase, no una diferencia fija para cada luna llena próxima al perigeo. La atmósfera también afecta a lo que se observa desde el suelo. «Superluna» es un nombre popular, no un término astronómico oficial.",
@@ -2269,5 +2274,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Cuerpo progenitor de las Gemínidas. La esfera gris es esquemática; no representa una forma ni superficie medidas.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "La órbita de Faetón es muy excéntrica y su perihelio está a unos 0,14 UA. Aún se investiga cómo libera meteoroides. La órbita es una aproximación de dos cuerpos basada en elementos JPL de una época concreta; no sirve para predecir encuentros cercanos ni lluvias de meteoros.",
   "低亮红色模式": "Modo rojo tenue",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Baja tú mismo el brillo del dispositivo. Este modo solo cambia Orbit, no el sistema ni otras apps, y no garantiza la adaptación a la oscuridad."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Baja tú mismo el brillo del dispositivo. Este modo solo cambia Orbit, no el sistema ni otras apps, y no garantiza la adaptación a la oscuridad.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Los nombres de las fases principales abarcan un intervalo alrededor del instante exacto; consulta “{{tab}}” para ver las horas precisas."
 }

@@ -21,6 +21,7 @@ type Slot = {
 };
 const navigationTextureHoldMs = 8000;
 const preloadConcurrency = 2;
+const retryDelayMs = 3000;
 export type RegisterOptions = {
   /** Defer loading until this map is needed. */
   lazy?: boolean;
@@ -44,8 +45,8 @@ export function createTextureManager(
     pendingLoads = new Map<string, Promise<THREE.Texture>>(),
     preloadQueue: string[] = [],
     queuedPreloads = new Set<string>();
+  const retryAt = new Map<string, number>();
   let disposed = false,
-    failed = new Set<string>(),
     activePreloads = 0;
   const configure = (
     texture: THREE.Texture,
@@ -103,13 +104,21 @@ export function createTextureManager(
       clearTimeout(slot.downgradeTimer);
       slot.downgradeTimer = null;
     }
-    const previousTexture = slot.texture,
-      previousLoadedPath = slot.loadedPath;
     slot.path = path;
     const version = ++slot.version;
+    let texture: THREE.Texture | undefined;
     try {
-      const texture = await loadTexture(path);
-      if (disposed || version !== slot.version) {
+      texture = await loadTexture(path);
+      // A slow base map can still fill a blank surface while its upgrade
+      // is pending. Never let it replace a finished upgrade or a new focus.
+      const preview =
+        !slot.texture &&
+        version + 1 === slot.version &&
+        slot.path !== path &&
+        slot.path !== '' &&
+        path ===
+          texturePath(slot.name, false, renderer.capabilities.maxTextureSize);
+      if (disposed || (version !== slot.version && !preview)) {
         if (
           !disposed &&
           !textureCache.has(path) &&
@@ -130,26 +139,31 @@ export function createTextureManager(
         throw error;
       }
       if (
-        previousTexture &&
-        previousTexture !== texture &&
-        !textureCache.has(previousLoadedPath)
+        slot.texture &&
+        slot.texture !== texture &&
+        !textureCache.has(slot.loadedPath)
       )
-        previousTexture.dispose();
+        slot.texture.dispose();
+      retryAt.delete(path);
       slot.texture = texture;
       slot.loadedPath = path;
     } catch {
       if (disposed || version !== slot.version) return;
-      failed.add(path);
+      // Retry a network failure once. Repeating an invalid geometry decode
+      // would only waste work. Report a fallback only if recovery fails.
+      const retry = !texture && !retryAt.has(path);
+      retryAt.set(path, retry ? performance.now() + retryDelayMs : Infinity);
       const fallback = texturePath(
         slot.name,
         false,
         renderer.capabilities.maxTextureSize,
       );
-      onStatus(
-        path === fallback
-          ? '部分材质加载失败，可刷新重试。'
-          : '高清材质加载失败，已回退到标准画质。',
-      );
+      if (!retry)
+        onStatus(
+          path === fallback
+            ? '部分材质加载失败，可刷新重试。'
+            : '高清材质加载失败，已回退到标准画质。',
+        );
       if (path !== fallback) void request(slot, fallback);
     }
   }
@@ -161,6 +175,7 @@ export function createTextureManager(
     }
     slot.navigationHold = false;
     slot.version++;
+    retryAt.delete(slot.path);
     slot.path = '';
     if (slot.texture && !textureCache.has(slot.loadedPath))
       slot.texture.dispose();
@@ -183,9 +198,8 @@ export function createTextureManager(
       }
       activePreloads++;
       void loadTexture(path, true)
-        .catch(() => {
-          failed.add(path);
-        })
+        // A failed idle preload can be requested again on selection.
+        .catch(() => {})
         .finally(() => {
           activePreloads--;
           pumpPreloads();
@@ -257,9 +271,10 @@ export function createTextureManager(
       saveData: boolean,
       galaxy = true,
       activeTextures: readonly string[] = [],
-      deferHighResolution = false,
+      deferHighResolution: boolean | 'background' = false,
     ) {
       if (disposed) return;
+      const now = performance.now();
       const high = shouldLoadHighResolution(quality, compact, saveData);
       // A texture already sitting at high resolution stays there through a
       // resize; `compact` only gates whether a *new* upgrade should start,
@@ -289,13 +304,13 @@ export function createTextureManager(
             continue;
           }
         }
-        if (!slot.texture && slot.path) continue;
         const eligible =
           slot.name === focus ||
           activeTextures.includes(slot.name) ||
           (slot.name === 'stars_milky_way' && galaxy) ||
           (slot.name === 'earth_nightmap' && focus === 'earth_daymap') ||
           (slot.name === 'saturn_ring_alpha' && focus === 'saturn');
+        if (!eligible && highPath !== standardPath) retryAt.delete(highPath);
         const alreadyHigh = slot.path === highPath && highPath !== standardPath;
         const upgrade = eligible && (alreadyHigh ? keepHigh : high);
         if (
@@ -333,12 +348,23 @@ export function createTextureManager(
         // this navigation (e.g. the always-eligible galaxy background) has
         // nothing to do with the current selection and must not be forced
         // down and back up on every navigation.
-        let path =
-          upgrade && (alreadyHigh || !deferHighResolution)
+        const deferred =
+          deferHighResolution === 'background'
+            ? slot.name !== focus
+            : deferHighResolution;
+        const path =
+          upgrade &&
+          (alreadyHigh || !deferred) &&
+          now >= (retryAt.get(highPath) ?? 0)
             ? highPath
             : standardPath;
-        if (failed.has(path)) path = standardPath;
-        if (slot.path !== path) void request(slot, path);
+        if (slot.path === path) {
+          const retry = retryAt.get(path);
+          if (retry === undefined || now < retry || pendingLoads.has(path))
+            continue;
+          slot.path = '';
+        }
+        void request(slot, path);
       }
     },
     dispose() {
@@ -354,7 +380,7 @@ export function createTextureManager(
       textures.forEach((texture) => texture.dispose());
       textureCache.clear();
       cacheRequests.clear();
-      failed = new Set();
+      retryAt.clear();
     },
   };
 }

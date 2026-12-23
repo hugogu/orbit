@@ -541,7 +541,11 @@ void test('async texture swaps retain visible maps, discard stale loads and reco
   const fallback = await finish('/textures/2k_earth_daymap.jpg');
   manager.update('ultra', 'earth_daymap', false, false);
   assert.equal(pending.size, 0);
-  assert.equal(notices.length, 1);
+  assert.equal(
+    notices.length,
+    0,
+    'wait for the bounded retry before reporting a failure',
+  );
   assert.equal(visible, fallback.texture);
   manager.dispose();
   assert.equal(fallback.dispose.mock.callCount(), 1);
@@ -746,4 +750,107 @@ void test('unmount cancels queued preloads and never uploads their late results'
   assert.equal(load.mock.callCount(), 2, 'the remaining queue stays cancelled');
   assert.equal(warm.mock.callCount(), 0);
   assert.equal(apply.mock.callCount(), 0);
+});
+
+void test('lunar focus upgrades during a slow flight without blocking on 2K or upgrading the sky', async (t) => {
+  const pending = new Map<string, (texture: THREE.Texture) => void>();
+  t.mock.method(
+    THREE.TextureLoader.prototype,
+    'loadAsync',
+    (path: string) =>
+      new Promise<THREE.Texture>((resolve) => pending.set(path, resolve)),
+  );
+  const renderer = {
+    capabilities: { maxTextureSize: 8192, getMaxAnisotropy: () => 4 },
+  } as THREE.WebGLRenderer;
+  for (const highFirst of [true, false]) {
+    const manager = createTextureManager(renderer, () => assert.fail());
+    const visible: THREE.Texture[] = [];
+    manager.register('moon', (texture) => visible.push(texture));
+    manager.register('stars_milky_way', () => {});
+    const base = new THREE.Texture();
+    const high = new THREE.Texture();
+    const dispose = t.mock.method(base, 'dispose');
+    manager.update('auto', 'moon', false, false, true, [], true);
+    assert.ok(!pending.has('/textures/8k_moon.jpg'));
+    manager.update('auto', 'moon', false, false, true, [], 'background');
+    assert.ok(!pending.has('/textures/8k_stars_milky_way.jpg'));
+    const lowReady = () => pending.get('/textures/2k_moon.jpg')!(base);
+    const highReady = () => pending.get('/textures/8k_moon.jpg')!(high);
+    if (highFirst) highReady();
+    else lowReady();
+    await Promise.resolve();
+    assert.equal(visible[0], highFirst ? high : base);
+    if (highFirst) lowReady();
+    else highReady();
+    await Promise.resolve();
+    assert.equal(visible.at(-1), high);
+    assert.equal(dispose.mock.callCount(), 1);
+    manager.dispose();
+    pending.clear();
+  }
+});
+
+void test('lunar maps recover from a transient failure and stop retrying persistent errors', async (t) => {
+  let now = 0;
+  t.mock.method(performance, 'now', () => now);
+  const calls = new Map<string, number>();
+  t.mock.method(
+    THREE.TextureLoader.prototype,
+    'loadAsync',
+    async (path: string) => {
+      const count = (calls.get(path) ?? 0) + 1;
+      calls.set(path, count);
+      if (
+        path.includes('height') ||
+        (count === 1 && !path.includes('2k_moon.jpg'))
+      )
+        throw new Error('offline');
+      return new THREE.Texture();
+    },
+  );
+  const renderer = {
+    capabilities: { maxTextureSize: 8192, getMaxAnisotropy: () => 4 },
+  } as THREE.WebGLRenderer;
+  const notice = t.mock.fn();
+  const manager = createTextureManager(renderer, notice);
+  const normal = t.mock.fn();
+  const color = t.mock.fn();
+  manager.register('moon', color);
+  manager.register('surface_moon_normal', normal, {
+    lazy: true,
+    preload: false,
+  });
+  manager.register('terrain_moon', () => assert.fail(), {
+    lazy: true,
+    preload: false,
+  });
+  const update = () =>
+    manager.update('ultra', 'moon', false, false, false, [
+      'surface_moon_normal',
+      'terrain_moon',
+    ]);
+  const settled = () => new Promise((resolve) => setImmediate(resolve));
+  await settled();
+  update();
+  await settled();
+  update();
+  assert.equal(notice.mock.callCount(), 0);
+  assert.equal(calls.get('/textures/8k_moon.jpg'), 1);
+  now = 3100;
+  update();
+  update();
+  await settled();
+  now = 20000;
+  update();
+  await settled();
+  assert.equal(calls.get('/textures/8k_moon.jpg'), 2);
+  assert.equal(
+    calls.get('/textures/planets/2k_moon-height.png?v=terrain-v1'),
+    2,
+  );
+  assert.equal(normal.mock.callCount(), 1);
+  assert.equal(color.mock.callCount(), 3);
+  assert.equal(notice.mock.callCount(), 1);
+  manager.dispose();
 });

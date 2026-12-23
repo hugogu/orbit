@@ -5840,105 +5840,74 @@ html:lang(en) .moon-children button > span:last-child {
   background: #d9bd830a;
 }
 
-.observatory[data-interior='true'] > :not(.scene, .interior-mode),
 .observatory[data-interior='true'] .scene-labels {
-  display: none !important;
-}
-.interior-mode {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 24vw, 340px);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 16px;
-  padding: max(20px, env(safe-area-inset-top))
-    max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
-    max(24px, env(safe-area-inset-left));
-  pointer-events: none;
-}
-.interior-mode header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: clamp(16px, 2vw, 24px);
-  color: white;
-  text-shadow: 0 2px 6px black;
-}
-.interior-mode header button {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 4px;
-  padding: 0 14px;
-  font-size: 14px;
-}
-.interior-mode button,
-.interior-controls,
-.interior-guide {
-  pointer-events: auto;
-}
-.interior-tools {
-  text-align: center;
-  color: #cad4e2;
-  text-shadow: 0 1px 4px black;
-  font-size: 13px;
+  display: none;
 }
 .interior-guide {
-  grid-area: 1 / 2 / -1;
-  align-self: center;
-  max-height: 100%;
-  overflow: auto;
-  padding: 20px;
+  padding: 16px;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.interior-guide small {
-  display: block;
-  margin-top: 12px;
-  color: #a5b3c5;
-}
-.interior-controls {
-  max-width: 500px;
-  margin: 8px auto 0;
+.interior-guide header,
+.interior-controls,
+.interior-layers button {
   display: flex;
   align-items: center;
-  border-top: 1px solid #ffffff12;
+  gap: 8px;
+}
+.interior-guide header {
+  gap: 2px;
+}
+.interior-guide h2 {
+  flex: 1;
+  font-size: 16px;
+  color: #f0e2c7;
+}
+.interior-guide button,
+.interior-guide summary {
+  cursor: pointer;
+}
+.interior-guide button:hover {
+  background-color: #ffffff0a;
+}
+.interior-controls {
   color: #e6d3ac;
   font-size: 13px;
 }
 .interior-controls button {
-  padding-inline: 14px;
-  min-height: 46px;
+  min-height: 44px;
+  border-radius: 6px;
+  padding-inline: 4px;
 }
 .interior-controls input {
   min-width: 54px;
-  width: 0;
   flex: 1;
+  height: 32px;
   accent-color: #dfc694;
   cursor: pointer;
 }
+.interior-hint,
+.interior-description small {
+  display: block;
+  color: #a5b3c5;
+  font-size: 12px;
+}
+.interior-hint {
+  margin-bottom: 12px;
+}
 .interior-layers {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 .interior-layers button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   min-height: 44px;
-  padding: 6px 12px;
+  padding: 5px 8px;
   text-align: left;
   border-radius: 8px;
   color: #bcc7d6;
   border: 1px solid #ffffff14;
-}
-.interior-mode button {
-  cursor: pointer;
-}
-.interior-mode button:hover {
-  background-color: #ffffff0a;
 }
 .interior-layers button[aria-pressed='true'] {
   background: #ffffff0d;
@@ -5946,60 +5915,60 @@ html:lang(en) .moon-children button > span:last-child {
   color: white;
 }
 .interior-layers i {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
 }
-.interior-guide h3 {
-  margin: 20px 0 5px;
-  font-size: 18px;
-  font-weight: 500;
+.interior-description h3 {
+  margin-top: 10px;
+  font-size: 17px;
 }
-.interior-guide p {
+.interior-description p,
+.interior-description small {
+  margin-top: 5px;
+}
+.interior-description p {
   color: #c1cbd9;
 }
-.interior-guide p + p {
-  margin-top: 8px;
+.interior-compact {
+  width: min(100%, 480px);
+  margin: 0 auto 8px;
+  padding: 4px 12px;
+  font-size: 13px;
 }
-@media (max-width: 900px), (max-height: 600px) {
-  .interior-mode {
-    padding: max(10px, env(safe-area-inset-top))
-      max(12px, env(safe-area-inset-right))
-      max(10px, env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-left));
-    gap: 8px;
-  }
-  .interior-guide {
-    padding: 12px;
-    font-size: 13px;
-  }
-  .interior-layers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .interior-layers button {
-    padding-inline: 8px;
-    gap: 7px;
-  }
-  .interior-guide h3 {
-    margin-top: 8px;
-    font-size: 16px;
-  }
-  .interior-guide small {
-    margin-top: 4px;
-  }
-  .interior-controls button {
-    padding-inline: 10px;
-  }
+.interior-compact .interior-hint,
+.interior-compact h3 {
+  display: none;
 }
-@media (max-width: 600px) and (orientation: portrait), (max-width: 520px) {
-  .interior-mode {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto minmax(0, auto);
+.interior-compact .interior-layers {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.interior-compact .interior-layers button {
+  flex: 1 0 auto;
+  justify-content: center;
+}
+.interior-compact summary {
+  color: #e6d3ac;
+  padding-block: 6px;
+}
+.interior-compact .interior-description {
+  max-height: 17svh;
+  overflow-y: auto;
+}
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 640px) {
+  .interior-compact {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: min(40vw, 340px);
+    max-height: calc(100svh - 188px);
+    overflow-y: auto;
   }
-  .interior-guide {
-    grid-area: auto;
-    max-height: 36svh;
+  .interior-compact .interior-description {
+    max-height: none;
   }
 }
 

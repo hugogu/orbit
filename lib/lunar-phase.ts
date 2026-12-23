@@ -111,6 +111,13 @@ export const compassPoints = [
 
 /** How near a principal phase still carries its name: about half a day either side. */
 const PRINCIPAL_WINDOW = 7.5;
+export function nearPrincipalPhase(elongation: number) {
+  const angle = ((elongation % 360) + 360) % 360;
+  const nearest = Math.round(angle / 90) % 4;
+  return (
+    Math.abs(((angle - nearest * 90 + 540) % 360) - 180) <= PRINCIPAL_WINDOW
+  );
+}
 /**
  * Name a phase from the Sun–Moon elongation.
  *
@@ -123,8 +130,7 @@ const PRINCIPAL_WINDOW = 7.5;
 export function phaseName(elongation: number) {
   const angle = ((elongation % 360) + 360) % 360;
   const nearest = Math.round(angle / 90) % 4;
-  const offset = Math.abs(((angle - nearest * 90 + 540) % 360) - 180);
-  if (offset <= PRINCIPAL_WINDOW) return phaseNames[nearest * 2];
+  if (nearPrincipalPhase(angle)) return phaseNames[nearest * 2];
   return angle < 90
     ? phaseNames[1]
     : angle < 180

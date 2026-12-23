@@ -189,9 +189,9 @@ export default function SolarScene({
     controls.maxDistance = 10000;
     controls.maxPolarAngle = Math.PI * 0.97;
     controls.enablePan = true;
-    spaceScene.add(new THREE.AmbientLight(0x8098c4, 0.65));
+    const ambient = new THREE.AmbientLight(0x8098c4, 0.65);
     const sunlight = new THREE.PointLight(0xffead0, 3.5, 0, 0);
-    spaceScene.add(sunlight);
+    spaceScene.add(ambient, sunlight);
     const textureManager = createTextureManager(renderer, (message) =>
       latest.current.onAssetStatus(message),
     );
@@ -639,7 +639,7 @@ export default function SolarScene({
       lastFramingKey = '',
       lastPlanetEventView = '',
       lastComet = '',
-      highResolutionReadyAt = 0,
+      navigationStartedAt = 0,
       transition = 0;
     let lastCameraState: SceneState | null = null;
     const navigationTextureGraceMs = 5000;
@@ -810,9 +810,12 @@ export default function SolarScene({
       const comet = comets.find((c) => c.id === s.cometId);
       const navigationChanged =
         s.selected !== lastSelected || s.reset !== lastReset;
-      if (navigationChanged)
-        highResolutionReadyAt = now + navigationTextureGraceMs;
-      const navigating = transition > 0 || now < highResolutionReadyAt;
+      if (navigationChanged) navigationStartedAt = now;
+      const dwell = now - navigationStartedAt;
+      const navigating = transition > 0 || dwell < navigationTextureGraceMs;
+      // A low frame rate can stretch a flight well beyond five seconds.
+      // Let a stable lunar selection upgrade ahead of the background.
+      const lunarFocus = selectedMoon?.heightTexture && dwell >= 750;
       if (compactScreen.matches !== compactSignal) {
         compactSignal = compactScreen.matches;
         compactChangedAt = now;
@@ -830,7 +833,7 @@ export default function SolarScene({
         !!connection?.saveData,
         s.galaxy,
         activeBodyTextures,
-        navigating,
+        navigating && lunarFocus ? 'background' : navigating,
       );
       const seek = s.epoch !== epoch;
       if (seek) {
@@ -1037,20 +1040,27 @@ export default function SolarScene({
           camera,
           controls,
           displayRadius(s.selected, s.scale, s.realSizes),
+          [ambient, sunlight],
         );
-        interior.update(
+        const animating = interior.update(
           s.interior,
           width,
           height,
-          reduceMotion.matches ? 1 : dt * 3,
+          reduceMotion.matches ? 1 : dt,
         );
+        if (animating) wake();
         sunEffects?.update(
           days,
           camera,
           meshes.get('sun')!.parent!.quaternion,
           s.solarActivity,
         );
+        newTarget.copy(interior.root.position);
         interior.render(renderer, scene);
+        if (now - lastReport > 350) {
+          latest.current.onTime(time);
+          lastReport = now;
+        }
         return;
       }
       const cometKey = `${s.cometId}/${s.cometClose}`;
