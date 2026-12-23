@@ -45,6 +45,22 @@ void test('occultation guidance separates lunar visibility, asteroid tracks and 
 
 const codes = Object.keys(languages) as Locale[];
 
+void test('blue moon guide distinguishes almanac and astronomical season boundaries in every language', () => {
+  const topic = eventTopic('blue-moon')!;
+  assert.match(topic.sections[0].text, /教会节期.*回归年.*分至点.*边界可能/);
+  assert.match(topic.facts[1].value, /农事历季节.*天文季节.*不同/);
+  assert.ok(topic.sources.some(({ url }) => url.includes('nasa.gov/science-research/planetary-science/27jul_bluemoon')));
+  for (const locale of codes) {
+    const t = translator(locale);
+    for (const source of [topic.sections[0].text, topic.facts[1].value]) {
+      assert.ok(Object.hasOwn(languages[locale].messages, source), `${locale}: missing blue moon explanation`);
+      assert.ok(t(source).length > 20, locale);
+      if (locale !== 'zh-CN') assert.notEqual(t(source), source, locale);
+    }
+  }
+  assert.match(translator('en')(topic.sections[0].text), /church dates.*tropical year.*astronomical seasons/);
+});
+
 void test('Korean lunar phase summary describes changing illumination', () => {
   const summary = translator('ko')(eventTopic('moon-phases')!.summary);
   assert.match(summary, /햇빛.*반구.*지구.*달의 위상/);

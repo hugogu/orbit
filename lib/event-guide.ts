@@ -714,7 +714,7 @@ export const eventTopics: EventTopic[] = [
     sections: [
       {
         heading: '两个定义的来历',
-        text: '季节定义出现得更早；月份定义源自 1946 年一篇杂志文章对旧历的误读，却因广为流传而固定了下来。两者都只是历法上的巧合，与月球本身的状态无关。',
+        text: '较早的缅因州农事历按教会节期和回归年划定季节，并非直接按春分、夏至、秋分、冬至分段。现代常说的季节蓝月则按这些分至点划定天文季节，两种季节边界可能给出不同结果。月份定义源自 1946 年一篇杂志文章对旧历的误读；这些名称都与月球颜色无关。',
       },
       {
         heading: '真正发蓝的月亮',
@@ -723,7 +723,7 @@ export const eventTopics: EventTopic[] = [
     ],
     facts: [
       { label: '常用定义', value: '一个公历月里的第二次满月' },
-      { label: '较早的定义', value: '一季四次满月中的第三次' },
+      { label: '较早的定义', value: '农事历季节中四次满月的第三次；现代天文季节的边界可能不同' },
       { label: '出现频率', value: '平均每 2.7 年一次' },
       { label: '与颜色的关系', value: '没有关系' },
     ],
@@ -734,6 +734,14 @@ export const eventTopics: EventTopic[] = [
     ],
     bodies: ['moon-moon'],
     sources: [
+      {
+        name: 'NASA Science — Summer Blue Moon',
+        url: 'https://science.nasa.gov/science-research/planetary-science/27jul_bluemoon/',
+      },
+      {
+        name: 'Star Walk — Seasonal Blue Moon',
+        url: 'https://starwalk.space/en/news/full-blue-moon',
+      },
       {
         name: 'NASA Science — Moon Phases',
         url: 'https://science.nasa.gov/moon/moon-phases/',
