@@ -663,7 +663,7 @@ export const eventTopics: EventTopic[] = [
     name: '超级月亮',
     en: 'Supermoon',
     category: 'moon-phase',
-    season: '一年约三到四次',
+    season: '因定义而异（仅计满月）',
     summary: '满月恰好发生在月球接近近地点时，看起来更大、更亮。',
     headline: '近地点满月的另一个名字',
     intro:
