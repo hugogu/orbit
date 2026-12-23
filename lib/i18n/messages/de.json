@@ -2269,5 +2269,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Mutterkörper der Geminiden. Die graue Kugel ist schematisch und zeigt keine vermessene Form oder Oberfläche.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethons Bahn ist stark exzentrisch; sein Perihel liegt bei etwa 0,14 AE. Wie er Meteoroiden freisetzt, wird noch erforscht. Die Bahn ist eine Zweikörpernäherung aus JPL-Elementen einer bestimmten Epoche und eignet sich nicht für Vorhersagen von Erdannäherungen oder Meteorschauern.",
   "低亮红色模式": "Gedämpfter Rotmodus",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verringere die Bildschirmhelligkeit selbst. Dieser Modus ändert nur Orbit, nicht das System oder andere Apps, und garantiert keine Dunkeladaption."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verringere die Bildschirmhelligkeit selbst. Dieser Modus ändert nur Orbit, nicht das System oder andere Apps, und garantiert keine Dunkeladaption.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Die Namen der Hauptphasen bezeichnen einen Zeitraum um den exakten Zeitpunkt; die genauen Zeiten stehen unter „{{tab}}“."
 }

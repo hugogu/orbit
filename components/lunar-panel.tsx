@@ -14,6 +14,7 @@ import {
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
+  nearPrincipalPhase,
   rightAscensionLabel,
   shiftMonth,
   type LunarDay,
@@ -177,6 +178,14 @@ export default function LunarPanel({
             <div className="moon-phase-summary">
               <span>{t('从地球看月球')}</span>
               <strong>{t(moment.phase.phase)}</strong>
+              {nearPrincipalPhase(moment.phase.elongation) && (
+                <p className="little-note">
+                  {t(
+                    '主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。',
+                    { tab: t('四相时刻') },
+                  )}
+                </p>
+              )}
               <p>
                 {t('照明 {{percent}}% · 月龄 {{age}} 天', {
                   percent: number(moment.phase.illumination * 100),
@@ -325,7 +334,6 @@ export default function LunarPanel({
           )}
         </p>
       </details>
-
     </>
   );
 

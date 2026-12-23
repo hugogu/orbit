@@ -2269,5 +2269,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Corps parent des Géminides. La sphère grise est schématique, sans forme ni surface mesurée.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "L’orbite de Phaéton est très excentrique et son périhélie se situe vers 0,14 UA. La libération des météoroïdes reste étudiée. L’orbite est une approximation à deux corps fondée sur les éléments JPL d’une époque donnée; elle ne permet pas de prévoir les approches de la Terre ni les pluies de météores.",
   "低亮红色模式": "Mode rouge tamisé",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Réduisez vous-même la luminosité de votre appareil. Ce mode ne modifie que Orbit, pas le système ni les autres applications, et ne garantit pas l’adaptation à l’obscurité."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Réduisez vous-même la luminosité de votre appareil. Ce mode ne modifie que Orbit, pas le système ni les autres applications, et ne garantit pas l’adaptation à l’obscurité.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Les noms des phases principales désignent une période autour de leur instant exact ; consultez « {{tab}} » pour les heures précises."
 }

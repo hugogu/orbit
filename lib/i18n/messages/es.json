@@ -2269,5 +2269,6 @@
   "双子座流星雨的母天体。灰色球体仅为示意，并非实测外形或表面。": "Cuerpo progenitor de las Gemínidas. La esfera gris es esquemática; no representa una forma ni superficie medidas.",
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "La órbita de Faetón es muy excéntrica y su perihelio está a unos 0,14 UA. Aún se investiga cómo libera meteoroides. La órbita es una aproximación de dos cuerpos basada en elementos JPL de una época concreta; no sirve para predecir encuentros cercanos ni lluvias de meteoros.",
   "低亮红色模式": "Modo rojo tenue",
-  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Baja tú mismo el brillo del dispositivo. Este modo solo cambia Orbit, no el sistema ni otras apps, y no garantiza la adaptación a la oscuridad."
+  "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Baja tú mismo el brillo del dispositivo. Este modo solo cambia Orbit, no el sistema ni otras apps, y no garantiza la adaptación a la oscuridad.",
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Los nombres de las fases principales abarcan un intervalo alrededor del instante exacto; consulta “{{tab}}” para ver las horas precisas."
 }
