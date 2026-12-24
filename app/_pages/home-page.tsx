@@ -56,6 +56,7 @@ import {
   Telescope,
 } from 'lucide-react';
 import LanguagePicker from '../../components/language-picker';
+import HomeOverview from '../../components/home-overview';
 import SolarScene, { type SceneHandle } from '@/components/solar-scene';
 import MoonGuide from '@/components/moon-guide';
 import MoonDetails from '@/components/moon-details';
@@ -1532,8 +1533,9 @@ function ObservatoryView() {
   // text stays in the button and only leaves the picture.
   const actionLabel = actionLabels ? undefined : 'sr-only';
   return (
-    <main
+    <section
       className="observatory"
+      aria-label={t('3D太阳系模拟器')}
       data-interior={inspecting}
       data-eclipse-active={!inspecting && !!eclipse.event}
       data-sandbox={tab === 'sandbox'}
@@ -1761,7 +1763,6 @@ function ObservatoryView() {
         </div>
       </header>
       <div className="scene-caption">
-        <h1 className="sr-only">{t('3D太阳系模拟器')}</h1>
         <p>
           {tab === 'structure'
             ? t('从恒星，到星际空间。')
@@ -2532,6 +2533,19 @@ function ObservatoryView() {
           <DialogDescription>
             {t('选中一个天体，镜头会靠近并跟随它。')}
           </DialogDescription>
+          <button
+            type="button"
+            className="observatory-overview-jump"
+            onClick={() => {
+              setHelp(false);
+              requestAnimationFrame(() => {
+                document.getElementById('observatory-overview')?.focus();
+              });
+            }}
+          >
+            {t('了解三维观测台')}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </button>
           <Tabs
             value={helpTab}
             onValueChange={(value) => setHelpTab(String(value))}
@@ -2799,7 +2813,7 @@ function ObservatoryView() {
           </div>
         </SheetContent>
       </Sheet>
-    </main>
+    </section>
   );
 }
 
@@ -2815,7 +2829,10 @@ export default function Home({
       initialLocale={initialLocale}
       initialMessages={initialMessages}
     >
-      <ObservatoryView />
+      <main className="observatory-page">
+        <ObservatoryView />
+        <HomeOverview />
+      </main>
     </I18nProvider>
   );
 }

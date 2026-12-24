@@ -10,6 +10,7 @@ import {
   bodyDetailsPath,
   catalogEntries,
   entryImagePath,
+  homePath,
   ogImagePath,
   profileAncestors,
   profileDescription,
@@ -22,7 +23,7 @@ import { squareImagePath, portraitCredit } from '../lib/profile-images';
 import { profileContent } from '../lib/profile-content';
 import { cometElements } from '../lib/comets';
 import { axialTiltNote } from '../lib/profile-properties';
-import { languages, translator } from '../lib/i18n';
+import { languages, translator, type Locale } from '../lib/i18n';
 import { wikidataEntity, wikidataUrl } from '../lib/wikidata';
 import { htmlTagAttributes } from './lib/html-tags';
 
@@ -422,3 +423,23 @@ for (const locale of seoLocales) {
 console.log(
   `Verified ${entries.length * seoLocales.length} exported profiles and ${seoLocales.length} body indexes: rendered images, localized copy, metadata, hreflang, canonical links, attribution and structured data.`,
 );
+
+const homepages: [string, Locale][] = [
+  ['/', 'en'],
+  ...seoLocales.map((locale): [string, Locale] => [homePath(locale), locale]),
+];
+for (const [path, locale] of homepages) {
+  const html = readFileSync(output(path === '/' ? 'index.html' : `${path}.html`), 'utf8');
+  const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] ?? '';
+  const canonical = htmlTagAttributes(head, 'link').find((tag) => hasRel(tag, 'canonical'))?.get('href');
+  assert.ok(canonical, path);
+  assert.equal(new URL(canonical).href, absoluteSiteUrl(path), path);
+  const overview = html.match(/<section class="observatory-overview"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1, path);
+  assert.ok(overview.includes(escapeHtml(translator(locale)('太阳系观测台'))), path);
+  assert.ok(overview.includes(`href="${bodiesIndexPath(locale)}"`), path);
+  for (const alternate of seoLocales) {
+    assert.ok(overview.includes(`href="${homePath(alternate)}"`), `${path}: ${alternate}`);
+  }
+}
+console.log(`Verified ${homepages.length} exported homepage introductions and direct catalogue and language links.`);

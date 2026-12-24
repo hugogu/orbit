@@ -1046,6 +1046,84 @@ button:disabled {
   overflow: hidden;
   background: #05080e;
 }
+.observatory-page {
+  display: flex;
+  flex-direction: column;
+}
+.observatory-overview {
+  width: min(100% - 48px, 720px);
+  margin-inline: auto;
+  padding-block: 48px 56px;
+  color: #b9c3d1;
+  line-height: 1.75;
+}
+.observatory-overview h1 {
+  margin: 0 0 16px;
+  color: #e9e2d5;
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 400;
+}
+.observatory-overview p {
+  margin: 0 0 12px;
+}
+.observatory-overview-links,
+.observatory-language-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+.observatory-overview-links a,
+.observatory-language-links a,
+.observatory-overview-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  color: #d3bd96;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.observatory-overview summary {
+  width: fit-content;
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+.observatory-language-links {
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+}
+.observatory-overview-jump {
+  width: fit-content;
+}
+/* An unavailable renderer leaves a readable homepage with the alert below it. */
+.observatory-page:has(> .observatory > .scene > .scene-error):not(:has(> .observatory > .scene > canvas)) {
+  > .observatory-overview {
+    order: -1;
+  }
+  > .observatory {
+    min-height: 0;
+    height: auto;
+  }
+  > .observatory > :not(.scene) {
+    display: none;
+  }
+  > .observatory > .scene,
+  > .observatory > .scene > .scene-error {
+    position: static;
+  }
+  > .observatory > .scene > .scene-error {
+    width: min(100% - 48px, 720px);
+    margin: 0 auto 32px;
+  }
+}
+@media (scripting: none) {
+  .observatory-page > .observatory {
+    display: none;
+  }
+}
 .observatory,
 .observatory *:not(input):not(textarea):not([contenteditable='true']) {
   -webkit-touch-callout: none;

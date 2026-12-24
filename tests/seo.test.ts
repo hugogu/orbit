@@ -76,10 +76,22 @@ import {
   wikidataEntities,
   wikidataUrl,
 } from '../lib/wikidata';
-import { languages, localePath, translator, type Locale } from '../lib/i18n';
+import { getMessages, languages, localePath, translator, type Locale } from '../lib/i18n';
 import { renderSitemap, sitemapEntries } from '../lib/sitemap';
 import { metadata as siteMetadata } from '../app/site-metadata';
 import { htmlTagAttributes } from '../scripts/lib/html-tags';
+
+void test('every language has observatory overview copy', () => {
+  const copy = [
+    '在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。',
+    '模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。',
+    '了解三维观测台',
+  ];
+  for (const locale of seoLocales) {
+    const messages = getMessages(locale);
+    for (const key of copy) assert.ok(Object.hasOwn(messages, key), locale);
+  }
+});
 
 const explorerLayout = readFileSync(
   new URL('../app/(explorer)/layout.tsx', import.meta.url),
@@ -1411,14 +1423,14 @@ void test('Vercel serves extensionless paths for exported HTML profiles', () => 
   assert.equal(vercelConfig.cleanUrls, true);
 });
 
-void test('the home heading keeps the subject in markup without a visible slogan', () => {
-  assert.match(homePage, /<h1 className="sr-only">\{t\('3D太阳系模拟器'\)\}<\/h1>/);
+void test('the home overview supplies the heading while the scene caption stays compact', () => {
+  assert.match(homePage, /<main className="observatory-page">\s*<ObservatoryView \/>\s*<HomeOverview \/>/);
   assert.match(
     homePage,
     /<p>\s*\{tab === 'structure'[\s\S]*?t\('在宇宙中，找到我们。'\)\}\s*<\/p>/,
   );
 
-  // The subject remains in the HTML while compact layouts clear the tagline.
+  // The overview remains in the HTML while compact layouts clear the tagline.
   assert.match(
     globalStyles,
     /\.scene-caption > p,\n\s*\.info-panel,\n\s*\.desktop-body-tree,/,

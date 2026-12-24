@@ -1,4 +1,7 @@
 {
+  "在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。": "Explora planetas, lunas, asteroides y cometas en un modelo 3D del sistema solar. Sigue un cuerpo, pausa la simulación o elige una fecha para comparar órbitas y posiciones.",
+  "模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。": "La simulación usa la hora UTC entre 1700 y 2200. Ajusta por separado la escala de los tamaños y de las distancias, o mira el cielo desde un lugar de la Tierra.",
+  "了解三维观测台": "Acerca del observatorio 3D",
   "{{name}}：日期与日地距离": "{{name}} de la Tierra: fechas y distancias",
   "{{year}} 年地球近日点与远日点": "Perihelio y afelio de la Tierra en {{year}}",
   "在 3D 中查看{{event}}": "Ver en 3D: {{event}}",
