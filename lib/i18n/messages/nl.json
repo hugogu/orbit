@@ -1,4 +1,12 @@
 {
+  "{{year}} 年象限仪座流星雨观测预报": "Waarnemingsverwachting voor de Quadrantiden in {{year}}",
+  "预报极大（UTC）": "Verwacht maximum (UTC)",
+  "英国格林尼治示例时段（UTC）": "Voorbeeldvenster voor Greenwich, Verenigd Koninkrijk (UTC)",
+  "实际峰值可能偏离预报。各地适合观测的时段取决于当地天色、辐射点高度和月光。": "De werkelijke piek kan eerder of later vallen. De beste plaatselijke kijktijd hangt af van de duisternis, de hoogte van het radiant en het maanlicht.",
+  "辐射点在牧夫座北部（赤经 {{ra}}°、赤纬 +{{dec}}°）。用肉眼观察开阔的暗空，流星可能出现在天空各处。": "Het radiant ligt in het noorden van Boötes (rechte klimming {{ra}}°, declinatie +{{dec}}°). Bekijk met het blote oog een groot stuk donkere hemel. Meteoren kunnen overal aan de hemel verschijnen.",
+  "极大时为残月，约 {{fraction}} 被照亮。格林尼治的示例时段内处于天文黑夜，月亮在地平线下。": "Bij het verwachte maximum is de afnemende maansikkel voor ongeveer {{fraction}} verlicht. In de aangegeven periode is het in Greenwich astronomisch donker en blijft de maan onder de horizon.",
+  "当地月出约在 {{time}} UTC。": "De maan komt daar rond {{time}} UTC op.",
+  "在 3D 中查看极大时的月相": "Bekijk de maan bij het verwachte maximum in 3D",
   "在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。": "Verken planeten, manen, planetoïden en kometen in een 3D-model van het zonnestelsel. Volg een hemellichaam, pauzeer of kies een datum om banen en posities te vergelijken.",
   "模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。": "De simulatie gebruikt UTC en loopt van 1700 tot 2200. Pas de schalen voor groottes en afstanden afzonderlijk aan of bekijk de hemel vanaf een gekozen locatie op aarde.",
   "了解三维观测台": "Over het 3D-observatorium",

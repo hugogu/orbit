@@ -17,6 +17,7 @@ import {
 } from '../lib/seo';
 import { eventTopics } from '../lib/event-guide';
 import { publishedEarthApsides } from '../lib/earth-apsides';
+import { quadrantidsForecast } from '../lib/quadrantids-forecast';
 import { decodeShareView } from '../lib/share-view';
 import {
   eventOccurrences,
@@ -242,6 +243,28 @@ for (const locale of seoLocales) {
         assert.ok(action, `${path}: paused Earth view for ${utc}`);
         assert.ok(page.html.includes(escapeHtml(t('在 3D 中查看{{event}}', { event: t(label) }))), path);
       }
+    }
+    if (topic.id === 'quadrantids') {
+      const { peak, source, greenwich } = quadrantidsForecast;
+      const heading = t('{{year}} 年象限仪座流星雨观测预报', { year: 2027 });
+      assert.notEqual(heading, '{{year}} 年象限仪座流星雨观测预报', path);
+      const section = page.html.match(/<section[^>]*aria-labelledby="quadrantids-forecast"[\s\S]*?<\/section>/)?.[0] ?? '';
+      assert.ok(section.includes(escapeHtml(heading)), path);
+      assert.ok(section.includes(escapeHtml(source)), path);
+      assert.ok(page.html.indexOf(section) < page.html.indexOf('class="profile-key-facts"'), path);
+      assert.deepEqual(
+        htmlTagAttributes(section, 'time').map((tag) => tag.get('datetime')),
+        [peak, greenwich.start, greenwich.end],
+        path,
+      );
+      const preview = new URL(eventAction(topic, locale).path, absoluteSiteUrl('/'));
+      const view = decodeShareView(preview.searchParams, preview.hash.slice(1));
+      assert.equal(view.selected, 'moon-moon', path);
+      assert.equal(view.time, Date.parse(peak), path);
+      assert.equal(view.paused, true, path);
+      assert.equal(preview.searchParams.get('lang'), locale, path);
+    } else {
+      assert.ok(!page.html.includes('id="quadrantids-forecast"'), path);
     }
     const dataNote = eventPlanetPlannerTab(topic)
       ? '周期是长期平均值，具体事件日期由近期天象按模拟时间独立计算；几何时刻与当地最佳观测时段并不相同。'

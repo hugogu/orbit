@@ -1,4 +1,12 @@
 {
+  "{{year}} 年象限仪座流星雨观测预报": "{{year}} Dörtlük meteor yağmuru gözlem tahmini",
+  "预报极大（UTC）": "Tahmini zirve (UTC)",
+  "英国格林尼治示例时段（UTC）": "Greenwich, Birleşik Krallık için örnek gözlem aralığı (UTC)",
+  "实际峰值可能偏离预报。各地适合观测的时段取决于当地天色、辐射点高度和月光。": "Gerçek zirve tahminden önce veya sonra gerçekleşebilir. Yerel gözlem aralığı gökyüzünün karanlığına, saçılma noktasının yüksekliğine ve Ay ışığına bağlıdır.",
+  "辐射点在牧夫座北部（赤经 {{ra}}°、赤纬 +{{dec}}°）。用肉眼观察开阔的暗空，流星可能出现在天空各处。": "Saçılma noktası Çoban takımyıldızının kuzeyindedir (sağ açıklık {{ra}}°, dik açıklık +{{dec}}°). Çıplak gözle karanlık gökyüzünün geniş bir bölümüne bakın. Meteorlar gökyüzünün herhangi bir yerinde görülebilir.",
+  "极大时为残月，约 {{fraction}} 被照亮。格林尼治的示例时段内处于天文黑夜，月亮在地平线下。": "Tahmini zirvede küçülen hilalin yaklaşık {{fraction}} kadarı aydınlıktır. Greenwich’teki örnek aralık astronomik geceye denk gelir ve Ay ufkun altında kalır.",
+  "当地月出约在 {{time}} UTC。": "Ay orada yaklaşık {{time}} UTC’de doğar.",
+  "在 3D 中查看极大时的月相": "Tahmini zirvede Ay’ı 3B olarak görüntüle",
   "在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。": "Güneş Sistemi’nin 3B modelinde gezegenleri, uyduları, asteroitleri ve kuyruklu yıldızları keşfedin. Bir gök cismini izleyin, simülasyonu duraklatın veya yörüngelerle konumları karşılaştırmak için bir tarih seçin.",
   "模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。": "Simülasyon, 1700 ile 2200 arasındaki tarihleri UTC olarak kullanır. Boyut ve uzaklık ölçeklerini ayrı ayrı ayarlayabilir veya Dünya’da seçtiğiniz bir konumdan gökyüzüne bakabilirsiniz.",
   "了解三维观测台": "3B gözlemevi hakkında",

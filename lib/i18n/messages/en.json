@@ -1,4 +1,12 @@
 {
+  "{{year}} 年象限仪座流星雨观测预报": "{{year}} Quadrantids observing forecast",
+  "预报极大（UTC）": "Predicted maximum (UTC)",
+  "英国格林尼治示例时段（UTC）": "Example window in Greenwich, UK (UTC)",
+  "实际峰值可能偏离预报。各地适合观测的时段取决于当地天色、辐射点高度和月光。": "The actual peak may occur earlier or later. The local observing window depends on darkness, the radiant’s altitude, and moonlight.",
+  "辐射点在牧夫座北部（赤经 {{ra}}°、赤纬 +{{dec}}°）。用肉眼观察开阔的暗空，流星可能出现在天空各处。": "The radiant is in northern Boötes (right ascension {{ra}}°, declination +{{dec}}°). Watch a wide stretch of dark sky with the naked eye. Meteors can appear anywhere in the sky.",
+  "极大时为残月，约 {{fraction}} 被照亮。格林尼治的示例时段内处于天文黑夜，月亮在地平线下。": "The Moon is a waning crescent at the predicted peak, about {{fraction}} illuminated. In Greenwich, the example window falls within astronomical darkness and the Moon stays below the horizon.",
+  "当地月出约在 {{time}} UTC。": "Local moonrise is around {{time}} UTC.",
+  "在 3D 中查看极大时的月相": "View the Moon at the predicted peak in 3D",
   "在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。": "Explore planets, moons, asteroids and comets in a 3D model of the Solar System. Follow a body, pause or jump to a date, and compare orbits and positions over time.",
   "模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。": "The simulation runs in UTC from 1700 to 2200. Adjust the display scales for body sizes and distances independently, or view the sky from a chosen location on Earth.",
   "了解三维观测台": "About the 3D observatory",

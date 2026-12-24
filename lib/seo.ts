@@ -1,6 +1,7 @@
 import { comets, type Comet } from './comets';
 import { asteroids, type Asteroid } from './asteroids';
 import { eventCategory, eventTopics, type EventTopic } from './event-guide';
+import { quadrantidsForecast } from './quadrantids-forecast';
 import {
   occurrenceImagePath,
   occurrenceImageSize,
@@ -277,6 +278,17 @@ export function eventPlanetPlannerTab(
 }
 
 export function eventAction(topic: EventTopic, locale: Locale) {
+  if (topic.id === 'quadrantids') {
+    const params = new URLSearchParams({
+      lang: locale,
+      t: quadrantidsForecast.peak,
+      p: '1',
+    });
+    return {
+      path: `/?${params.toString()}#moon-moon`,
+      label: '在 3D 中查看极大时的月相',
+    };
+  }
   if (topic.id === 'lunar-eclipse')
     return { path: lunarPlannerPath(locale), label: '查询月食时间' };
   const tab = eventPlanetPlannerTab(topic);

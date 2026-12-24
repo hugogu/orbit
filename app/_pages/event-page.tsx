@@ -20,6 +20,7 @@ import {
 import GitHubLink from '../../components/github-link';
 import LanguagePicker from '../../components/language-picker';
 import ProfileShare from '../../components/profile-share';
+import QuadrantidsForecast from '../../components/quadrantids-forecast';
 import { explorerHref } from '../../lib/share-view';
 import EventOccurrencePage, {
   occurrenceMetadata,
@@ -252,6 +253,7 @@ export default async function EventPage({ params }: PageProps) {
           </div>
         </div>
         {topic.id === 'perihelion-aphelion' && <EarthApsisDates locale={locale} />}
+        {topic.id === 'quadrantids' && <QuadrantidsForecast locale={locale} />}
         <dl className="profile-key-facts">
           {topic.facts.slice(0, 3).map((fact) => (
             <div key={fact.label}>

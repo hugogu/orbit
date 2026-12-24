@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Body, Equator, Horizon, MoonPhase, Observer } from 'astronomy-engine';
 import {
   eventCategories,
   eventCategory,
@@ -9,6 +10,7 @@ import {
 } from '../lib/event-guide';
 import { catalogEntry, eventAction, eventPlanetPlannerTab } from '../lib/seo';
 import { calculateEarthApsides, publishedEarthApsides } from '../lib/earth-apsides';
+import { quadrantidsForecast, quadrantidsMoonConditions } from '../lib/quadrantids-forecast';
 import { languages, translator, type Locale } from '../lib/i18n';
 
 void test('Leonids guide distinguishes comet returns from meteor storms in every language', () => {
@@ -45,6 +47,43 @@ void test('occultation guidance separates lunar visibility, asteroid tracks and 
 });
 
 const codes = Object.keys(languages) as Locale[];
+
+void test('the published Quadrantids window includes the peak in dark, moonless Greenwich skies', () => {
+  const { peak, greenwich } = quadrantidsForecast;
+  assert.equal(peak, '2027-01-04T03:25:00Z');
+  assert.ok(Date.parse(greenwich.start) < Date.parse(peak));
+  assert.ok(Date.parse(peak) < Date.parse(greenwich.end));
+  const observer = new Observer(greenwich.latitude, greenwich.longitude, greenwich.height);
+  for (const time of [greenwich.start, peak, greenwich.end]) {
+    const date = new Date(time);
+    for (const [body, limit] of [[Body.Sun, -18], [Body.Moon, -1]] as const) {
+      const { ra, dec } = Equator(body, date, observer, true, true);
+      assert.ok(Horizon(date, observer, ra, dec, 'normal').altitude < limit, time);
+    }
+  }
+  const { fraction, moonrise } = quadrantidsMoonConditions();
+  assert.ok(fraction > 0.11 && fraction < 0.13);
+  assert.ok(MoonPhase(new Date(peak)) > 270);
+  assert.ok(moonrise && moonrise.getTime() > Date.parse(greenwich.end));
+  assert.ok(moonrise.getTime() < Date.parse('2027-01-04T05:45:00Z'));
+});
+
+void test('the Quadrantids forecast is translated in every language', () => {
+  for (const locale of codes) {
+    for (const key of [
+      '{{year}} 年象限仪座流星雨观测预报',
+      '预报极大（UTC）',
+      '英国格林尼治示例时段（UTC）',
+      '实际峰值可能偏离预报。各地适合观测的时段取决于当地天色、辐射点高度和月光。',
+      '辐射点在牧夫座北部（赤经 {{ra}}°、赤纬 +{{dec}}°）。用肉眼观察开阔的暗空，流星可能出现在天空各处。',
+      '极大时为残月，约 {{fraction}} 被照亮。格林尼治的示例时段内处于天文黑夜，月亮在地平线下。',
+      '当地月出约在 {{time}} UTC。',
+      '在 3D 中查看极大时的月相',
+    ]) {
+      assert.ok(Object.hasOwn(languages[locale].messages, key), `${locale}: ${key}`);
+    }
+  }
+});
 
 void test('published Earth apsis dates agree with the planner on the UTC day', () => {
   const { year, events } = publishedEarthApsides;
