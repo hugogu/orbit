@@ -121,6 +121,7 @@ void test('body profile keeps its action and key facts before the portrait', asy
   const action = html.indexOf('class="seo-primary-action"');
   const facts = html.indexOf('class="profile-key-facts"');
   const portrait = html.indexOf('class="seo-hero"');
+  assert.ok(html.includes('class="profile-cover body-profile-cover"'));
   assert.ok(action >= 0 && action < facts && facts < portrait);
   assert.equal(html.match(/class="seo-primary-action"/g)?.length, 1);
 });

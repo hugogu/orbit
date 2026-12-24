@@ -483,7 +483,7 @@ export default async function BodyPage({ params }: PageProps) {
           <span aria-hidden="true">/</span>
           <span>{name}</span>
         </nav>
-        <div className="profile-cover">
+        <div className="profile-cover body-profile-cover">
           <div className="profile-cover-copy">
             <div className="profile-cover-title">
               <p className="seo-eyebrow">
