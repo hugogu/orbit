@@ -114,6 +114,17 @@ const bodyPage = readFileSync(
   'utf8',
 );
 
+void test('body profile keeps its action and key facts before the portrait', async () => {
+  const html = renderToStaticMarkup(await BodyPage({
+    params: Promise.resolve({ locale: 'en-US', id: 'earth' }),
+  }));
+  const action = html.indexOf('class="seo-primary-action"');
+  const facts = html.indexOf('class="profile-key-facts"');
+  const portrait = html.indexOf('class="seo-hero"');
+  assert.ok(action >= 0 && action < facts && facts < portrait);
+  assert.equal(html.match(/class="seo-primary-action"/g)?.length, 1);
+});
+
 void test('solar profile shows the expanded chapters and mission sources in all locales', async () => {
   for (const locale of Object.keys(languages) as Locale[]) {
     const html = renderToStaticMarkup(await BodyPage({

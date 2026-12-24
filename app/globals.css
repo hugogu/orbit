@@ -170,9 +170,13 @@ body {
 .profile-cover {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(535px, auto) auto;
   align-items: center;
-  gap: 24px;
-  min-height: 535px;
+  column-gap: 24px;
+}
+.profile-cover .seo-hero {
+  grid-column: 2;
+  grid-row: 1;
 }
 .profile-cover-copy {
   padding-block: 48px;
@@ -288,6 +292,8 @@ body {
 .profile-key-facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-column: 1 / -1;
+  grid-row: 2;
   border-block: 1px solid #ffffff18;
   padding-block: 28px;
   margin: 30px 0 65px;
@@ -869,8 +875,8 @@ body {
     padding-top: 36px;
   }
   .profile-cover-details {
-    order: 2;
-    margin-top: 28px;
+    order: 1;
+    margin-top: 20px;
   }
   .seo-article h1 {
     font-size: clamp(40px, 11vw, 64px);
@@ -882,7 +888,7 @@ body {
     margin-bottom: 24px;
   }
   .seo-hero {
-    order: 1;
+    order: 3;
     max-width: 440px;
     width: 100%;
     margin: 0 auto;
@@ -891,6 +897,7 @@ body {
     margin-top: -8px;
   }
   .profile-key-facts {
+    order: 2;
     grid-template-columns: minmax(0, 1fr);
     margin: 28px 0 36px;
     padding: 12px 0;
