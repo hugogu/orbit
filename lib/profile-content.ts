@@ -845,6 +845,18 @@ export const profileContent: Record<string, ProfileContent> = {
       },
     ],
   },
+  'tempel-tuttle': {
+    headline: '55P/坦普尔—塔特尔彗星',
+    intro:
+      '轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。',
+    sections: [],
+    groups: [
+      {
+        heading: '理解轨道模型',
+        indices: curiosities['tempel-tuttle'].map((_, index) => index),
+      },
+    ],
+  },
   '67p': {
     headline: '罗塞塔追随的双叶形世界',
     intro:

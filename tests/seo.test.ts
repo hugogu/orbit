@@ -70,6 +70,7 @@ import {
   uranusTiltNote,
 } from '../lib/profile-properties';
 import { bodies, regions } from '../lib/solar';
+import { comets } from '../lib/comets';
 import {
   solarSystemItem,
   wikidataClasses,
@@ -284,6 +285,21 @@ void test('Halley profile links both meteor guides and each guide links back in 
         `${locale}: ${id} return link`,
       );
     }
+  }
+});
+
+void test('55P profile and Leonids guide link to each other in every locale', async () => {
+  for (const locale of seoLocales) {
+    const route = languages[locale].route;
+    const profile = renderToStaticMarkup(
+      await BodyPage({ params: Promise.resolve({ locale: route, id: 'tempel-tuttle' }) }),
+    );
+    assert.ok(profile.includes(`href="${eventDetailsPath(locale, 'leonids')}"`));
+    assert.ok(profile.includes(renderToStaticMarkup(translator(locale)(comets.find((item) => item.id === 'tempel-tuttle')!.fact))));
+    const guide = renderToStaticMarkup(
+      await EventPage({ params: Promise.resolve({ locale: route, id: 'leonids' }) }),
+    );
+    assert.ok(guide.includes(`href="${bodyDetailsPath(locale, 'tempel-tuttle')}"`));
   }
 });
 

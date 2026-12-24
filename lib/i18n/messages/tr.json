@@ -2083,7 +2083,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "EPOXI’nin yakın geçişinde iki şişkin ucu ve dar bir ortası olan bir çekirdek görüntülendi.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "İki uçtaki engebeli arazi, aralarındaki daha pürüzsüz boyunla tezat oluşturur.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "Konumlar ortak tarih ve JPL’nin referans epokundaki yörünge elemanlarıyla hesaplanır. İki cisim modeli gezegen tedirginliklerini ve gaz çıkışını içermez. Epoktan uzaklaştıkça dönüş tarihleri daha belirsiz olur.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Çekirdek şekilleri ölçülmüş veya gözleme dayalı yaklaşıklıklardır. Yüzey haritaları gözlenen alanları kapsar, diğer alanlar düz renkle gösterilir. Dönüş, koma ve kuyruklar temsili olarak çizilir.",
   "模型主题": "Model konuları",
   "轨道与坐标": "Yörüngeler ve koordinatlar",
   "外观与比例": "Görünüm ve ölçek",
@@ -2289,5 +2288,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethon’un yörüngesi çok dışmerkezlidir ve günberi uzaklığı yaklaşık 0,14 AB’dir. Göktaşı parçacıklarını nasıl saldığı hâlâ araştırılıyor. Yörünge, belirli bir çağdaki JPL öğelerine dayalı iki cisim yaklaşımıdır; Dünya’ya yakın geçişleri veya meteor yağmurlarını öngörmek için uygun değildir.",
   "低亮红色模式": "Loş kırmızı mod",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Cihaz ekranının parlaklığını kendiniz azaltın. Bu mod yalnızca Orbit görünümünü değiştirir; sistemi veya diğer uygulamaları kontrol etmez ve karanlığa uyumu garanti etmez.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Ana evre adları kesin anın çevresindeki bir aralığı belirtir; kesin saatler için “{{tab}}” bölümüne bakın."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Ana evre adları kesin anın çevresindeki bir aralığı belirtir; kesin saatler için “{{tab}}” bölümüne bakın.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "Leonidlerin ana kuyruklu yıldızı Güneş çevresindeki turunu yaklaşık 33 yılda tamamlar. Gösterilen küresel çekirdek ve kuyruk şematiktir.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Yörüngenin Dünya yörüngesine yaklaşması meteor fırtınası öngörmez; önceki dönüşlerden kalan toz şeritleri de belirleyicidir.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Çekirdeklerde gözlenen şekiller, yaklaşık şekiller veya açıkça belirtilen şematik küreler kullanılır. Yüzey haritaları yalnızca gözlenen bölgeleri kapsar; eksik alanlar düz renklidir. Dönüş, koma ve kuyruklar temsildir."
 }

@@ -18,10 +18,13 @@ function output(path: string) {
   return file;
 }
 const portraitsOnly = process.argv.includes('--portraits-only');
+const onlyId = process.argv.find((arg) => arg.startsWith('--id='))?.slice(5);
 // Square thumbnails contain only the subject. Wide cards keep it inside the central square crop.
-if (!portraitsOnly)
+if (!portraitsOnly && !onlyId)
   rmSync(resolve('public/og'), { recursive: true, force: true });
-const entries = catalogEntries();
+const entries = catalogEntries().filter(
+  (entry) => !onlyId || entry.data.id === onlyId,
+);
 for (const entry of entries) {
   const image = await renderPortrait(entry);
   const attribution = imageAttribution(entry, portraitCredit(entry));

@@ -2083,7 +2083,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "De EPOXI-passage toonde een kern met twee bolle uiteinden en een smal midden.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "Het ruwe terrein aan de uiteinden contrasteert met de gladdere hals ertussen.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "Posities gebruiken de gedeelde datum en JPL-baanelementen voor een referentie-epoch. Het tweelichamenmodel laat planeetstoringen en gasuitstoot buiten beschouwing. Terugkeerdata worden verder van die epoch minder nauwkeurig.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Kernvormen zijn gemeten of benaderd op basis van waarnemingen. Kaarten bestrijken waargenomen gebieden, de rest is egaal. Rotatie, coma en staarten zijn schematisch.",
   "模型主题": "Modelonderwerpen",
   "轨道与坐标": "Banen en coördinaten",
   "外观与比例": "Uiterlijk en schaal",
@@ -2289,5 +2288,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "De baan van Phaethon is sterk excentrisch, met een perihelium rond 0,14 AE. Hoe meteoroïden vrijkomen wordt nog onderzocht. De baan is een tweelichamenbenadering op basis van JPL-elementen voor een bepaald tijdstip, niet geschikt voor voorspellingen van nauwe passages of meteorenregens.",
   "低亮红色模式": "Gedimde rode modus",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verlaag zelf de schermhelderheid. Deze modus verandert alleen Orbit, niet het systeem of andere apps, en garandeert geen gewenning aan het donker.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "De namen van de hoofdfasen duiden een periode rond het exacte tijdstip aan; zie “{{tab}}” voor de precieze tijden."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "De namen van de hoofdfasen duiden een periode rond het exacte tijdstip aan; zie “{{tab}}” voor de precieze tijden.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "De moederkomeet van de Leoniden draait in ongeveer 33 jaar om de zon. De bolvormige kern en staart zijn schematisch.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Een baan dicht bij die van de aarde voorspelt geen meteorenstorm; ook stofbanen van eerdere terugkeer zijn bepalend.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Komeetkernen gebruiken waargenomen vormen, benaderingen of duidelijk gemarkeerde schematische bollen. Oppervlaktekaarten tonen alleen waargenomen gebieden; ontbrekende delen zijn effen. Rotatie, coma en staarten zijn illustratief."
 }

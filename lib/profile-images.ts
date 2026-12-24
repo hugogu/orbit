@@ -115,6 +115,12 @@ export function portraitCredit(entry: CatalogEntry): PortraitCredit {
   const surface = surfaceCredits[entry.data.id];
   if (surface) return surface;
   if (entry.kind === 'comet') {
+    if (entry.data.shapeKind === 'schematic')
+      return {
+        name: entry.data.shapeSource,
+        url: entry.data.shapeSourceUrl,
+        license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      };
     if (entry.data.texture)
       return {
         name: entry.data.shapeSource,

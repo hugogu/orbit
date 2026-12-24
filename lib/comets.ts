@@ -15,9 +15,9 @@ export type Comet = OrbitalElements & {
   /** Neutral low-albedo nucleus color; the brighter color is reserved for paths and activity. */
   surfaceColor: string;
   /** Local normalized mesh key. The model is fetched only when this comet is selected. */
-  shapeModel: string;
+  shapeModel: string | null;
   /** Whether the bundled mesh is measured from observations or an explicit approximation. */
-  shapeKind: 'measured' | 'observational-approximation';
+  shapeKind: 'measured' | 'observational-approximation' | 'schematic';
   shapeSource: string;
   shapeSourceUrl: string;
   /** A map registered to the bundled nucleus mesh. */
@@ -30,7 +30,7 @@ export type Comet = OrbitalElements & {
 export const cometModelNote =
   '位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。';
 export const cometVisualNote =
-  '彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。';
+  '彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。';
 
 // Rounded JPL SBDB osculating elements retrieved 2026-09-07.
 // The epoch-aware solutions below retain the full precision SBDB snapshot.
@@ -211,11 +211,38 @@ export const comets: Comet[] = [
     fact: '两端的粗糙地形与中间较平滑的颈部形成对比。',
     source: '103p-hartley-hartley-2',
   },
+  {
+    id: 'tempel-tuttle',
+    name: '坦普尔—塔特尔彗星',
+    en: '55P / TEMPEL–TUTTLE',
+    color: '#b5d8ed',
+    surfaceColor: '#625c55',
+    shapeModel: null,
+    shapeKind: 'schematic',
+    shapeSource: 'ORBIT schematic sphere; orbit data NASA/JPL SBDB',
+    shapeSourceUrl:
+      'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=55P',
+    au: 10.338,
+    e: 0.90555,
+    inc: 162.487,
+    period: 12141.56,
+    phase: 0,
+    distance: 32.05,
+    description:
+      '狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。',
+    fact: '轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。',
+    source: '55p-tempel-tuttle',
+  },
 ];
 
 // epoch JD(TDB), a(AU), e, i/node/peri/M(degrees), period(days).
 // https://ssd-api.jpl.nasa.gov/sbdb.api?full-prec=true&sstr=1P (and 2P, 67P, C/1995 O1).
 const solutions: Record<string, number[]> = {
+  // NASA/JPL SBDB solution J985/69, retrieved 2026-12-24; ecliptic J2000, JD(TDB), AU, degrees, days.
+  'tempel-tuttle': [
+    2451040.5, 10.3383382297577, 0.905552720972412, 162.486575379434,
+    235.270989149082, 172.5002736828059, 4.97833968468816, 12141.56115249823,
+  ],
   halley: [
     2439875.5, 17.92863504856923, 0.9679359956953211, 162.1905300439129,
     59.09894720612437, 112.2414314637764, 274.3823371366792, 27728.04608790421,

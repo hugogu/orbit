@@ -15,6 +15,7 @@ import { languages, translator, type Locale } from '../lib/i18n';
 
 void test('Leonids guide distinguishes comet returns from meteor storms in every language', () => {
   const topic = eventTopic('leonids')!;
+  assert.deepEqual(topic.bodies, ['tempel-tuttle']);
   assert.match(topic.headline, /33 年.*并非定期/);
   assert.match(topic.intro, /1833 年.*1966 年.*不保证/);
   assert.match(topic.sections[0].text, /历次回归.*1999 至 2002 年.*不能据此推断/);

@@ -2083,7 +2083,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "Le survol d’EPOXI a révélé un noyau aux deux extrémités renflées et au centre étroit.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "Le terrain accidenté des extrémités contraste avec le col plus lisse qui les relie.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "Les positions utilisent la date commune et les éléments orbitaux du JPL à une époque de référence. Le modèle à deux corps néglige les perturbations planétaires et le dégazage, ce qui réduit la précision des dates de retour loin de cette époque.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "La forme du noyau est mesurée ou approximée à partir d’observations. Les cartes couvrent les zones observées, le reste est en aplat. La rotation, la chevelure et les queues sont schématiques.",
   "模型主题": "Thèmes du modèle",
   "轨道与坐标": "Orbites et coordonnées",
   "外观与比例": "Aspect et échelle",
@@ -2289,5 +2288,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "L’orbite de Phaéton est très excentrique et son périhélie se situe vers 0,14 UA. La libération des météoroïdes reste étudiée. L’orbite est une approximation à deux corps fondée sur les éléments JPL d’une époque donnée; elle ne permet pas de prévoir les approches de la Terre ni les pluies de météores.",
   "低亮红色模式": "Mode rouge tamisé",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Réduisez vous-même la luminosité de votre appareil. Ce mode ne modifie que Orbit, pas le système ni les autres applications, et ne garantit pas l’adaptation à l’obscurité.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Les noms des phases principales désignent une période autour de leur instant exact ; consultez « {{tab}} » pour les heures précises."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Les noms des phases principales désignent une période autour de leur instant exact ; consultez « {{tab}} » pour les heures précises.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "La comète mère des Léonides tourne autour du Soleil en environ 33 ans. Le noyau sphérique et la queue représentés sont schématiques.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Une orbite proche de celle de la Terre ne prédit pas une tempête de météores ; les filaments de poussière des passages précédents comptent aussi.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Les noyaux utilisent des formes observées, des approximations ou des sphères schématiques clairement indiquées. Les cartes ne couvrent que les régions observées ; le reste est uni. Rotation, coma et queues sont illustratives."
 }
