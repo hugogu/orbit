@@ -199,7 +199,9 @@ export function eventsIndexTitle(locale: Locale) {
 
 export function eventTitle(topic: EventTopic, locale: Locale) {
   const t = translator(locale);
-  return t('{{name}}：成因、周期与观测', { name: t(topic.name) });
+  return t(topic.searchTitle ?? '{{name}}：成因、周期与观测', {
+    name: t(topic.name),
+  });
 }
 
 export function occurrenceName(event: EventOccurrence, locale: Locale) {

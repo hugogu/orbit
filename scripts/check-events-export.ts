@@ -16,6 +16,8 @@ import {
   seoSiteName,
 } from '../lib/seo';
 import { eventTopics } from '../lib/event-guide';
+import { publishedEarthApsides } from '../lib/earth-apsides';
+import { decodeShareView } from '../lib/share-view';
 import {
   eventOccurrences,
   occurrenceImagePath,
@@ -220,6 +222,27 @@ for (const locale of seoLocales) {
     );
     assert.ok(page.html.includes(escapeHtml(t(topic.intro))), path);
     assert.ok(page.html.includes(escapeHtml(t(topic.observing[0]))), path);
+    if (topic.id === 'perihelion-aphelion') {
+      const { year, source, events } = publishedEarthApsides;
+      assert.ok(page.html.includes(escapeHtml(t('{{year}} 年地球近日点与远日点', { year }))), path);
+      assert.ok(page.html.includes(escapeHtml(source)), path);
+      for (const { utc, label } of events) {
+        assert.ok(
+          htmlTagAttributes(page.html, 'time').some((attributes) => attributes.get('datetime') === utc),
+          `${path}: time element for ${utc}`,
+        );
+        const action = htmlTagAttributes(page.html, 'a').find((attributes) => {
+          const href = attributes.get('href');
+          if (!href?.startsWith('/?')) return false;
+          const url = new URL(href.replaceAll('&amp;', '&'), absoluteSiteUrl('/'));
+          const view = decodeShareView(url.searchParams, url.hash.slice(1));
+          return view.selected === 'earth' && view.paused &&
+            view.time === Date.parse(utc) && url.searchParams.get('lang') === locale;
+        });
+        assert.ok(action, `${path}: paused Earth view for ${utc}`);
+        assert.ok(page.html.includes(escapeHtml(t('在 3D 中查看{{event}}', { event: t(label) }))), path);
+      }
+    }
     const dataNote = eventPlanetPlannerTab(topic)
       ? '周期是长期平均值，具体事件日期由近期天象按模拟时间独立计算；几何时刻与当地最佳观测时段并不相同。'
       : '活跃期、极大日期与出现率为多年平均值，实际情况每年略有差别；计划观测时请以当年的预报为准。';

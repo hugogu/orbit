@@ -12,6 +12,17 @@ export type EarthApsis = {
   distanceKm: number;
 };
 
+// USNO's published UTC times, rounded to the minute. The interactive planner
+// independently computes apsides across the simulation clock's full range.
+export const publishedEarthApsides = {
+  year: 2027,
+  source: 'https://aa.usno.navy.mil/calculated/seasons?dst=false&submit=Get+Data&tz=0&tz_label=true&tz_sign=1&year=2027',
+  events: [
+    { label: '地球近日点', utc: '2027-01-03T02:33:00Z' },
+    { label: '地球远日点', utc: '2027-07-05T05:06:00Z' },
+  ],
+};
+
 /** The next occurrence of each Earth–Sun distance extreme in the simulation range. */
 export function calculateEarthApsides(start: number): EarthApsis[] {
   if (!validTime(start)) throw new Error('请选择 1700—2200 年内的有效日期。');

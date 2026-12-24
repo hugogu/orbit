@@ -26,6 +26,7 @@ export type EventCategory = {
 export type EventTopic = {
   id: string;
   name: string;
+  searchTitle?: string;
   en: string;
   category: EventCategoryId;
   /** When it recurs, in words. Shown beside the name wherever it is listed. */
@@ -904,6 +905,7 @@ export const eventTopics: EventTopic[] = [
   {
     id: 'perihelion-aphelion',
     name: '近日点与远日点',
+    searchTitle: '{{name}}：日期与日地距离',
     en: 'Perihelion and aphelion',
     category: 'sun-earth',
     season: '每年各一次',

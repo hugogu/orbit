@@ -1,4 +1,7 @@
 {
+  "{{name}}：日期与日地距离": "{{name}} der Erde: Termine und Entfernungen",
+  "{{year}} 年地球近日点与远日点": "Perihel und Aphel der Erde {{year}}",
+  "在 3D 中查看{{event}}": "{{event}} in 3D ansehen",
   "25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。": "25,40 Tage sind die in der Szene verwendete einheitliche Näherung für die Rotationsperiode, nicht die Periode aller Sonnenbreiten. Das Sonnenplasma rotiert unterschiedlich schnell: am Äquator in etwa 25 Tagen, nahe den Polen in etwa 36 Tagen.",
   "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "Die 97,77° von Uranus sind die Bahnneigung der Rotationsachse nach NASA/NSSDC, mit dem durch die Drehrichtung definierten Pol. Ein Wert über 90° bedeutet rückläufige Rotation. Die 82,23° Äquatorneigung im selben Datenblatt sind der Ergänzungswinkel bei anderer Polkonvention; sie beschreiben keine andere Ausrichtung.",
   "为什么月相周期比绕地球公转周期更长？": "Warum dauert der Mondphasenzyklus länger als ein Umlauf um die Erde?",

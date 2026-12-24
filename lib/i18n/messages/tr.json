@@ -1,4 +1,7 @@
 {
+  "{{name}}：日期与日地距离": "Dünya: {{name}}, tarihler ve uzaklıklar",
+  "{{year}} 年地球近日点与远日点": "{{year}} yılında Dünya’nın günberisi ve günötesi",
+  "在 3D 中查看{{event}}": "3B olarak görüntüle: {{event}}",
   "25.40 天是场景采用的单一近似自转周期，并非太阳所有纬度的共同周期。太阳等离子体存在差异自转：赤道约 25 天，极区约 36 天。": "25,40 gün, sahnede kullanılan tek bir yaklaşık dönme süresidir; Güneş'in tüm enlemleri için ortak bir süre değildir. Güneş plazması farklı hızlarda döner: ekvatorda yaklaşık 25 günde, kutuplara yakın bölgelerde ise 36 günde.",
   "天王星的 97.77° 是 NASA/NSSDC 所列的轨道斜率（obliquity to orbit），采用自转方向确定的极点，因此超过 90° 表示逆行自转。同一资料表的赤道倾角 82.23° 是其补角，采用另一极点约定；两者不代表不同的姿态。": "Uranüs için 97,77°, NASA/NSSDC’nin dönüş yönüyle tanımlanan kutbu kullanan yörünge eğikliğidir; 90° üstü ters yönde dönüşü gösterir. Aynı veri sayfasındaki 82,23° ekvator eğikliği, başka bir kutup uzlaşımındaki bütünler açıdır; farklı bir yönelimi anlatmaz.",
   "为什么月相周期比绕地球公转周期更长？": "Ay evreleri döngüsü neden Ay’ın Dünya çevresindeki yörünge süresinden daha uzundur?",

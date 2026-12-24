@@ -9,6 +9,7 @@ import {
   topicsByCategory,
   type EventTopic,
 } from '../../lib/event-guide';
+import { publishedEarthApsides } from '../../lib/earth-apsides';
 import {
   languages,
   localePath,
@@ -19,6 +20,7 @@ import {
 import GitHubLink from '../../components/github-link';
 import LanguagePicker from '../../components/language-picker';
 import ProfileShare from '../../components/profile-share';
+import { explorerHref } from '../../lib/share-view';
 import EventOccurrencePage, {
   occurrenceMetadata,
 } from './event-occurrence-page';
@@ -63,6 +65,36 @@ type ResolvedPage =
 /** Averaged dates and rates describe a long-term pattern, not a given year. */
 const dataNote =
   '活跃期、极大日期与出现率为多年平均值，实际情况每年略有差别；计划观测时请以当年的预报为准。';
+
+function EarthApsisDates({ locale }: { locale: Locale }) {
+  const t = translator(locale);
+  const formatDate = new Intl.DateTimeFormat(languages[locale].intl, {
+    dateStyle: 'long',
+    timeStyle: 'short',
+    timeZone: 'UTC',
+    hourCycle: 'h23',
+  });
+  const { year, source, events } = publishedEarthApsides;
+  return (
+    <section className="seo-section" aria-labelledby="earth-apsis-dates">
+      <h2 id="earth-apsis-dates">{t('{{year}} 年地球近日点与远日点', { year })}</h2>
+      <dl className="seo-facts">
+        {events.map(({ label, utc }) => (
+          <div key={utc}>
+            <dt>{t(label)}</dt>
+            <dd><time dateTime={utc}>{formatDate.format(Date.parse(utc))} UTC</time></dd>
+            <dd>
+              <a className="seo-source-link" href={explorerHref(locale, 'earth', `t=${utc}&p=1`)}>
+                {t('在 3D 中查看{{event}}', { event: t(label) })}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <a className="seo-source-link" href={source}>U.S. Naval Observatory (USNO)</a>
+    </section>
+  );
+}
 
 export function generateStaticParams() {
   // Vercel redirects this legacy URL before serving static files.
@@ -219,6 +251,7 @@ export default async function EventPage({ params }: PageProps) {
             />
           </div>
         </div>
+        {topic.id === 'perihelion-aphelion' && <EarthApsisDates locale={locale} />}
         <dl className="profile-key-facts">
           {topic.facts.slice(0, 3).map((fact) => (
             <div key={fact.label}>

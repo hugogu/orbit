@@ -1,4 +1,4 @@
-export type HtmlTagName = 'html' | 'link' | 'meta';
+export type HtmlTagName = 'a' | 'html' | 'link' | 'meta' | 'time';
 
 export function htmlTagAttributes(source: string, tagName: HtmlTagName) {
   const tags = source.match(new RegExp(`<${tagName}\\b[^>]*>`, 'gi')) ?? [];

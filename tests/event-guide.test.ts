@@ -8,6 +8,7 @@ import {
   topicsByCategory,
 } from '../lib/event-guide';
 import { catalogEntry, eventAction, eventPlanetPlannerTab } from '../lib/seo';
+import { calculateEarthApsides, publishedEarthApsides } from '../lib/earth-apsides';
 import { languages, translator, type Locale } from '../lib/i18n';
 
 void test('Leonids guide distinguishes comet returns from meteor storms in every language', () => {
@@ -44,6 +45,25 @@ void test('occultation guidance separates lunar visibility, asteroid tracks and 
 });
 
 const codes = Object.keys(languages) as Locale[];
+
+void test('published Earth apsis dates agree with the planner on the UTC day', () => {
+  const { year, events } = publishedEarthApsides;
+  const predicted = calculateEarthApsides(Date.UTC(year, 0, 1));
+  assert.deepEqual(predicted.map(({ kind }) => kind), ['perihelion', 'aphelion']);
+  assert.deepEqual(
+    predicted.map(({ peak }) => new Date(peak).toISOString().slice(0, 10)),
+    events.map(({ utc }) => utc.slice(0, 10)),
+  );
+  for (const locale of codes) {
+    for (const key of [
+      '{{name}}：日期与日地距离',
+      '{{year}} 年地球近日点与远日点',
+      '在 3D 中查看{{event}}',
+    ]) {
+      assert.ok(Object.hasOwn(languages[locale].messages, key), `${locale}: ${key}`);
+    }
+  }
+});
 
 void test('blue moon guide distinguishes almanac and astronomical season boundaries in every language', () => {
   const topic = eventTopic('blue-moon')!;
