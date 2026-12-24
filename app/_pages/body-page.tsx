@@ -483,7 +483,7 @@ export default async function BodyPage({ params }: PageProps) {
           <span aria-hidden="true">/</span>
           <span>{name}</span>
         </nav>
-        <div className="profile-cover">
+        <div className="profile-cover body-profile-cover">
           <div className="profile-cover-copy">
             <div className="profile-cover-title">
               <p className="seo-eyebrow">
@@ -527,6 +527,14 @@ export default async function BodyPage({ params }: PageProps) {
               </div>
             </div>
           </div>
+          <dl className="profile-key-facts">
+            {keyFacts.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
           <figure className="seo-hero">
             {/* Build-time renders avoid a WebGL scene and an image-optimization server on static pages. */}
             <Image
@@ -548,14 +556,6 @@ export default async function BodyPage({ params }: PageProps) {
             </figcaption>
           </figure>
         </div>
-        <dl className="profile-key-facts">
-          {keyFacts.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
         <div className="profile-reading-layout">
           <aside className="profile-toc">
             <nav aria-label={t('资料导航')}>

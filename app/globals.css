@@ -174,6 +174,19 @@ body {
   gap: 24px;
   min-height: 535px;
 }
+.body-profile-cover {
+  grid-template-rows: minmax(535px, auto) auto;
+  row-gap: 0;
+  min-height: 0;
+}
+.body-profile-cover > .seo-hero {
+  grid-column: 2;
+  grid-row: 1;
+}
+.body-profile-cover > .profile-key-facts {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
 .profile-cover-copy {
   padding-block: 48px;
   min-width: 0;
@@ -872,6 +885,10 @@ body {
     order: 2;
     margin-top: 28px;
   }
+  .body-profile-cover .profile-cover-details {
+    order: 1;
+    margin-top: 20px;
+  }
   .seo-article h1 {
     font-size: clamp(40px, 11vw, 64px);
   }
@@ -887,8 +904,14 @@ body {
     width: 100%;
     margin: 0 auto;
   }
+  .body-profile-cover > .seo-hero {
+    order: 3;
+  }
   .seo-hero figcaption {
     margin-top: -8px;
+  }
+  .body-profile-cover > .profile-key-facts {
+    order: 2;
   }
   .profile-key-facts {
     grid-template-columns: minmax(0, 1fr);
