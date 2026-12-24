@@ -564,7 +564,7 @@ void test('every body retains its complete sourced fact pool in each language, i
         pool.length,
         asteroids.some((item) => item.id === id)
           ? 6
-          : ['tempel-1', 'borrelly', 'wild-2', 'hartley-2'].includes(id)
+          : ['tempel-1', 'borrelly', 'wild-2', 'hartley-2', 'tempel-tuttle'].includes(id)
             ? 20
             : 30,
       );

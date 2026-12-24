@@ -2069,7 +2069,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "The EPOXI flyby revealed a nucleus with two swollen ends and a narrow middle.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "Rough terrain at both ends contrasts with the smoother neck between them.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "Positions use the shared date and JPL orbital elements at a reference epoch. The two-body model omits planetary perturbations and outgassing, so return times grow less accurate farther from the epoch.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Nucleus shapes are measured or approximated from observations. Surface maps cover observed areas, with plain color elsewhere. Rotation, coma and tails are illustrative.",
   "模型主题": "Model topics",
   "轨道与坐标": "Orbits and coordinates",
   "外观与比例": "Appearance and scale",
@@ -2275,5 +2274,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethon has a highly eccentric orbit, reaching about 0.14 AU at perihelion. How it releases meteoroids remains under study. Its orbit is a two-body approximation from JPL elements at a specified epoch, unsuitable for close-approach or meteor-shower predictions.",
   "低亮红色模式": "Dim red mode",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Dim your device screen yourself. This mode changes only Orbit, not the system or other apps, and cannot guarantee dark adaptation.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Principal phase names describe a window around the exact instant; see “{{tab}}” for exact times."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Principal phase names describe a window around the exact instant; see “{{tab}}” for exact times.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "The parent comet of the Leonids orbits the Sun about every 33 years. The spherical nucleus and tail shown here are schematic.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "An orbit close to Earth’s orbit does not predict a meteor storm; storms also depend on dust filaments left by earlier returns.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Nuclei use observed shapes, approximations, or clearly marked schematic spheres. Surface maps cover only observed regions; missing areas use a plain color. Rotation, coma, and tails are illustrative."
 }

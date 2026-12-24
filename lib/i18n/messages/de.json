@@ -2069,7 +2069,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "Beim EPOXI-Vorbeiflug zeigte sich ein Kern mit zwei verdickten Enden und einer schmalen Mitte.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "Das raue Gelände an den Enden hebt sich vom glatteren Hals dazwischen ab.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "Die Positionen verwenden das gemeinsame Datum und JPL-Bahnelemente zu einer Referenzepoche. Das Zweikörpermodell lässt planetare Störungen und Ausgasung aus. Daher werden Rückkehrzeiten mit wachsendem Abstand zur Epoche ungenauer.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Kernformen sind gemessen oder aus Beobachtungen angenähert. Oberflächenkarten zeigen beobachtete Gebiete, andere Bereiche bleiben einfarbig. Rotation, Koma und Schweife sind schematisch.",
   "模型主题": "Modellthemen",
   "轨道与坐标": "Bahnen und Koordinaten",
   "外观与比例": "Aussehen und Maßstab",
@@ -2275,5 +2274,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "Phaethons Bahn ist stark exzentrisch; sein Perihel liegt bei etwa 0,14 AE. Wie er Meteoroiden freisetzt, wird noch erforscht. Die Bahn ist eine Zweikörpernäherung aus JPL-Elementen einer bestimmten Epoche und eignet sich nicht für Vorhersagen von Erdannäherungen oder Meteorschauern.",
   "低亮红色模式": "Gedämpfter Rotmodus",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Verringere die Bildschirmhelligkeit selbst. Dieser Modus ändert nur Orbit, nicht das System oder andere Apps, und garantiert keine Dunkeladaption.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Die Namen der Hauptphasen bezeichnen einen Zeitraum um den exakten Zeitpunkt; die genauen Zeiten stehen unter „{{tab}}“."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Die Namen der Hauptphasen bezeichnen einen Zeitraum um den exakten Zeitpunkt; die genauen Zeiten stehen unter „{{tab}}“.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "Der Mutterkomet der Leoniden umkreist die Sonne in etwa 33 Jahren. Der gezeigte kugelförmige Kern und Schweif sind schematisch.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Eine Bahn nahe der Erdbahn sagt keinen Meteorsturm voraus; auch Staubfilamente früherer Umläufe sind entscheidend.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Kometenkerne verwenden beobachtete Formen, Näherungen oder klar gekennzeichnete schematische Kugeln. Oberflächenkarten zeigen nur beobachtete Regionen; fehlende Bereiche sind einfarbig. Rotation, Koma und Schweife sind illustrativ."
 }

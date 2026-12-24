@@ -298,7 +298,7 @@ export const eventTopics: EventTopic[] = [
       '常年出现率不高，更适合当作长时间守候的项目。',
       '爆发年份会有专门的预报，值得提前关注。',
     ],
-    bodies: [],
+    bodies: ['tempel-tuttle'],
     sources: [nasaShower('leonids', 'Leonids'), imo],
   },
   {

@@ -2069,7 +2069,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "El sobrevuelo de EPOXI reveló un núcleo con dos extremos abultados y una zona central estrecha.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "El terreno accidentado de ambos extremos contrasta con el cuello más liso que los une.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "Las posiciones usan la fecha compartida y los elementos orbitales del JPL para una época de referencia. El modelo de dos cuerpos omite las perturbaciones planetarias y la emisión de gases, por lo que las fechas de retorno pierden precisión al alejarse de esa época.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Las formas del núcleo se han medido o aproximado con observaciones. Los mapas cubren las zonas observadas y el resto se muestra con color uniforme. La rotación, la coma y las colas son esquemáticas.",
   "模型主题": "Temas del modelo",
   "轨道与坐标": "Órbitas y coordenadas",
   "外观与比例": "Aspecto y escala",
@@ -2275,5 +2274,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "La órbita de Faetón es muy excéntrica y su perihelio está a unos 0,14 UA. Aún se investiga cómo libera meteoroides. La órbita es una aproximación de dos cuerpos basada en elementos JPL de una época concreta; no sirve para predecir encuentros cercanos ni lluvias de meteoros.",
   "低亮红色模式": "Modo rojo tenue",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Baja tú mismo el brillo del dispositivo. Este modo solo cambia Orbit, no el sistema ni otras apps, y no garantiza la adaptación a la oscuridad.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Los nombres de las fases principales abarcan un intervalo alrededor del instante exacto; consulta “{{tab}}” para ver las horas precisas."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Los nombres de las fases principales abarcan un intervalo alrededor del instante exacto; consulta “{{tab}}” para ver las horas precisas.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "El cometa progenitor de las Leónidas orbita el Sol cada 33 años aproximadamente. El núcleo esférico y la cola mostrados son esquemáticos.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Una órbita cercana a la terrestre no predice una tormenta de meteoros; también importan los filamentos de polvo de retornos anteriores.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Los núcleos usan formas observadas, aproximaciones o esferas esquemáticas señaladas. Los mapas cubren solo regiones observadas; las zonas faltantes son lisas. Rotación, coma y colas son ilustrativas."
 }

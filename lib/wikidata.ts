@@ -63,6 +63,7 @@ export const wikidataEntities: Record<
   'moon-charon': { item: 'Q6604', class: 'moon' },
   halley: { item: 'Q23054', class: 'comet' },
   encke: { item: 'Q166940', class: 'comet' },
+  'tempel-tuttle': { item: 'Q549166', class: 'comet' },
   '67p': { item: 'Q844672', class: 'comet' },
   'hale-bopp': { item: 'Q69854', class: 'comet' },
   ceres: { item: 'Q596', class: 'dwarfPlanet' },

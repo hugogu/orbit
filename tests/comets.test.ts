@@ -7,6 +7,7 @@ import {
   cometActivity,
   cometPerihelion,
   cometElements,
+  cometPosition,
 } from '../lib/comets.ts';
 import { J2000_MS, DAY_MS } from '../lib/simulation-time.ts';
 import { bodies, eccentricPosition, orbitPosition } from '../lib/solar.ts';
@@ -50,6 +51,21 @@ void test('model perihelion navigation moves strictly in both directions', () =>
   );
 });
 
+void test('55P epoch position agrees with JPL Horizons 1998 solution', () => {
+  // Horizons record 90000626, heliocentric ecliptic J2000, JD(TDB) 2451040.5,
+  // queried 2026-12-24: (1.722008948564083, -1.754721366096070,
+  // -0.7620372003212409) AU. Scene axes map ecliptic (x,y,z) to (x,z,-y).
+  const comet = comets.find((item) => item.id === 'tempel-tuttle')!;
+  const days = (Date.UTC(1998, 7, 15) - J2000_MS) / DAY_MS;
+  const actual = cometPosition(comet, days).map((value) => value / 3.1);
+  const expected = [1.722008948564083, -0.7620372003212409, 1.75472136609607];
+  assert.ok(
+    Math.hypot(...actual.map((value, i) => value - expected[i])) < 2e-5,
+  );
+  assert.equal(comet.shapeModel, null);
+  assert.equal(comet.shapeKind, 'schematic');
+});
+
 void test('revisiting an exact historical perihelion skips it in both directions', () => {
   const encke = comets.find((comet) => comet.id === 'encke')!;
   const launchDays = (Date.UTC(1745, 0, 1) - J2000_MS) / DAY_MS;
@@ -91,6 +107,7 @@ void test('comet profiles can label each snapshot epoch in every locale', () => 
       ['borrelly', 2459286.5],
       ['wild-2', 2458808.5],
       ['hartley-2', 2457152.5],
+      ['tempel-tuttle', 2451040.5],
     ],
   );
   for (const locale of Object.keys(languages) as (keyof typeof languages)[]) {
@@ -188,18 +205,20 @@ void test('comet nucleus meshes are body-specific and loaded shapes stay cached'
       }),
   );
   const modelBytes = new Map(
-    comets.map((comet) => {
-      const bytes = readFileSync(
-        `public/models/comets/${comet.shapeModel}.bin`,
-      );
-      return [
-        comet.id,
-        bytes.buffer.slice(
-          bytes.byteOffset,
-          bytes.byteOffset + bytes.byteLength,
-        ),
-      ] as const;
-    }),
+    comets
+      .filter((comet) => comet.shapeModel)
+      .map((comet) => {
+        const bytes = readFileSync(
+          `public/models/comets/${comet.shapeModel}.bin`,
+        );
+        return [
+          comet.id,
+          bytes.buffer.slice(
+            bytes.byteOffset,
+            bytes.byteOffset + bytes.byteLength,
+          ),
+        ] as const;
+      }),
   );
   const scene = new THREE.Scene();
   const system = createCometSystem(scene, {
@@ -282,7 +301,14 @@ void test('comet nucleus meshes are body-specific and loaded shapes stay cached'
     hartleyMap,
     'revisit keeps the paired map',
   );
-  for (const comet of comets) {
+  system.update('tempel-tuttle', 0, false);
+  assert.equal(
+    requests.length,
+    5,
+    'schematic nucleus does not request a model',
+  );
+  assertComaClearsNucleus();
+  for (const comet of comets.filter((item) => item.shapeModel)) {
     const model = parseAsteroidModel(modelBytes.get(comet.id)!);
     assert.ok(model.positions.length > 0, comet.id);
     assert.ok(model.indices.length > 0, comet.id);

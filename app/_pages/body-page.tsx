@@ -433,7 +433,7 @@ export default async function BodyPage({ params }: PageProps) {
   const content = profileContent[entry.data.id];
   const credit = portraitCredit(entry);
   const related = relatedEntries(entry);
-  const relatedEvents = ['halley', 'phaethon'].includes(entry.data.id)
+  const relatedEvents = ['halley', 'phaethon', 'tempel-tuttle'].includes(entry.data.id)
     ? eventTopics.filter((topic) => topic.bodies.includes(entry.data.id))
     : [];
   const jsonLd = profileJsonLd({
@@ -795,9 +795,11 @@ export default async function BodyPage({ params }: PageProps) {
               <div className="event-related">
                 <h3>{t('流星雨')}</h3>
                 <p>
-                  {t(entry.kind === 'asteroid' && entry.data.id === 'phaethon'
-                    ? entry.data.intro
-                    : '地球每年穿过哈雷彗星先前留下的碎屑，彗核无需同时靠近地球；下列季节是常年参考，并非精确预报。')}
+                  {t(entry.kind === 'comet' && entry.data.id === 'tempel-tuttle'
+                    ? entry.data.fact
+                    : entry.kind === 'asteroid' && entry.data.id === 'phaethon'
+                      ? entry.data.intro
+                      : '地球每年穿过哈雷彗星先前留下的碎屑，彗核无需同时靠近地球；下列季节是常年参考，并非精确预报。')}
                 </p>
                 <ul>
                   {relatedEvents.map((topic) => (

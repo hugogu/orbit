@@ -23,6 +23,11 @@ import { DEFAULT_ORBIT_LINE_WIDTH } from '../lib/orbit-line-width';
 const untranslated: Translate = (key) => key;
 
 function fallbackGeometry(comet: Comet) {
+  if (comet.shapeKind === 'schematic') {
+    const geometry = new THREE.SphereGeometry(1, 24, 16);
+    geometry.computeBoundingSphere();
+    return geometry;
+  }
   const geometry = new THREE.IcosahedronGeometry(1, 2);
   const scale =
     comet.id === 'encke'
@@ -164,6 +169,8 @@ export function createCometSystem(
     return geometry;
   };
   const ensureModel = (comet: Comet) => {
+    if (!comet.shapeModel) return;
+    const shapeModel = comet.shapeModel;
     const cached = modelCache.get(comet.id);
     if (cached) {
       setGeometry(comet, cached);
@@ -177,7 +184,7 @@ export function createCometSystem(
     const request = (async () => {
       try {
         const response = await fetch(
-          `/models/comets/${encodeURIComponent(comet.shapeModel)}.bin?v=comet-shape-v1`,
+          `/models/comets/${encodeURIComponent(shapeModel)}.bin?v=comet-shape-v1`,
           { signal: controller.signal },
         );
         if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -2069,7 +2069,6 @@
   "EPOXI 飞掠拍到一颗两端鼓起、中央狭窄的彗核。": "O sobrevoo da EPOXI revelou um núcleo com duas extremidades volumosas e um centro estreito.",
   "两端的粗糙地形与中间较平滑的颈部形成对比。": "O terreno irregular nas extremidades contrasta com o colo mais liso que as une.",
   "位置由共享日期和 JPL 带历元轨道参数计算。二体模型省略行星摄动和喷气效应，距离历元越远，回归时间的误差越大。": "As posições usam a data partilhada e os elementos orbitais do JPL numa época de referência. O modelo de dois corpos omite perturbações planetárias e libertação de gases, o que reduz a precisão das datas de retorno longe dessa época.",
-  "彗核采用观测形状或由观测约束的近似形状。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "A forma do núcleo é medida ou aproximada a partir de observações. Os mapas cobrem as áreas observadas e as restantes têm cor uniforme. A rotação, a coma e as caudas são esquemáticas.",
   "模型主题": "Tópicos do modelo",
   "轨道与坐标": "Órbitas e coordenadas",
   "外观与比例": "Aparência e escala",
@@ -2275,5 +2274,9 @@
   "法厄同的轨道十分偏心，近日点约为 0.14 AU。流星体如何从它释放出来仍在研究。轨道按 JPL 指定历元的根数作二体近似，不用于接近地球或流星雨预报。": "A órbita de Faetonte é muito excêntrica, com periélio a cerca de 0,14 UA. Ainda se estuda como liberta meteoroides. A órbita é uma aproximação de dois corpos baseada em elementos JPL de uma época definida e não serve para prever aproximações à Terra ou chuvas de meteoros.",
   "低亮红色模式": "Modo vermelho suave",
   "请自行调低设备亮度。此模式仅改变 Orbit 显示，无法控制系统或其他应用，也不能保证暗适应。": "Reduza você mesmo o brilho do dispositivo. Este modo altera apenas o Orbit, não o sistema nem outros apps, e não garante a adaptação ao escuro.",
-  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Os nomes das fases principais indicam um intervalo em torno do instante exato; consulte “{{tab}}” para ver os horários precisos."
+  "主相名称表示精确时刻附近的月相类别；精确时刻见「{{tab}}」。": "Os nomes das fases principais indicam um intervalo em torno do instante exato; consulte “{{tab}}” para ver os horários precisos.",
+  "坦普尔—塔特尔彗星": "Tempel–Tuttle",
+  "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "O cometa progenitor das Leônidas orbita o Sol em cerca de 33 anos. O núcleo esférico e a cauda mostrados são esquemáticos.",
+  "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Uma órbita próxima à da Terra não prevê uma tempestade de meteoros; também importam os filamentos de poeira de passagens anteriores.",
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Os núcleos usam formas observadas, aproximações ou esferas esquemáticas identificadas. Os mapas cobrem apenas regiões observadas; áreas ausentes usam cor uniforme. Rotação, coma e caudas são ilustrativas."
 }
