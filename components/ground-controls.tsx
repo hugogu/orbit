@@ -9,7 +9,13 @@ import type {
   ChosenLocationSource,
 } from '../lib/sky-events';
 import type { DeviceAttitudeController } from './use-device-attitude';
-import { solarTwilight } from '../lib/ground-sky';
+import {
+  groundBodies,
+  groundBodyVector,
+  groundVectorDirection,
+  horizonFrame,
+  solarTwilight,
+} from '../lib/ground-sky';
 import { DAY_MS, J2000_MS } from '../lib/simulation-time';
 
 export default function GroundControls({
@@ -19,6 +25,7 @@ export default function GroundControls({
   onChange,
   sensor,
   direction,
+  onPointAt,
   live,
   sandbox = false,
   nightVision,
@@ -30,6 +37,7 @@ export default function GroundControls({
   onChange: (location: SkyLocation, source: ChosenLocationSource) => void;
   sensor: DeviceAttitudeController;
   direction: { azimuth: number; altitude: number };
+  onPointAt: (id: string) => void;
   live: boolean;
   sandbox?: boolean;
   nightVision: boolean;
@@ -37,10 +45,20 @@ export default function GroundControls({
 }) {
   const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
+  const [targetId, setTargetId] = useState('');
   const panelId = useId();
-  const twilight = sandbox
-    ? null
-    : solarTwilight((time - J2000_MS) / DAY_MS, location);
+  const targetIdInput = useId();
+  const days = (time - J2000_MS) / DAY_MS;
+  const twilight = sandbox ? null : solarTwilight(days, location);
+  const target = sandbox
+    ? undefined
+    : groundBodies.find((body) => body.id === targetId);
+  const heading = target
+    ? groundVectorDirection(
+        groundBodyVector(target.id, days, location),
+        horizonFrame(days, location),
+      )
+    : null;
   return (
     <section
       className="ground-controls glass"
@@ -102,6 +120,44 @@ export default function GroundControls({
           {t('方位角')} {Math.round(direction.azimuth) % 360}° · {t('高度角')}{' '}
           {Math.round(direction.altitude)}°
         </output>
+        {!sandbox && (
+          <div className="ground-target">
+            <label htmlFor={targetIdInput}>{t('查找天体')}</label>
+            <select
+              id={targetIdInput}
+              value={targetId}
+              onChange={(event) => setTargetId(event.target.value)}
+            >
+              <option value="" disabled>
+                {t('选择天体')}
+              </option>
+              {groundBodies.map((body) => (
+                <option key={body.id} value={body.id}>
+                  {t(body.name)}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="jump-button"
+              disabled={!target}
+              onClick={() => {
+                if (!target) return;
+                if (sensor.enabled) sensor.stop();
+                onPointAt(target.id);
+              }}
+            >
+              {t('将视野对准目标')}
+            </button>
+            {heading && (
+              <p className="little-note ground-target-direction">
+                {t('方位角')} {Math.round(heading.azimuth) % 360}° ·{' '}
+                {t('高度角')} {Math.round(heading.altitude)}°
+                {heading.belowHorizon && <> · {t('当前位于地平线以下')}</>}
+              </p>
+            )}
+          </div>
+        )}
         <section className="ground-guide-legend" aria-label={t('天空参考线')}>
           <span>
             <i className="ground-guide-swatch horizon" aria-hidden="true" />

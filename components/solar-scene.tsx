@@ -131,6 +131,7 @@ export type SceneHandle = {
   /** Where the camera sits now, relative to whatever it is framing. */
   pose: () => CameraPose;
   time: () => number;
+  pointAtGroundBody: (id: string) => void;
 };
 export default function SolarScene({
   state,
@@ -1424,6 +1425,7 @@ export default function SolarScene({
           }
         },
         time: () => time,
+        pointAtGroundBody: (id) => groundSky.pointAt(id),
         pose: (): CameraPose => {
           const pan = controls.target.clone().sub(newTarget).divideScalar(framingDistance || 1);
           return {

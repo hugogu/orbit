@@ -7,6 +7,7 @@ import ts from 'typescript';
 import {
   defaultLocale,
   detectLocale,
+  getMessages,
   languageUrl,
   languages,
   localePath,
@@ -356,6 +357,13 @@ void test('ground sky explains the geometric horizon and local obstructions in e
     '画面使用理想几何地平线，不考虑当地地形和建筑遮挡；地平线上方也不保证现场可见。星空保留教学显示，不模拟天气、光污染和大气折射。';
   for (const locale of codes) {
     const translated = translator(locale)(note);
+    const messages = getMessages(locale);
+    for (const key of ['查找天体', '将视野对准目标', '当前位于地平线以下']) {
+      assert.ok(
+        Object.hasOwn(messages, key) && messages[key],
+        `${locale}: ${key}`,
+      );
+    }
     const html = renderToStaticMarkup(
       createElement(
         I18nProvider,
@@ -378,10 +386,19 @@ void test('ground sky explains the geometric horizon and local obstructions in e
           live: false,
           nightVision: true,
           onNightVisionChange: () => {},
+          onPointAt: () => {},
         }),
       ),
     );
     assert.ok(html.includes(translated), locale);
+    assert.ok(
+      html.includes(renderToStaticMarkup(messages['查找天体'])),
+      locale,
+    );
+    assert.ok(
+      html.includes(renderToStaticMarkup(messages['将视野对准目标'])),
+      locale,
+    );
     assert.ok(html.includes(translator(locale)('低亮红色模式')), locale);
     assert.ok(
       html.includes(

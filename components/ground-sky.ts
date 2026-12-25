@@ -5,6 +5,7 @@ import {
   groundBodies,
   groundBodyDisplay,
   groundBodyVector,
+  groundVectorDirection,
   groundViewDirection,
   horizonFrame,
 } from '../lib/ground-sky';
@@ -161,6 +162,7 @@ export function createGroundSky(
     lastLocale: Translate | null = null;
   let lastSandbox: SandboxRun | null = null;
   let lastDirection = '';
+  let pendingTarget: string | null = null;
   let frame = horizonFrame(0, {
     latitude: 0,
     longitude: 0,
@@ -235,12 +237,18 @@ export function createGroundSky(
   canvas.addEventListener('keydown', key);
   return {
     camera,
+    pointAt(id: string) {
+      if (!active) return;
+      pendingTarget = id;
+      onChange();
+    },
     setActive(value: boolean) {
       if (value === active) return;
       active = value;
       root.visible = value;
       labels.hidden = !value;
       pointers.clear();
+      pendingTarget = null;
     },
     update(
       days: number,
@@ -368,6 +376,13 @@ export function createGroundSky(
           ({ azimuth, altitude } = groundViewDirection(localCamera));
           controlled = false;
         }
+        const target =
+          pendingTarget && !sandbox
+            ? entries.find((entry) => entry.body.id === pendingTarget)
+            : null;
+        if (target) {
+          ({ azimuth, altitude } = groundVectorDirection(target.vector, frame));
+        }
         localCamera.setFromEuler(
           new THREE.Euler(
             THREE.MathUtils.degToRad(altitude),
@@ -377,6 +392,7 @@ export function createGroundSky(
           ),
         );
       }
+      pendingTarget = null;
       camera.quaternion.copy(frame.rotation).multiply(localCamera);
       const direction = groundViewDirection(localCamera);
       const directionKey = `${Math.round(direction.azimuth) % 360}:${Math.round(direction.altitude)}`;

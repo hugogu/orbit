@@ -24,6 +24,21 @@ export const groundBodies = [
   },
 ];
 
+/** Geometric heading of a scene vector in the observer's local frame. */
+export function groundVectorDirection(
+  vector: Vector3,
+  frame: ReturnType<typeof horizonFrame>,
+) {
+  const east = vector.dot(frame.east);
+  const north = -vector.dot(frame.south);
+  const up = vector.dot(frame.up);
+  return {
+    azimuth: ((Math.atan2(east, north) * 180) / Math.PI + 360) % 360,
+    altitude: (Math.atan2(up, Math.hypot(east, north)) * 180) / Math.PI,
+    belowHorizon: up < 0,
+  };
+}
+
 /** Heading of the camera's centre ray in local east-up-south axes. */
 export function groundViewDirection(attitude: Quaternion) {
   const { x, y, z, w } = attitude;

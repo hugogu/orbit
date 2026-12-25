@@ -5766,6 +5766,27 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-sensor-status { display: block; }
 .ground-direction-status { display: block; font-variant-numeric: tabular-nums; color: #e6d2a6; }
 .ground-twilight-status { display: block; }
+.ground-target {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.ground-target > label,
+.ground-target-direction { grid-column: 1 / -1; }
+.ground-target select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #34424d;
+  border-radius: 6px;
+  background: #101923;
+  padding: 4px 8px;
+  color: #e6d2a6;
+}
+.ground-target button { min-height: 44px; white-space: normal; }
+.ground-target button:disabled { opacity: 0.5; cursor: default; }
+.ground-target .ground-target-direction { margin: 0; font-variant-numeric: tabular-nums; }
 
 .ground-controls-toggle {
   position: absolute;
