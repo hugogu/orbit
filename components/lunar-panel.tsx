@@ -409,6 +409,7 @@ export default function LunarPanel({
     </table>
   );
 
+  const ageLabel = t('月龄（天）');
   // The phone disclosure and desktop table use the same labels and readings.
   const readings = [
     [t('月出'), (day: LunarDay) => clock(day.rise)],
@@ -472,6 +473,10 @@ export default function LunarPanel({
             <ChevronDown size={16} aria-hidden="true" />
           </summary>
           <dl>
+            <div>
+              <dt>{ageLabel}</dt>
+              <dd>{age}</dd>
+            </div>
             {readings.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -547,7 +552,7 @@ export default function LunarPanel({
               <tr>
                 <th scope="col">{t('日期')}</th>
                 <th scope="col">{t('月相名称')}</th>
-                <th scope="col">{t('月龄（天）')}</th>
+                <th scope="col">{ageLabel}</th>
                 <th scope="col">{t('照明')}</th>
                 {readings.map(([label]) => (
                   <th key={label} scope="col">

@@ -669,12 +669,16 @@ void test('the Moon phase panel is fully translated, including its computed labe
   }
 });
 
-void test('the lunar calendar age heading states its unit in every locale', () => {
+void test('the daily calendar shows moon age in days on phones and desktop in every locale', () => {
   const panel = fs.readFileSync(
     new URL('../components/lunar-panel.tsx', import.meta.url),
     'utf8',
   );
-  assert.match(panel, /<th scope="col">\{t\('月龄（天）'\)\}<\/th>/);
+  assert.match(panel, /const ageLabel = t\('月龄（天）'\)/);
+  assert.match(panel, /const age = number\(day\.age\)/);
+  assert.match(panel, /<th scope="col">\{ageLabel\}<\/th>/);
+  assert.match(panel, /<td>\{age\}<\/td>/);
+  assert.match(panel, /<dt>\{ageLabel\}<\/dt>\s*<dd>\{age\}<\/dd>/);
 
   const headings: Record<Locale, string> = {
     'zh-CN': '月龄（天）',
