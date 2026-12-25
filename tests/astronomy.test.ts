@@ -139,6 +139,46 @@ void test('global eclipse peaks agree with NASA catalogs after converting TD to 
   assert.equal(b[0].kind, '月全食');
   assert.ok(Math.abs(b[0].peak - Date.parse('2025-03-14T06:58:41Z')) < 30000);
 });
+void test('central solar contacts follow local type and agree with published predictions', () => {
+  const solar = (overrides: Partial<EclipseQuery>) =>
+    calculateEclipseList({ ...query, count: 1, page: true, ...overrides }).solar.events[0];
+  const references = [
+    {
+      // https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/telescope-feeds/
+      local: solar({}).local!, kind: 'total',
+      begin: '2024-04-08T18:40:00Z', end: '2024-04-08T18:44:00Z',
+      tolerance: 60_000, seconds: 232,
+    },
+    {
+      // USNO Solar Eclipse Computer, Albuquerque, NM, 2023 Oct 14.
+      local: solar({
+        start: Date.parse('2023-10-01'), latitude: 35.084, longitude: -106.651, height: 100,
+      }).local!, kind: 'annular',
+      begin: '2023-10-14T16:34:31.5Z', end: '2023-10-14T16:39:18.5Z',
+      tolerance: 10_000, seconds: 287,
+    },
+  ];
+  for (const { local, kind, begin, end, tolerance, seconds } of references) {
+    const phase = local.centralPhase;
+    assert.ok(phase);
+    assert.equal(phase.kind, kind);
+    assert.ok(local.begin < phase.begin.time && phase.begin.time < local.peak);
+    assert.ok(local.peak < phase.end.time && phase.end.time < local.end);
+    assert.ok(Math.abs(phase.begin.time - Date.parse(begin)) < tolerance);
+    assert.ok(Math.abs(phase.end.time - Date.parse(end)) < tolerance);
+    assert.ok(Math.abs((phase.end.time - phase.begin.time) / 1000 - seconds) < 10);
+    assert.ok(phase.begin.altitude > 0 && phase.end.altitude > 0);
+  }
+
+  const denver = solar({ start: Date.parse('2023-10-01'), latitude: 39.7392, longitude: -104.9903 });
+  assert.equal(denver.kind, '日环食');
+  assert.equal(denver.local?.kind, '日偏食');
+  assert.equal(denver.local.centralPhase, undefined);
+
+  const sunrise = solar({ latitude: -8.5, longitude: -159 }).local?.centralPhase;
+  assert.ok(sunrise && sunrise.kind === 'total');
+  assert.ok(sunrise.begin.altitude < 0 && sunrise.end.altitude > 0);
+});
 void test('lunar contacts follow the global eclipse type and agree with NASA predictions', () => {
   const eclipse = (date: string, utcOffset = 0) =>
     calculateEclipseList({
