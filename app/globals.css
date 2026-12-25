@@ -3592,10 +3592,14 @@ details[open] > .detail-toggle::before {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
-/* The almanac needs more width than the eclipse list: eleven columns of it. */
 .orbit-dialog.lunar-dialog {
   width: min(920px, calc(100vw - 24px)) !important;
   max-width: 920px !important;
+}
+/* Give the desktop calendar room for all eleven columns. */
+.orbit-dialog.lunar-dialog:has(.calendar-table) {
+  width: min(1120px, calc(100vw - 24px)) !important;
+  max-width: 1120px !important;
 }
 .lunar-navigation {
   flex: 0 0 auto;
