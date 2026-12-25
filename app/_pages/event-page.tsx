@@ -17,6 +17,7 @@ import {
   translator,
   type Locale,
 } from '../../lib/i18n';
+import EventForecastLinks from '../../components/event-forecast-links';
 import GitHubLink from '../../components/github-link';
 import LanguagePicker from '../../components/language-picker';
 import ProfileShare from '../../components/profile-share';
@@ -262,6 +263,7 @@ export default async function EventPage({ params }: PageProps) {
             </div>
           ))}
         </dl>
+        <EventForecastLinks locale={locale} concept={topic.id} />
         <div className="profile-reading-layout">
           <aside className="profile-toc">
             <nav aria-label={t('资料导航')}>

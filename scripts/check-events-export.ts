@@ -11,6 +11,7 @@ import {
   occurrenceSkyCaption,
   eventsIndexPath,
   eventsIndexTitle,
+  homePath,
   eventTitle,
   seoLocales,
   seoSiteName,
@@ -116,6 +117,43 @@ const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
 
+/** Check visible navigation in the exported HTML, without running client code. */
+function checkForecastLinks(
+  path: string,
+  html: string,
+  locale: (typeof seoLocales)[number],
+  events: typeof eventOccurrences,
+) {
+  const nav = html.match(
+    /<nav[^>]*aria-labelledby="annual-forecasts-heading"[\s\S]*?<\/nav>/,
+  )?.[0];
+  if (!events.length) {
+    assert.equal(nav, undefined, path);
+    return;
+  }
+  assert.ok(nav, `${path}: annual forecast navigation`);
+  const t = translator(locale);
+  assert.ok(nav.includes(escapeHtml(t('年度天象预报'))), path);
+  const links = htmlTagAttributes(nav, 'a').map((link) => link.get('href'));
+  const dates = htmlTagAttributes(nav, 'time').map((time) =>
+    time.get('datetime'),
+  );
+  assert.equal(links.length, events.length, path);
+  assert.deepEqual(
+    new Set(links),
+    new Set(events.map((event) => eventDetailsPath(locale, event.id))),
+    path,
+  );
+  assert.equal(dates.length, events.length, path);
+  assert.deepEqual(
+    new Set(dates),
+    new Set(events.map((event) => event.date)),
+    path,
+  );
+  for (const event of events)
+    assert.ok(nav.includes(escapeHtml(t(event.name))), path);
+}
+
 for (const locale of seoLocales) {
   const t = translator(locale);
   const indexPath = eventsIndexPath(locale);
@@ -142,9 +180,17 @@ for (const locale of seoLocales) {
   )!;
   const terms = termSet.hasDefinedTerm as Array<Record<string, string>>;
   assert.equal(terms.length, eventTopics.length, indexPath);
+  const home = readFileSync(output(`${homePath(locale)}.html`), 'utf8');
+  assert.ok(
+    htmlTagAttributes(home, 'a').some((link) => link.get('href') === indexPath),
+    `${indexPath}: reachable from the localized home page`,
+  );
+  checkForecastLinks(indexPath, index.html, locale, eventOccurrences);
   for (const event of eventOccurrences) {
     assert.ok(
-      !index.html.includes(`href="${eventDetailsPath(locale, event.id)}"`),
+      !terms.some(
+        (term) => term.url === absoluteSiteUrl(eventDetailsPath(locale, event.id)),
+      ),
       `${indexPath}: occurrences are not concepts`,
     );
     const path = eventDetailsPath(locale, event.id);
@@ -220,6 +266,12 @@ for (const locale of seoLocales) {
     const page = documentAt(path);
     checkShell(path, page, locale, eventTitle(topic, locale), (item) =>
       eventDetailsPath(item, topic.id),
+    );
+    checkForecastLinks(
+      path,
+      page.html,
+      locale,
+      eventOccurrences.filter((event) => event.concept === topic.id),
     );
     assert.ok(page.html.includes(escapeHtml(t(topic.intro))), path);
     assert.ok(page.html.includes(escapeHtml(t(topic.observing[0]))), path);
