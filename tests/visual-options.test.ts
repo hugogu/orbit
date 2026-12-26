@@ -28,6 +28,7 @@ import { sandboxGroundOrientation } from '../lib/sandbox/ground-sky';
 import { planetPosition, preciseMoonVector } from '../lib/ephemeris';
 import { ASTEROID_BELT_ILLUSTRATED_RADII } from '../components/asteroid-belt';
 import { oortRadii } from '../components/structure-focus';
+import { I18nProvider } from '../lib/i18n/provider';
 
 void test('illustrated planetary systems clear neighboring orbits and the main belt', () => {
   let outerEdge = 0;
@@ -169,6 +170,27 @@ void test('every satellite has a directly addressable personal article and an ex
   }
   assert.equal(bodyFromHash('#unknown'), null);
   assert.equal(bodyFromHash('#<script>'), null);
+});
+
+void test('the Moon dossier labels the applied preview, standard and high resolution maps', () => {
+  const moon = orbitingMoons.find((item) => item.en === 'Moon')!;
+  const render = (textureWidth?: number) =>
+    renderToStaticMarkup(
+      createElement(
+        I18nProvider,
+        { initialLocale: 'en' },
+        createElement(MoonDetails, { moon, textureWidth, onSelect() {} }),
+      ),
+    );
+  assert.doesNotMatch(render(), /body-texture-badge/);
+  for (const [width, label] of [
+    [512, '512 px'],
+    [2048, '2K'],
+    [4096, '4K'],
+    [8192, '8K'],
+  ] as const) {
+    assert.ok(render(width).includes(`body-texture-badge">Texture ${label}</output>`));
+  }
 });
 void test('Earth night texture follows solar direction even with eclipse shadows disabled', () => {
   const material = new THREE.MeshStandardMaterial();

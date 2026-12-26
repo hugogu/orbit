@@ -3318,6 +3318,18 @@ details[open] > .detail-toggle::before {
   border-radius: 4px;
   color: #b7aa94;
 }
+.body-dossier-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.body-dossier-eyebrow .body-texture-badge {
+  flex-shrink: 0;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -5679,7 +5691,7 @@ html:lang(en) .brand i,
 html:lang(ja) .brand i {
   letter-spacing: 0.02em;
 }
-html:lang(en) .type-chip {
+html:lang(en) .type-chip:not(.body-texture-badge) {
   white-space: normal;
   line-height: 1.5;
 }

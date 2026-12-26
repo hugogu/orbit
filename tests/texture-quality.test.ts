@@ -12,11 +12,27 @@ import { orbitingMoons, moonTextureNames } from '../lib/moon-orbits';
 import { asteroids } from '../lib/asteroids';
 import { comets } from '../lib/comets';
 import {
+  appliedTextureWidth,
   highResolutionTextures,
   moonPreviewTexturePath,
   texturePath,
   shouldLoadHighResolution,
 } from '../lib/texture-quality';
+
+void test('the dossier resolution belongs to the applied color map', () => {
+  const normal = new THREE.Texture({ width: 2048 } as HTMLImageElement);
+  const material = new THREE.MeshStandardMaterial({ normalMap: normal });
+  assert.equal(appliedTextureWidth(material), null);
+  for (const width of [512, 2048, 4096, 8192]) {
+    material.map = new THREE.Texture({
+      naturalWidth: width,
+      width: 1,
+    } as HTMLImageElement);
+    assert.equal(appliedTextureWidth(material), width);
+  }
+  material.map = null;
+  assert.equal(appliedTextureWidth(material), null);
+});
 
 void test('quality respects device preferences, GPU limits and actual source resolutions', () => {
   assert.equal(shouldLoadHighResolution('auto', true, false), false);

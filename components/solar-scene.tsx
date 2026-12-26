@@ -66,7 +66,11 @@ import { createSceneLabel, createSceneLabelOcclusion } from './scene-label';
 import { createStarField } from './star-field';
 import { createInteriorScene, type InteriorState } from './interior-scene';
 import { createGroundSky } from './ground-sky';
-import type { TextureQuality } from '@/lib/texture-quality';
+import {
+  appliedTextureWidth,
+  type BodyTextureInfo,
+  type TextureQuality,
+} from '@/lib/texture-quality';
 import type { SkyLocation } from '@/lib/sky-events';
 import type { CameraPose } from '@/lib/share-view';
 import type { EclipseProgressEvent } from '@/lib/eclipse-progress';
@@ -138,6 +142,7 @@ export default function SolarScene({
   onSelect,
   onTime,
   onAssetStatus,
+  onBodyTextureChange,
   onGroundDirection,
   sceneRef,
 }: {
@@ -145,19 +150,47 @@ export default function SolarScene({
   onSelect: (id: string) => void;
   onTime: (days: number) => void;
   onAssetStatus: (message: string) => void;
+  onBodyTextureChange: (texture: BodyTextureInfo | null) => void;
   onGroundDirection?: (direction: { azimuth: number; altitude: number }) => void;
   sceneRef?: React.RefObject<SceneHandle | null>;
 }) {
   const { t } = useI18n();
   const host = useRef<HTMLDivElement>(null),
-    latest = useRef({ state, onSelect, onTime, onAssetStatus, onGroundDirection, sceneRef, t }),
+    latest = useRef({
+      state,
+      onSelect,
+      onTime,
+      onAssetStatus,
+      onBodyTextureChange,
+      onGroundDirection,
+      sceneRef,
+      t,
+    }),
     wakeScene = useRef<() => void>(() => {});
   const [error, setError] = useState('');
   useEffect(() => {
-    latest.current = { state, onSelect, onTime, onAssetStatus, onGroundDirection, sceneRef, t };
+    latest.current = {
+      state,
+      onSelect,
+      onTime,
+      onAssetStatus,
+      onBodyTextureChange,
+      onGroundDirection,
+      sceneRef,
+      t,
+    };
     // A change on the page is a change on screen, and the scene may be asleep.
     wakeScene.current();
-  }, [state, onSelect, onTime, onAssetStatus, onGroundDirection, sceneRef, t]);
+  }, [
+    state,
+    onSelect,
+    onTime,
+    onAssetStatus,
+    onBodyTextureChange,
+    onGroundDirection,
+    sceneRef,
+    t,
+  ]);
   useEffect(() => {
     const container = host.current!;
     let renderer: THREE.WebGLRenderer;
@@ -204,6 +237,22 @@ export default function SolarScene({
     const textureManager = createTextureManager(renderer, (message) =>
       latest.current.onAssetStatus(message),
     );
+    let reportedTexture: BodyTextureInfo | null = null;
+    const reportBodyTexture = (
+      id: string | null,
+      material?: THREE.Material | THREE.Material[],
+    ) => {
+      const width = id ? appliedTextureWidth(material) : null;
+      if (id && width) {
+        if (reportedTexture?.id === id && reportedTexture.width === width)
+          return;
+        reportedTexture = { id, width };
+      } else {
+        if (!reportedTexture) return;
+        reportedTexture = null;
+      }
+      latest.current.onBodyTextureChange(reportedTexture);
+    };
     const applyMap = (
       material: THREE.MeshBasicMaterial | THREE.MeshStandardMaterial,
       name: string,
@@ -914,6 +963,7 @@ export default function SolarScene({
       labelLayer.hidden = s.ground;
       controls.enabled = !s.ground;
       if (s.ground) {
+        reportBodyTexture(null);
         // A seek here must also refresh orbit paths when returning to space.
         lastScale = '';
         groundSky.update(
@@ -1071,6 +1121,7 @@ export default function SolarScene({
       // Inspect the actual body in the shared scene. Keep ordinary navigation
       // suspended until its camera pose and the original root are restored.
       if (s.interior && s.selected) {
+        reportBodyTexture(null);
         interior ??= createInteriorScene(
           roots.get(s.selected)!,
           meshes.get(s.selected)!,
@@ -1327,6 +1378,12 @@ export default function SolarScene({
         cloud.material.opacity = focus ? 0.92 : s.region ? 0.26 : opacity;
       }
       renderer.render(scene, camera);
+      const surface = s.cometId
+        ? cometSystem.nucleus.material
+        : s.selected
+          ? meshes.get(s.selected)?.material
+          : undefined;
+      reportBodyTexture(sandbox ? null : s.selected, surface);
       if (navigationChanged || now - lastTextureScan >= 180) {
         visibleTextures = visibleTextureNames(
           camera,
@@ -1454,6 +1511,7 @@ export default function SolarScene({
       clearTimeout(sleeping);
       // Forgotten as well as cleared, so a later drag cannot start it again.
       sleeping = undefined;
+      reportBodyTexture(null);
       setError('3D 图形连接已中断，请刷新页面恢复。');
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);

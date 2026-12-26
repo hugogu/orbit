@@ -64,6 +64,7 @@ import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
 import VenusPhase from '@/components/venus-phase';
 import BodyPreviewCard, { BodyPortrait } from '@/components/body-preview-card';
+import BodyTextureBadge from '@/components/body-texture-badge';
 import { useCompactLayout } from '@/hooks/use-compact-layout';
 import BodyNavigation from '@/components/body-navigation';
 import { dawnTour, dawnTourStep } from '@/lib/dawn-tour';
@@ -138,6 +139,7 @@ import {
   isTextureQuality,
   textureQualityLabels,
   moonPreviewTexturePath,
+  type BodyTextureInfo,
   type TextureQuality,
 } from '@/lib/texture-quality';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -267,6 +269,7 @@ function ObservatoryView() {
     [realTerrain, setRealTerrain] = useState(true),
     [systemView, setSystemView] = useState(false),
     [textureQuality, setTextureQuality] = useState<TextureQuality>('auto'),
+    [bodyTexture, setBodyTexture] = useState<BodyTextureInfo | null>(null),
     [actionLabels, setActionLabels] = useState(true),
     [nightVision, setNightVision] = useState(false),
     [curiosityPicks, setCuriosityPicks] = useState<Record<string, number>>({}),
@@ -1070,11 +1073,16 @@ function ObservatoryView() {
     setCometClose(true);
     setSpeed(3);
   }
+  const textureWidth =
+    bodyTexture?.id === selected ? bodyTexture.width : undefined;
   const readout = isComet ? (
     <>
-      <div className="eyebrow">
-        {t('彗星档案 /')}
-        {activeComet.en}
+      <div className="eyebrow body-dossier-eyebrow">
+        <span>
+          {t('彗星档案 /')}
+          {activeComet.en}
+        </span>
+        <BodyTextureBadge width={textureWidth} />
       </div>
       <div className="detail-heading comet-detail-heading">
         <h2>{t(activeComet.name)}</h2>
@@ -1172,6 +1180,7 @@ function ObservatoryView() {
     <AsteroidDetails
       asteroid={selectedAsteroid}
       curiosityIndex={curiosityPicks[selectedAsteroid.id]}
+      textureWidth={textureWidth}
     />
   ) : selectedMoon ? (
     <MoonDetails
@@ -1179,12 +1188,16 @@ function ObservatoryView() {
       onInterior={layers ? openInterior : undefined}
       curiosityIndex={curiosityPicks[selectedMoon.id]}
       onSelect={select}
+      textureWidth={textureWidth}
     />
   ) : body ? (
     <>
-      <div className="eyebrow">
-        {t('天体档案 /')}
-        {body.en}
+      <div className="eyebrow body-dossier-eyebrow">
+        <span>
+          {t('天体档案 /')}
+          {body.en}
+        </span>
+        <BodyTextureBadge width={textureWidth} />
       </div>
       <div className="detail-heading">
         <h2>{t(body.name)}</h2>
@@ -1603,6 +1616,7 @@ function ObservatoryView() {
         onSelect={select}
         onTime={reportTime}
         onAssetStatus={setNotice}
+        onBodyTextureChange={setBodyTexture}
         sceneRef={scene}
       />
       <div className="vignette" />

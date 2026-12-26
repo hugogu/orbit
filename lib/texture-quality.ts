@@ -1,4 +1,7 @@
+import type { Material, Texture } from 'three';
+
 export type TextureQuality = 'auto' | 'standard' | 'ultra';
+export type BodyTextureInfo = { id: string; width: number };
 export const moonPreviewTexturePath = '/textures/moon-preview.webp';
 export const textureQualityLabels: Record<TextureQuality, string> = {
   auto: '自动 · 按设备选择',
@@ -7,6 +10,19 @@ export const textureQualityLabels: Record<TextureQuality, string> = {
 };
 export function isTextureQuality(value: unknown): value is TextureQuality {
   return value === 'auto' || value === 'standard' || value === 'ultra';
+}
+
+export function appliedTextureWidth(material?: Material | Material[]) {
+  if (!material || Array.isArray(material) || !('map' in material)) return null;
+  const image = (material.map as Texture | null)?.image as
+    | { naturalWidth?: number; width?: number }
+    | undefined;
+  const width = image?.naturalWidth ?? image?.width;
+  return width && Number.isSafeInteger(width) && width > 0 ? width : null;
+}
+
+export function textureResolutionLabel(width: number) {
+  return width % 1024 === 0 ? `${width / 1024}K` : `${width} px`;
 }
 // Only published higher-resolution maps are listed; no artificial upscaling.
 export const highResolutionTextures: Record<

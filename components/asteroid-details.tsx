@@ -9,19 +9,25 @@ import {
 } from '../lib/asteroids';
 import { bodyDetailsPath } from '../lib/seo';
 import CuriosityCard from './curiosity-card';
+import BodyTextureBadge from './body-texture-badge';
 
 export default function AsteroidDetails({
   asteroid,
   curiosityIndex,
+  textureWidth,
 }: {
   asteroid: Asteroid;
   curiosityIndex?: number;
+  textureWidth?: number;
 }) {
   const { t, locale } = useI18n();
   return (
     <>
-      <div className="eyebrow">
-        {t('小行星档案')} / {asteroid.number} {asteroid.en}
+      <div className="eyebrow body-dossier-eyebrow">
+        <span>
+          {t('小行星档案')} / {asteroid.number} {asteroid.en}
+        </span>
+        <BodyTextureBadge width={textureWidth} />
       </div>
       <div className="detail-heading asteroid-heading">
         <h2>{t(asteroid.name)}</h2>

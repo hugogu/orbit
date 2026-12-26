@@ -9,16 +9,19 @@ import { moonSemimajorKm } from '../lib/satellite-elements';
 import { bodyDetailsPath } from '../lib/seo';
 import CuriosityCard from './curiosity-card';
 import ConceptHint from './concept-hint';
+import BodyTextureBadge from './body-texture-badge';
 export default function MoonDetails({
   moon,
   curiosityIndex,
   onSelect,
   onInterior,
+  textureWidth,
 }: {
   moon: OrbitingMoon;
   curiosityIndex?: number;
   onSelect: (id: string) => void;
   onInterior?: () => void;
+  textureWidth?: number;
 }) {
   const { t, locale } = useI18n();
   const parent = bodies.find((b) => b.id === moon.parentId)!;
@@ -27,9 +30,10 @@ export default function MoonDetails({
       className="moon-details"
       aria-label={t('{{name}}介绍', { name: t(moon.name) })}
     >
-      <p className="eyebrow">
-        {t('{{name}}的天然卫星', { name: t(parent.name) })}
-      </p>
+      <div className="eyebrow body-dossier-eyebrow">
+        <span>{t('{{name}}的天然卫星', { name: t(parent.name) })}</span>
+        <BodyTextureBadge width={textureWidth} />
+      </div>
       <div className="detail-heading">
         <h2>{t(moon.name)}</h2>
         <span className="type-chip">{t('天然卫星')}</span>
