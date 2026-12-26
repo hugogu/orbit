@@ -2292,5 +2292,9 @@
   "坦普尔—塔特尔彗星": "Tempel–Tuttle",
   "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "Der Mutterkomet der Leoniden umkreist die Sonne in etwa 33 Jahren. Der gezeigte kugelförmige Kern und Schweif sind schematisch.",
   "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Eine Bahn nahe der Erdbahn sagt keinen Meteorsturm voraus; auch Staubfilamente früherer Umläufe sind entscheidend.",
-  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Kometenkerne verwenden beobachtete Formen, Näherungen oder klar gekennzeichnete schematische Kugeln. Oberflächenkarten zeigen nur beobachtete Regionen; fehlende Bereiche sind einfarbig. Rotation, Koma und Schweife sind illustrativ."
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Kometenkerne verwenden beobachtete Formen, Näherungen oder klar gekennzeichnete schematische Kugeln. Oberflächenkarten zeigen nur beobachtete Regionen; fehlende Bereiche sind einfarbig. Rotation, Koma und Schweife sind illustrativ.",
+  "无月天文暗夜": "Mondlose astronomische Dunkelheit",
+  "天文暗夜期间，月球始终在地平线上方。": "Während der astronomischen Dunkelheit bleibt der Mond über dem Horizont.",
+  "这一夜没有天文暗夜。": "In dieser Nacht gibt es keine astronomische Dunkelheit.",
+  "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "Der Sonnenmittelpunkt steht tiefer als −18° und der obere Mondrand liegt bei Standardrefraktion unter dem idealen Horizont. Wolken, Lichtverschmutzung und Gelände beeinflussen die tatsächliche Dunkelheit und Sichtbarkeit."
 }

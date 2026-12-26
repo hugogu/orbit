@@ -2292,5 +2292,9 @@
   "坦普尔—塔特尔彗星": "Tempel–Tuttle",
   "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "O cometa progenitor das Leônidas orbita o Sol em cerca de 33 anos. O núcleo esférico e a cauda mostrados são esquemáticos.",
   "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Uma órbita próxima à da Terra não prevê uma tempestade de meteoros; também importam os filamentos de poeira de passagens anteriores.",
-  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Os núcleos usam formas observadas, aproximações ou esferas esquemáticas identificadas. Os mapas cobrem apenas regiões observadas; áreas ausentes usam cor uniforme. Rotação, coma e caudas são ilustrativas."
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Os núcleos usam formas observadas, aproximações ou esferas esquemáticas identificadas. Os mapas cobrem apenas regiões observadas; áreas ausentes usam cor uniforme. Rotação, coma e caudas são ilustrativas.",
+  "无月天文暗夜": "Escuridão astronômica sem luar",
+  "天文暗夜期间，月球始终在地平线上方。": "A Lua permanece acima do horizonte durante a escuridão astronômica.",
+  "这一夜没有天文暗夜。": "Não há escuridão astronômica nesta noite.",
+  "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "O centro do Sol está abaixo de −18° e a borda superior da Lua está abaixo de um horizonte ideal, considerando a refração padrão. Nuvens, poluição luminosa e relevo afetam a escuridão real e a visibilidade."
 }

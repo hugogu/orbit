@@ -2292,5 +2292,9 @@
   "坦普尔—塔特尔彗星": "Tempel–Tuttle",
   "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "The parent comet of the Leonids orbits the Sun about every 33 years. The spherical nucleus and tail shown here are schematic.",
   "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "An orbit close to Earth’s orbit does not predict a meteor storm; storms also depend on dust filaments left by earlier returns.",
-  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Nuclei use observed shapes, approximations, or clearly marked schematic spheres. Surface maps cover only observed regions; missing areas use a plain color. Rotation, coma, and tails are illustrative."
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Nuclei use observed shapes, approximations, or clearly marked schematic spheres. Surface maps cover only observed regions; missing areas use a plain color. Rotation, coma, and tails are illustrative.",
+  "无月天文暗夜": "Moonless astronomical darkness",
+  "天文暗夜期间，月球始终在地平线上方。": "The Moon stays above the horizon during astronomical darkness.",
+  "这一夜没有天文暗夜。": "There is no astronomical darkness this night.",
+  "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "The Sun’s centre is below −18° and the Moon’s upper limb is below an ideal horizon, allowing for standard refraction. Cloud cover, light pollution and terrain affect actual darkness and visibility."
 }

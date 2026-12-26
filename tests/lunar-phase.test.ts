@@ -253,10 +253,11 @@ void test('the observing window is the Moon above the horizon inside the coming 
   assert.ok(window.start! >= window.nightStart);
   assert.ok(window.end! <= window.nightEnd);
   // Astronomical darkness sits inside the night it belongs to.
-  assert.ok(window.darkStart !== null && window.darkEnd !== null);
-  assert.ok(window.darkStart! > window.nightStart);
-  assert.ok(window.darkEnd! < window.nightEnd);
-  assert.ok(window.darkStart! < window.darkEnd!);
+  assert.equal(window.darkness.length, 1);
+  const [dark] = window.darkness;
+  assert.ok(dark.start > window.nightStart);
+  assert.ok(dark.end < window.nightEnd);
+  assert.ok(dark.start < dark.end);
   // The Moon really is up across the window and down outside the night.
   const observer = new Observer(
     beijing.latitude,
@@ -348,6 +349,90 @@ void test('polar day and polar night are reported rather than invented', () => {
   });
   assert.equal(midwinter.note, observingNotes.polarNight);
   assert.equal((midwinter.nightEnd - midwinter.nightStart) / DAY_MS, 1);
+});
+
+void test('moonless darkness spans local midnight from moonset to astronomical dawn', () => {
+  const newYork = {
+    latitude: 40.7128,
+    longitude: -74.006,
+    height: 0,
+    utcOffset: -4,
+  };
+  const time = Date.parse('2026-09-18T16:00:00Z');
+  const window = moonObservingWindow(time, newYork);
+  assert.equal(window.moonlessDarkness.length, 1);
+  const [dark] = window.darkness;
+  const [moonless] = window.moonlessDarkness;
+  // Timeanddate's New York tables, September 18–19, 2026 (EDT).
+  assert.ok(
+    Math.abs(dark.start - Date.parse('2026-09-18T20:32:00-04:00')) < 60_000,
+  );
+  assert.ok(
+    Math.abs(moonless.start - Date.parse('2026-09-18T23:10:00-04:00')) < 60_000,
+  );
+  assert.ok(
+    Math.abs(moonless.end - Date.parse('2026-09-19T05:08:00-04:00')) < 60_000,
+  );
+  assert.equal(moonless.end, dark.end);
+  assert.deepEqual(
+    moonObservingWindow(Date.parse('2026-09-19T05:00:00Z'), newYork)
+      .moonlessDarkness,
+    window.moonlessDarkness,
+  );
+});
+
+void test('a high-latitude moonrise and moonset split astronomical darkness', () => {
+  const place = { latitude: 80, longitude: 0, height: 0, utcOffset: 0 };
+  const time = Date.parse('2026-01-09T12:00:00Z');
+  const window = moonObservingWindow(time, place);
+  const observer = new Observer(place.latitude, place.longitude, place.height);
+  const [dark] = window.darkness;
+  assert.equal(window.moonlessDarkness.length, 2);
+  const [beforeRise, afterSet] = window.moonlessDarkness;
+  assert.equal(beforeRise.start, dark.start);
+  assert.equal(afterSet.end, dark.end);
+  const rise = SearchRiseSet(Body.Moon, observer, 1, new Date(time), 1)!;
+  const set = SearchRiseSet(Body.Moon, observer, -1, new Date(time), 1)!;
+  assert.ok(Math.abs(beforeRise.end - rise.date.getTime()) < 1000);
+  assert.ok(Math.abs(afterSet.start - set.date.getTime()) < 1000);
+  assert.ok(afterSet.start - beforeRise.end > 3 * 3600000);
+});
+
+void test('a moonrise near astronomical dawn does not produce a false second window', () => {
+  const window = moonObservingWindow(Date.parse('2026-02-08T12:00:00Z'), {
+    latitude: 68,
+    longitude: 0,
+    height: 0,
+    utcOffset: 0,
+  });
+  assert.equal(window.moonlessDarkness.length, 1);
+  const [moonless] = window.moonlessDarkness;
+  assert.equal(moonless.end, window.start);
+  assert.ok(window.end! > window.darkness[0].end);
+});
+
+void test('moonless darkness distinguishes polar day, short summer nights and continuous polar darkness', () => {
+  const place = { latitude: 89, longitude: 0, height: 0, utcOffset: 0 };
+  const solstice = Date.parse('2026-06-21T12:00:00Z');
+  const polarDay = moonObservingWindow(solstice, place);
+  assert.equal(polarDay.note, observingNotes.polarDay);
+  const shortNight = moonObservingWindow(solstice, { ...place, latitude: 59 });
+  assert.ok(shortNight.nightEnd > shortNight.nightStart);
+  for (const window of [polarDay, shortNight]) {
+    assert.deepEqual(window.darkness, []);
+    assert.deepEqual(window.moonlessDarkness, []);
+  }
+
+  const below = moonObservingWindow(Date.parse('2026-12-09T12:00:00Z'), place);
+  assert.deepEqual(below.darkness, [
+    { start: below.nightStart, end: below.nightEnd },
+  ]);
+  assert.deepEqual(below.moonlessDarkness, below.darkness);
+  const above = moonObservingWindow(Date.parse('2026-12-21T12:00:00Z'), place);
+  assert.deepEqual(above.darkness, [
+    { start: above.nightStart, end: above.nightEnd },
+  ]);
+  assert.deepEqual(above.moonlessDarkness, []);
 });
 
 void test('a month of rows carries every field, keeps local days and flags skipped events', () => {

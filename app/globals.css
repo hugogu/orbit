@@ -3592,6 +3592,23 @@ details[open] > .detail-toggle::before {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
+.moonless-window {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff0f;
+}
+.moonless-window h3 {
+  font: inherit;
+}
+.moonless-window ul {
+  list-style: disc;
+  padding-inline-start: 1.1em;
+}
+.moonless-window li {
+  margin: 3px 0;
+  color: #e0e8f2;
+  font-variant-numeric: tabular-nums;
+}
 /* The almanac needs more width than the eclipse list: eleven columns of it. */
 .orbit-dialog.lunar-dialog {
   width: min(920px, calc(100vw - 24px)) !important;

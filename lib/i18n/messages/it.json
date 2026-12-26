@@ -2292,5 +2292,9 @@
   "坦普尔—塔特尔彗星": "Tempel–Tuttle",
   "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "La cometa madre delle Leonidi orbita attorno al Sole in circa 33 anni. Il nucleo sferico e la coda mostrati sono schematici.",
   "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Un’orbita vicina a quella terrestre non prevede una tempesta meteorica; contano anche i filamenti di polvere lasciati dai passaggi precedenti.",
-  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "I nuclei usano forme osservate, approssimazioni o sfere schematiche chiaramente indicate. Le mappe coprono solo le regioni osservate; le parti mancanti sono uniformi. Rotazione, chioma e code sono illustrative."
+  "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "I nuclei usano forme osservate, approssimazioni o sfere schematiche chiaramente indicate. Le mappe coprono solo le regioni osservate; le parti mancanti sono uniformi. Rotazione, chioma e code sono illustrative.",
+  "无月天文暗夜": "Buio astronomico senza Luna",
+  "天文暗夜期间，月球始终在地平线上方。": "Durante il buio astronomico la Luna rimane sopra l’orizzonte.",
+  "这一夜没有天文暗夜。": "Questa notte non c’è buio astronomico.",
+  "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "Il centro del Sole è sotto −18° e il bordo superiore della Luna è sotto l’orizzonte ideale, tenendo conto della rifrazione standard. Nuvole, inquinamento luminoso e orografia influiscono sul buio effettivo e sulla visibilità."
 }

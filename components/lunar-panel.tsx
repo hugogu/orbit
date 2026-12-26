@@ -23,6 +23,7 @@ import {
   type MoonQuarterEvent,
   type ObservingWindow,
 } from '../lib/lunar-phase';
+import { utcOffsetLabel } from '../lib/observer-time';
 import { localDayForTime, type SkyLocation } from '../lib/sky-events';
 import { calendarEntry, calendarLabels } from '../lib/event-calendar';
 import { CalendarBatch, CalendarMenu } from './event-calendar';
@@ -223,17 +224,11 @@ export default function LunarPanel({
                     )}
                   </p>
                 )}
-                {moment.window.darkStart !== null &&
-                  moment.window.darkEnd !== null && (
-                    <p>
-                      {t('天文暗夜 {{span}}', {
-                        span: span(
-                          moment.window.darkStart,
-                          moment.window.darkEnd,
-                        ),
-                      })}
-                    </p>
-                  )}
+                {moment.window.darkness.map(({ start, end }) => (
+                  <p key={start}>
+                    {t('天文暗夜 {{span}}', { span: span(start, end) })}
+                  </p>
+                ))}
               </>
             ) : (
               <strong>{t('今夜无观月窗口')}</strong>
@@ -241,6 +236,45 @@ export default function LunarPanel({
             {moment.window.note && (
               <p className="little-note">{t(moment.window.note)}</p>
             )}
+            <section
+              className="moonless-window"
+              aria-labelledby="moonless-window-heading"
+            >
+              <h3 id="moonless-window-heading" className="concept-heading">
+                {t('无月天文暗夜')}
+              </h3>
+              {moment.window.moonlessDarkness.length ? (
+                <ul>
+                  {moment.window.moonlessDarkness.map(({ start, end }) => (
+                    <li key={start}>
+                      <time dateTime={new Date(start).toISOString()}>
+                        {localStamp(start)}
+                      </time>
+                      {' – '}
+                      <time dateTime={new Date(end).toISOString()}>
+                        {localStamp(end)}
+                      </time>
+                      {' ('}
+                      {utcOffsetLabel(place.utcOffset)}
+                      {')'}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  {t(
+                    moment.window.darkness.length
+                      ? '天文暗夜期间，月球始终在地平线上方。'
+                      : '这一夜没有天文暗夜。',
+                  )}
+                </p>
+              )}
+              <p className="little-note">
+                {t(
+                  '太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。',
+                )}
+              </p>
+            </section>
           </div>
         </div>
         <details className="moon-earthshine" open>

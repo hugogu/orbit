@@ -669,6 +669,22 @@ void test('the Moon phase panel is fully translated, including its computed labe
   }
 });
 
+void test('moonless darkness and its empty states are translated in every locale', () => {
+  for (const locale of codes) {
+    const catalog: Record<string, string> = languages[locale].messages;
+    for (const key of [
+      '无月天文暗夜',
+      '天文暗夜期间，月球始终在地平线上方。',
+      '这一夜没有天文暗夜。',
+      '太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。',
+    ]) {
+      assert.ok(Object.hasOwn(catalog, key), `${locale}: ${key}`);
+      assert.ok(catalog[key].trim(), `${locale}: ${key}`);
+      if (locale !== defaultLocale) assert.notEqual(catalog[key], key, locale);
+    }
+  }
+});
+
 void test('the lunar calendar age heading states its unit in every locale', () => {
   const panel = fs.readFileSync(
     new URL('../components/lunar-panel.tsx', import.meta.url),
