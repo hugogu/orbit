@@ -1,7 +1,7 @@
 import tzLookup from '@photostructure/tz-lookup';
 import { fromZonedTime } from 'date-fns-tz';
 import { zoneOffsetHours } from './geolocation';
-import { utcLabel, validTime } from './simulation-time';
+import { DAY_MS, utcLabel, validTime } from './simulation-time';
 import type { SkyLocation } from './sky-events';
 
 export type ObserverClock = Pick<SkyLocation, 'timeZone' | 'utcOffset'>;
@@ -24,6 +24,40 @@ export function observerOffset(time: number, clock: ObserverClock) {
     (clock.timeZone ? zoneOffsetHours(time, clock.timeZone) : undefined) ??
     clock.utcOffset
   );
+}
+
+/** UTC spans with one civil offset each, for calendar boundaries. */
+export function observerOffsetSpans(
+  start: number,
+  end: number,
+  clock: ObserverClock,
+) {
+  const spans: { start: number; end: number; offset: number }[] = [];
+  let spanStart = start;
+  let offset = observerOffset(start, clock);
+  if (clock.timeZone) {
+    // IANA offset transitions are spaced more than a day apart. Sample daily,
+    // then find the exact transition only when the offset changes.
+    for (let from = start; from < end;) {
+      const to = Math.min(from + DAY_MS, end);
+      const next = observerOffset(to, clock);
+      if (next !== offset) {
+        let lo = from;
+        let hi = to;
+        while (hi - lo > 1) {
+          const mid = Math.floor((lo + hi) / 2);
+          if (observerOffset(mid, clock) === offset) lo = mid;
+          else hi = mid;
+        }
+        spans.push({ start: spanStart, end: hi, offset });
+        spanStart = hi;
+        offset = next;
+      }
+      from = to;
+    }
+  }
+  if (spanStart < end) spans.push({ start: spanStart, end, offset });
+  return spans;
 }
 
 export function observerTimeLabel(time: number, clock: ObserverClock) {

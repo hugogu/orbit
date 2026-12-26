@@ -38,6 +38,7 @@ import {
 } from 'astronomy-engine';
 import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
 import { moonRadii } from './eclipse-shadows';
+import { observerOffset, observerOffsetSpans } from './observer-time';
 import {
   altitude,
   eclipseKinds,
@@ -565,14 +566,19 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
   const observer = observerFor(query);
   const [year, index] = query.month.split('-').map(Number);
   const count = new Date(Date.UTC(year, index, 0)).getUTCDate();
-  const first =
-    Date.parse(`${query.month}-01T00:00:00Z`) - query.utcOffset * 3600000;
-  const last = first + count * DAY_MS;
+  // Use UTC midnights as wall-date labels. The padded UTC search covers the
+  // entire local month even when the offset changes or crosses the date line.
+  const wallStart = Date.UTC(year, index - 1, 1);
+  const first = wallStart - DAY_MS;
+  const last = wallStart + (count + 1) * DAY_MS;
+  const spans = observerOffsetSpans(first, last, query);
+  const localDay = (time: number) =>
+    localDayForTime(time, observerOffset(time, query));
   const quarters = new Map<string, MoonQuarterEvent>();
   let quarter = SearchMoonQuarter(new Date(first - 1));
   while (quarter.time.date.getTime() < last) {
     const time = quarter.time.date.getTime();
-    quarters.set(localDayForTime(time, query.utcOffset), {
+    quarters.set(localDay(time), {
       quarter: quarter.quarter,
       name: quarterNames[quarter.quarter],
       time,
@@ -583,7 +589,7 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
   let eclipse = SearchLunarEclipse(new Date(first));
   while (eclipse.peak.date.getTime() < last) {
     const peak = eclipse.peak.date.getTime();
-    eclipses.set(localDayForTime(peak, query.utcOffset), {
+    eclipses.set(localDay(peak), {
       kind: '月' + eclipseKinds[eclipse.kind],
       peak,
       begin: peak - eclipse.sd_penum * 60_000,
@@ -594,32 +600,57 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
     eclipse = NextLunarEclipse(eclipse.peak);
   }
   const days: LunarDay[] = [];
-  for (let offset = 0; offset < count; offset++) {
-    const midnight = first + offset * DAY_MS;
-    const noon = midnight + DAY_MS / 2;
-    const day = localDayForTime(midnight, query.utcOffset);
-    const within = (time: number | undefined) =>
-      time !== undefined && time >= midnight && time < midnight + DAY_MS
-        ? time
-        : null;
-    const event = (direction: 1 | -1) =>
-      within(
-        SearchRiseSet(
+  for (let index = 0; index < count; index++) {
+    const wallMidnight = wallStart + index * DAY_MS;
+    const day = new Date(wallMidnight).toISOString().slice(0, 10);
+    // Intersect this civil date with each offset span. This also handles a
+    // repeated midnight, a jump over midnight, and a skipped civil date.
+    const windows = spans.flatMap((span) => {
+      const shift = span.offset * 3600000;
+      const start = Math.max(span.start, wallMidnight - shift);
+      const end = Math.min(span.end, wallMidnight + DAY_MS - shift);
+      return start < end ? [{ start, end, shift }] : [];
+    });
+    if (windows.length === 0) continue;
+    // If a historical clock jump skipped noon, use the next civil instant.
+    const wallNoon = wallMidnight + DAY_MS / 2;
+    const noon =
+      windows
+        .map(({ start, shift }) => Math.max(start, wallNoon - shift))
+        .find((time, index) => time < windows[index].end) ??
+      windows[windows.length - 1].end - 1;
+
+    const event = (direction: 1 | -1) => {
+      for (const { start, end } of windows) {
+        const time = SearchRiseSet(
           Body.Moon,
           observer,
           direction,
-          new Date(midnight),
-          1,
-        )?.date.getTime(),
+          new Date(start),
+          (end - start) / DAY_MS,
+        )?.date.getTime();
+        if (time !== undefined && time >= start && time < end) return time;
+      }
+      return null;
+    };
+    let transit: LunarDay['transit'] = null;
+    for (const { start, end } of windows) {
+      const culmination = SearchHourAngle(
+        Body.Moon,
+        observer,
+        0,
+        new Date(start),
+        1,
       );
-    const culmination = SearchHourAngle(
-      Body.Moon,
-      observer,
-      0,
-      new Date(midnight),
-      1,
-    );
-    const peak = within(culmination.time.date.getTime());
+      const time = culmination.time.date.getTime();
+      if (time < start || time >= end) continue;
+      transit = {
+        time,
+        altitude: culmination.hor.altitude,
+        azimuth: culmination.hor.azimuth,
+      };
+      break;
+    }
     const illumination = Illumination(Body.Moon, new Date(noon));
     const elongation = MoonPhase(new Date(noon));
     const distanceKm = illumination.geo_dist * KM_PER_AU;
@@ -638,14 +669,7 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
       dec: equator.dec,
       rise: event(1),
       set: event(-1),
-      transit:
-        peak === null
-          ? null
-          : {
-              time: peak,
-              altitude: culmination.hor.altitude,
-              azimuth: culmination.hor.azimuth,
-            },
+      transit,
       ...(quarters.has(day) ? { quarter: quarters.get(day) } : {}),
       ...(eclipses.has(day) ? { eclipse: eclipses.get(day) } : {}),
     });
