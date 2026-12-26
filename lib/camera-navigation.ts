@@ -17,14 +17,23 @@ export function cameraLimits(
     selected,
     realSizes,
     cometId,
+    sandbox,
   }: Pick<CameraNavigation, 'selected' | 'realSizes'> & {
     cometId: string | null;
+    sandbox?: object | null;
   },
   radius: number,
   asteroid: boolean,
 ) {
-  return selected && selected !== cometId && (realSizes || asteroid)
-    ? { minDistance: radius * 1.2, near: Math.max(1e-10, radius * 0.01) }
+  // A tenth of the Moon's radius leaves room for its exaggerated relief.
+  const lunarCloseUp = selected === 'moon-moon' && !sandbox;
+  return selected &&
+    selected !== cometId &&
+    (lunarCloseUp || realSizes || asteroid)
+    ? {
+        minDistance: radius * (lunarCloseUp ? 1.1 : 1.2),
+        near: Math.max(1e-10, radius * 0.01),
+      }
     : { minDistance: 1, near: 0.05 };
 }
 

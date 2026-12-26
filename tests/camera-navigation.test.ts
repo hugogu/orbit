@@ -6,6 +6,8 @@ import {
 } from '../lib/camera-navigation';
 import { comets } from '../lib/comets';
 import { displayRadius } from '../lib/display-scale';
+import { lunarTerrain } from '../lib/moon-orbits';
+import { TERRAIN_EXAGGERATION } from '../lib/planet-terrain';
 
 const initial = {
   selected: 'earth',
@@ -39,6 +41,30 @@ void test('comet close-ups retain foreground depth at both display scales', () =
     assert.ok(limits.near > 0 && limits.near < radius);
     assert.equal(limits.minDistance, radius * 1.2);
   }
+});
+
+void test('Moon close-ups use its displayed radius and clear the highest terrain', () => {
+  const selected = lunarTerrain.id;
+  const relief =
+    (lunarTerrain.terrainMaxKm * TERRAIN_EXAGGERATION) / lunarTerrain.radius;
+  for (const scale of ['illustrated', 'distance'] as const) {
+    for (const realSizes of [false, true]) {
+      const state = { selected, cometId: null, realSizes };
+      const radius = displayRadius(selected, scale, realSizes);
+      const limits = cameraLimits(state, radius, false);
+      assert.equal(limits.minDistance, radius * 1.1);
+      assert.ok(limits.minDistance - limits.near > radius * (1 + relief));
+    }
+  }
+  const radius = displayRadius(selected, 'distance', false);
+  assert.deepEqual(
+    cameraLimits(
+      { selected, cometId: null, realSizes: false, sandbox: {} },
+      radius,
+      false,
+    ),
+    { minDistance: 1, near: 0.05 },
+  );
 });
 
 void test('resizing and unrelated state changes do not request a camera flight', () => {
