@@ -16,6 +16,7 @@ export type EventOccurrence = {
   id: string;
   body: 'saturn';
   kind: 'opposition';
+  name: string;
   concept: 'opposition';
   date: string;
   peak: number;
@@ -31,6 +32,7 @@ export const eventOccurrences: EventOccurrence[] = [
   id: `saturn-opposition-${date}`,
   body: 'saturn',
   kind: 'opposition',
+  name: '土星冲日',
   concept: 'opposition',
   date,
   peak: Date.parse(peak),

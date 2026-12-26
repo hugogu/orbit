@@ -370,6 +370,7 @@ void test('ground sky explains the geometric horizon and local obstructions in e
           },
           source: 'fallback',
           onChange: () => {},
+          onPointAt: () => {},
           direction: { azimuth: 0, altitude: 15 },
           sensor: {
             enabled: false,
@@ -669,12 +670,32 @@ void test('the Moon phase panel is fully translated, including its computed labe
   }
 });
 
-void test('the lunar calendar age heading states its unit in every locale', () => {
+void test('moonless darkness and its empty states are translated in every locale', () => {
+  for (const locale of codes) {
+    const catalog: Record<string, string> = languages[locale].messages;
+    for (const key of [
+      '无月天文暗夜',
+      '天文暗夜期间，月球始终在地平线上方。',
+      '这一夜没有天文暗夜。',
+      '太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。',
+    ]) {
+      assert.ok(Object.hasOwn(catalog, key), `${locale}: ${key}`);
+      assert.ok(catalog[key].trim(), `${locale}: ${key}`);
+      if (locale !== defaultLocale) assert.notEqual(catalog[key], key, locale);
+    }
+  }
+});
+
+void test('the daily calendar shows moon age in days on phones and desktop in every locale', () => {
   const panel = fs.readFileSync(
     new URL('../components/lunar-panel.tsx', import.meta.url),
     'utf8',
   );
-  assert.match(panel, /<th scope="col">\{t\('月龄（天）'\)\}<\/th>/);
+  assert.match(panel, /const ageLabel = t\('月龄（天）'\)/);
+  assert.match(panel, /const age = number\(day\.age\)/);
+  assert.match(panel, /<th scope="col">\{ageLabel\}<\/th>/);
+  assert.match(panel, /<td>\{age\}<\/td>/);
+  assert.match(panel, /<dt>\{ageLabel\}<\/dt>\s*<dd>\{age\}<\/dd>/);
 
   const headings: Record<Locale, string> = {
     'zh-CN': '月龄（天）',

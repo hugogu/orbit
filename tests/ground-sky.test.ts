@@ -13,6 +13,7 @@ import {
   groundBodies,
   groundBodyDisplay,
   groundBodyVector,
+  groundVectorDirection,
   groundViewDirection,
   horizonFrame,
   solarTwilight,
@@ -101,6 +102,7 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
     live: false,
     nightVision: false,
     onNightVisionChange: () => {},
+    onPointAt: () => {},
   };
   const render = (sandbox: boolean) =>
     renderToStaticMarkup(
@@ -113,6 +115,12 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
   const real = render(false);
   assert.match(real, /aria-label="Dim red mode"[^>]*aria-pressed="false"/);
   assert.match(real, /Sun centre altitude/);
+  assert.match(real, /<label[^>]*>Find a body<\/label>/);
+  assert.match(real, /<button[^>]*disabled[^>]*>Point at target<\/button>/);
+  assert.deepEqual(
+    [...real.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]),
+    groundBodies.map((body) => body.id),
+  );
   assert.match(real, /Azimuth 42°/);
   assert.match(real, /Local horizon/);
   assert.match(
@@ -123,7 +131,7 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
   assert.match(real, /fixed J2000 ecliptic reference plane/);
   assert.match(real, /Unrefracted geometric altitude/);
   const sandbox = render(true);
-  assert.doesNotMatch(sandbox, /Sun centre altitude/);
+  assert.doesNotMatch(sandbox, /Sun centre altitude|Find a body/);
   assert.match(sandbox, /Real solar twilight is unavailable/);
 });
 
@@ -173,10 +181,10 @@ void test('ground planets and Moon match independent equatorial-of-date horizon 
           equatorial.ra,
           equatorial.dec,
         );
-        close(Math.asin(vector.dot(frame.up)) / radians, horizon.altitude);
-        const azimuth =
-          Math.atan2(vector.dot(frame.east), -vector.dot(frame.south)) /
-          radians;
+        const direction = groundVectorDirection(vector, frame);
+        close(direction.altitude, horizon.altitude);
+        assert.equal(direction.belowHorizon, horizon.altitude < 0);
+        const { azimuth } = direction;
         close(Math.sin(azimuth * radians), Math.sin(horizon.azimuth * radians));
         close(Math.cos(azimuth * radians), Math.cos(horizon.azimuth * radians));
       }
@@ -375,7 +383,7 @@ void test('orientation permission handles iOS grant/denial and unsupported or in
   );
 });
 
-void test('ground renderer integrates camera attitude, physical bodies, texture reuse, resize and teardown', async () => {
+void test('ground renderer integrates camera attitude, target pointing, physical bodies, texture reuse, resize and teardown', async () => {
   const { createGroundSky } = await import('../components/ground-sky');
   const { translator } = await import('../lib/i18n');
   const elements: Array<{
@@ -623,6 +631,36 @@ void test('ground renderer integrates camera attitude, physical bodies, texture 
       sky.camera.getWorldDirection(new THREE.Vector3()).distanceTo(before),
       0,
     );
+    update(initial);
+    const later = days + 0.1;
+    const updateLater = () =>
+      sky.update(
+        later,
+        site,
+        'illustrated',
+        false,
+        null,
+        390,
+        844,
+        true,
+        translator('en'),
+      );
+    const beforeAim = wakes;
+    sky.pointAt('moon-moon');
+    assert.equal(wakes, beforeAim + 1);
+    updateLater();
+    const aimed = sky.camera.getWorldDirection(new Vector3());
+    close(
+      aimed.distanceTo(groundBodyVector('moon-moon', later, site).normalize()),
+      0,
+    );
+    const turn = new Event('keydown');
+    Object.defineProperty(turn, 'key', { value: 'ArrowRight' });
+    canvas.dispatchEvent(turn);
+    updateLater();
+    assert.ok(
+      sky.camera.getWorldDirection(new Vector3()).angleTo(aimed) > 0.01,
+    );
     const run = createRun(forkScenario(J2000_MS + days * DAY_MS));
     const sandboxUpdate = () =>
       sky.update(
@@ -701,14 +739,15 @@ void test('ground renderer integrates camera attitude, physical bodies, texture 
     assert.equal(scene.children[0].visible, true);
     assert.ok(drawnIds().includes('moon-moon'));
     const beforeInput = sky.camera.quaternion.clone();
+    const beforeManualInput = wakes;
     canvas.dispatchEvent(
       Object.assign(new Event('keydown'), { key: 'ArrowRight' }),
     );
-    assert.equal(wakes, 1);
+    assert.equal(wakes, beforeManualInput + 1);
     update(null);
     assert.ok(beforeInput.angleTo(sky.camera.quaternion) > 0.01);
     canvas.dispatchEvent(Object.assign(new Event('wheel'), { deltaY: 100 }));
-    assert.equal(wakes, 2);
+    assert.equal(wakes, beforeManualInput + 2);
     canvas.dispatchEvent(
       Object.assign(new Event('pointerdown'), {
         pointerId: 1,
@@ -723,10 +762,10 @@ void test('ground renderer integrates camera attitude, physical bodies, texture 
         clientY: 0,
       }),
     );
-    assert.equal(wakes, 3);
+    assert.equal(wakes, beforeManualInput + 3);
     sky.setActive(false);
     canvas.dispatchEvent(Object.assign(new Event('wheel'), { deltaY: 100 }));
-    assert.equal(wakes, 3);
+    assert.equal(wakes, beforeManualInput + 3);
     assert.equal(scene.children[0].visible, false);
     sky.dispose();
     assert.equal(scene.children.length, 0);

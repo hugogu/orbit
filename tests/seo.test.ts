@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import AboutPage from '../app/_pages/about-page';
 import BodyPage from '../app/_pages/body-page';
 import EventPage from '../app/_pages/event-page';
+import EventForecastLinks from '../components/event-forecast-links';
 import {
   aboutPath,
   aboutDescription,
@@ -1082,6 +1084,32 @@ void test('sky-event pages have unique localized URLs under a shared index', () 
       paths.every((path) => path.startsWith(`${eventsIndexPath(locale)}/`)),
     );
   }
+});
+
+void test('forecast navigation groups dated links by UTC peak and filters by concept', () => {
+  const [past, next, later] = eventOccurrences;
+  const render = (asOf: number, concept?: string) =>
+    renderToStaticMarkup(
+      createElement(EventForecastLinks, { locale: 'en', asOf, concept }),
+    );
+  const html = render(next.peak, 'opposition');
+  const upcoming = html.indexOf('<h3>Upcoming events</h3>');
+  const archive = html.indexOf('<h3>Past events</h3>');
+  const link = (event: (typeof eventOccurrences)[number]) =>
+    `href="${eventDetailsPath('en', event.id)}"`;
+  assert.ok(upcoming >= 0 && archive > upcoming);
+  assert.ok(html.slice(upcoming, archive).includes(link(next)));
+  assert.ok(html.slice(upcoming, archive).includes(link(later)));
+  assert.ok(html.slice(archive).includes(link(past)));
+
+  const afterPeak = render(next.peak + 1);
+  assert.ok(
+    afterPeak.indexOf(link(next)) > afterPeak.indexOf('<h3>Past events</h3>'),
+  );
+  assert.ok(afterPeak.indexOf(link(next)) < afterPeak.indexOf(link(past)));
+  assert.doesNotMatch(render(past.peak), /<h3>Past events/);
+  assert.doesNotMatch(render(later.peak + 1), /<h3>Upcoming events/);
+  assert.equal(render(next.peak, 'conjunction'), '');
 });
 
 void test('guide index JSON-LD collects every topic under one term set', () => {

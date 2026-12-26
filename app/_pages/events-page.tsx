@@ -12,6 +12,7 @@ import {
   translator,
   type Locale,
 } from '../../lib/i18n';
+import EventForecastLinks from '../../components/event-forecast-links';
 import GitHubLink from '../../components/github-link';
 import LanguagePicker from '../../components/language-picker';
 import {
@@ -168,6 +169,7 @@ export default async function EventsPage({ params }: PageProps) {
             </a>
           ))}
         </nav>
+        <EventForecastLinks locale={locale} />
         {eventCategories.map((category, index) => (
           <section
             key={category.id}

@@ -11,6 +11,7 @@
  */
 import {
   ApsisKind,
+  Atmosphere,
   Body,
   NextLunarApsis,
   SearchLunarApsis,
@@ -38,6 +39,7 @@ import {
 } from 'astronomy-engine';
 import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
 import { moonRadii } from './eclipse-shadows';
+import { observerOffset, observerOffsetSpans } from './observer-time';
 import {
   altitude,
   eclipseKinds,
@@ -307,13 +309,16 @@ export function lunarApsisComparison(
   };
 }
 
+type TimeInterval = { start: number; end: number };
+
 export type ObservingWindow = {
   /** The night this answers: sunset to the following sunrise. */
   nightStart: number;
   nightEnd: number;
   /** Astronomical darkness inside that night, where the Sun reaches −18°. */
-  darkStart: number | null;
-  darkEnd: number | null;
+  darkness: TimeInterval[];
+  /** Parts of astronomical darkness with the Moon's upper limb below the horizon. */
+  moonlessDarkness: TimeInterval[];
   /** When the Moon is above the horizon during that night, if it ever is. */
   start: number | null;
   end: number | null;
@@ -326,9 +331,60 @@ export type ObservingWindow = {
   note: string;
 };
 
+function geometricAltitude(body: Body, time: number, observer: Observer) {
+  const date = new Date(time);
+  const equator = Equator(body, date, observer, true, true);
+  return {
+    degrees: Horizon(date, observer, equator.ra, equator.dec).altitude,
+    distanceKm: equator.dist * KM_PER_AU,
+  };
+}
+
+/** Match SearchRiseSet at ground level when a span contains no crossing. */
+function upperLimbIsUp(
+  body: Body.Moon | Body.Sun,
+  time: number,
+  observer: Observer,
+) {
+  const { degrees, distanceKm } = geometricAltitude(body, time, observer);
+  const radiusKm = body === Body.Moon ? 1738.1 : 695700;
+  const semidiameter = (Math.asin(radiusKm / distanceKm) * 180) / Math.PI;
+  const refraction = (34 / 60) * Atmosphere(observer.height).density;
+  return degrees + semidiameter + refraction > 0;
+}
+
+/** Partition a span at successive crossings; each crossing sets the new state. */
+function thresholdIntervals(
+  { start, end }: TimeInterval,
+  search: (direction: 1 | -1, from: Date, days: number) => number | undefined,
+  aboveWithoutCrossing: () => boolean,
+) {
+  const spans: (TimeInterval & { above: boolean })[] = [];
+  if (end <= start) return spans;
+
+  const crossing = (direction: 1 | -1, from: number) =>
+    search(direction, new Date(from), (end - from) / DAY_MS) ?? Infinity;
+  const rise = crossing(1, start);
+  const set = crossing(-1, start);
+  let edge = Math.min(rise, set);
+  let above = Number.isFinite(edge) ? set < rise : aboveWithoutCrossing();
+  let cursor = start;
+  while (edge < end) {
+    if (edge > cursor) spans.push({ start: cursor, end: edge, above });
+    cursor = edge;
+    above = !above;
+    // SearchRiseSet/SearchAltitude resolve roots to 0.1 s and ignore pairs
+    // under 1 s apart. Clear the first root before looking for the opposite one.
+    edge =
+      cursor + 1000 < end ? crossing(above ? -1 : 1, cursor + 1000) : Infinity;
+  }
+  spans.push({ start: cursor, end, above });
+  return spans;
+}
+
 /** The night in progress, or the next one; null where the Sun does not set. */
 function nightAround(time: number, observer: Observer) {
-  const sunUp = altitude(Body.Sun, time, observer) > 0;
+  const sunUp = upperLimbIsUp(Body.Sun, time, observer);
   const opening = SearchRiseSet(
     Body.Sun,
     observer,
@@ -369,8 +425,8 @@ export function moonObservingWindow(
     return {
       nightStart: time,
       nightEnd: time,
-      darkStart: null,
-      darkEnd: null,
+      darkness: [],
+      moonlessDarkness: [],
       start: null,
       end: null,
       best: null,
@@ -379,90 +435,62 @@ export function moonObservingWindow(
       note: observingNotes.polarDay,
     };
   const { start: nightStart, end: nightEnd } = night;
-  const span = (from: number) => Math.max((nightEnd - from) / DAY_MS, 1 / 1440);
-  const dusk = SearchAltitude(
-    Body.Sun,
-    observer,
-    -1,
-    new Date(nightStart),
-    span(nightStart),
-    DARKNESS_ALTITUDE,
-  )?.date.getTime();
-  const dawn =
-    dusk === undefined
-      ? undefined
-      : SearchAltitude(
-          Body.Sun,
-          observer,
-          1,
-          new Date(dusk),
-          span(dusk),
-          DARKNESS_ALTITUDE,
-        )?.date.getTime();
-  // Use the same upper-limb and refraction convention for the opening state
-  // and the rise/set times. The center can still be below zero after moonrise.
-  const lastRise = SearchRiseSet(
-    Body.Moon,
-    observer,
-    1,
-    new Date(nightStart),
-    -40,
-  )?.date.getTime();
-  const lastSet = SearchRiseSet(
-    Body.Moon,
-    observer,
-    -1,
-    new Date(nightStart),
-    -40,
-  )?.date.getTime();
-  const upAtDusk =
-    lastRise !== undefined
-      ? lastSet === undefined || lastRise > lastSet
-      : lastSet !== undefined
-        ? false
-        : altitude(Body.Moon, nightStart, observer) > 0;
-  const rising = upAtDusk
-    ? nightStart
-    : SearchRiseSet(
-        Body.Moon,
+  const midpoint = nightStart + (nightEnd - nightStart) / 2;
+  const darkness = thresholdIntervals(
+    night,
+    (direction, from, days) =>
+      SearchAltitude(
+        Body.Sun,
         observer,
-        1,
-        new Date(nightStart),
-        span(nightStart),
-      )?.date.getTime();
-  const start = rising !== undefined && rising <= nightEnd ? rising : null;
-  let end: number | null = null;
-  let best: ObservingWindow['best'] = null;
-  if (start !== null) {
-    const setting = SearchRiseSet(
-      Body.Moon,
-      observer,
-      -1,
-      new Date(start),
-      span(start),
-    )?.date.getTime();
-    end = setting !== undefined && setting < nightEnd ? setting : nightEnd;
-    best = highestBetween(start, end, observer);
-  }
+        direction,
+        from,
+        days,
+        DARKNESS_ALTITUDE,
+      )?.date.getTime(),
+    () =>
+      geometricAltitude(Body.Sun, midpoint, observer).degrees >=
+      DARKNESS_ALTITUDE,
+  )
+    .filter(({ above }) => !above)
+    .map(({ start, end }) => ({ start, end }));
+  const moon = thresholdIntervals(
+    night,
+    (direction, from, days) =>
+      SearchRiseSet(Body.Moon, observer, direction, from, days)?.date.getTime(),
+    () => upperLimbIsUp(Body.Moon, midpoint, observer),
+  );
+  const moonDown = moon.filter(({ above }) => !above);
+  const moonlessDarkness = darkness.flatMap((dark) =>
+    moonDown.flatMap((down) => {
+      const start = Math.max(dark.start, down.start);
+      const end = Math.min(dark.end, down.end);
+      return start < end ? [{ start, end }] : [];
+    }),
+  );
+  const observing = moon.find(({ above }) => above);
+  const start = observing?.start ?? null;
+  const end = observing?.end ?? null;
+  const best = observing
+    ? highestBetween(observing.start, observing.end, observer)
+    : null;
   const moment = best?.time ?? start ?? time;
   return {
     nightStart,
     nightEnd,
-    darkStart: dusk ?? null,
-    darkEnd: dawn ?? null,
+    darkness,
+    moonlessDarkness,
     start,
     end,
     best,
     illumination: Illumination(Body.Moon, new Date(moment)).phase_fraction,
     phase: phaseName(MoonPhase(new Date(moment))),
-    note:
-      start === null
+    note: night.polar
+      ? observingNotes.polarNight
+      : start === null
         ? observingNotes.belowHorizon
-        : night.polar
-          ? observingNotes.polarNight
-          : dusk === undefined
-            ? observingNotes.noDarkness
-            : '',
+        : darkness.length === 0
+          ? observingNotes.noDarkness
+          : '',
   };
 }
 
@@ -565,14 +593,19 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
   const observer = observerFor(query);
   const [year, index] = query.month.split('-').map(Number);
   const count = new Date(Date.UTC(year, index, 0)).getUTCDate();
-  const first =
-    Date.parse(`${query.month}-01T00:00:00Z`) - query.utcOffset * 3600000;
-  const last = first + count * DAY_MS;
+  // Use UTC midnights as wall-date labels. The padded UTC search covers the
+  // entire local month even when the offset changes or crosses the date line.
+  const wallStart = Date.UTC(year, index - 1, 1);
+  const first = wallStart - DAY_MS;
+  const last = wallStart + (count + 1) * DAY_MS;
+  const spans = observerOffsetSpans(first, last, query);
+  const localDay = (time: number) =>
+    localDayForTime(time, observerOffset(time, query));
   const quarters = new Map<string, MoonQuarterEvent>();
   let quarter = SearchMoonQuarter(new Date(first - 1));
   while (quarter.time.date.getTime() < last) {
     const time = quarter.time.date.getTime();
-    quarters.set(localDayForTime(time, query.utcOffset), {
+    quarters.set(localDay(time), {
       quarter: quarter.quarter,
       name: quarterNames[quarter.quarter],
       time,
@@ -583,7 +616,7 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
   let eclipse = SearchLunarEclipse(new Date(first));
   while (eclipse.peak.date.getTime() < last) {
     const peak = eclipse.peak.date.getTime();
-    eclipses.set(localDayForTime(peak, query.utcOffset), {
+    eclipses.set(localDay(peak), {
       kind: '月' + eclipseKinds[eclipse.kind],
       peak,
       begin: peak - eclipse.sd_penum * 60_000,
@@ -594,32 +627,57 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
     eclipse = NextLunarEclipse(eclipse.peak);
   }
   const days: LunarDay[] = [];
-  for (let offset = 0; offset < count; offset++) {
-    const midnight = first + offset * DAY_MS;
-    const noon = midnight + DAY_MS / 2;
-    const day = localDayForTime(midnight, query.utcOffset);
-    const within = (time: number | undefined) =>
-      time !== undefined && time >= midnight && time < midnight + DAY_MS
-        ? time
-        : null;
-    const event = (direction: 1 | -1) =>
-      within(
-        SearchRiseSet(
+  for (let index = 0; index < count; index++) {
+    const wallMidnight = wallStart + index * DAY_MS;
+    const day = new Date(wallMidnight).toISOString().slice(0, 10);
+    // Intersect this civil date with each offset span. This also handles a
+    // repeated midnight, a jump over midnight, and a skipped civil date.
+    const windows = spans.flatMap((span) => {
+      const shift = span.offset * 3600000;
+      const start = Math.max(span.start, wallMidnight - shift);
+      const end = Math.min(span.end, wallMidnight + DAY_MS - shift);
+      return start < end ? [{ start, end, shift }] : [];
+    });
+    if (windows.length === 0) continue;
+    // If a historical clock jump skipped noon, use the next civil instant.
+    const wallNoon = wallMidnight + DAY_MS / 2;
+    const noon =
+      windows
+        .map(({ start, shift }) => Math.max(start, wallNoon - shift))
+        .find((time, index) => time < windows[index].end) ??
+      windows[windows.length - 1].end - 1;
+
+    const event = (direction: 1 | -1) => {
+      for (const { start, end } of windows) {
+        const time = SearchRiseSet(
           Body.Moon,
           observer,
           direction,
-          new Date(midnight),
-          1,
-        )?.date.getTime(),
+          new Date(start),
+          (end - start) / DAY_MS,
+        )?.date.getTime();
+        if (time !== undefined && time >= start && time < end) return time;
+      }
+      return null;
+    };
+    let transit: LunarDay['transit'] = null;
+    for (const { start, end } of windows) {
+      const culmination = SearchHourAngle(
+        Body.Moon,
+        observer,
+        0,
+        new Date(start),
+        1,
       );
-    const culmination = SearchHourAngle(
-      Body.Moon,
-      observer,
-      0,
-      new Date(midnight),
-      1,
-    );
-    const peak = within(culmination.time.date.getTime());
+      const time = culmination.time.date.getTime();
+      if (time < start || time >= end) continue;
+      transit = {
+        time,
+        altitude: culmination.hor.altitude,
+        azimuth: culmination.hor.azimuth,
+      };
+      break;
+    }
     const illumination = Illumination(Body.Moon, new Date(noon));
     const elongation = MoonPhase(new Date(noon));
     const distanceKm = illumination.geo_dist * KM_PER_AU;
@@ -638,14 +696,7 @@ export function lunarMonth(query: LunarMonthQuery): LunarMonth {
       dec: equator.dec,
       rise: event(1),
       set: event(-1),
-      transit:
-        peak === null
-          ? null
-          : {
-              time: peak,
-              altitude: culmination.hor.altitude,
-              azimuth: culmination.hor.azimuth,
-            },
+      transit,
       ...(quarters.has(day) ? { quarter: quarters.get(day) } : {}),
       ...(eclipses.has(day) ? { eclipse: eclipses.get(day) } : {}),
     });

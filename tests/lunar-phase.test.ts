@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Body, Observer, SearchRiseSet } from 'astronomy-engine';
+import {
+  Body,
+  Observer,
+  SearchHourAngle,
+  SearchRiseSet,
+} from 'astronomy-engine';
 import {
   earthViewFromMoon,
   lunarApsisComparison,
@@ -19,6 +24,12 @@ import {
   validateMonth,
   QUARTER_LIST_SIZE,
 } from '../lib/lunar-phase.ts';
+import {
+  getMessages,
+  languages,
+  translator,
+  type Locale,
+} from '../lib/i18n/index.ts';
 import { DAY_MS, MAX_TIME, MIN_TIME } from '../lib/simulation-time.ts';
 import { altitude, type SkyLocation } from '../lib/sky-events.ts';
 
@@ -253,10 +264,11 @@ void test('the observing window is the Moon above the horizon inside the coming 
   assert.ok(window.start! >= window.nightStart);
   assert.ok(window.end! <= window.nightEnd);
   // Astronomical darkness sits inside the night it belongs to.
-  assert.ok(window.darkStart !== null && window.darkEnd !== null);
-  assert.ok(window.darkStart! > window.nightStart);
-  assert.ok(window.darkEnd! < window.nightEnd);
-  assert.ok(window.darkStart! < window.darkEnd!);
+  assert.equal(window.darkness.length, 1);
+  const [dark] = window.darkness;
+  assert.ok(dark.start > window.nightStart);
+  assert.ok(dark.end < window.nightEnd);
+  assert.ok(dark.start < dark.end);
   // The Moon really is up across the window and down outside the night.
   const observer = new Observer(
     beijing.latitude,
@@ -350,6 +362,90 @@ void test('polar day and polar night are reported rather than invented', () => {
   assert.equal((midwinter.nightEnd - midwinter.nightStart) / DAY_MS, 1);
 });
 
+void test('moonless darkness spans local midnight from moonset to astronomical dawn', () => {
+  const newYork = {
+    latitude: 40.7128,
+    longitude: -74.006,
+    height: 0,
+    utcOffset: -4,
+  };
+  const time = Date.parse('2026-09-18T16:00:00Z');
+  const window = moonObservingWindow(time, newYork);
+  assert.equal(window.moonlessDarkness.length, 1);
+  const [dark] = window.darkness;
+  const [moonless] = window.moonlessDarkness;
+  // Timeanddate's New York tables, September 18–19, 2026 (EDT).
+  assert.ok(
+    Math.abs(dark.start - Date.parse('2026-09-18T20:32:00-04:00')) < 60_000,
+  );
+  assert.ok(
+    Math.abs(moonless.start - Date.parse('2026-09-18T23:10:00-04:00')) < 60_000,
+  );
+  assert.ok(
+    Math.abs(moonless.end - Date.parse('2026-09-19T05:08:00-04:00')) < 60_000,
+  );
+  assert.equal(moonless.end, dark.end);
+  assert.deepEqual(
+    moonObservingWindow(Date.parse('2026-09-19T05:00:00Z'), newYork)
+      .moonlessDarkness,
+    window.moonlessDarkness,
+  );
+});
+
+void test('a high-latitude moonrise and moonset split astronomical darkness', () => {
+  const place = { latitude: 80, longitude: 0, height: 0, utcOffset: 0 };
+  const time = Date.parse('2026-01-09T12:00:00Z');
+  const window = moonObservingWindow(time, place);
+  const observer = new Observer(place.latitude, place.longitude, place.height);
+  const [dark] = window.darkness;
+  assert.equal(window.moonlessDarkness.length, 2);
+  const [beforeRise, afterSet] = window.moonlessDarkness;
+  assert.equal(beforeRise.start, dark.start);
+  assert.equal(afterSet.end, dark.end);
+  const rise = SearchRiseSet(Body.Moon, observer, 1, new Date(time), 1)!;
+  const set = SearchRiseSet(Body.Moon, observer, -1, new Date(time), 1)!;
+  assert.ok(Math.abs(beforeRise.end - rise.date.getTime()) < 1000);
+  assert.ok(Math.abs(afterSet.start - set.date.getTime()) < 1000);
+  assert.ok(afterSet.start - beforeRise.end > 3 * 3600000);
+});
+
+void test('a moonrise near astronomical dawn does not produce a false second window', () => {
+  const window = moonObservingWindow(Date.parse('2026-02-08T12:00:00Z'), {
+    latitude: 68,
+    longitude: 0,
+    height: 0,
+    utcOffset: 0,
+  });
+  assert.equal(window.moonlessDarkness.length, 1);
+  const [moonless] = window.moonlessDarkness;
+  assert.equal(moonless.end, window.start);
+  assert.ok(window.end! > window.darkness[0].end);
+});
+
+void test('moonless darkness distinguishes polar day, short summer nights and continuous polar darkness', () => {
+  const place = { latitude: 89, longitude: 0, height: 0, utcOffset: 0 };
+  const solstice = Date.parse('2026-06-21T12:00:00Z');
+  const polarDay = moonObservingWindow(solstice, place);
+  assert.equal(polarDay.note, observingNotes.polarDay);
+  const shortNight = moonObservingWindow(solstice, { ...place, latitude: 59 });
+  assert.ok(shortNight.nightEnd > shortNight.nightStart);
+  for (const window of [polarDay, shortNight]) {
+    assert.deepEqual(window.darkness, []);
+    assert.deepEqual(window.moonlessDarkness, []);
+  }
+
+  const below = moonObservingWindow(Date.parse('2026-12-09T12:00:00Z'), place);
+  assert.deepEqual(below.darkness, [
+    { start: below.nightStart, end: below.nightEnd },
+  ]);
+  assert.deepEqual(below.moonlessDarkness, below.darkness);
+  const above = moonObservingWindow(Date.parse('2026-12-21T12:00:00Z'), place);
+  assert.deepEqual(above.darkness, [
+    { start: above.nightStart, end: above.nightEnd },
+  ]);
+  assert.deepEqual(above.moonlessDarkness, []);
+});
+
 void test('a month of rows carries every field, keeps local days and flags skipped events', () => {
   const month = lunarMonth({ ...beijing, month: '2026-09' });
   assert.equal(month.days.length, 30);
@@ -441,6 +537,152 @@ void test('local noon lands back on its own row at every offset the field accept
         `UTC${utcOffset} ${day.day}`,
       );
   }
+});
+
+const newYork: SkyLocation = {
+  latitude: 40.7128,
+  longitude: -74.006,
+  height: 10,
+  utcOffset: -5,
+  timeZone: 'America/New_York',
+};
+
+void test('New York civil days use 23 and 25 hour search windows at DST transitions', () => {
+  const local = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: newYork.timeZone,
+    dateStyle: 'short',
+    timeStyle: 'short',
+  });
+  const observer = new Observer(
+    newYork.latitude,
+    newYork.longitude,
+    newYork.height,
+  );
+  for (const [month, day, offset, midnights, noons] of [
+    [
+      '2027-03',
+      '2027-03-14',
+      -5,
+      ['2027-03-14T05:00Z', '2027-03-15T04:00Z'],
+      ['2027-03-13T17:00Z', '2027-03-14T16:00Z', '2027-03-15T16:00Z'],
+    ],
+    [
+      '2027-11',
+      '2027-11-07',
+      -4,
+      ['2027-11-07T04:00Z', '2027-11-08T05:00Z'],
+      ['2027-11-06T16:00Z', '2027-11-07T17:00Z', '2027-11-08T17:00Z'],
+    ],
+  ] as const) {
+    const { days } = lunarMonth({ ...newYork, utcOffset: offset, month });
+    const index = days.findIndex((row) => row.day === day);
+    assert.deepEqual(
+      days.slice(index - 1, index + 2).map((row) => row.noon),
+      noons.map(Date.parse),
+    );
+
+    const [start, end] = midnights.map(Date.parse);
+    const row = days[index];
+    const reference = [
+      SearchRiseSet(
+        Body.Moon,
+        observer,
+        1,
+        new Date(start),
+        (end - start) / DAY_MS,
+      ),
+      SearchHourAngle(Body.Moon, observer, 0, new Date(start), 1).time,
+      SearchRiseSet(
+        Body.Moon,
+        observer,
+        -1,
+        new Date(start),
+        (end - start) / DAY_MS,
+      ),
+    ];
+    [row.rise, row.transit?.time, row.set].forEach((actual, index) => {
+      const expected = reference[index]?.date.getTime();
+      assert.ok(
+        actual != null &&
+          expected !== undefined &&
+          Math.abs(actual - expected) < 1000,
+      );
+    });
+    for (const row of days) {
+      for (const event of [
+        row.rise,
+        row.transit?.time,
+        row.set,
+        row.quarter?.time,
+        row.eclipse?.peak,
+      ])
+        if (event != null)
+          assert.equal(local.format(event).slice(0, 10), row.day);
+      assert.equal(local.format(row.noon), row.day + ' 12:00');
+    }
+  }
+
+  // This moonset precedes the spring clock change, though noon on its row
+  // follows the change. The two events must not share an offset.
+  const spring = lunarMonth({ ...newYork, month: '2027-03' }).days[13];
+  assert.equal(local.format(spring.set!), '2027-03-14 00:13');
+  assert.equal(local.format(spring.rise!), '2027-03-14 10:14');
+});
+
+void test('a principal phase just after DST midnight is attached to the right date', () => {
+  const named = lunarMonth({ ...newYork, month: '2028-03' });
+  const fixed = lunarMonth({
+    ...newYork,
+    timeZone: undefined,
+    month: '2028-03',
+  });
+  const phase = named.days.find((row) => row.day === '2028-03-26')?.quarter;
+  assert.ok(phase);
+  assert.equal(
+    fixed.days.find((row) => row.day === '2028-03-25')?.quarter?.time,
+    phase.time,
+  );
+});
+
+void test('fixed offsets, stable named zones and skipped civil dates retain their semantics', () => {
+  const fixed = lunarMonth({ ...beijing, month: '2027-03' });
+  assert.deepEqual(
+    lunarMonth({
+      ...beijing,
+      month: '2027-03',
+      utcOffset: -5,
+      timeZone: 'Asia/Shanghai',
+    }),
+    fixed,
+  );
+  const { days } = lunarMonth({
+    latitude: -13.83,
+    longitude: -171.76,
+    height: 0,
+    utcOffset: -10,
+    timeZone: 'Pacific/Apia',
+    month: '2011-12',
+  });
+  assert.equal(days.length, 30);
+  assert.equal(days[28].day, '2011-12-29');
+  assert.equal(days[29].day, '2011-12-31');
+  assert.equal(days[29].noon - days[28].noon, DAY_MS);
+});
+
+void test('the named calendar time zone is explained in every locale', () => {
+  const key =
+    '观测点：{{latitude}}°，{{longitude}}° · {{zone}}（时刻按当地时区规则显示）';
+  for (const locale of Object.keys(languages) as Locale[]) {
+    assert.ok(Object.hasOwn(getMessages(locale), key), locale);
+    const label = translator(locale)(key, {
+      latitude: '40.7128',
+      longitude: '−74.0060',
+      zone: 'America/New_York',
+    });
+    assert.match(label, /40\.7128°.*−74\.0060°.*America\/New_York/);
+    assert.doesNotMatch(label, /\{\{/);
+  }
+  assert.ok(quarterTable.includes(key));
 });
 
 void test('the observation point moves the local calendar without moving the sky', () => {

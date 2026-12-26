@@ -1616,6 +1616,7 @@ function ObservatoryView() {
       {ground && (
         <GroundControls
           direction={groundDirection}
+          onPointAt={(id) => scene.current?.pointAtGroundBody(id)}
           time={
             sandboxRun
               ? sandboxRun.scenario.epoch + sandboxRun.shownDays * DAY_MS

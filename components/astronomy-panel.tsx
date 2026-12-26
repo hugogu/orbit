@@ -5,6 +5,7 @@ import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
 import LunarEclipseContacts from './lunar-eclipse-contacts';
+import SolarEclipsePhase from './solar-eclipse-phase';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import {
@@ -289,6 +290,10 @@ export default function AstronomyPanel({
             })}
             {event.local.endAltitude <= 0 && ` · ${t('地平线下方')}`})
           </p>
+          <SolarEclipsePhase
+            phase={event.local.centralPhase}
+            utcOffset={answered.utcOffset}
+          />
           <p>
             {t(
               event.local.altitude > 0

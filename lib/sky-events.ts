@@ -11,6 +11,7 @@ import {
   NextLocalSolarEclipse,
   Equator,
   Horizon,
+  type EclipseEvent,
   type LocalSolarEclipseInfo,
 } from 'astronomy-engine';
 import { DAY_MS, MAX_TIME, validTime } from './simulation-time';
@@ -60,6 +61,7 @@ export const fallbackSkyLocation: SkyLocation = {
 // One screen of upcoming events per kind keeps the panel instant to read and
 // cheap enough to recalculate whenever the simulation clock is moved.
 export const ECLIPSE_LIST_SIZE = 5;
+type SolarContact = { time: number; altitude: number };
 /** What the observer sees, when this eclipse reaches their own horizon. */
 export type LocalCircumstances = {
   kind: string;
@@ -69,6 +71,11 @@ export type LocalCircumstances = {
   altitude: number;
   beginAltitude: number;
   endAltitude: number;
+  centralPhase?: {
+    kind: 'total' | 'annular';
+    begin: SolarContact;
+    end: SolarContact;
+  };
   horizonPhase: 'afterSunrise' | 'beforeSunset' | 'other';
   obscuration: number;
 };
@@ -219,6 +226,9 @@ function localSolarVisible(e: LocalSolarEclipseInfo, observer: Observer) {
   );
   return !!rise && rise.date.getTime() < end;
 }
+function solarContact(event: EclipseEvent): SolarContact {
+  return { time: event.time.date.getTime(), altitude: event.altitude };
+}
 function localCircumstances(
   e: LocalSolarEclipseInfo,
   observer: Observer,
@@ -242,6 +252,14 @@ function localCircumstances(
   const riseTime = rise?.date.getTime();
   const setTime = set?.date.getTime();
   const peak = e.peak.time.date.getTime();
+  const centralPhase: LocalCircumstances['centralPhase'] =
+    (e.kind === 'total' || e.kind === 'annular') && e.total_begin && e.total_end
+      ? {
+          kind: e.kind,
+          begin: solarContact(e.total_begin),
+          end: solarContact(e.total_end),
+        }
+      : undefined;
   return {
     kind: '日' + eclipseKinds[e.kind],
     peak,
@@ -250,6 +268,7 @@ function localCircumstances(
     altitude: e.peak.altitude,
     beginAltitude: e.partial_begin.altitude,
     endAltitude: e.partial_end.altitude,
+    ...(centralPhase && { centralPhase }),
     horizonPhase:
       e.peak.altitude > 0
         ? 'other'

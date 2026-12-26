@@ -24,6 +24,7 @@ import {
   type ObservingWindow,
 } from '../lib/lunar-phase';
 import { localDayForTime, type SkyLocation } from '../lib/sky-events';
+import { observerOffset, utcOffsetLabel } from '../lib/observer-time';
 import { calendarEntry, calendarLabels } from '../lib/event-calendar';
 import { CalendarBatch, CalendarMenu } from './event-calendar';
 import ConceptHint from './concept-hint';
@@ -74,7 +75,7 @@ export default function LunarPanel({
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
-      const start = monthForTime(time, location.utcOffset);
+      const start = monthForTime(time, observerOffset(time, location));
       setAnchor({ time, place: location, month: start });
       setMonth(start);
       setCount(QUARTER_LIST_SIZE);
@@ -153,7 +154,25 @@ export default function LunarPanel({
       maximumFractionDigits: digits,
     });
   const offsetLabel = `${place.utcOffset >= 0 ? '+' : ''}${place.utcOffset}`;
-  const today = anchor ? localDayForTime(anchor.time, place.utcOffset) : '';
+  const today = anchor
+    ? localDayForTime(anchor.time, observerOffset(anchor.time, place))
+    : '';
+  const calendarLocal = (ms: number, options: Intl.DateTimeFormatOptions) =>
+    format(ms + observerOffset(ms, place) * 3600000, options);
+  const calendarTime = (
+    ms: number | null,
+    options: Intl.DateTimeFormatOptions = { timeStyle: 'short' },
+  ) =>
+    ms === null ? (
+      '—'
+    ) : (
+      <time
+        dateTime={new Date(ms).toISOString()}
+        title={utcOffsetLabel(observerOffset(ms, place))}
+      >
+        {calendarLocal(ms, options)}
+      </time>
+    );
   const fact = (label: string, value: string, unit?: string) => (
     <div key={label}>
       <span>{t(label)}</span>
@@ -223,17 +242,11 @@ export default function LunarPanel({
                     )}
                   </p>
                 )}
-                {moment.window.darkStart !== null &&
-                  moment.window.darkEnd !== null && (
-                    <p>
-                      {t('天文暗夜 {{span}}', {
-                        span: span(
-                          moment.window.darkStart,
-                          moment.window.darkEnd,
-                        ),
-                      })}
-                    </p>
-                  )}
+                {moment.window.darkness.map(({ start, end }) => (
+                  <p key={start}>
+                    {t('天文暗夜 {{span}}', { span: span(start, end) })}
+                  </p>
+                ))}
               </>
             ) : (
               <strong>{t('今夜无观月窗口')}</strong>
@@ -241,6 +254,45 @@ export default function LunarPanel({
             {moment.window.note && (
               <p className="little-note">{t(moment.window.note)}</p>
             )}
+            <section
+              className="moonless-window"
+              aria-labelledby="moonless-window-heading"
+            >
+              <h3 id="moonless-window-heading" className="concept-heading">
+                {t('无月天文暗夜')}
+              </h3>
+              {moment.window.moonlessDarkness.length ? (
+                <ul>
+                  {moment.window.moonlessDarkness.map(({ start, end }) => (
+                    <li key={start}>
+                      <time dateTime={new Date(start).toISOString()}>
+                        {localStamp(start)}
+                      </time>
+                      {' – '}
+                      <time dateTime={new Date(end).toISOString()}>
+                        {localStamp(end)}
+                      </time>
+                      {' ('}
+                      {utcOffsetLabel(place.utcOffset)}
+                      {')'}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  {t(
+                    moment.window.darkness.length
+                      ? '天文暗夜期间，月球始终在地平线上方。'
+                      : '这一夜没有天文暗夜。',
+                  )}
+                </p>
+              )}
+              <p className="little-note">
+                {t(
+                  '太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。',
+                )}
+              </p>
+            </section>
           </div>
         </div>
         <details className="moon-earthshine" open>
@@ -409,11 +461,12 @@ export default function LunarPanel({
     </table>
   );
 
+  const ageLabel = t('月龄（天）');
   // The phone disclosure and desktop table use the same labels and readings.
   const readings = [
-    [t('月出'), (day: LunarDay) => clock(day.rise)],
-    [t('中天'), (day: LunarDay) => clock(day.transit?.time ?? null)],
-    [t('月落'), (day: LunarDay) => clock(day.set)],
+    [t('月出'), (day: LunarDay) => calendarTime(day.rise)],
+    [t('中天'), (day: LunarDay) => calendarTime(day.transit?.time ?? null)],
+    [t('月落'), (day: LunarDay) => calendarTime(day.set)],
     [
       t('中天高度'),
       (day: LunarDay) =>
@@ -442,11 +495,21 @@ export default function LunarPanel({
             flip={place.latitude < 0}
             size={20}
           />
-          {local(day.noon, { day: 'numeric', weekday: 'short' })}
+          {format(Date.parse(day.day + 'T12:00:00Z'), {
+            day: 'numeric',
+            weekday: 'short',
+          })}
         </span>
         {day.quarter && (
           <span className="sky-event-tag">
-            {t('精确时刻 {{time}}', { time: clock(day.quarter.time) })}
+            <time
+              dateTime={new Date(day.quarter.time).toISOString()}
+              title={utcOffsetLabel(observerOffset(day.quarter.time, place))}
+            >
+              {t('精确时刻 {{time}}', {
+                time: calendarLocal(day.quarter.time, { timeStyle: 'short' }),
+              })}
+            </time>
           </span>
         )}
         {day.eclipse && (
@@ -472,6 +535,10 @@ export default function LunarPanel({
             <ChevronDown size={16} aria-hidden="true" />
           </summary>
           <dl>
+            <div>
+              <dt>{ageLabel}</dt>
+              <dd>{age}</dd>
+            </div>
             {readings.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -547,7 +614,7 @@ export default function LunarPanel({
               <tr>
                 <th scope="col">{t('日期')}</th>
                 <th scope="col">{t('月相名称')}</th>
-                <th scope="col">{t('月龄（天）')}</th>
+                <th scope="col">{ageLabel}</th>
                 <th scope="col">{t('照明')}</th>
                 {readings.map(([label]) => (
                   <th key={label} scope="col">
@@ -580,7 +647,12 @@ export default function LunarPanel({
                 )}
                 labels={labels}
               />
-              <strong>{localStamp(day.eclipse!.peak)}</strong>
+              <strong>
+                {calendarTime(day.eclipse!.peak, {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                })}
+              </strong>
               <p>{t('食甚时间')}</p>
               {!!day.eclipse!.obscuration && (
                 <p>
@@ -607,14 +679,23 @@ export default function LunarPanel({
     </>
   );
 
-  const notes = (
+  const notes = (calendarZone?: string) => (
     <>
       <p className="little-note">
-        {t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', {
-          latitude: place.latitude.toFixed(4),
-          longitude: place.longitude.toFixed(4),
-          offset: offsetLabel,
-        })}
+        {calendarZone
+          ? t(
+              '观测点：{{latitude}}°，{{longitude}}° · {{zone}}（时刻按当地时区规则显示）',
+              {
+                latitude: place.latitude.toFixed(4),
+                longitude: place.longitude.toFixed(4),
+                zone: calendarZone,
+              },
+            )
+          : t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', {
+              latitude: place.latitude.toFixed(4),
+              longitude: place.longitude.toFixed(4),
+              offset: offsetLabel,
+            })}
         {t('，可在地球的天体信息中调整。')}
       </p>
       <p className="little-note">
@@ -690,7 +771,7 @@ export default function LunarPanel({
                 '月面使用真实月球纹理，按相位角计算球面光照；南半球视图整体旋转 180°。这是亮面左右排列的标准月相视图，未模拟天平动、地平视角的倾斜或月食，暗面地照仅为示意。日月黄经差从朔起算（0° 朔、90° 上弦、180° 望、270° 下弦），决定月相名称；相位角是在月球上看太阳与地球的夹角（望时接近 0°），决定光照。月龄从上一次朔起算，视直径为地心值。',
               )}
             </p>
-            {notes}
+            {notes()}
           </TabsContent>
           <TabsContent value="quarters" className="settings-tab-panel">
             {quarters.length === 0 ? (
@@ -714,14 +795,14 @@ export default function LunarPanel({
                 )}
               </>
             )}
-            {notes}
+            {notes()}
           </TabsContent>
           <TabsContent value="calendar" className="settings-tab-panel">
             {calendarTable ?? (
               <p className="little-note">{t('正在从当前模拟时间计算月相。')}</p>
             )}
             {calendarNote}
-            {notes}
+            {notes(place.timeZone)}
           </TabsContent>
         </Tabs>
       </DialogContent>

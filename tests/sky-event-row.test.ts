@@ -4,11 +4,67 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SkyEventRow from '../components/sky-event-row';
 import SkyEventIcon from '../components/sky-event-icon';
-import { calculateEclipseList, fallbackSkyLocation } from '../lib/sky-events';
+import SolarEclipsePhase from '../components/solar-eclipse-phase';
+import {
+  calculateEclipseList,
+  fallbackSkyLocation,
+  type LocalCircumstances,
+} from '../lib/sky-events';
 import { calculatePlanetEvents } from '../lib/planet-events';
 import { catalogEntry } from '../lib/seo';
 import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { languages, translator, type Locale } from '../lib/i18n';
+import { I18nProvider } from '../lib/i18n/provider';
+
+void test('local central phase renders both contacts, duration and horizon status in the planner offset', () => {
+  const begin = { time: Date.parse('2024-04-08T03:29:30Z'), altitude: -0.5 };
+  const end = { time: Date.parse('2024-04-08T03:32:45Z'), altitude: 0 };
+  const render = (locale: Locale, phase: LocalCircumstances['centralPhase']) =>
+    renderToStaticMarkup(
+      createElement(
+        I18nProvider,
+        { initialLocale: locale },
+        createElement(SolarEclipsePhase, { phase, utcOffset: -3.5 }),
+      ),
+    );
+
+  assert.equal(render('en', undefined), '');
+  const total = render('en', { kind: 'total', begin, end });
+  assert.match(
+    total,
+    /Totality begins <time[^>]*>Apr 7, 2024, 23:59:30<\/time>.*below the horizon\)<\/li>/,
+  );
+  assert.match(total, /Totality ends <time[^>]*>Apr 8, 2024, 00:02:45<\/time>/);
+  assert.equal(total.match(/below the horizon/g)?.length, 1);
+  assert.match(total, /Estimated phase duration: 3 min 15 sec/);
+
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const total = render(locale, { kind: 'total', begin, end });
+    const annular = render(locale, { kind: 'annular', begin, end });
+    const t = translator(locale);
+    for (const [html, labels] of [
+      [total, ['日全食阶段开始', '日全食阶段结束']],
+      [
+        annular,
+        [
+          '日环食阶段开始',
+          '日环食阶段结束',
+          '预计阶段持续 {{duration}}',
+          '时刻和时长为模型估计，地形和大气条件会影响实际可见情况。切勿仅凭这些时刻决定何时摘下太阳观测护目镜。',
+        ],
+      ],
+    ] as const) {
+      for (const label of labels) {
+        assert.ok(languages[locale].messages[label], `${locale}: ${label}`);
+        const translated = t(label, { duration: 'DURATION' }).split(
+          'DURATION',
+        )[0];
+        assert.ok(html.includes(renderToStaticMarkup(translated)), locale);
+      }
+      assert.doesNotMatch(html, /\{\{duration\}\}/);
+    }
+  }
+});
 
 void test('eclipse subtypes and individual planets have distinct silhouettes', () => {
   for (const [kind, variants] of [

@@ -632,6 +632,39 @@ body {
   color: #8d7a58;
   font-size: 12px;
 }
+.event-forecast-links h3 {
+  color: #e6d9bf;
+  font-size: 16px;
+  margin: 18px 0 8px;
+}
+.event-forecast-date,
+.event-forecast-links time {
+  color: #a7b3c5;
+  font-size: 14px;
+}
+.event-forecast-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.event-forecast-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  align-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  color: #e6d9bf;
+}
+.event-forecast-links a:hover {
+  border-color: #d9c49a80;
+}
 .event-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
@@ -3592,10 +3625,32 @@ details[open] > .detail-toggle::before {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
+.moonless-window {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff0f;
+}
+.moonless-window h3 {
+  font: inherit;
+}
+.moonless-window ul {
+  list-style: disc;
+  padding-inline-start: 1.1em;
+}
+.moonless-window li {
+  margin: 3px 0;
+  color: #e0e8f2;
+  font-variant-numeric: tabular-nums;
+}
 /* The almanac needs more width than the eclipse list: eleven columns of it. */
 .orbit-dialog.lunar-dialog {
   width: min(920px, calc(100vw - 24px)) !important;
   max-width: 920px !important;
+}
+/* Give the desktop calendar room for all eleven columns. */
+.orbit-dialog.lunar-dialog:has(.calendar-table) {
+  width: min(1120px, calc(100vw - 24px)) !important;
+  max-width: 1120px !important;
 }
 .lunar-navigation {
   flex: 0 0 auto;
@@ -5766,6 +5821,27 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-sensor-status { display: block; }
 .ground-direction-status { display: block; font-variant-numeric: tabular-nums; color: #e6d2a6; }
 .ground-twilight-status { display: block; }
+.ground-target {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.ground-target > label,
+.ground-target-direction { grid-column: 1 / -1; }
+.ground-target select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #34424d;
+  border-radius: 6px;
+  background: #101923;
+  padding: 4px 8px;
+  color: #e6d2a6;
+}
+.ground-target button { min-height: 44px; white-space: normal; }
+.ground-target button:disabled { opacity: 0.5; cursor: default; }
+.ground-target .ground-target-direction { margin: 0; font-variant-numeric: tabular-nums; }
 
 .ground-controls-toggle {
   position: absolute;
