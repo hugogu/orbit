@@ -83,6 +83,7 @@ export default function AstronomyPanel({
   onGuide,
   onEarthEvent,
   location,
+  referenceSite,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -98,6 +99,7 @@ export default function AstronomyPanel({
   onGuide: () => void;
   onEarthEvent: (ms: number) => void;
   location: SkyLocation;
+  referenceSite?: string;
 }) {
   const { t, locale } = useI18n();
   const compact = useCompactLayout();
@@ -329,7 +331,7 @@ export default function AstronomyPanel({
           longitude: answered.longitude.toFixed(4),
           offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`,
         })}
-        {t('，可在地球的天体信息中调整。')}
+        {!referenceSite && t('，可在地球的天体信息中调整。')}
       </p>
       <p className="little-note">
         {t('天象由')}{' '}
@@ -553,7 +555,7 @@ export default function AstronomyPanel({
             longitude: answered.longitude.toFixed(4),
             offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`,
           })}
-          {t('，可在地球的天体信息中调整。')}
+          {!referenceSite && t('，可在地球的天体信息中调整。')}
         </p>
       </>
     );
@@ -709,6 +711,9 @@ export default function AstronomyPanel({
           {t('近期天象')}
         </PanelTitle>
         <DialogDescription>
+          {referenceSite && (
+            <>{t('参考地点：{{site}}', { site: t(referenceSite) })}{' '}</>
+          )}
           {loaded
             ? t('从 {{date}} 起的天象，均为观测地点的当地时间。', {
                 date: format(loaded.query.start),

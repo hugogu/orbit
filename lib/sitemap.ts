@@ -20,6 +20,7 @@ import { structureGuide } from './structure-guide';
 import { structureImagePath } from './structure-profiles';
 import { eventTopics } from './event-guide';
 import { eventOccurrences, occurrenceImagePath } from './event-occurrences';
+import { solarEclipse2027 } from './solar-eclipse-2027';
 import { languages, type Locale } from './i18n';
 
 export type SitemapAlternate = {
@@ -91,6 +92,7 @@ function routeSpecs(entries: CatalogEntry[]): RouteSpec[] {
         ],
       }),
     ),
+    { route: (locale) => eventDetailsPath(locale, solarEclipse2027.id) },
     { route: privacyPath },
     { route: aboutPath },
   ];

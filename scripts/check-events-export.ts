@@ -15,6 +15,7 @@ import {
   eventTitle,
   seoLocales,
   seoSiteName,
+  solarEclipse2027Title,
 } from '../lib/seo';
 import { eventTopics } from '../lib/event-guide';
 import { publishedEarthApsides } from '../lib/earth-apsides';
@@ -22,8 +23,11 @@ import { quadrantidsForecast } from '../lib/quadrantids-forecast';
 import { decodeShareView } from '../lib/share-view';
 import {
   eventOccurrences,
+  publishedEventForecasts,
   occurrenceImagePath,
 } from '../lib/event-occurrences';
+import { solarEclipse2027, solarEclipse2027Sites } from '../lib/solar-eclipse-2027';
+import { solarEclipseSiteIntent } from '../lib/explorer-intent';
 import { languages, translator } from '../lib/i18n';
 import { htmlTagAttributes } from './lib/html-tags';
 
@@ -122,7 +126,7 @@ function checkForecastLinks(
   path: string,
   html: string,
   locale: (typeof seoLocales)[number],
-  events: typeof eventOccurrences,
+  events: typeof publishedEventForecasts,
 ) {
   const nav = html.match(
     /<nav[^>]*aria-labelledby="annual-forecasts-heading"[\s\S]*?<\/nav>/,
@@ -185,7 +189,45 @@ for (const locale of seoLocales) {
     htmlTagAttributes(home, 'a').some((link) => link.get('href') === indexPath),
     `${indexPath}: reachable from the localized home page`,
   );
-  checkForecastLinks(indexPath, index.html, locale, eventOccurrences);
+  checkForecastLinks(indexPath, index.html, locale, publishedEventForecasts);
+  const eclipsePath = eventDetailsPath(locale, solarEclipse2027.id);
+  const eclipse = documentAt(eclipsePath);
+  checkShell(eclipsePath, eclipse, locale, solarEclipse2027Title(locale), (item) =>
+    eventDetailsPath(item, solarEclipse2027.id),
+  );
+  const eclipseEntries = sitemapEntries.filter((entry) =>
+    entry.includes(`<loc>${absoluteSiteUrl(eclipsePath)}</loc>`),
+  );
+  assert.equal(eclipseEntries.length, 1, eclipsePath);
+  for (const item of seoLocales) {
+    const href = absoluteSiteUrl(eventDetailsPath(item, solarEclipse2027.id));
+    assert.ok(eclipseEntries[0].includes(`href="${href}"`), eclipsePath);
+  }
+  const eclipseArticle = eclipse.graph.find((node) => node['@type'] === 'Article');
+  assert.equal(eclipseArticle?.url, absoluteSiteUrl(eclipsePath));
+  assert.equal(eclipseArticle?.temporalCoverage, new Date(solarEclipse2027.peak).toISOString());
+  const eclipseLinks = htmlTagAttributes(eclipse.html, 'a')
+    .map((link) => link.get('href'))
+    .filter((href): href is string => !!href)
+    .map((href) => new URL(href.replaceAll('&amp;', '&'), absoluteSiteUrl('/')));
+  assert.ok(eclipseLinks.some((link) =>
+    link.pathname === eventDetailsPath(locale, 'solar-eclipse'),
+  ), eclipsePath);
+  assert.ok(eclipseLinks.some((link) =>
+    link.pathname === '/' && link.hash === '#earth' &&
+    decodeShareView(link.searchParams, 'earth').time === solarEclipse2027.peak &&
+    link.searchParams.get('p') === '1',
+  ), `${eclipsePath}: global maximum action`);
+  for (const site of solarEclipse2027Sites) {
+    assert.ok(eclipse.html.includes(escapeHtml(t(site.name))), eclipsePath);
+    assert.ok(eclipseLinks.some((link) =>
+      link.hash === '#earth' &&
+      decodeShareView(link.searchParams, 'earth').time === Date.parse(solarEclipse2027.date) &&
+      solarEclipseSiteIntent(link.search)?.id === site.id,
+    ), `${eclipsePath}: ${site.id} planner action`);
+  }
+  assert.ok(eclipseLinks.some((link) => link.href === 'https://science.nasa.gov/eclipses/safety/'), eclipsePath);
+
   for (const event of eventOccurrences) {
     assert.ok(
       !terms.some(
@@ -271,7 +313,7 @@ for (const locale of seoLocales) {
       path,
       page.html,
       locale,
-      eventOccurrences.filter((event) => event.concept === topic.id),
+      publishedEventForecasts.filter((event) => event.concept === topic.id),
     );
     assert.ok(page.html.includes(escapeHtml(t(topic.intro))), path);
     assert.ok(page.html.includes(escapeHtml(t(topic.observing[0]))), path);
@@ -355,5 +397,5 @@ for (const locale of seoLocales) {
 }
 
 console.log(
-  `Verified ${(eventTopics.length + eventOccurrences.length + 1) * seoLocales.length} exported sky-event pages: concepts, dated forecasts, charts, sitemap entries, localized copy, canonical links, hreflang and structured data.`,
+  `Verified ${(eventTopics.length + publishedEventForecasts.length + 1) * seoLocales.length} exported sky-event pages: concepts, dated forecasts, charts, sitemap entries, localized copy, canonical links, hreflang and structured data.`,
 );

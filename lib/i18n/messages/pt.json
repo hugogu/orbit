@@ -2310,5 +2310,19 @@
   "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "O centro do Sol está abaixo de −18° e a borda superior da Lua está abaixo de um horizonte ideal, considerando a refração padrão. Nuvens, poluição luminosa e relevo afetam a escuridão real e a visibilidade.",
   "查找天体": "Encontrar um astro",
   "将视野对准目标": "Apontar para o alvo",
-  "当前位于地平线以下": "Neste momento abaixo do horizonte"
+  "当前位于地平线以下": "Neste momento abaixo do horizonte",
+  "全食带从大西洋穿过西班牙南端、北非和阿拉伯半岛，延伸到印度洋。全食只在狭窄的月球本影内可见，周围的半影区可见偏食。": "A faixa de totalidade atravessa o Atlântico, o sul de Espanha, o norte de África e a Península Arábica antes de chegar ao Índico. A totalidade vê-se na estreita umbra da Lua. Na penumbra em redor, o eclipse é parcial.",
+  "时刻由 Astronomy Engine 按所列城市坐标估算，显示到分钟。实际情况取决于具体位置、地形和天气。请在规划器中用自己的观测点核对。": "O Astronomy Engine estima os horários nas coordenadas indicadas de cada cidade. Os horários são arredondados ao minuto. As condições dependem da localização exata, do relevo e da meteorologia. Verifique a sua localização no planeador.",
+  "只有确认月球完全遮住太阳亮面时，才可短暂摘下日食眼镜，并在亮面重现前戴回。请勿根据这里的预测时刻摘掉眼镜。": "Retire os óculos de eclipse apenas quando a Lua cobrir por completo a face brilhante do Sol. Volte a colocá-los antes de a luz solar direta reaparecer. Mantenha-os colocados se a sua única referência for uma hora de contacto prevista.",
+  "全球食甚位于埃及卢克索以东的食带内。上面的全食时长对应这一参考点，各地食甚和全食时长随位置而变。": "O máximo global ocorre na faixa de totalidade a leste de Luxor, no Egito. A duração da totalidade indicada acima refere-se a esse ponto. O máximo local e a duração variam com o local.",
+  "{{date}}日全食": "Eclipse solar total de {{date}}",
+  "查询我的观测点": "Verificar o meu local de observação",
+  "各地观测时刻": "Horários locais do eclipse",
+  "当地食甚": "Máximo local",
+  "本地为日偏食，全程无全食阶段。": "Neste local, o eclipse é parcial do início ao fim. Não há fase de totalidade.",
+  "在规划器中查看{{site}}": "Consultar {{site}} no planeador",
+  "参考地点：{{site}}": "Local de referência {{site}}.",
+  "休达（西班牙）": "Ceuta, Espanha",
+  "马德里（西班牙）": "Madrid, Espanha",
+  "卢克索（埃及）": "Luxor, Egito"
 }

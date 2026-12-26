@@ -2310,5 +2310,19 @@
   "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "Güneş’in merkezinin yüksekliği −18°’nin altındadır ve standart kırılma hesaba katıldığında Ay’ın üst kenarı ideal ufkun altındadır. Bulutlar, ışık kirliliği ve arazi gerçek karanlığı ve görünürlüğü etkiler.",
   "查找天体": "Gök cismi bul",
   "将视野对准目标": "Hedefe yönel",
-  "当前位于地平线以下": "Şu anda ufkun altında"
+  "当前位于地平线以下": "Şu anda ufkun altında",
+  "全食带从大西洋穿过西班牙南端、北非和阿拉伯半岛，延伸到印度洋。全食只在狭窄的月球本影内可见，周围的半影区可见偏食。": "Tam tutulma kuşağı Atlas Okyanusu’ndan güney İspanya, Kuzey Afrika ve Arap Yarımadası üzerinden Hint Okyanusu’na ulaşır. Tam tutulma, Ay’ın dar tam gölgesinden görülebilir. Çevresindeki yarı gölgede parçalı tutulma görülür.",
+  "时刻由 Astronomy Engine 按所列城市坐标估算，显示到分钟。实际情况取决于具体位置、地形和天气。请在规划器中用自己的观测点核对。": "Astronomy Engine saatleri belirtilen şehir koordinatları için hesaplar. Saatler en yakın dakikaya yuvarlanmıştır. Koşullar tam konuma, araziye ve hava durumuna bağlıdır. Kendi konumunuzu planlayıcıda kontrol edin.",
+  "只有确认月球完全遮住太阳亮面时，才可短暂摘下日食眼镜，并在亮面重现前戴回。请勿根据这里的预测时刻摘掉眼镜。": "Tutulma gözlüğünü yalnızca Ay, Güneş’in parlak yüzünü tamamen örttüğünde çıkarın. Doğrudan güneş ışığı yeniden belirmeden önce gözlüğü takın. Yalnızca tahmini temas saatine dayanarak gözlüğünüzü çıkarmayın.",
+  "全球食甚位于埃及卢克索以东的食带内。上面的全食时长对应这一参考点，各地食甚和全食时长随位置而变。": "Tutulmanın küresel maksimumu, Mısır’ın Luksor kentinin doğusundaki tam tutulma kuşağındadır. Yukarıdaki tam tutulma süresi o nokta için geçerlidir. Yerel maksimum ve süre konuma göre değişir.",
+  "{{date}}日全食": "{{date}} tam güneş tutulması",
+  "查询我的观测点": "Gözlem konumumu kontrol et",
+  "各地观测时刻": "Yerel tutulma saatleri",
+  "当地食甚": "Yerel maksimum",
+  "本地为日偏食，全程无全食阶段。": "Burada tutulma baştan sona parçalıdır. Tam tutulma evresi yoktur.",
+  "在规划器中查看{{site}}": "{{site}} konumunu planlayıcıda aç",
+  "参考地点：{{site}}": "Referans konum {{site}}.",
+  "休达（西班牙）": "Ceuta, İspanya",
+  "马德里（西班牙）": "Madrid, İspanya",
+  "卢克索（埃及）": "Luksor, Mısır"
 }

@@ -2310,5 +2310,19 @@
   "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "Het middelpunt van de zon staat lager dan −18° en de bovenrand van de maan staat onder een ideale horizon, met standaardrefractie. Bewolking, lichtvervuiling en terrein beïnvloeden de werkelijke duisternis en zichtbaarheid.",
   "查找天体": "Hemellichaam zoeken",
   "将视野对准目标": "Richt op het doel",
-  "当前位于地平线以下": "Momenteel onder de horizon"
+  "当前位于地平线以下": "Momenteel onder de horizon",
+  "全食带从大西洋穿过西班牙南端、北非和阿拉伯半岛，延伸到印度洋。全食只在狭窄的月球本影内可见，周围的半影区可见偏食。": "Het totaliteitspad loopt van de Atlantische Oceaan via Zuid-Spanje, Noord-Afrika en het Arabisch Schiereiland naar de Indische Oceaan. In de smalle kernschaduw van de maan is de eclips totaal. In de omringende halfschaduw is de eclips gedeeltelijk.",
+  "时刻由 Astronomy Engine 按所列城市坐标估算，显示到分钟。实际情况取决于具体位置、地形和天气。请在规划器中用自己的观测点核对。": "Astronomy Engine berekent de tijden voor de vermelde stadscoördinaten. De tijden zijn afgerond op de dichtstbijzijnde minuut. De omstandigheden hangen af van je precieze locatie, het terrein en het weer. Controleer je eigen locatie in de planner.",
+  "只有确认月球完全遮住太阳亮面时，才可短暂摘下日食眼镜，并在亮面重现前戴回。请勿根据这里的预测时刻摘掉眼镜。": "Zet je eclipsbril pas af wanneer de maan de heldere zonneschijf volledig heeft bedekt. Zet hem weer op voordat er direct zonlicht terugkeert. Houd je bril op als je alleen op een voorspelde contacttijd afgaat.",
+  "全球食甚位于埃及卢克索以东的食带内。上面的全食时长对应这一参考点，各地食甚和全食时长随位置而变。": "Het wereldwijde maximum ligt in het totaliteitspad ten oosten van Luxor in Egypte. De hierboven vermelde totaliteitsduur geldt voor dat punt. Het plaatselijke maximum en de duur variëren per locatie.",
+  "{{date}}日全食": "Totale zonsverduistering op {{date}}",
+  "查询我的观测点": "Mijn waarneemlocatie controleren",
+  "各地观测时刻": "Plaatselijke tijden",
+  "当地食甚": "Plaatselijk maximum",
+  "本地为日偏食，全程无全食阶段。": "Hier is de verduistering gedurende het hele verschijnsel gedeeltelijk. Er is geen totaliteit.",
+  "在规划器中查看{{site}}": "{{site}} bekijken in de planner",
+  "参考地点：{{site}}": "Referentielocatie {{site}}.",
+  "休达（西班牙）": "Ceuta, Spanje",
+  "马德里（西班牙）": "Madrid, Spanje",
+  "卢克索（埃及）": "Luxor, Egypte"
 }

@@ -53,7 +53,8 @@ import {
 } from '../lib/seo';
 import { eventCategories, eventTopics, eventTopic } from '../lib/event-guide';
 import { dawnTour, dawnTourStep } from '../lib/dawn-tour';
-import { eventOccurrences } from '../lib/event-occurrences';
+import { solarEclipse2027 } from '../lib/solar-eclipse-2027';
+import { eventOccurrences, publishedEventForecasts } from '../lib/event-occurrences';
 import { portraitCredit } from '../lib/profile-images';
 import {
   extraFacts,
@@ -1007,7 +1008,7 @@ void test('sitemap repeats reciprocal hreflang links for every localized page', 
   const routes =
     catalogEntries().length +
     eventTopics.length +
-    eventOccurrences.length +
+    publishedEventForecasts.length +
     regions.length +
     6;
   assert.equal(localized.length, routes * seoLocales.length + 1);
@@ -1109,6 +1110,10 @@ void test('forecast navigation groups dated links by UTC peak and filters by con
   assert.doesNotMatch(render(past.peak), /<h3>Past events/);
   assert.doesNotMatch(render(later.peak + 1), /<h3>Upcoming events/);
   assert.equal(render(next.peak, 'conjunction'), '');
+  const eclipse = eventDetailsPath('en', solarEclipse2027.id);
+  assert.ok(render(next.peak).includes(eclipse));
+  assert.ok(render(next.peak, 'solar-eclipse').includes(eclipse));
+  assert.ok(!html.includes(eclipse));
 });
 
 void test('guide index JSON-LD collects every topic under one term set', () => {

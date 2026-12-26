@@ -79,7 +79,15 @@ import { pickCuriosities } from '@/lib/curiosities';
 import AstronomyPanel from '@/components/astronomy-panel';
 import type { PlannerTab } from '@/lib/planet-events';
 import type { PlanetEventView } from '@/lib/planet-event-view';
-import { plannerIntent, withoutPlannerIntent } from '@/lib/explorer-intent';
+import {
+  plannerIntent,
+  solarEclipseSiteIntent,
+  withoutPlannerIntent,
+} from '@/lib/explorer-intent';
+import {
+  solarEclipse2027SiteLocation,
+  type SolarEclipse2027Site,
+} from '@/lib/solar-eclipse-2027';
 import TimeJump from '@/components/time-jump';
 import EclipseProgressPanel from '@/components/eclipse-progress-panel';
 import { useEclipseProgress } from '@/components/use-eclipse-progress';
@@ -243,6 +251,7 @@ function ObservatoryView() {
     [astronomy, setAstronomy] = useState(false),
     [astronomyKind, setAstronomyKind] = useState<PlannerTab>('solar'),
     [plannerStart, setPlannerStart] = useState<number | null>(null),
+    [plannerSite, setPlannerSite] = useState<SolarEclipse2027Site>(),
     [lunar, setLunar] = useState(false),
     [timeJump, setTimeJump] = useState(false),
     [tab, setTab] = useState('explore'),
@@ -946,6 +955,7 @@ function ObservatoryView() {
             ? decodeShareView(params, bodyFromHash(hash)).time
             : null,
         );
+        setPlannerSite(solarEclipseSiteIntent(search));
         setAstronomyKind(intent);
         setAstronomy(true);
         window.history.replaceState(
@@ -2245,14 +2255,20 @@ function ObservatoryView() {
         open={astronomy}
         onOpenChange={(open) => {
           setAstronomy(open);
-          if (!open) setPlannerStart(null);
+          if (!open) {
+            setPlannerStart(null);
+            setPlannerSite(undefined);
+          }
         }}
         tab={astronomyKind}
         onGuide={openEventGuide}
         onTabChange={setAstronomyKind}
         onEarthEvent={(ms) => { seekTime(ms); select('earth'); setTop(false); }}
         time={plannerStart ?? time ?? J2000_MS}
-        location={timedObserverLocation}
+        location={
+          plannerSite ? solarEclipse2027SiteLocation(plannerSite) : timedObserverLocation
+        }
+        referenceSite={plannerSite?.name}
         onPlanetEvent={(ms, body, kind) => {
           seekTime(ms);
           select(body);

@@ -2310,5 +2310,19 @@
   "太阳中心低于 −18°，且月球上缘位于理想地平线下（计入标准折射）。实际黑暗程度和目标可见性还受云层、光污染和地形影响。": "Der Sonnenmittelpunkt steht tiefer als −18° und der obere Mondrand liegt bei Standardrefraktion unter dem idealen Horizont. Wolken, Lichtverschmutzung und Gelände beeinflussen die tatsächliche Dunkelheit und Sichtbarkeit.",
   "查找天体": "Himmelskörper finden",
   "将视野对准目标": "Auf das Ziel ausrichten",
-  "当前位于地平线以下": "Derzeit unter dem Horizont"
+  "当前位于地平线以下": "Derzeit unter dem Horizont",
+  "全食带从大西洋穿过西班牙南端、北非和阿拉伯半岛，延伸到印度洋。全食只在狭窄的月球本影内可见，周围的半影区可见偏食。": "Der Totalitätsstreifen verläuft vom Atlantik über Südspanien, Nordafrika und die Arabische Halbinsel bis zum Indischen Ozean. Nur im schmalen Kernschatten des Mondes ist die Finsternis total. Im umgebenden Halbschatten ist sie partiell.",
+  "时刻由 Astronomy Engine 按所列城市坐标估算，显示到分钟。实际情况取决于具体位置、地形和天气。请在规划器中用自己的观测点核对。": "Astronomy Engine schätzt die Zeiten für die angegebenen Stadtkoordinaten. Die Zeiten sind auf volle Minuten gerundet. Die örtlichen Bedingungen hängen vom genauen Standort, Gelände und Wetter ab. Prüfe deinen Standort im Planer.",
+  "只有确认月球完全遮住太阳亮面时，才可短暂摘下日食眼镜，并在亮面重现前戴回。请勿根据这里的预测时刻摘掉眼镜。": "Nimm die Sonnenfinsternisbrille erst ab, wenn der Mond die helle Sonnenscheibe vollständig bedeckt. Setze sie wieder auf, bevor Sonnenlicht zurückkehrt. Lass die Brille auf, wenn du dich nur an einer berechneten Kontaktzeit orientieren kannst.",
+  "全球食甚位于埃及卢克索以东的食带内。上面的全食时长对应这一参考点，各地食甚和全食时长随位置而变。": "Die größte Verfinsterung tritt im Totalitätsstreifen östlich von Luxor in Ägypten ein. Die oben angegebene Totalitätsdauer gilt für diesen Punkt. Das lokale Maximum und die Dauer hängen vom Standort ab.",
+  "{{date}}日全食": "Totale Sonnenfinsternis am {{date}}",
+  "查询我的观测点": "Meinen Beobachtungsort prüfen",
+  "各地观测时刻": "Örtliche Finsterniszeiten",
+  "当地食甚": "Lokales Maximum",
+  "本地为日偏食，全程无全食阶段。": "Hier ist die Finsternis während des gesamten Ereignisses partiell. Es gibt keine totale Phase.",
+  "在规划器中查看{{site}}": "{{site}} im Planer prüfen",
+  "参考地点：{{site}}": "Referenzort {{site}}.",
+  "休达（西班牙）": "Ceuta, Spanien",
+  "马德里（西班牙）": "Madrid, Spanien",
+  "卢克索（埃及）": "Luxor, Ägypten"
 }
