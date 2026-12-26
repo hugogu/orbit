@@ -18,6 +18,7 @@ import {
   seoSiteName,
   seoLocales,
   siteOrigin,
+  structuresIndexPath,
 } from '../lib/seo';
 import { squareImagePath, portraitCredit } from '../lib/profile-images';
 import { profileContent } from '../lib/profile-content';
@@ -438,6 +439,7 @@ for (const [path, locale] of homepages) {
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, path);
   assert.ok(overview.includes(escapeHtml(translator(locale)('太阳系观测台'))), path);
   assert.ok(overview.includes(`href="${bodiesIndexPath(locale)}"`), path);
+  assert.ok(overview.includes(`href="${structuresIndexPath(locale)}"`), path);
   for (const alternate of seoLocales) {
     assert.ok(overview.includes(`href="${homePath(alternate)}"`), `${path}: ${alternate}`);
   }

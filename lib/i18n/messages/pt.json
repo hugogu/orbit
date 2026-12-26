@@ -9,7 +9,6 @@
   "在 3D 中查看极大时的月相": "Ver a Lua em 3D no máximo previsto",
   "在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。": "Explore planetas, luas, asteroides e cometas em um modelo 3D do Sistema Solar. Acompanhe um corpo celeste, pause a simulação ou escolha uma data para comparar órbitas e posições.",
   "模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。": "A simulação usa UTC de 1700 a 2200. Ajuste separadamente as escalas de tamanho e distância ou observe o céu a partir de um local escolhido na Terra.",
-  "了解三维观测台": "Sobre o observatório 3D",
   "{{name}}：日期与日地距离": "{{name}} da Terra: datas e distâncias",
   "{{year}} 年地球近日点与远日点": "Periélio e afélio da Terra em {{year}}",
   "在 3D 中查看{{event}}": "Ver em 3D: {{event}}",

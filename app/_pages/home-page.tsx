@@ -2534,19 +2534,6 @@ function ObservatoryView() {
           <DialogDescription>
             {t('选中一个天体，镜头会靠近并跟随它。')}
           </DialogDescription>
-          <button
-            type="button"
-            className="observatory-overview-jump"
-            onClick={() => {
-              setHelp(false);
-              requestAnimationFrame(() => {
-                document.getElementById('observatory-overview')?.focus();
-              });
-            }}
-          >
-            {t('了解三维观测台')}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </button>
           <Tabs
             value={helpTab}
             onValueChange={(value) => setHelpTab(String(value))}

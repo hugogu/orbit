@@ -14,9 +14,7 @@ export default function HomeOverview() {
   return (
     <section
       className="observatory-overview"
-      id="observatory-overview"
       aria-labelledby="observatory-title"
-      tabIndex={-1}
     >
       <h1 id="observatory-title">{t('太阳系观测台')}</h1>
       <p>
