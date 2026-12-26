@@ -7,7 +7,7 @@ const parameters: Record<
   string,
   [number, number, number, string, number?, number?]
 > = {
-  Moon: [27.322, 0.26, 2.5, '#c5c6cb'],
+  Moon: [27.322, 0.26, 3.6, '#c5c6cb'],
   Phobos: [0.31891, 0.13, 1.5, '#a99683'],
   Deimos: [1.26244, 0.1, 2.3, '#c0ac94'],
   Io: [1.769, 0.4, 5.2, '#e0c05e'],

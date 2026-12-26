@@ -25,7 +25,7 @@ import { createRun } from '../lib/sandbox/run';
 import { forkScenario } from '../lib/sandbox/scenario';
 import { AU_KM } from '../lib/eclipse-shadows';
 import { sandboxGroundOrientation } from '../lib/sandbox/ground-sky';
-import { planetPosition } from '../lib/ephemeris';
+import { planetPosition, preciseMoonVector } from '../lib/ephemeris';
 import { ASTEROID_BELT_ILLUSTRATED_RADII } from '../components/asteroid-belt';
 import { oortRadii } from '../components/structure-focus';
 
@@ -55,8 +55,8 @@ void test('illustrated planetary systems clear neighboring orbits and the main b
   assert.ok(heliosphere.illustrated[0] < oortRadii[0]);
 });
 
-void test('dated illustrated paths leave room for Phoebe and Nereid at both apsides', () => {
-  for (const name of ['Phoebe', 'Nereid']) {
+void test('dated illustrated paths leave room for the Moon, Phoebe and Nereid at both apsides', () => {
+  for (const name of ['Moon', 'Phoebe', 'Nereid']) {
     const moon = orbitingMoons.find((item) => item.en === name)!;
     const index = bodies.findIndex((body) => body.id === moon.parentId);
     const parent = bodies[index];
@@ -87,6 +87,27 @@ void test('dated illustrated paths leave room for Phoebe and Nereid at both apsi
       Math.max(...path) + reach < Math.min(...radii(bodies[index + 1])),
       name,
     );
+  }
+});
+
+void test('Earth–Moon spacing clears the illustrated bodies and matches the physical ephemeris', () => {
+  const moon = orbitingMoons.find((item) => item.en === 'Moon')!;
+  const earthRadius = displayRadius('earth', 'illustrated', false);
+  const moonRadius = displayRadius(moon.id, 'illustrated', false);
+  for (let day = 0; day < 366; day++) {
+    const separation = moonDisplayOffset(
+      moon,
+      day,
+      'illustrated',
+      false,
+    ).length();
+    assert.ok(
+      separation - earthRadius - moonRadius > 2 * earthRadius,
+      `day ${day}`,
+    );
+    const physical = moonDisplayOffset(moon, day, 'distance', true).length();
+    const { x, y, z } = preciseMoonVector(moon.en, day)!;
+    assert.ok(Math.abs(physical - Math.hypot(x, y, z) * AU_SCENE_UNITS) < 1e-12);
   }
 });
 
