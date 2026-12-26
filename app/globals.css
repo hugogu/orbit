@@ -1106,6 +1106,9 @@ button:disabled {
   display: flex;
   flex-direction: column;
 }
+.observatory-page:has(> .observatory > .scene > canvas) > .observatory-overview {
+  display: none;
+}
 .observatory-overview {
   width: min(100% - 48px, 720px);
   margin-inline: auto;
@@ -1130,8 +1133,7 @@ button:disabled {
   margin-top: 20px;
 }
 .observatory-overview-links a,
-.observatory-language-links a,
-.observatory-overview-jump {
+.observatory-language-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1150,9 +1152,6 @@ button:disabled {
   margin-top: 0;
   padding: 0;
   list-style: none;
-}
-.observatory-overview-jump {
-  width: fit-content;
 }
 /* An unavailable renderer leaves a readable homepage with the alert below it. */
 .observatory-page:has(> .observatory > .scene > .scene-error):not(:has(> .observatory > .scene > canvas)) {

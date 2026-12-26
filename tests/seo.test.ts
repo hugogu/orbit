@@ -88,7 +88,6 @@ void test('every language has observatory overview copy', () => {
   const copy = [
     '在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。',
     '模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。',
-    '了解三维观测台',
   ];
   for (const locale of seoLocales) {
     const messages = getMessages(locale);
@@ -1479,8 +1478,13 @@ void test('Vercel serves extensionless paths for exported HTML profiles', () => 
   assert.equal(vercelConfig.cleanUrls, true);
 });
 
-void test('the home overview supplies the heading while the scene caption stays compact', () => {
+void test('the home overview remains in the HTML and leaves the layout once the scene mounts', () => {
   assert.match(homePage, /<main className="observatory-page">\s*<ObservatoryView \/>\s*<HomeOverview \/>/);
+  assert.match(
+    globalStyles,
+    /\.observatory-page:has\(> \.observatory > \.scene > canvas\) > \.observatory-overview\s*\{\s*display: none;/,
+  );
+  assert.doesNotMatch(homePage, /observatory-overview-jump/);
   assert.match(
     homePage,
     /<p>\s*\{tab === 'structure'[\s\S]*?t\('在宇宙中，找到我们。'\)\}\s*<\/p>/,

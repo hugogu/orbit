@@ -9,7 +9,6 @@
   "在 3D 中查看极大时的月相": "Tahmini zirvede Ay’ı 3B olarak görüntüle",
   "在三维太阳系中探索行星、卫星、小行星和彗星。选择天体跟随它运行，暂停或跳转日期，比较不同时刻的轨道和天体位置。": "Güneş Sistemi’nin 3B modelinde gezegenleri, uyduları, asteroitleri ve kuyruklu yıldızları keşfedin. Bir gök cismini izleyin, simülasyonu duraklatın veya yörüngelerle konumları karşılaştırmak için bir tarih seçin.",
   "模拟时钟以 UTC 为准，支持 1700 至 2200 年。可分别调整天体大小与距离的显示比例，也可以从地表视角查看指定地点的天空。": "Simülasyon, 1700 ile 2200 arasındaki tarihleri UTC olarak kullanır. Boyut ve uzaklık ölçeklerini ayrı ayrı ayarlayabilir veya Dünya’da seçtiğiniz bir konumdan gökyüzüne bakabilirsiniz.",
-  "了解三维观测台": "3B gözlemevi hakkında",
   "{{name}}：日期与日地距离": "Dünya: {{name}}, tarihler ve uzaklıklar",
   "{{year}} 年地球近日点与远日点": "{{year}} yılında Dünya’nın günberisi ve günötesi",
   "在 3D 中查看{{event}}": "3B olarak görüntüle: {{event}}",
