@@ -792,12 +792,28 @@ export default function SolarScene({
       const selectedAsteroid = asteroids.find((item) => item.id === s.selected);
       void asteroidSystem.setFocus(selectedAsteroid?.id ?? null);
       const selectedMoonTexture = selectedMoon?.texture ?? null;
-      const selectedMoonSurface = s.realSurface
-        ? (selectedMoon?.surfaceTexture ?? null)
-        : null;
-      const selectedMoonTerrain = s.realTerrain
-        ? (selectedMoon?.heightTexture ?? null)
-        : null;
+      const navigationChanged =
+        s.selected !== lastSelected || s.reset !== lastReset;
+      if (navigationChanged) navigationStartedAt = now;
+      const dwell = now - navigationStartedAt;
+      const lunarMaterial = selectedMoon?.heightTexture
+        ? (meshes.get(selectedMoon.id)?.material as
+            | THREE.MeshStandardMaterial
+            | undefined)
+        : undefined;
+      // Give the lunar color map a chance to paint before starting the
+      // larger relief transfers. After the usual grace period, keep going
+      // even if the preview failed to load.
+      const waitingForLunarColor =
+        !!lunarMaterial && !lunarMaterial.map && dwell < navigationTextureGraceMs;
+      const selectedMoonSurface =
+        s.realSurface && !waitingForLunarColor
+          ? (selectedMoon?.surfaceTexture ?? null)
+          : null;
+      const selectedMoonTerrain =
+        s.realTerrain && !waitingForLunarColor
+          ? (selectedMoon?.heightTexture ?? null)
+          : null;
       const selectedAsteroidTextures = selectedAsteroid
         ? [selectedAsteroid.texture, selectedAsteroid.normalTexture].filter(
             (name): name is string => !!name,
@@ -833,14 +849,10 @@ export default function SolarScene({
         ...(selectedMoonTerrain ? [selectedMoonTerrain] : []),
       ];
       const comet = comets.find((c) => c.id === s.cometId);
-      const navigationChanged =
-        s.selected !== lastSelected || s.reset !== lastReset;
-      if (navigationChanged) navigationStartedAt = now;
-      const dwell = now - navigationStartedAt;
       const navigating = transition > 0 || dwell < navigationTextureGraceMs;
       // A low frame rate can stretch a flight well beyond five seconds.
       // Let a stable lunar selection upgrade ahead of the background.
-      const lunarFocus = selectedMoon?.heightTexture && dwell >= 750;
+      const lunarFocus = lunarMaterial && !waitingForLunarColor && dwell >= 750;
       if (compactScreen.matches !== compactSignal) {
         compactSignal = compactScreen.matches;
         compactChangedAt = now;

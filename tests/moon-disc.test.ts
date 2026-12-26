@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp/lib/index.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import MoonPhaseDisc, { PhaseDisc } from '../components/moon-phase-disc.tsx';
+import { moonPreviewTexturePath } from '../lib/texture-quality';
 import {
   projectDiscTexture,
   shadeDisc,
@@ -44,10 +46,14 @@ void test('sphere sunlight matches phase fractions and waxing direction', () => 
 });
 
 void test('shipped texture projects recognisable near-side maria and stays fixed as lighting changes', async () => {
-  const { data, info } = await sharp('public/textures/2k_moon.jpg')
+  const preview = readFileSync(`public${moonPreviewTexturePath}`);
+  assert.ok(preview.byteLength < 48 * 1024, 'first-view transfer budget');
+  const { data, info } = await sharp(preview)
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
+  assert.equal(info.width, 512);
+  assert.equal(info.height, 256);
   const sphere = projectDiscTexture(
     {
       width: info.width,

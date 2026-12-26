@@ -1,4 +1,5 @@
 export type TextureQuality = 'auto' | 'standard' | 'ultra';
+export const moonPreviewTexturePath = '/textures/moon-preview.webp';
 export const textureQualityLabels: Record<TextureQuality, string> = {
   auto: '自动 · 按设备选择',
   standard: '标准 · 2K',

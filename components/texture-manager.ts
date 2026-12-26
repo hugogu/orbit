@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {
+  moonPreviewTexturePath,
   texturePath,
   shouldLoadHighResolution,
   type TextureQuality,
@@ -10,6 +11,7 @@ type Slot = {
   clear?: () => void;
   lazy: boolean;
   preload: boolean;
+  previewPath?: string;
   retainOnNavigation: boolean;
   colorSpace: THREE.ColorSpace;
   path: string;
@@ -28,6 +30,8 @@ export type RegisterOptions = {
   lazy?: boolean;
   /** Keep opt-in maps out of the idle preload queue. */
   preload?: boolean;
+  /** Show a lightweight preview while the regular surface map downloads. */
+  previewPath?: string;
   /** Keep a visited surface attached at standard quality after focus moves away. */
   retainOnNavigation?: boolean;
   /** Use `NoColorSpace` for data maps such as normal maps. */
@@ -39,6 +43,7 @@ export function deferredBodyMap(name: string): RegisterOptions {
   return {
     lazy: true,
     preload: name === 'moon' || name === 'mars',
+    previewPath: name === 'moon' ? moonPreviewTexturePath : undefined,
     retainOnNavigation: true,
   };
 }
@@ -110,6 +115,13 @@ export function createTextureManager(
   }
   async function request(slot: Slot, path: string) {
     if (slot.path === path || disposed) return;
+    if (
+      !slot.path &&
+      !slot.texture &&
+      slot.previewPath &&
+      path !== slot.previewPath
+    )
+      void request(slot, slot.previewPath);
     if (slot.downgradeTimer) {
       clearTimeout(slot.downgradeTimer);
       slot.downgradeTimer = null;
@@ -119,15 +131,17 @@ export function createTextureManager(
     let texture: THREE.Texture | undefined;
     try {
       texture = await loadTexture(path);
-      // A slow base map can still fill a blank surface while its upgrade
-      // is pending. Never let it replace a finished upgrade or a new focus.
-      const preview =
-        !slot.texture &&
+      // Both the preview and the standard map can improve a surface while
+      // a higher-resolution request is pending.
+      const standardPreview =
+        (!slot.texture || slot.loadedPath === slot.previewPath) &&
         version + 1 === slot.version &&
-        slot.path !== path &&
-        slot.path !== '' &&
         path ===
           texturePath(slot.name, false, renderer.capabilities.maxTextureSize);
+      const preview =
+        slot.path !== '' &&
+        slot.path !== path &&
+        (standardPreview || (!slot.texture && path === slot.previewPath));
       if (disposed || (version !== slot.version && !preview)) {
         if (
           !disposed &&
@@ -229,6 +243,7 @@ export function createTextureManager(
         clear: options.clear,
         lazy: !!options.lazy,
         preload: options.preload !== false,
+        previewPath: options.previewPath,
         retainOnNavigation: !!options.retainOnNavigation,
         colorSpace: options.colorSpace ?? THREE.SRGBColorSpace,
         path: '',
@@ -286,11 +301,9 @@ export function createTextureManager(
       if (disposed) return;
       for (const slot of slots) {
         if (!slot.preload) continue;
-        const path = texturePath(
-          slot.name,
-          false,
-          renderer.capabilities.maxTextureSize,
-        );
+        const path =
+          slot.previewPath ??
+          texturePath(slot.name, false, renderer.capabilities.maxTextureSize);
         if (slot.texture && slot.loadedPath === path) {
           textureCache.set(path, slot.texture);
           cacheRequests.add(path);

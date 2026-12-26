@@ -13,6 +13,7 @@ import { asteroids } from '../lib/asteroids';
 import { comets } from '../lib/comets';
 import {
   highResolutionTextures,
+  moonPreviewTexturePath,
   texturePath,
   shouldLoadHighResolution,
 } from '../lib/texture-quality';
@@ -789,6 +790,55 @@ void test('lunar focus upgrades during a slow flight without blocking on 2K or u
     await Promise.resolve();
     assert.equal(visible.at(-1), high);
     assert.equal(dispose.mock.callCount(), 1);
+    manager.dispose();
+    pending.clear();
+  }
+});
+
+void test('Moon preview paints before slow maps and cannot replace a sharper result', async (t) => {
+  const pending = new Map<string, (texture: THREE.Texture) => void>();
+  t.mock.method(
+    THREE.TextureLoader.prototype,
+    'loadAsync',
+    (path: string) =>
+      new Promise<THREE.Texture>((resolve) => pending.set(path, resolve)),
+  );
+  const renderer = {
+    capabilities: { maxTextureSize: 8192, getMaxAnisotropy: () => 4 },
+  } as THREE.WebGLRenderer;
+  const standard = texturePath('moon', false, 8192);
+  const high = texturePath('moon', true, 8192);
+  for (const order of [
+    [moonPreviewTexturePath, standard, high],
+    [high, moonPreviewTexturePath, standard],
+  ]) {
+    const manager = createTextureManager(renderer, () => assert.fail());
+    const applied: THREE.Texture[] = [];
+    manager.register(
+      'moon',
+      (texture) => applied.push(texture),
+      deferredBodyMap('moon'),
+    );
+    manager.preload();
+    assert.deepEqual([...pending.keys()], [moonPreviewTexturePath]);
+    manager.update('ultra', 'moon', false, false, false, [], true);
+    manager.update('ultra', 'moon', false, false, false, [], 'background');
+    assert.deepEqual([...pending.keys()], [
+      moonPreviewTexturePath,
+      standard,
+      high,
+    ]);
+
+    const textures = order.map(() => new THREE.Texture());
+    for (const [index, path] of order.entries()) {
+      pending.get(path)!(textures[index]);
+      await new Promise((resolve) => setImmediate(resolve));
+      assert.equal(
+        applied.at(-1),
+        order[0] === high ? textures[0] : textures[index],
+      );
+    }
+    assert.deepEqual(applied, order[0] === high ? [textures[0]] : textures);
     manager.dispose();
     pending.clear();
   }

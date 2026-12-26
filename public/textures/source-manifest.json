@@ -90,6 +90,15 @@
     "license": "CC BY 4.0"
   },
   {
+    "filename": "moon-preview.webp",
+    "width": 512,
+    "height": 256,
+    "bytes": 33392,
+    "url": "https://www.solarsystemscope.com/textures/download/2k_moon.jpg",
+    "license": "CC BY 4.0",
+    "note": "Local 2K map downsampled and encoded as WebP for the first 3D frame and the lunar phase disc."
+  },
+  {
     "filename": "8k_saturn.jpg",
     "width": 4096,
     "height": 2048,

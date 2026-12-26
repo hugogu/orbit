@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { moonPreviewTexturePath, texturePath } from '../lib/texture-quality';
 import {
   moonLightDirection,
   projectDiscTexture,
@@ -76,7 +77,7 @@ export function PhaseDisc({
   const isEarth = !!earth;
   const src = isEarth
     ? '/textures/2k_earth_daymap.jpg'
-    : '/textures/2k_moon.jpg';
+    : moonPreviewTexturePath;
   const latitude = earth?.latitude ?? 0;
   const longitude = earth?.longitude ?? 0;
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -86,6 +87,10 @@ export function PhaseDisc({
     const target = canvas.current;
     if (!target) return;
     void discTexture(src)
+      .catch((error: unknown) => {
+        if (isEarth) throw error;
+        return discTexture(texturePath('moon', false, 2048));
+      })
       .then((texture) => {
         if (!live) return;
         const resolution = Math.ceil(

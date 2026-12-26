@@ -137,7 +137,7 @@ import {
 import {
   isTextureQuality,
   textureQualityLabels,
-  texturePath,
+  moonPreviewTexturePath,
   type TextureQuality,
 } from '@/lib/texture-quality';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -317,18 +317,11 @@ function ObservatoryView() {
     tab !== 'sandbox' &&
     selectedMoon?.heightTexture
   ) {
-    for (const name of [
-      selectedMoon.texture,
-      realSurface && selectedMoon.surfaceTexture,
-      realTerrain && selectedMoon.heightTexture,
-    ]) {
-      if (name)
-        preload(texturePath(name, false, 2048), {
-          as: 'image',
-          crossOrigin: 'anonymous',
-          fetchPriority: 'high',
-        });
-    }
+    preload(moonPreviewTexturePath, {
+      as: 'image',
+      crossOrigin: 'anonymous',
+      fetchPriority: 'high',
+    });
   }
   const selectedAsteroid = asteroids.find((item) => item.id === selected);
   const body = bodies.find(
