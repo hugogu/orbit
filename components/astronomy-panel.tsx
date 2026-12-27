@@ -5,6 +5,7 @@ import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
 import LunarEclipseContacts from './lunar-eclipse-contacts';
+import PlanetTransitCircumstances from './planet-transit-circumstances';
 import SolarEclipsePhase from './solar-eclipse-phase';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
@@ -19,6 +20,7 @@ import {
   type PlanetEvent,
   type PlanetEventList,
   type PlannerTab,
+  type TransitEvent,
 } from '../lib/planet-events';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
@@ -398,7 +400,7 @@ export default function AstronomyPanel({
         </p>
       );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
-    const planetRows = (items: PlanetEvent[]) =>
+    const planetRows = (items: (PlanetEvent | TransitEvent)[]) =>
       items
         .filter((event) => isCalendarDate(event.peak))
         .map((event) => {
@@ -446,7 +448,13 @@ export default function AstronomyPanel({
             <p>
               {t(kind === 'opposition' ? '冲日时刻' : '凌日中心角距最小时刻')}
             </p>
-            {kind === 'opposition' ? (
+            {'horizonWindows' in event ? (
+              <PlanetTransitCircumstances
+                event={event}
+                format={format}
+                utcOffset={answered.utcOffset}
+              />
+            ) : (
               <>
                 <p>
                   {t('地心距离 {{distance}} AU · 视星等 {{magnitude}}', {
@@ -463,25 +471,6 @@ export default function AstronomyPanel({
                   )}
                 </p>
               </>
-            ) : (
-              entry &&
-              entry.end !== undefined && (
-                <>
-                  <p>
-                    {t('凌始')} {format(entry.start)}
-                    <br />
-                    {t('凌终')} {format(entry.end)}
-                  </p>
-                  <p>
-                    {t(
-                      '此地凌日中点时太阳高度 {{altitude}}°；完整可见时段还取决于日出日落。',
-                      {
-                        altitude: event.altitude.toFixed(1),
-                      },
-                    )}
-                  </p>
-                </>
-              )
             )}
             {edition && (
               <a
@@ -544,6 +533,11 @@ export default function AstronomyPanel({
               : '凌日接触时刻为地心计算，观测地点的接触时刻会有视差。必须在光学设备物镜前端牢固安装专用太阳滤镜，绝不可通过未加防护的设备看太阳。日期由 Astronomy Engine 计算，仅列出至 2200 年的事件。',
           )}
         </p>
+        {kind === 'transit' && (
+          <p className="little-note">
+            {t('参考时段按太阳上缘及标准大气折射计算，未计入地形和天气。')}
+          </p>
+        )}
         <p className="little-note">
           {t('三维观测台的大小与距离可以放大，请勿用画面重叠判断冲日或凌日。')}
         </p>

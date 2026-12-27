@@ -130,6 +130,53 @@ void test('geocentric dates are independent of location but local altitudes are 
   );
 });
 
+const pastMercuryAt = (latitude: number, longitude: number) =>
+  calculatePlanetEvents({ ...query, latitude, longitude, height: 0 })
+    .pastTransit.find(({ body }) => body === 'mercury')!;
+
+void test('the 2019 Mercury window clips at reference sunrise and sunset', () => {
+  // Griffith Observatory's 2019 sunrise table gives 06:22 PST on November 11.
+  const west = pastMercuryAt(34.11856, -118.30038);
+  assert.equal(west.horizonWindows.length, 1);
+  assert.ok(Math.abs(west.horizonWindows[0].start - Date.UTC(2019, 10, 11, 14, 22)) < 60_000);
+  assert.equal(west.horizonWindows[0].end, west.end);
+
+  // The November 11 London sunset was 16:17 GMT (timeanddate).
+  const east = pastMercuryAt(51.5083, -0.125);
+  assert.equal(east.horizonWindows.length, 1);
+  assert.equal(east.horizonWindows[0].start, east.begin);
+  assert.ok(Math.abs(east.horizonWindows[0].end - Date.UTC(2019, 10, 11, 16, 17)) < 60_000);
+
+  // NASA GSFC gives 12:35 and 18:04 UT for the geocentric exterior contacts.
+  // USNO's Los Angeles egress is 18:04:42 UT, a separate topocentric contact.
+  assert.ok(Math.abs(west.begin - Date.UTC(2019, 10, 11, 12, 35)) < 60_000);
+  assert.ok(Math.abs(west.end - Date.UTC(2019, 10, 11, 18, 4)) < 60_000);
+  assert.deepEqual([east.begin, east.end], [west.begin, west.end]);
+});
+
+void test('a transit may have daylight even with its midpoint below the horizon', () => {
+  const hawaii = pastMercuryAt(21.3, -157.85);
+  assert.ok(hawaii.altitude < 0);
+  assert.equal(hawaii.horizonWindows.length, 1);
+  assert.ok(hawaii.horizonWindows[0].start > hawaii.peak);
+  assert.equal(hawaii.horizonWindows[0].end, hawaii.end);
+  assert.deepEqual(pastMercuryAt(39.9, 116.4).horizonWindows, []);
+});
+
+void test('a transit can occur wholly in daylight through midnight or wholly in polar night', () => {
+  for (const [latitude, longitude] of [[40.73, -74], [-90, 0]]) {
+    const event = pastMercuryAt(latitude, longitude);
+    assert.deepEqual(event.horizonWindows, [{ start: event.begin, end: event.end }]);
+  }
+  assert.deepEqual(pastMercuryAt(90, 0).horizonWindows, []);
+
+  const venus = calculatePlanetEvents({ ...query, latitude: 90, longitude: 0, utcOffset: 0 })
+    .pastTransit.find(({ body }) => body === 'venus')!;
+  assert.equal(date(venus.begin), '2012-06-05');
+  assert.equal(date(venus.end), '2012-06-06');
+  assert.deepEqual(venus.horizonWindows, [{ start: venus.begin, end: venus.end }]);
+});
+
 void test('supported range is bounded at both ends and exhausted lists are empty', () => {
   assert.ok(
     calculatePlanetEvents({ ...query, start: MIN_TIME }).opposition.length > 0,
@@ -138,6 +185,12 @@ void test('supported range is bounded at both ends and exhausted lists are empty
   assert.deepEqual(last.opposition, []);
   assert.deepEqual(last.transit, []);
   assert.equal(last.pastTransit.length, 2);
+  for (const event of last.pastTransit) {
+    assert.ok(event.end <= MAX_TIME);
+    assert.ok(event.horizonWindows.every(({ start, end }) =>
+      event.begin <= start && start < end && end <= event.end,
+    ));
+  }
   assert.deepEqual(calculatePlanetEvents({ ...query, start: MIN_TIME }).pastTransit, []);
   for (const start of [MIN_TIME - 1, MAX_TIME + 1, NaN, Infinity])
     assert.throws(() => calculatePlanetEvents({ ...query, start }));

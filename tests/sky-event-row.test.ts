@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SkyEventRow from '../components/sky-event-row';
 import SkyEventIcon from '../components/sky-event-icon';
+import PlanetTransitCircumstances from '../components/planet-transit-circumstances';
 import SolarEclipsePhase from '../components/solar-eclipse-phase';
 import {
   calculateEclipseList,
@@ -81,6 +82,41 @@ void test('eclipse subtypes and individual planets have distinct silhouettes', (
       assert.match(icon, /aria-hidden="true"/);
       assert.doesNotMatch(icon, /lucide-/);
     }
+  }
+});
+
+void test('transit details render local dates, offset and the empty state in every locale', () => {
+  const place = { ...fallbackSkyLocation, longitude: 0, height: 0, utcOffset: 1.25 };
+  const query = { ...place, latitude: 90, start: Date.UTC(2026, 9, 3) };
+  const [venus, mercury] = calculatePlanetEvents(query).pastTransit;
+  assert.ok(venus.horizonWindows.length && !mercury.horizonWindows.length);
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const t = translator(locale);
+    const dateFormat = new Intl.DateTimeFormat(locale, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      hourCycle: 'h23',
+      timeZone: 'UTC',
+    });
+    const format = (time: number) => dateFormat.format(time + place.utcOffset * 3600000);
+    const render = (event: typeof venus) =>
+      renderToStaticMarkup(createElement(
+        I18nProvider,
+        { initialLocale: locale },
+        createElement(PlanetTransitCircumstances, { event, utcOffset: place.utcOffset, format }),
+      ));
+    const windowLabel = '当地理想地平线参考时段（{{offset}}）';
+    const emptyLabel = '凌日期间太阳始终在此地理想地平线下。';
+    assert.ok(languages[locale].messages[windowLabel]);
+    assert.ok(languages[locale].messages[emptyLabel]);
+    const visible = render(venus).split('class="sky-event-local"')[1];
+    const hidden = render(mercury).split('class="sky-event-local"')[1];
+    assert.ok(visible.includes(renderToStaticMarkup(t(windowLabel, { offset: 'UTC+01:15' }))));
+    for (const time of [venus.begin, venus.end]) {
+      assert.ok(visible.includes(`<time dateTime="${new Date(time).toISOString()}">${renderToStaticMarkup(format(time))}</time>`));
+    }
+    assert.ok(hidden.includes(renderToStaticMarkup(t(emptyLabel))));
+    assert.doesNotMatch(hidden, /<time/);
   }
 });
 

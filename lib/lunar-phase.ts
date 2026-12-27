@@ -11,7 +11,6 @@
  */
 import {
   ApsisKind,
-  Atmosphere,
   Body,
   NextLunarApsis,
   SearchLunarApsis,
@@ -38,6 +37,13 @@ import {
   SphereFromVector,
 } from 'astronomy-engine';
 import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
+import {
+  geometricAltitude,
+  riseSetIntervals,
+  thresholdIntervals,
+  upperLimbIsUp,
+  type TimeInterval,
+} from './horizon-intervals';
 import { moonRadii } from './eclipse-shadows';
 import { observerOffset, observerOffsetSpans } from './observer-time';
 import {
@@ -309,8 +315,6 @@ export function lunarApsisComparison(
   };
 }
 
-type TimeInterval = { start: number; end: number };
-
 export type ObservingWindow = {
   /** The night this answers: sunset to the following sunrise. */
   nightStart: number;
@@ -330,57 +334,6 @@ export type ObservingWindow = {
   /** What qualifies the window, or why there is none. */
   note: string;
 };
-
-function geometricAltitude(body: Body, time: number, observer: Observer) {
-  const date = new Date(time);
-  const equator = Equator(body, date, observer, true, true);
-  return {
-    degrees: Horizon(date, observer, equator.ra, equator.dec).altitude,
-    distanceKm: equator.dist * KM_PER_AU,
-  };
-}
-
-/** Match SearchRiseSet at ground level when a span contains no crossing. */
-function upperLimbIsUp(
-  body: Body.Moon | Body.Sun,
-  time: number,
-  observer: Observer,
-) {
-  const { degrees, distanceKm } = geometricAltitude(body, time, observer);
-  const radiusKm = body === Body.Moon ? 1738.1 : 695700;
-  const semidiameter = (Math.asin(radiusKm / distanceKm) * 180) / Math.PI;
-  const refraction = (34 / 60) * Atmosphere(observer.height).density;
-  return degrees + semidiameter + refraction > 0;
-}
-
-/** Partition a span at successive crossings; each crossing sets the new state. */
-function thresholdIntervals(
-  { start, end }: TimeInterval,
-  search: (direction: 1 | -1, from: Date, days: number) => number | undefined,
-  aboveWithoutCrossing: () => boolean,
-) {
-  const spans: (TimeInterval & { above: boolean })[] = [];
-  if (end <= start) return spans;
-
-  const crossing = (direction: 1 | -1, from: number) =>
-    search(direction, new Date(from), (end - from) / DAY_MS) ?? Infinity;
-  const rise = crossing(1, start);
-  const set = crossing(-1, start);
-  let edge = Math.min(rise, set);
-  let above = Number.isFinite(edge) ? set < rise : aboveWithoutCrossing();
-  let cursor = start;
-  while (edge < end) {
-    if (edge > cursor) spans.push({ start: cursor, end: edge, above });
-    cursor = edge;
-    above = !above;
-    // SearchRiseSet/SearchAltitude resolve roots to 0.1 s and ignore pairs
-    // under 1 s apart. Clear the first root before looking for the opposite one.
-    edge =
-      cursor + 1000 < end ? crossing(above ? -1 : 1, cursor + 1000) : Infinity;
-  }
-  spans.push({ start: cursor, end, above });
-  return spans;
-}
 
 /** The night in progress, or the next one; null where the Sun does not set. */
 function nightAround(time: number, observer: Observer) {
@@ -453,12 +406,7 @@ export function moonObservingWindow(
   )
     .filter(({ above }) => !above)
     .map(({ start, end }) => ({ start, end }));
-  const moon = thresholdIntervals(
-    night,
-    (direction, from, days) =>
-      SearchRiseSet(Body.Moon, observer, direction, from, days)?.date.getTime(),
-    () => upperLimbIsUp(Body.Moon, midpoint, observer),
-  );
+  const moon = riseSetIntervals(Body.Moon, night, observer);
   const moonDown = moon.filter(({ above }) => !above);
   const moonlessDarkness = darkness.flatMap((dark) =>
     moonDown.flatMap((down) => {
