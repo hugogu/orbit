@@ -11,6 +11,7 @@ import {
   lunarApsisComparison,
   lunarMonth,
   monthForTime,
+  moonDaylightWindows,
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
@@ -23,6 +24,7 @@ import {
   type MoonQuarterEvent,
   type ObservingWindow,
 } from '../lib/lunar-phase';
+import type { TimeInterval } from '../lib/horizon-intervals';
 import { localDayForTime, type SkyLocation } from '../lib/sky-events';
 import { observerOffset, utcOffsetLabel } from '../lib/observer-time';
 import { calendarEntry, calendarLabels } from '../lib/event-calendar';
@@ -98,12 +100,14 @@ export default function LunarPanel({
   // answers the anchored moment rather than the running clock, like both lists.
   const moment = useMemo<{
     phase: MoonMoment;
+    daytime: ReturnType<typeof moonDaylightWindows>;
     earth: ReturnType<typeof earthViewFromMoon>;
     window: ObservingWindow;
   } | null>(() => {
     if (!anchor) return null;
     try {
       return {
+        daytime: moonDaylightWindows(anchor.time, anchor.place),
         earth: earthViewFromMoon(anchor.time),
         phase: moonMomentAt(anchor.time, anchor.place),
         window: moonObservingWindow(anchor.time, anchor.place),
@@ -183,6 +187,22 @@ export default function LunarPanel({
   );
   const span = (from: number, to: number) =>
     `${clock(from)} \u2013 ${clock(to)}`;
+  const datedWindows = (intervals: TimeInterval[]) => (
+    <ul>
+      {intervals.map(({ start, end }) => (
+        <li key={start}>
+          <time dateTime={new Date(start).toISOString()}>
+            {localStamp(start)}
+          </time>
+          {' – '}
+          <time dateTime={new Date(end).toISOString()}>{localStamp(end)}</time>
+          {' ('}
+          {utcOffsetLabel(place.utcOffset)}
+          {')'}
+        </li>
+      ))}
+    </ul>
+  );
   const nowTab = moment && (
     <>
       <div className="lunar-overview">
@@ -255,29 +275,14 @@ export default function LunarPanel({
               <p className="little-note">{t(moment.window.note)}</p>
             )}
             <section
-              className="moonless-window"
+              className="lunar-horizon-window"
               aria-labelledby="moonless-window-heading"
             >
               <h3 id="moonless-window-heading" className="concept-heading">
                 {t('无月天文暗夜')}
               </h3>
               {moment.window.moonlessDarkness.length ? (
-                <ul>
-                  {moment.window.moonlessDarkness.map(({ start, end }) => (
-                    <li key={start}>
-                      <time dateTime={new Date(start).toISOString()}>
-                        {localStamp(start)}
-                      </time>
-                      {' – '}
-                      <time dateTime={new Date(end).toISOString()}>
-                        {localStamp(end)}
-                      </time>
-                      {' ('}
-                      {utcOffsetLabel(place.utcOffset)}
-                      {')'}
-                    </li>
-                  ))}
-                </ul>
+                datedWindows(moment.window.moonlessDarkness)
               ) : (
                 <p>
                   {t(
@@ -293,6 +298,38 @@ export default function LunarPanel({
                 )}
               </p>
             </section>
+            <details className="lunar-horizon-window">
+              <summary className="detail-toggle">
+                {t('白天月球地平线时段')}
+              </summary>
+              {moment.daytime.intervals.length ? (
+                datedWindows(moment.daytime.intervals)
+              ) : (
+                <>
+                  <p>
+                    {local(moment.daytime.start, { dateStyle: 'medium' })}
+                    {' ('}
+                    {utcOffsetLabel(place.utcOffset)}
+                    {')'}
+                  </p>
+                  <p>
+                    {t(
+                      moment.daytime.hasDaylight
+                        ? '当天白昼期间，月球未升到理想地平线上方。'
+                        : '当天太阳始终在理想地平线下方。',
+                    )}
+                  </p>
+                </>
+              )}
+              {moment.daytime.sunUpAllDay && (
+                <p>{t('当天太阳始终在理想地平线上方。')}</p>
+              )}
+              <p className="little-note">
+                {t(
+                  '时段内太阳与月球的上缘都在理想地平线上方（计入标准折射）。月相、与太阳的角距、天气及地形都会影响能否看见月球。切勿直视太阳，也不要把双筒望远镜或其他光学仪器对准太阳。',
+                )}
+              </p>
+            </details>
           </div>
         </div>
         <details className="moon-earthshine" open>

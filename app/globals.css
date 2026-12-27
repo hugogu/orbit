@@ -3636,19 +3636,19 @@ details[open] > .detail-toggle::before {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
-.moonless-window {
+.lunar-horizon-window {
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid #ffffff0f;
 }
-.moonless-window h3 {
+.lunar-horizon-window h3 {
   font: inherit;
 }
-.moonless-window ul {
+.lunar-horizon-window ul {
   list-style: disc;
   padding-inline-start: 1.1em;
 }
-.moonless-window li {
+.lunar-horizon-window li {
   margin: 3px 0;
   color: #e0e8f2;
   font-variant-numeric: tabular-nums;

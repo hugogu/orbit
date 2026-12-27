@@ -12,6 +12,7 @@ import {
   lunarApsisComparison,
   lunarMonth,
   monthForTime,
+  moonDaylightWindows,
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
@@ -30,6 +31,7 @@ import {
   translator,
   type Locale,
 } from '../lib/i18n/index.ts';
+import { intersectIntervals } from '../lib/horizon-intervals.ts';
 import { DAY_MS, MAX_TIME, MIN_TIME } from '../lib/simulation-time.ts';
 import { altitude, type SkyLocation } from '../lib/sky-events.ts';
 
@@ -360,6 +362,109 @@ void test('polar day and polar night are reported rather than invented', () => {
   });
   assert.equal(midwinter.note, observingNotes.polarNight);
   assert.equal((midwinter.nightEnd - midwinter.nightStart) / DAY_MS, 1);
+});
+
+void test('daytime Moon overlap matches New York moonrise and sunset', () => {
+  const place = {
+    latitude: 40.7128,
+    longitude: -74.006,
+    height: 0,
+    utcOffset: -4,
+  };
+  const time = Date.parse('2026-09-18T16:00:00Z');
+  const window = moonDaylightWindows(time, place);
+  assert.equal(window.start, Date.parse('2026-09-18T04:00:00Z'));
+  assert.equal(window.hasDaylight, true);
+  assert.equal(window.sunUpAllDay, false);
+  assert.equal(window.intervals.length, 1);
+  const [daytime] = window.intervals;
+  // US Naval Observatory, 2026-09-18, 40.7128° N, 74.006° W, UTC−04:00.
+  assert.ok(
+    Math.abs(daytime.start - Date.parse('2026-09-18T14:32:00-04:00')) < 60_000,
+  );
+  assert.ok(
+    Math.abs(daytime.end - Date.parse('2026-09-18T19:00:00-04:00')) < 60_000,
+  );
+  assert.deepEqual(
+    moonDaylightWindows(window.start + DAY_MS - 1, place),
+    window,
+  );
+  assert.equal(
+    moonDaylightWindows(window.start + DAY_MS, place).start,
+    window.start + DAY_MS,
+  );
+  assert.equal(
+    moonDaylightWindows(time, { ...place, utcOffset: 5.75 }).start,
+    Date.parse('2026-09-17T18:15:00Z'),
+  );
+});
+
+void test('daytime Moon windows follow both high-latitude crossings', () => {
+  const place = { latitude: 70, longitude: 0, height: 0, utcOffset: 0 };
+  const day = new Date('2026-09-28T00:00:00Z');
+  const { intervals } = moonDaylightWindows(day.getTime(), place);
+  const observer = new Observer(place.latitude, place.longitude, place.height);
+  assert.equal(intervals.length, 2);
+  const [morning, evening] = intervals;
+  for (const [actual, body, direction] of [
+    [morning.start, Body.Sun, 1],
+    [morning.end, Body.Moon, -1],
+    [evening.start, Body.Moon, 1],
+    [evening.end, Body.Sun, -1],
+  ] as const) {
+    const expected = SearchRiseSet(body, observer, direction, day, 1);
+    assert.ok(expected);
+    assert.ok(Math.abs(actual - expected.date.getTime()) < 1000);
+  }
+  assert.ok(morning.end < evening.start);
+  assert.deepEqual(
+    intersectIntervals(
+      [{ start: morning.start, end: morning.end }],
+      [{ start: morning.end, end: evening.end }],
+    ),
+    [],
+  );
+});
+
+void test('daytime Moon windows handle polar light, dark and missing crossings', () => {
+  const place = { latitude: 89, longitude: 0, height: 0, utcOffset: 0 };
+  const on = (day: string) => moonDaylightWindows(Date.parse(day), place);
+
+  const setOnly = on('2026-06-21T12:00:00Z');
+  assert.equal(setOnly.sunUpAllDay, true);
+  assert.equal(setOnly.intervals.length, 1);
+  assert.equal(setOnly.intervals[0].start, setOnly.start);
+  assert.ok(setOnly.intervals[0].end < setOnly.start + DAY_MS);
+
+  const continuous = on('2026-06-15T12:00:00Z');
+  assert.deepEqual(continuous.intervals, [
+    { start: continuous.start, end: continuous.start + DAY_MS },
+  ]);
+
+  const moonDown = on('2026-06-29T12:00:00Z');
+  assert.equal(moonDown.hasDaylight, true);
+  assert.deepEqual(moonDown.intervals, []);
+
+  const sunDown = on('2026-12-21T12:00:00Z');
+  assert.equal(sunDown.hasDaylight, false);
+  assert.deepEqual(sunDown.intervals, []);
+});
+
+void test('daytime Moon labels and solar safety are available in every locale', () => {
+  const keys = [
+    '白天月球地平线时段',
+    '当天白昼期间，月球未升到理想地平线上方。',
+    '当天太阳始终在理想地平线下方。',
+    '当天太阳始终在理想地平线上方。',
+    '时段内太阳与月球的上缘都在理想地平线上方（计入标准折射）。月相、与太阳的角距、天气及地形都会影响能否看见月球。切勿直视太阳，也不要把双筒望远镜或其他光学仪器对准太阳。',
+  ];
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const messages = getMessages(locale);
+    for (const key of keys) {
+      assert.ok(Object.hasOwn(messages, key), locale);
+      assert.ok(quarterTable.includes(key));
+    }
+  }
 });
 
 void test('moonless darkness spans local midnight from moonset to astronomical dawn', () => {
