@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import SkyEventRow from '../components/sky-event-row';
 import SkyEventIcon from '../components/sky-event-icon';
 import SolarEclipsePhase from '../components/solar-eclipse-phase';
+import LunarEclipseContacts from '../components/lunar-eclipse-contacts';
 import {
   calculateEclipseList,
   fallbackSkyLocation,
@@ -15,6 +16,85 @@ import { catalogEntry } from '../lib/seo';
 import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { languages, translator, type Locale } from '../lib/i18n';
 import { I18nProvider } from '../lib/i18n/provider';
+
+void test('lunar eclipse contacts render localized horizon windows with both local dates', () => {
+  const event = calculateEclipseList({
+    latitude: 40.7128,
+    longitude: -74.006,
+    height: 0,
+    utcOffset: -4,
+    start: Date.UTC(2026, 7, 27),
+    count: 1,
+    page: true,
+  }).lunar.events[0];
+  const window = event.moonAboveHorizon?.[0];
+  assert.ok(window);
+
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const format = (ms: number) =>
+      new Intl.DateTimeFormat(locale, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+        hourCycle: 'h23',
+        timeZone: 'UTC',
+      }).format(ms - 4 * 3_600_000);
+    const render = (moonAboveHorizon: typeof event.moonAboveHorizon) =>
+      renderToStaticMarkup(
+        createElement(
+          I18nProvider,
+          { initialLocale: locale },
+          createElement(LunarEclipseContacts, {
+            event: { ...event, moonAboveHorizon },
+            format,
+            utcOffset: -4,
+          }),
+        ),
+      );
+    const full = render([window]);
+    const local = full.slice(full.indexOf('class="sky-event-local"'));
+    const hidden = render([]);
+    const t = translator(locale);
+    const labels = [
+      ['半影食期间月亮在当地地平线上方的时段（{{offset}}）', local],
+      [
+        '以标准大气折射下月亮上缘越过理想地平线为准。实际可见性还受天空亮度、天气和遮挡影响，半影变暗可能难以察觉。',
+        local,
+      ],
+      ['整个半影食期间，月亮都在当地地平线下方。', hidden],
+      ['全球食甚时当地月心视高度为 {{altitude}}°。', full],
+    ] as const;
+    for (const [key, html] of labels) {
+      assert.ok(languages[locale].messages[key], locale);
+      assert.ok(
+        html.includes(
+          renderToStaticMarkup(
+            t(key, {
+              offset: 'UTC−04:00',
+              altitude: event.altitude!.toFixed(1),
+            }),
+          ),
+        ),
+        locale,
+      );
+    }
+    for (const edge of [window.start, window.end]) {
+      assert.ok(
+        local.includes(
+          `<time dateTime="${new Date(edge).toISOString()}">${renderToStaticMarkup(format(edge))}</time>`,
+        ),
+        locale,
+      );
+    }
+    if (locale === 'en') {
+      assert.match(local, /Aug 27, 2026, 21:23/);
+      assert.match(local, /Aug 28, 2026, 03:02/);
+    }
+    assert.doesNotMatch(
+      hidden.slice(hidden.indexOf('class="sky-event-local"')),
+      /<time/,
+    );
+  }
+});
 
 void test('local central phase renders both contacts, duration and horizon status in the planner offset', () => {
   const begin = { time: Date.parse('2024-04-08T03:29:30Z'), altitude: -0.5 };

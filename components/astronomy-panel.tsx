@@ -247,17 +247,6 @@ export default function AstronomyPanel({
           })}
         </p>
       )}
-      {event.altitude !== undefined && (
-        <p>
-          {t(
-            '此地点食甚时月亮在{{horizon}}（{{altitude}}°）；其他阶段是否可见需另看月出月落。',
-            {
-              horizon: t(event.altitude > 0 ? '地平线上方' : '地平线下方'),
-              altitude: event.altitude.toFixed(1),
-            },
-          )}
-        </p>
-      )}
       {event.local && (
         <div className="sky-event-local">
           <p>

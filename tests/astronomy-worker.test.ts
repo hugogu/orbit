@@ -50,6 +50,11 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
       ['perihelion', 'aphelion'],
     );
     assert.ok(initial.result.solar.next);
+    assert.ok(
+      initial.result.lunar.events.every(({ moonAboveHorizon }) =>
+        Array.isArray(moonAboveHorizon),
+      ),
+    );
 
     const start = initial.result.solar.next;
     scope.onmessage({
@@ -70,6 +75,11 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
         page.result[kind].next! > page.result[kind].events.at(-1)!.peak,
       );
     }
+    assert.ok(
+      page.result.lunar.events.every(({ moonAboveHorizon }) =>
+        Array.isArray(moonAboveHorizon),
+      ),
+    );
   } finally {
     if (original) Object.defineProperty(globalThis, 'self', original);
     else Reflect.deleteProperty(globalThis, 'self');

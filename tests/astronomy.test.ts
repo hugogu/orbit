@@ -26,6 +26,7 @@ import {
   type EclipseQuery,
   type DailySunQuery,
 } from '../lib/sky-events.ts';
+import { thresholdIntervals } from '../lib/horizon-intervals.ts';
 import {
   cometElements,
   cometPosition,
@@ -277,6 +278,61 @@ void test('each list holds one screen of upcoming eclipses in order, after the r
     2,
   );
 });
+
+void test('lunar eclipse windows clip the penumbral span at local moonrise or moonset', () => {
+  const eclipse = (latitude: number, longitude: number) =>
+    calculateEclipseList({
+      latitude,
+      longitude,
+      height: 0,
+      utcOffset: 0,
+      start: Date.UTC(2026, 7, 27),
+      count: 1,
+      page: true,
+    }).lunar.events[0];
+  const london = eclipse(51.5074, -0.1278);
+  const honolulu = eclipse(21.3069, -157.8583);
+  const londonWindow = london.moonAboveHorizon?.[0];
+  const honoluluWindow = honolulu.moonAboveHorizon?.[0];
+  assert.equal(london.moonAboveHorizon?.length, 1);
+  assert.equal(honolulu.moonAboveHorizon?.length, 1);
+  assert.ok(londonWindow && honoluluWindow);
+  assert.equal(londonWindow.start, london.begin);
+  assert.ok(londonWindow.end < london.end!);
+  assert.equal(honoluluWindow.end, honolulu.end);
+  assert.ok(honolulu.altitude! < 0 && honolulu.peak < honoluluWindow.start);
+  assert.equal(london.peak, honolulu.peak);
+  assert.deepEqual(london.umbral, honolulu.umbral);
+
+  // Royal Observatory Greenwich (06:15 BST) and timeanddate (18:47 HST).
+  assert.ok(Math.abs(londonWindow.end - Date.UTC(2026, 7, 28, 5, 15)) < 60_000);
+  assert.ok(Math.abs(honoluluWindow.start - Date.UTC(2026, 7, 28, 4, 47)) < 60_000);
+
+  for (const [latitude, longitude] of [[40.7128, -74.006], [-90, 0]]) {
+    const event = eclipse(latitude, longitude);
+    assert.deepEqual(event.moonAboveHorizon, [{ start: event.begin, end: event.end }]);
+  }
+  for (const [latitude, longitude] of [[35.6762, 139.6503], [90, 0]]) {
+    assert.deepEqual(eclipse(latitude, longitude).moonAboveHorizon, []);
+  }
+});
+
+void test('rise and set exactly on an interval boundary do not create zero-length windows', () => {
+  const span = { start: 10_000, end: 20_000 };
+  for (const [rise, set, above] of [
+    [span.start, span.end, true],
+    [span.end, span.start, false],
+  ] as const) {
+    const search = (direction: 1 | -1, from: Date) => {
+      const time = direction === 1 ? rise : set;
+      return time >= from.getTime() ? time : undefined;
+    };
+    assert.deepEqual(thresholdIntervals(span, search, () => !above), [
+      { ...span, above },
+    ]);
+  }
+});
+
 void test('a location that sees none of the listed solar eclipses still gets its next visible one', () => {
   const beijing = {
     ...query,
