@@ -22,6 +22,8 @@ import GitHubLink from '../../components/github-link';
 import LanguagePicker from '../../components/language-picker';
 import ProfileShare from '../../components/profile-share';
 import QuadrantidsForecast from '../../components/quadrantids-forecast';
+import SolarEclipse2027Page, { eclipse2027Lead } from './solar-eclipse-2027-page';
+import { solarEclipse2027 } from '../../lib/solar-eclipse-2027';
 import { explorerHref } from '../../lib/share-view';
 import EventOccurrencePage, {
   occurrenceMetadata,
@@ -46,6 +48,7 @@ import {
   privacyPath,
   serializeJsonLd,
   seoSiteName,
+  solarEclipse2027Title,
   seoLocales,
   xDefaultLocale,
 } from '../../lib/seo';
@@ -58,6 +61,7 @@ type ResolvedPage =
   | {
       locale: Locale;
       topic: EventTopic;
+      datedEclipse: boolean;
     }
   | {
       locale: Locale;
@@ -103,7 +107,7 @@ export function generateStaticParams() {
   const legacy =
     process.env.VERCEL === '1' ? [] : [{ id: 'saturn-opposition' }];
   return seoLocales.flatMap((locale) =>
-    [...eventTopics, ...eventOccurrences, ...legacy].map((topic) => ({
+    [...eventTopics, ...eventOccurrences, solarEclipse2027, ...legacy].map((topic) => ({
       locale: localePath(locale),
       id: topic.id,
     })),
@@ -120,9 +124,10 @@ async function resolvePage(params: PageProps['params']): Promise<ResolvedPage> {
     permanentRedirect(eventDetailsPath(locale, eventOccurrences[0].id));
   const occurrence = eventOccurrence(id);
   if (occurrence) return { locale, occurrence };
-  const topic = eventTopic(id);
+  const datedEclipse = id === solarEclipse2027.id;
+  const topic = eventTopic(datedEclipse ? solarEclipse2027.concept : id);
   if (!topic) notFound();
-  return { locale, topic };
+  return { locale, topic, datedEclipse };
 }
 
 export async function generateMetadata({
@@ -131,11 +136,12 @@ export async function generateMetadata({
   const page = await resolvePage(params);
   if ('occurrence' in page)
     return occurrenceMetadata(page.occurrence, page.locale);
-  const { locale, topic } = page;
+  const { locale, topic, datedEclipse } = page;
   const t = translator(locale);
-  const title = eventTitle(topic, locale);
-  const description = t(topic.summary);
-  const canonical = absoluteSiteUrl(eventDetailsPath(locale, topic.id));
+  const title = datedEclipse ? solarEclipse2027Title(locale) : eventTitle(topic, locale);
+  const description = t(datedEclipse ? eclipse2027Lead : topic.summary);
+  const id = datedEclipse ? solarEclipse2027.id : topic.id;
+  const canonical = absoluteSiteUrl(eventDetailsPath(locale, id));
   return {
     title,
     description,
@@ -145,9 +151,9 @@ export async function generateMetadata({
       languages: Object.fromEntries([
         ...seoLocales.map((item) => [
           languages[item].intl,
-          absoluteSiteUrl(eventDetailsPath(item, topic.id)),
+          absoluteSiteUrl(eventDetailsPath(item, id)),
         ]),
-        ['x-default', absoluteSiteUrl(eventDetailsPath(xDefaultLocale, topic.id))],
+        ['x-default', absoluteSiteUrl(eventDetailsPath(xDefaultLocale, id))],
       ]),
     },
     openGraph: {
@@ -181,7 +187,8 @@ export default async function EventPage({ params }: PageProps) {
   const page = await resolvePage(params);
   if ('occurrence' in page)
     return <EventOccurrencePage event={page.occurrence} locale={page.locale} />;
-  const { locale, topic } = page;
+  const { locale, topic, datedEclipse } = page;
+  if (datedEclipse) return <SolarEclipse2027Page locale={locale} />;
   const t = translator(locale);
   const name = t(topic.name);
   const category = eventCategory(topic.category);

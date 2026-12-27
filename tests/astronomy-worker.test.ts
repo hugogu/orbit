@@ -41,6 +41,18 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     assert.equal(initial.result.opposition.length, 15);
     assert.equal(initial.result.transit.length, 4);
     assert.equal(initial.result.pastTransit.length, 2);
+    const mercury = initial.result.pastTransit.find(({ body }) => body === 'mercury');
+    assert.deepEqual(mercury?.horizonWindows, []);
+
+    scope.onmessage({
+      data: { ...query, latitude: 34.11856, longitude: -118.30038, height: 0, utcOffset: -8 },
+    } as MessageEvent<EclipseQuery>);
+    const west = replies.pop()?.result?.pastTransit.find(({ body }) => body === 'mercury');
+    assert.ok(west && mercury);
+    assert.equal(west.peak, mercury.peak);
+    assert.equal(west.horizonWindows.length, 1);
+    assert.ok(west.horizonWindows[0].start > west.begin);
+    assert.equal(west.horizonWindows[0].end, west.end);
     assert.deepEqual(
       initial.result.seasons.map((event) => event.kind),
       ['december', 'march', 'june', 'september'],
@@ -50,6 +62,11 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
       ['perihelion', 'aphelion'],
     );
     assert.ok(initial.result.solar.next);
+    assert.ok(
+      initial.result.lunar.events.every(({ moonAboveHorizon }) =>
+        Array.isArray(moonAboveHorizon),
+      ),
+    );
 
     const start = initial.result.solar.next;
     scope.onmessage({
@@ -70,6 +87,11 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
         page.result[kind].next! > page.result[kind].events.at(-1)!.peak,
       );
     }
+    assert.ok(
+      page.result.lunar.events.every(({ moonAboveHorizon }) =>
+        Array.isArray(moonAboveHorizon),
+      ),
+    );
   } finally {
     if (original) Object.defineProperty(globalThis, 'self', original);
     else Reflect.deleteProperty(globalThis, 'self');

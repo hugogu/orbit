@@ -7,6 +7,7 @@ import {
   SearchHourAngle,
   SearchRiseSet,
 } from 'astronomy-engine';
+import { solarEclipse2027 } from './solar-eclipse-2027';
 import { DAY_MS } from './simulation-time';
 import { fallbackSkyLocation } from './sky-events';
 import type { Locale } from './i18n';
@@ -38,6 +39,8 @@ export const eventOccurrences: EventOccurrence[] = [
   peak: Date.parse(peak),
   chartTime: Date.parse(`${date}T14:00:00Z`),
 }));
+
+export const publishedEventForecasts = [...eventOccurrences, solarEclipse2027];
 
 export function eventOccurrence(id: string) {
   return eventOccurrences.find((event) => event.id === id);

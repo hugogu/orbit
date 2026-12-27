@@ -14,6 +14,7 @@ import {
   type EclipseEvent,
   type LocalSolarEclipseInfo,
 } from 'astronomy-engine';
+import { riseSetIntervals, type TimeInterval } from './horizon-intervals';
 import { DAY_MS, MAX_TIME, validTime } from './simulation-time';
 
 export type SkyLocation = {
@@ -93,6 +94,8 @@ export type SkyEvent = {
   totality?: { begin: number; end: number };
   /** The Moon's altitude at peak, for a lunar eclipse. */
   altitude?: number;
+  /** Parts of a lunar eclipse's penumbral span with the Moon's upper limb up. */
+  moonAboveHorizon?: TimeInterval[];
   obscuration?: number;
   local?: LocalCircumstances;
 };
@@ -360,13 +363,22 @@ export function calculateEclipseList(q: EclipseQuery): EclipseList {
         begin: peak - minutes * 60_000,
         end: peak + minutes * 60_000,
       });
+      const penumbral = span(moon.sd_penum);
+      const moonAboveHorizon = riseSetIntervals(
+        Body.Moon,
+        { start: penumbral.begin, end: penumbral.end },
+        observer,
+      )
+        .filter(({ above }) => above)
+        .map(({ start, end }) => ({ start, end }));
       lunar.push({
         kind: '月' + eclipseKinds[moon.kind],
         peak,
-        ...span(moon.sd_penum),
+        ...penumbral,
         umbral: moon.sd_partial > 0 ? span(moon.sd_partial) : undefined,
         totality: moon.sd_total > 0 ? span(moon.sd_total) : undefined,
         altitude: altitude(Body.Moon, peak, observer),
+        moonAboveHorizon,
         obscuration: moon.obscuration,
       });
     }

@@ -1,4 +1,4 @@
-import { eventOccurrences } from '../lib/event-occurrences';
+import { publishedEventForecasts } from '../lib/event-occurrences';
 import { languages, translator, type Locale } from '../lib/i18n';
 import { eventDetailsPath } from '../lib/seo';
 
@@ -14,7 +14,7 @@ export default function EventForecastLinks({
   concept?: string;
   asOf?: number;
 }) {
-  const events = eventOccurrences
+  const events = publishedEventForecasts
     .filter((event) => concept === undefined || event.concept === concept)
     .sort((a, b) => a.peak - b.peak);
   if (!events.length) return null;

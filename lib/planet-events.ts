@@ -9,8 +9,10 @@ import {
   Search,
   SearchRelativeLongitude,
   SearchTransit,
+  type TransitInfo,
 } from 'astronomy-engine';
 import { DAY_MS, MIN_TIME, MAX_TIME, validTime } from './simulation-time';
+import { riseSetIntervals, type TimeInterval } from './horizon-intervals';
 import type { EclipseQuery } from './sky-events';
 
 export type PlannerTab = 'solar' | 'lunar' | 'opposition' | 'transit' | 'seasons';
@@ -20,13 +22,17 @@ export type PlanetEvent = {
   altitude: number;
   distance: number;
   magnitude: number;
-  begin?: number;
-  end?: number;
+};
+export type TransitEvent = PlanetEvent & {
+  begin: number;
+  end: number;
+  /** Geocentric contact span clipped to local ideal-horizon daylight. */
+  horizonWindows: TimeInterval[];
 };
 export type PlanetEventList = {
   opposition: PlanetEvent[];
-  transit: PlanetEvent[];
-  pastTransit: PlanetEvent[];
+  transit: TransitEvent[];
+  pastTransit: TransitEvent[];
 };
 const outerPlanets = [
   Body.Mars,
@@ -80,8 +86,22 @@ export function calculatePlanetEvents(query: EclipseQuery): PlanetEventList {
       magnitude: light.mag,
     };
   };
+  const transitAt = (body: Body, event: TransitInfo): TransitEvent => {
+    const begin = event.start.date.getTime();
+    const end = event.finish.date.getTime();
+    const eq = Equator(Body.Sun, event.peak, observer, true, true);
+    return {
+      ...at(body, event.peak.date.getTime()),
+      altitude: Horizon(event.peak, observer, eq.ra, eq.dec, 'normal').altitude,
+      begin,
+      end,
+      horizonWindows: riseSetIntervals(Body.Sun, { start: begin, end }, observer)
+        .filter(({ above }) => above)
+        .map(({ start, end }) => ({ start, end })),
+    };
+  };
   const opposition: PlanetEvent[] = [],
-    transit: PlanetEvent[] = [];
+    transit: TransitEvent[] = [];
   for (const body of outerPlanets) {
     let start = query.start;
     for (let i = 0; i < 3; i++) {
@@ -100,37 +120,22 @@ export function calculatePlanetEvents(query: EclipseQuery): PlanetEventList {
         event = SearchTransit(body, event.finish.AddDays(1));
       const peak = event.peak.date.getTime();
       if (peak > MAX_TIME) break;
-      const card = at(body, peak);
-      const eq = Equator(Body.Sun, event.peak, observer, true, true);
-      transit.push({
-        ...card,
-        altitude: Horizon(event.peak, observer, eq.ra, eq.dec, 'normal')
-          .altitude,
-        begin: event.start.date.getTime(),
-        end: event.finish.date.getTime(),
-      });
+      transit.push(transitAt(body, event));
       start = event.finish.date.getTime() + DAY_MS;
     }
   }
-  const pastTransit: PlanetEvent[] = [];
+  const pastTransit: TransitEvent[] = [];
   for (const body of innerPlanets) {
     let cursor = MIN_TIME;
-    let previous: PlanetEvent | undefined;
+    let previous: TransitInfo | undefined;
     while (cursor < query.start) {
       const event = SearchTransit(body, new Date(cursor));
       const peak = event.peak.date.getTime();
       if (peak >= query.start || peak > MAX_TIME) break;
-      const card = at(body, peak);
-      const eq = Equator(Body.Sun, event.peak, observer, true, true);
-      previous = {
-        ...card,
-        altitude: Horizon(event.peak, observer, eq.ra, eq.dec, 'normal').altitude,
-        begin: event.start.date.getTime(),
-        end: event.finish.date.getTime(),
-      };
+      previous = event;
       cursor = event.finish.date.getTime() + DAY_MS;
     }
-    if (previous) pastTransit.push(previous);
+    if (previous) pastTransit.push(transitAt(body, previous));
   }
   const byTime = (a: PlanetEvent, b: PlanetEvent) => a.peak - b.peak;
   return { opposition: opposition.sort(byTime), transit: transit.sort(byTime), pastTransit: pastTransit.sort(byTime) };

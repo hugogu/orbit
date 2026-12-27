@@ -1,3 +1,4 @@
+import { solarEclipse2027 } from './solar-eclipse-2027';
 import { comets, type Comet } from './comets';
 import { asteroids, type Asteroid } from './asteroids';
 import { eventCategory, eventTopics, type EventTopic } from './event-guide';
@@ -203,6 +204,14 @@ export function eventTitle(topic: EventTopic, locale: Locale) {
   return t(topic.searchTitle ?? '{{name}}：成因、周期与观测', {
     name: t(topic.name),
   });
+}
+
+export function solarEclipse2027Title(locale: Locale) {
+  const date = new Intl.DateTimeFormat(languages[locale].intl, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(solarEclipse2027.peak);
+  return translator(locale)('{{date}}日全食', { date });
 }
 
 export function occurrenceName(event: EventOccurrence, locale: Locale) {
@@ -809,6 +818,39 @@ export function eventJsonLd({
         isPartOf: { '@id': `${siteOrigin}#website` },
         about: { '@id': termId },
         breadcrumb: { '@id': breadcrumbId },
+      },
+    ],
+  };
+}
+
+export function solarEclipse2027JsonLd(locale: Locale, description: string) {
+  const t = translator(locale);
+  const event = solarEclipse2027;
+  const headline = solarEclipse2027Title(locale);
+  const canonical = absoluteSiteUrl(eventDetailsPath(locale, event.id));
+  const concept = absoluteSiteUrl(eventDetailsPath(locale, event.concept));
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(),
+      websiteNode(locale),
+      breadcrumbNode(`${canonical}#breadcrumb`, [
+        { name: 'ORBIT', item: absoluteSiteUrl('/') },
+        { name: t('天象百科'), item: absoluteSiteUrl(eventsIndexPath(locale)) },
+        { name: t('日食'), item: concept },
+        { name: headline, item: canonical },
+      ]),
+      {
+        '@type': 'Article',
+        '@id': `${canonical}#article`,
+        headline,
+        description,
+        url: canonical,
+        inLanguage: languages[locale].intl,
+        temporalCoverage: new Date(event.peak).toISOString(),
+        about: { '@id': `${concept}#sky-event` },
+        author: { '@id': `${siteOrigin}#organization` },
+        publisher: { '@id': `${siteOrigin}#organization` },
       },
     ],
   };
