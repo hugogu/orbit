@@ -2294,7 +2294,7 @@ function ObservatoryView() {
           seekTime(ms);
           select(body);
           setTop(false);
-          setPlanetEventView({ body, kind });
+          if (kind) setPlanetEventView({ body, kind });
         }}
         onEclipse={(ms, kind) => {
           seekTime(ms);

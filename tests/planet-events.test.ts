@@ -5,10 +5,12 @@ import {
   Ecliptic,
   AngleFromSun,
   GeoVector,
+  HourAngle,
+  Observer,
   SearchRelativeLongitude,
 } from 'astronomy-engine';
 import { calculatePlanetEvents, nextOpposition } from '../lib/planet-events';
-import { fallbackSkyLocation } from '../lib/sky-events';
+import { fallbackSkyLocation, localDayForTime } from '../lib/sky-events';
 import { DAY_MS, MIN_TIME, MAX_TIME } from '../lib/simulation-time';
 
 const query = { ...fallbackSkyLocation, start: Date.UTC(2026, 9, 3) };
@@ -56,6 +58,57 @@ void test('upcoming lists cover every eligible planet and remain chronological',
       assert.ok(index === 0 || event.peak > events[index - 1].peak);
       assert.ok(event.altitude >= -90 && event.altitude <= 90);
       assert.ok(Number.isFinite(event.magnitude) && event.distance > 0);
+    }
+  }
+});
+
+void test('local Saturn culmination agrees with JPL Horizons in both hemispheres', () => {
+  // Horizons target 699, airless topocentric elevation and interpolated zero hour angle.
+  for (const [latitude, longitude, utcOffset, hour, minute, second, altitude] of [
+    [40.73, -74, -4, 4, 50, 18, 51.253],
+    [-33.87, 151.21, 10, 13, 47, 52, 54.159],
+  ]) {
+    const saturn = calculatePlanetEvents({ ...query, latitude, longitude, utcOffset, height: 0 })
+      .opposition.find(({ body }) => body === 'saturn')!;
+    if (latitude > 0) assert.ok(saturn.altitude < 0);
+    assert.equal(saturn.peak, nextOpposition(Body.Saturn, query.start));
+    const { observing } = saturn;
+    assert.equal(typeof observing, 'object');
+    if (typeof observing !== 'object') throw new Error(observing);
+    assert.ok(Math.abs(observing.time - Date.UTC(2026, 9, 4, hour, minute, second)) < 10_000);
+    assert.ok(Math.abs(observing.altitude - altitude) < 0.02);
+    const angle = HourAngle(Body.Saturn, new Date(observing.time), new Observer(latitude, longitude, 0));
+    assert.ok(Math.min(angle, 24 - angle) < 0.001);
+    assert.equal(localDayForTime(observing.time, utcOffset), '2026-10-04');
+  }
+});
+
+void test('nearby night status distinguishes polar daylight, low planets and daytime culmination', () => {
+  for (const [latitude, longitude, body, start, status] of [
+    [90, 0, 'mars', Date.UTC(2029, 2, 24), 'noNight'],
+    [-90, 0, 'mars', Date.UTC(2029, 2, 24), 'belowHorizon'],
+    [-85, 180, 'saturn', query.start, 'noCulmination'],
+  ] as const) {
+    const event = calculatePlanetEvents({ ...query, latitude, longitude, utcOffset: 0, height: 0, start })
+      .opposition.find((event) => event.body === body);
+    assert.equal(event?.observing, status);
+  }
+});
+
+void test('references use the fixed clock near midnight and stay within the supported years', () => {
+  const utcOffset = 5.5;
+  const site = { ...query, latitude: 28.6, longitude: 77.2, utcOffset };
+  const saturn = calculatePlanetEvents(site).opposition[0];
+  assert.equal(saturn.body, 'saturn');
+  assert.equal(localDayForTime(saturn.peak, utcOffset), '2026-10-04');
+  if (typeof saturn.observing !== 'object') throw new Error(saturn.observing);
+  assert.equal(localDayForTime(saturn.observing.time, utcOffset), '2026-10-05');
+  for (const start of [MIN_TIME, Date.UTC(2200, 0, 1)]) {
+    const { opposition } = calculatePlanetEvents({ ...site, start });
+    assert.ok(opposition.length > 0);
+    for (const { observing } of opposition) {
+      if (typeof observing !== 'object') throw new Error(observing);
+      assert.ok(observing.time >= MIN_TIME && observing.time <= MAX_TIME);
     }
   }
 });

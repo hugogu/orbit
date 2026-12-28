@@ -17,11 +17,12 @@ import {
   type SkyLocation,
 } from '../lib/sky-events';
 import {
-  type PlanetEvent,
+  type OppositionEvent,
   type PlanetEventList,
   type PlannerTab,
   type TransitEvent,
 } from '../lib/planet-events';
+import { utcOffsetLabel } from '../lib/observer-time';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
 import type { PlanetEventView } from '../lib/planet-event-view';
@@ -102,7 +103,7 @@ export default function AstronomyPanel({
   onPlanetEvent: (
     ms: number,
     body: string,
-    kind: PlanetEventView['kind'],
+    kind?: PlanetEventView['kind'],
   ) => void;
   onGuide: () => void;
   onEarthEvent: (ms: number) => void;
@@ -230,7 +231,7 @@ export default function AstronomyPanel({
   const viewPlanetEvent = (
     peak: number,
     body: string,
-    kind: PlanetEventView['kind'],
+    kind?: PlanetEventView['kind'],
   ) => {
     onPlanetEvent(peak, body, kind);
     onOpenChange(false);
@@ -416,7 +417,7 @@ export default function AstronomyPanel({
         </p>
       );
     if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
-    const planetRows = (items: (PlanetEvent | TransitEvent)[]) =>
+    const planetRows = (items: (OppositionEvent | TransitEvent)[]) =>
       items
         .filter((event) => isCalendarDate(event.peak))
         .map((event) => {
@@ -443,6 +444,7 @@ export default function AstronomyPanel({
         : [];
     const renderEvents = (items: typeof events) =>
       items.map(({ event, edition, title, entry }) => {
+        const observing = 'observing' in event ? event.observing : undefined;
         return (
           <SkyEventRow
             key={`${event.body}-${event.peak}`}
@@ -476,13 +478,55 @@ export default function AstronomyPanel({
                   })}
                 </p>
                 <p>
-                  {t(
-                    '此地冲日时行星高度 {{altitude}}°；请在附近夜晚、行星升高时观测。',
-                    {
-                      altitude: event.altitude.toFixed(1),
-                    },
-                  )}
+                  {t('此地冲日时行星高度 {{altitude}}°。', {
+                    altitude: event.altitude.toFixed(1),
+                  })}
                 </p>
+                {observing && (
+                  <div className="sky-event-local">
+                    {typeof observing === 'string' ? (
+                      <p>
+                        {t(
+                          {
+                            noNight: '附近的搜索时段内太阳未落下。',
+                            belowHorizon:
+                              '附近的上中天均在此地理想地平线下或与其齐平。',
+                            noCulmination:
+                              '附近夜晚未找到地平线以上的上中天时刻。',
+                          }[observing],
+                        )}
+                      </p>
+                    ) : (
+                      <>
+                        <p>
+                          {t('当地夜间上中天（{{offset}}）', {
+                            offset: utcOffsetLabel(answered.utcOffset),
+                          })}
+                          <br />
+                          <time
+                            dateTime={new Date(observing.time).toISOString()}
+                          >
+                            {format(observing.time)}
+                          </time>
+                          {' · '}
+                          {t('天体高度 {{altitude}}°', {
+                            altitude: observing.altitude.toFixed(1),
+                          })}
+                        </p>
+                        <button
+                          type="button"
+                          className="secondary-action sky-event-local-view"
+                          aria-label={`${t('查看上中天时刻')} · ${title} · ${format(observing.time)}`}
+                          onClick={() =>
+                            viewPlanetEvent(observing.time, event.body)
+                          }
+                        >
+                          {t('查看上中天时刻')}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
               </>
             )}
             {edition && (
@@ -506,6 +550,13 @@ export default function AstronomyPanel({
           entries={[...past, ...events].map((row) => row.entry)}
           filename={`${kind}-loaded.ics`}
         />
+        {kind === 'opposition' && events.length > 0 && (
+          <p className="little-note">
+            {t(
+              '在冲日所在的本地正午至次日正午及相邻两个时段内，选取最接近冲日的夜间上中天。参考时刻须在日落后、日出前且行星在理想地平线上方。上中天指行星通过当地子午圈的较高位置。实际观测还受地形、天气、月光和设备影响。',
+            )}
+          </p>
+        )}
         <div className="sky-results">{renderEvents(events)}</div>
         {kind === 'transit' && (
           <>

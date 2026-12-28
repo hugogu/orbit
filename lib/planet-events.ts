@@ -7,13 +7,18 @@ import {
   Illumination,
   Observer,
   Search,
+  SearchHourAngle,
   SearchMaxElongation,
   SearchRelativeLongitude,
   SearchTransit,
   type TransitInfo,
 } from 'astronomy-engine';
 import { DAY_MS, MIN_TIME, MAX_TIME, validTime } from './simulation-time';
-import { riseSetIntervals, type TimeInterval } from './horizon-intervals';
+import {
+  geometricAltitude,
+  riseSetIntervals,
+  type TimeInterval,
+} from './horizon-intervals';
 import type { EclipseQuery } from './sky-events';
 
 export type PlannerTab =
@@ -30,6 +35,13 @@ export type PlanetEvent = {
   distance: number;
   magnitude: number;
 };
+export type OppositionEvent = PlanetEvent & {
+  observing:
+    | { time: number; altitude: number }
+    | 'noNight'
+    | 'belowHorizon'
+    | 'noCulmination';
+};
 export type TransitEvent = PlanetEvent & {
   begin: number;
   end: number;
@@ -43,7 +55,7 @@ export type ElongationEvent = {
   side: 'east' | 'west';
 };
 export type PlanetEventList = {
-  opposition: PlanetEvent[];
+  opposition: OppositionEvent[];
   transit: TransitEvent[];
   pastTransit: TransitEvent[];
   elongation: ElongationEvent[];
@@ -81,6 +93,47 @@ export function nextOpposition(body: Body, start: number): number {
     if (ms >= start) return ms;
     alignment = SearchRelativeLongitude(body, 0, alignment.AddDays(3));
   }
+}
+
+/** Check the local noon-to-noon span containing opposition and its two neighbors. */
+function oppositionObservingTime(
+  body: Body,
+  peak: number,
+  observer: Observer,
+  utcOffset: number,
+): OppositionEvent['observing'] {
+  const offset = utcOffset * 3_600_000;
+  const noon = DAY_MS / 2;
+  const nightStart =
+    Math.floor((peak + offset - noon) / DAY_MS) * DAY_MS + noon - offset;
+  const start = Math.max(MIN_TIME, nightStart - DAY_MS);
+  const end = Math.min(MAX_TIME + 1, nightStart + 2 * DAY_MS);
+  const dark = riseSetIntervals(Body.Sun, { start, end }, observer).filter(
+    ({ above }) => !above,
+  );
+  if (!dark.length) return 'noNight';
+
+  let closest: { time: number; altitude: number } | undefined;
+  let found = false;
+  let aboveHorizon = false;
+  for (let cursor = start; cursor < end;) {
+    const transit = SearchHourAngle(body, observer, 0, new Date(cursor));
+    const time = transit.time.date.getTime();
+    if (time >= end) break;
+    // SearchHourAngle converges to within a fraction of a second.
+    cursor = time + 1000;
+    found = true;
+    const altitude = geometricAltitude(body, time, observer).degrees;
+    if (altitude <= 0) continue;
+    aboveHorizon = true;
+    if (
+      dark.some((span) => span.start <= time && time < span.end) &&
+      (!closest || Math.abs(time - peak) < Math.abs(closest.time - peak))
+    )
+      closest = { time, altitude };
+  }
+  if (closest) return closest;
+  return found && !aboveHorizon ? 'belowHorizon' : 'noCulmination';
 }
 
 /** Maximum apparent three-dimensional Sun–planet angles as seen from Earth. */
@@ -136,26 +189,41 @@ export function calculatePlanetEvents(query: EclipseQuery): PlanetEventList {
       altitude: Horizon(event.peak, observer, eq.ra, eq.dec, 'normal').altitude,
       begin,
       end,
-      horizonWindows: riseSetIntervals(Body.Sun, { start: begin, end }, observer)
+      horizonWindows: riseSetIntervals(
+        Body.Sun,
+        { start: begin, end },
+        observer,
+      )
         .filter(({ above }) => above)
         .map(({ start, end }) => ({ start, end })),
     };
   };
-  const opposition: PlanetEvent[] = [],
+  const opposition: OppositionEvent[] = [],
     transit: TransitEvent[] = [];
   for (const body of outerPlanets) {
     let start = query.start;
     for (let i = 0; i < 3; i++) {
       const peak = nextOpposition(body, start);
       if (peak > MAX_TIME) break;
-      opposition.push(at(body, peak));
+      opposition.push({
+        ...at(body, peak),
+        observing: oppositionObservingTime(
+          body,
+          peak,
+          observer,
+          query.utcOffset,
+        ),
+      });
       start = peak + DAY_MS;
     }
   }
   for (const body of innerPlanets) {
     let start = query.start;
     for (let i = 0; i < 2; i++) {
-      let event = SearchTransit(body, new Date(Math.max(MIN_TIME, start - DAY_MS)));
+      let event = SearchTransit(
+        body,
+        new Date(Math.max(MIN_TIME, start - DAY_MS)),
+      );
       // A search begun during a transit can return the same event again.
       if (event.peak.date.getTime() < start)
         event = SearchTransit(body, event.finish.AddDays(1));
