@@ -169,7 +169,18 @@
     box-shadow: 0 1px 3px #0004, inset 0 1px #ffffff18;
   }
   .orbit-dialog [role='tab']::after { display: none; }
-  .sky-events-dialog[role='dialog'] [role='tablist'] [role='tab'] { flex-direction: column; font-size: 12px; }
+  .sky-events-dialog[role='dialog'] [role='tablist'] {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .sky-events-dialog[role='dialog'] [role='tablist'] [role='tab'] {
+    flex: 1 1 min-content;
+    min-width: 44px;
+    max-width: 100%;
+    flex-direction: column;
+    overflow-wrap: break-word;
+    font-size: 12px;
+  }
   @media (max-width: 360px) {
     .lunar-dialog[role='dialog'] [role='tablist'] [role='tab'] { padding-inline: 2px; font-size: 12px; }
   }

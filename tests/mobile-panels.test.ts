@@ -19,6 +19,22 @@ void test('drag and tab orientation use the same compact breakpoint as the layou
   assert.ok(styles.includes(`@media ${compactQuery} {`));
 });
 
+void test('compact sky-event categories wrap using localized label widths and keep touch targets', () => {
+  const styles = readFileSync(
+    new URL('../app/mobile-panels.css', import.meta.url),
+    'utf8',
+  );
+  const list = styles.match(
+    /\.sky-events-dialog\[role='dialog'\] \[role='tablist'\]\s*\{([^}]+)\}/,
+  )?.[1];
+  const tab = styles.match(
+    /\.sky-events-dialog\[role='dialog'\] \[role='tablist'\] \[role='tab'\]\s*\{([^}]+)\}/,
+  )?.[1];
+  assert.match(list ?? '', /flex-wrap:\s*wrap;/);
+  assert.match(tab ?? '', /flex:\s*1 1 min-content;/);
+  assert.match(tab ?? '', /min-width:\s*44px;/);
+});
+
 void test('draggable titles retain the dialog and sheet heading semantics', () => {
   for (const sheet of [false, true]) {
     const markup = renderToStaticMarkup(
