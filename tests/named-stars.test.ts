@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import test from 'node:test';
 import StarPage, {
   generateMetadata,
   generateStaticParams,
 } from '../app/_pages/star-page';
+import NamedStarCard from '../components/named-star-card';
 import { getMessages, languages, localePath, translator } from '../lib/i18n';
-import { namedStars, matchNamedStars } from '../lib/named-stars';
+import { I18nProvider } from '../lib/i18n/provider';
+import { namedStar, namedStars, matchNamedStars } from '../lib/named-stars';
 import { isProfilePath } from '../lib/pwa';
 import { absoluteSiteUrl, seoLocales, starDetailsPath } from '../lib/seo';
 import { sitemapEntries } from '../lib/sitemap';
@@ -30,6 +33,27 @@ void test('every named star matches a distinct shipped Bright Star Catalogue rec
       star.magnitude,
       star.id,
     );
+});
+
+void test('the ground sky star card renders inline with the localized facts and profile link', () => {
+  const star = namedStar('polaris')!;
+  const renderCard = (selection: typeof star | null) =>
+    renderToStaticMarkup(
+      createElement(
+        I18nProvider,
+        { initialLocale: 'en' },
+        createElement(NamedStarCard, { star: selection, onDismiss: () => {} }),
+      ),
+    );
+  const html = renderCard(star);
+  assert.match(html, /<aside\b[^>]+aria-labelledby=/);
+  assert.match(html, /<h2\b[^>]*>.*Polaris<\/h2>/);
+  assert.match(html, /Ursa Minor/);
+  assert.match(html, /HR 424/);
+  assert.match(html, /href="\/en-US\/stars\/polaris"/);
+  assert.match(html, /aria-label="Close star overview"/);
+  assert.doesNotMatch(html, /role="dialog"|aria-modal|aria-haspopup/);
+  assert.doesNotMatch(renderCard(null), /<aside\b/);
 });
 
 void test('named-star profiles are localized, linked and pre-renderable', async () => {

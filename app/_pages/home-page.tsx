@@ -93,7 +93,8 @@ import EclipseProgressPanel from '@/components/eclipse-progress-panel';
 import { useEclipseProgress } from '@/components/use-eclipse-progress';
 import LayoutSettings from '@/components/layout-settings';
 import GroundControls from '@/components/ground-controls';
-import { namedStarFacts, type NamedStar } from '@/lib/named-stars';
+import NamedStarCard from '@/components/named-star-card';
+import type { NamedStar } from '@/lib/named-stars';
 import { useDeviceAttitude } from '@/components/use-device-attitude';
 import { currentLocation } from '@/lib/geolocation';
 import ShareDialog from '@/components/share-dialog';
@@ -180,7 +181,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogTitle,
 } from '@/components/ui/dialog';
 import {
   Sheet,
@@ -205,7 +205,6 @@ import {
   catalogEntry,
   eventsIndexPath,
   privacyPath,
-  starDetailsPath,
 } from '@/lib/seo';
 import {
   DEFAULT_ORBIT_LINE_WIDTH,
@@ -998,6 +997,16 @@ function ObservatoryView() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (
+        ground &&
+        stars &&
+        selectedStar &&
+        e.key === 'Escape' &&
+        !document.querySelector('[role="dialog"]')
+      ) {
+        setSelectedStar(null);
+        return;
+      }
+      if (
         inspecting &&
         e.key === 'Escape' &&
         !document.querySelector('[role="dialog"]')
@@ -1021,7 +1030,7 @@ function ObservatoryView() {
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [overview, sandboxRun, inspecting]);
+  }, [overview, sandboxRun, inspecting, ground, stars, selectedStar]);
   useEffect(() => {
     const f = () => setFullscreen(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange', f);
@@ -1655,32 +1664,6 @@ function ObservatoryView() {
           onNightVisionChange={setNightVision}
         />
       )}
-      {ground && (
-        <Dialog
-          open={stars && selectedStar !== null}
-          onOpenChange={(open) => {
-            if (!open) setSelectedStar(null);
-          }}
-        >
-          {selectedStar && (
-            <DialogContent className="named-star-dialog" closeLabel={t('关闭恒星简介')}>
-              <DialogTitle>{t(selectedStar.name)}</DialogTitle>
-              <DialogDescription>{t(selectedStar.summary)}</DialogDescription>
-              <dl className="named-star-facts">
-                {namedStarFacts(selectedStar, t, locale).map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <a className="seo-primary-action" href={starDetailsPath(locale, selectedStar.id)}>
-                {t('查看恒星档案')}
-              </a>
-            </DialogContent>
-          )}
-        </Dialog>
-      )}
       {!inspecting && !ground && eclipse.event && time !== null && (
         <EclipseProgressPanel
           key={eclipse.event.id}
@@ -2072,6 +2055,12 @@ function ObservatoryView() {
         {!eclipseCard && bodyPreview && (
           <div className="body-preview">{bodyPreview}</div>
         )}
+        {ground && (
+          <NamedStarCard
+            star={stars ? selectedStar : null}
+            onDismiss={() => setSelectedStar(null)}
+          />
+        )}
         <div className="scene-meta">
           <span className="follow-status">
             <i />
@@ -2386,7 +2375,14 @@ function ObservatoryView() {
               </p>
               <SettingRow icon={Star}>
                 <label htmlFor="stars">{t('真实星空')}</label>
-                <Switch id="stars" checked={stars} onCheckedChange={setStars} />
+                <Switch
+                  id="stars"
+                  checked={stars}
+                  onCheckedChange={(enabled) => {
+                    setStars(enabled);
+                    if (!enabled) setSelectedStar(null);
+                  }}
+                />
               </SettingRow>
               <SettingRow icon={Waypoints}>
                 <label htmlFor="constellations">{t('星座连线')}</label>
