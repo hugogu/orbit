@@ -125,6 +125,10 @@ export function bodiesIndexPath(locale: Locale) {
   return `/${localePath(locale)}/bodies`;
 }
 
+export function starDetailsPath(locale: Locale, id: string) {
+  return `/${localePath(locale)}/stars/${encodeURIComponent(id)}`;
+}
+
 /** The sky-event guide: one crawlable index plus one page per event concept. */
 export function eventsIndexPath(locale: Locale) {
   return `/${localePath(locale)}/events`;

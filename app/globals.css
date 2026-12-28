@@ -1585,6 +1585,41 @@ button:disabled {
   text-transform: uppercase;
   white-space: nowrap;
 }
+.named-star-label {
+  margin-top: 5px;
+  min-height: 24px;
+  color: #e6d2a6;
+  cursor: pointer;
+  letter-spacing: normal;
+}
+.named-star-dialog {
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.named-star-dialog [data-slot='dialog-title'] {
+  padding-right: 2rem;
+  font-size: 1.25rem;
+}
+.named-star-dialog .seo-primary-action {
+  justify-self: start;
+}
+.named-star-facts {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.named-star-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.named-star-facts dt {
+  color: var(--muted-foreground);
+}
+.named-star-facts dd {
+  margin: 0;
+}
 .planet-label:hover,
 .planet-label.selected {
   color: #edd5a6;

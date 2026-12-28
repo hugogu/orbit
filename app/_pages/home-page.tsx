@@ -93,6 +93,7 @@ import EclipseProgressPanel from '@/components/eclipse-progress-panel';
 import { useEclipseProgress } from '@/components/use-eclipse-progress';
 import LayoutSettings from '@/components/layout-settings';
 import GroundControls from '@/components/ground-controls';
+import { namedStarFacts, type NamedStar } from '@/lib/named-stars';
 import { useDeviceAttitude } from '@/components/use-device-attitude';
 import { currentLocation } from '@/lib/geolocation';
 import ShareDialog from '@/components/share-dialog';
@@ -179,6 +180,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import {
   Sheet,
@@ -203,6 +205,7 @@ import {
   catalogEntry,
   eventsIndexPath,
   privacyPath,
+  starDetailsPath,
 } from '@/lib/seo';
 import {
   DEFAULT_ORBIT_LINE_WIDTH,
@@ -243,6 +246,7 @@ function ObservatoryView() {
     [reset, setReset] = useState(0),
     [top, setTop] = useState(false),
     [ground, setGround] = useState(false),
+    [selectedStar, setSelectedStar] = useState<NamedStar | null>(null),
     [groundDirection, setGroundDirection] = useState({ azimuth: 0, altitude: 15 }),
     [observerView, setObserverView] = useState<SkyLocation | null>(null),
     [nearNow, setNearNow] = useState(true),
@@ -883,6 +887,7 @@ function ObservatoryView() {
       return;
     }
     if (!sandboxEarthAvailable) return;
+    setSelectedStar(null);
     setGround(true);
     setTop(false);
     setEclipseView(false);
@@ -1562,6 +1567,7 @@ function ObservatoryView() {
     >
       <SolarScene
         onGroundDirection={setGroundDirection}
+        onSelectStar={setSelectedStar}
         state={{
           locale,
           speed: speeds[speed],
@@ -1648,6 +1654,32 @@ function ObservatoryView() {
           nightVision={nightVision}
           onNightVisionChange={setNightVision}
         />
+      )}
+      {ground && (
+        <Dialog
+          open={stars && selectedStar !== null}
+          onOpenChange={(open) => {
+            if (!open) setSelectedStar(null);
+          }}
+        >
+          {selectedStar && (
+            <DialogContent className="named-star-dialog" closeLabel={t('关闭恒星简介')}>
+              <DialogTitle>{t(selectedStar.name)}</DialogTitle>
+              <DialogDescription>{t(selectedStar.summary)}</DialogDescription>
+              <dl className="named-star-facts">
+                {namedStarFacts(selectedStar, t, locale).map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a className="seo-primary-action" href={starDetailsPath(locale, selectedStar.id)}>
+                {t('查看恒星档案')}
+              </a>
+            </DialogContent>
+          )}
+        </Dialog>
       )}
       {!inspecting && !ground && eclipse.event && time !== null && (
         <EclipseProgressPanel

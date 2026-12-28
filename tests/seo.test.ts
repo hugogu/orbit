@@ -52,6 +52,7 @@ import {
   type CatalogEntry,
 } from '../lib/seo';
 import { eventCategories, eventTopics, eventTopic } from '../lib/event-guide';
+import { namedStars } from '../lib/named-stars';
 import { dawnTour, dawnTourStep } from '../lib/dawn-tour';
 import { solarEclipse2027 } from '../lib/solar-eclipse-2027';
 import { eventOccurrences, publishedEventForecasts } from '../lib/event-occurrences';
@@ -1007,6 +1008,7 @@ void test('sitemap repeats reciprocal hreflang links for every localized page', 
   // Individual profiles, the localized home, three indexes and two legal pages.
   const routes =
     catalogEntries().length +
+    namedStars.length +
     eventTopics.length +
     publishedEventForecasts.length +
     regions.length +

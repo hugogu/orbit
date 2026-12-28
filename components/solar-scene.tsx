@@ -64,6 +64,7 @@ import { createSunEffects } from './sun-effects';
 import { createObserverMarker, observerViewDirection } from './observer-marker';
 import { createSceneLabel, createSceneLabelOcclusion } from './scene-label';
 import { createStarField } from './star-field';
+import type { NamedStar } from '@/lib/named-stars';
 import { createInteriorScene, type InteriorState } from './interior-scene';
 import { createGroundSky } from './ground-sky';
 import {
@@ -144,6 +145,7 @@ export default function SolarScene({
   onAssetStatus,
   onBodyTextureChange,
   onGroundDirection,
+  onSelectStar,
   sceneRef,
 }: {
   state: SceneState;
@@ -152,6 +154,7 @@ export default function SolarScene({
   onAssetStatus: (message: string) => void;
   onBodyTextureChange: (texture: BodyTextureInfo | null) => void;
   onGroundDirection?: (direction: { azimuth: number; altitude: number }) => void;
+  onSelectStar: (star: NamedStar) => void;
   sceneRef?: React.RefObject<SceneHandle | null>;
 }) {
   const { t } = useI18n();
@@ -163,6 +166,7 @@ export default function SolarScene({
       onAssetStatus,
       onBodyTextureChange,
       onGroundDirection,
+      onSelectStar,
       sceneRef,
       t,
     }),
@@ -176,6 +180,7 @@ export default function SolarScene({
       onAssetStatus,
       onBodyTextureChange,
       onGroundDirection,
+      onSelectStar,
       sceneRef,
       t,
     };
@@ -188,6 +193,7 @@ export default function SolarScene({
     onAssetStatus,
     onBodyTextureChange,
     onGroundDirection,
+    onSelectStar,
     sceneRef,
     t,
   ]);
@@ -288,8 +294,11 @@ export default function SolarScene({
     const skyLabelLayer = document.createElement('div');
     skyLabelLayer.className = 'scene-labels';
     container.appendChild(skyLabelLayer);
-    const starField = createStarField(scene, skyLabelLayer, (message) =>
-      latest.current.onAssetStatus(message),
+    const starField = createStarField(
+      scene,
+      skyLabelLayer,
+      (message) => latest.current.onAssetStatus(message),
+      (star) => latest.current.onSelectStar(star),
     );
     textureManager.register('stars_milky_way', (texture) =>
       starField.setPanorama(texture),
@@ -589,6 +598,15 @@ export default function SolarScene({
       meshes,
       () => wakeScene.current(),
       (direction) => latest.current.onGroundDirection?.(direction),
+      (event) => {
+        if (!latest.current.state.ground || !latest.current.state.stars) return;
+        const bounds = renderer.domElement.getBoundingClientRect();
+        const star = starField.pickNamedStar(
+          event.clientX - bounds.left,
+          event.clientY - bounds.top,
+        );
+        if (star) latest.current.onSelectStar(star);
+      },
     );
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let interior: ReturnType<typeof createInteriorScene> | undefined;
@@ -952,6 +970,7 @@ export default function SolarScene({
       }
       starField.update(renderer.getPixelRatio(), {
         stars: s.stars,
+        ground: s.ground,
         figures: s.stars && s.constellations && !s.region && !s.interior,
         galaxy: s.galaxy,
         // Proper motion is published per Julian year, which is also how the
@@ -986,6 +1005,13 @@ export default function SolarScene({
           width,
           height,
           s.stars && s.constellations && s.labels,
+        );
+        starField.projectNamedStars(
+          groundSky.camera,
+          width,
+          height,
+          s.labels,
+          groundSky.isDirectionOccluded,
         );
         if (now - lastReport > 350) {
           latest.current.onTime(time);

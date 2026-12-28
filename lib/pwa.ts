@@ -50,7 +50,7 @@ export function isExplorerPath(pathname: string) {
 const profileRoutePattern = new RegExp(
   `^\\/(${Object.values(languages)
     .map((l) => l.route)
-    .join('|')})\\/(bodies|events|structures)(\\/[a-z0-9-]+)?\\/?$`,
+    .join('|')})\\/(bodies|events|structures|stars)(\\/[a-z0-9-]+)?\\/?$`,
 );
 
 /** A statically exported content page: a body, sky event, solar system structure, or an index. */
