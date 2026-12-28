@@ -19,7 +19,7 @@ const events = calculatePlanetEvents({
   start: Date.UTC(2026, 9, 3),
 });
 
-for (const kind of ['opposition', 'transit'] as const) {
+for (const kind of ['opposition', 'transit', 'elongation'] as const) {
   for (const event of events[kind]) {
     void test(`${kind}: ${event.body} ${new Date(event.peak).getUTCFullYear()} fits both the Sun and planet across layouts`, () => {
       for (const scale of ['illustrated', 'distance'] as const) {

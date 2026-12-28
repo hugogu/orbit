@@ -13,6 +13,7 @@ export default function SkyEventRow({
   timeLabel,
   viewLabel,
   visibleLabel,
+  context,
   onView,
   actions,
   children,
@@ -24,6 +25,7 @@ export default function SkyEventRow({
   timeLabel: string;
   viewLabel: string;
   visibleLabel?: string;
+  context?: string;
   onView: () => void;
   actions?: ReactNode;
   children?: ReactNode;
@@ -38,6 +40,7 @@ export default function SkyEventRow({
           <span className="sky-event-label">
             <span className="sky-event-heading">
               <span className="sky-event-name">{title}</span>
+              {context && <span>{context}</span>}
               {visibleLabel && (
                 <span className="sky-event-tag">{visibleLabel}</span>
               )}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   Body,
   Ecliptic,
+  AngleFromSun,
   GeoVector,
   SearchRelativeLongitude,
 } from 'astronomy-engine';
@@ -57,6 +58,53 @@ void test('upcoming lists cover every eligible planet and remain chronological',
       assert.ok(Number.isFinite(event.magnitude) && event.distance > 0);
     }
   }
+});
+
+void test('greatest elongations are geocentric maxima for both planets on both sides', () => {
+  const start = Date.UTC(2026, 11, 28);
+  const events = calculatePlanetEvents({ ...query, start }).elongation;
+  assert.equal(events.length, 6);
+  for (const body of ['mercury', 'venus']) {
+    const ofBody = events.filter((event) => event.body === body);
+    assert.equal(ofBody.length, 3);
+    assert.deepEqual(new Set(ofBody.map((event) => event.side)), new Set(['east', 'west']));
+  }
+  for (const [index, { body, peak, angle, side }] of events.entries()) {
+    assert.ok(peak >= start && (index === 0 || peak > events[index - 1].peak));
+    const planet = body === 'mercury' ? Body.Mercury : Body.Venus;
+    const sun = Ecliptic(GeoVector(Body.Sun, new Date(peak), true)).elon;
+    const longitude = Ecliptic(GeoVector(planet, new Date(peak), true)).elon;
+    assert.equal(side, ((longitude - sun + 360) % 360) < 180 ? 'east' : 'west');
+    assert.ok(Math.abs(AngleFromSun(planet, new Date(peak)) - angle) < 1e-8);
+    for (const offset of [-DAY_MS / 4, DAY_MS / 4])
+      assert.ok(AngleFromSun(planet, new Date(peak + offset)) < angle);
+  }
+  // Independent published UTC times and sky angles:
+  // https://starwalk.space/en/news/what-is-elongation
+  const [venus, mercury] = events;
+  assert.equal(venus.body, 'venus');
+  assert.equal(venus.side, 'west');
+  assert.ok(Math.abs(venus.peak - Date.UTC(2027, 0, 3, 17, 58)) < 3 * 60_000);
+  assert.ok(Math.abs(venus.angle - (46 + 57 / 60)) < 0.02);
+  assert.equal(mercury.body, 'mercury');
+  assert.equal(mercury.side, 'east');
+  assert.ok(Math.abs(mercury.peak - Date.UTC(2027, 1, 3, 6, 13)) < 10 * 60_000);
+  assert.ok(Math.abs(mercury.angle - (18 + 18 / 60)) < 0.02);
+});
+
+void test('elongations start inclusively and remain within the supported range', () => {
+  const earliest = calculatePlanetEvents({ ...query, start: MIN_TIME }).elongation;
+  assert.equal(earliest.length, 6);
+  assert.ok(earliest.every(({ peak }) => peak >= MIN_TIME));
+  const events = calculatePlanetEvents(query).elongation;
+  for (const event of events.slice(0, 2)) {
+    assert.deepEqual(calculatePlanetEvents({ ...query, start: event.peak }).elongation[0], event);
+    assert.ok(calculatePlanetEvents({ ...query, start: event.peak + 1 }).elongation[0].peak > event.peak);
+  }
+  const lastYear = calculatePlanetEvents({ ...query, start: Date.UTC(2200, 9, 1) }).elongation;
+  assert.ok(lastYear.length > 0 && lastYear.length < 6);
+  assert.ok(lastYear.every(({ peak }) => peak <= MAX_TIME));
+  assert.deepEqual(calculatePlanetEvents({ ...query, start: MAX_TIME }).elongation, []);
 });
 
 void test('Mercury and Venus transits match the NASA catalog, with ordered contacts', () => {

@@ -334,3 +334,30 @@ void test('all categories retain localized event names and local visibility in c
     }
   }
 });
+
+void test('elongation rows expose the observing hint and angle without a local visibility claim', () => {
+  for (const locale of Object.keys(languages) as Locale[]) {
+    const t = translator(locale);
+    for (const [label, hint] of [
+      ['{{name}}东大距', '日落后朝西方'],
+      ['{{name}}西大距', '日出前朝东方'],
+    ] as const) {
+      const title = t(label, { name: t('水星') });
+      const context = `18.3° · ${t(hint)}`;
+      const html = renderToStaticMarkup(createElement(SkyEventRow, {
+        kind: 'elongation',
+        title,
+        context,
+        peak: Date.UTC(2027, 1, 3, 6, 20),
+        timeLabel: 'Feb 2, 2027, 22:20',
+        viewLabel: t('查看'),
+        onView: () => {},
+      }, createElement('a', { href: '/en-US/events/elongation' }, t('天象指南'))));
+      const summary = html.split('</summary>')[0];
+      assert.ok(summary.includes(renderToStaticMarkup(title)), locale);
+      assert.ok(summary.includes(renderToStaticMarkup(context)), locale);
+      assert.match(summary, /dateTime="2027-02-03T06:20:00.000Z">Feb 2, 2027, 22:20/);
+      assert.doesNotMatch(summary, /sky-event-tag/);
+    }
+  }
+});

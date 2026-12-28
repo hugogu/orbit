@@ -281,9 +281,10 @@ export function lunarPlannerPath(locale: Locale) {
 
 export function eventPlanetPlannerTab(
   topic: EventTopic,
-): 'opposition' | 'transit' | undefined {
+): 'opposition' | 'transit' | 'elongation' | undefined {
   if (topic.id === 'transit') return 'transit';
   if (topic.id === 'opposition') return 'opposition';
+  if (topic.id === 'elongation') return 'elongation';
 }
 
 export function eventAction(topic: EventTopic, locale: Locale) {
@@ -304,7 +305,11 @@ export function eventAction(topic: EventTopic, locale: Locale) {
   if (tab) {
     return {
       path: `${explorerPath(locale)}&planner=${tab}`,
-      label: tab === 'transit' ? '查询行星凌日时间' : '查询行星冲日时间',
+      label: {
+        opposition: '查询行星冲日时间',
+        transit: '查询行星凌日时间',
+        elongation: '查询水星和金星大距时间',
+      }[tab],
     };
   }
   return {

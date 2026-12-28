@@ -2331,5 +2331,10 @@
   "参考地点：{{site}}": "Referans konum {{site}}.",
   "休达（西班牙）": "Ceuta, İspanya",
   "马德里（西班牙）": "Madrid, İspanya",
-  "卢克索（埃及）": "Luksor, Mısır"
+  "卢克索（埃及）": "Luksor, Mısır",
+  "{{name}}东大距": "{{name}} en büyük doğu uzanımında",
+  "{{name}}西大距": "{{name}} en büyük batı uzanımında",
+  "查询水星和金星大距时间": "Merkür ve Venüs’ün en büyük uzanım tarihlerini bul",
+  "角度是从地心看行星与太阳之间的最大三维角距，由 Astronomy Engine 计算。三维观测台可放大距离和大小，不能用画面测量角距。": "Astronomy Engine, Dünya’nın merkezinden bakıldığında gezegen ile Güneş arasındaki en büyük üç boyutlu açıyı hesaplar. 3B görünüm boyutları ve uzaklıkları abartabilir. Hesaplanan açıyı kullanın.",
+  "大距时刻不一定是当地最佳观测时间。实际可见性取决于行星高度、亮度、暮光、地形遮挡和天气。": "En büyük uzanım anı yerel gözlem için en uygun saate denk gelmeyebilir. Görünürlük gezegenin yüksekliğine ve parlaklığına, alacakaranlığa, ufuk yakınındaki engellere ve hava koşullarına bağlıdır."
 }

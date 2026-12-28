@@ -12,6 +12,7 @@ self.onmessage = (event: MessageEvent<EclipseQuery>) => {
               opposition: [],
               transit: [],
               pastTransit: [],
+              elongation: [],
               seasons: [],
               apsides: [],
             }

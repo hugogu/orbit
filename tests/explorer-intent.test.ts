@@ -7,7 +7,7 @@ import {
 } from '../lib/explorer-intent';
 
 void test('one recognized planner intent opens its event tab', () => {
-  for (const tab of ['solar', 'lunar', 'opposition', 'transit'] as const)
+  for (const tab of ['solar', 'lunar', 'opposition', 'transit', 'elongation'] as const)
     assert.equal(plannerIntent(`?lang=en&planner=${tab}`), tab);
   for (const search of [
     '',

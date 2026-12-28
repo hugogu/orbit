@@ -1,9 +1,12 @@
 import { MathUtils, Vector3 } from 'three';
 
-export type PlanetEventView = { body: string; kind: 'opposition' | 'transit' };
+export type PlanetEventView = {
+  body: string;
+  kind: 'opposition' | 'transit' | 'elongation';
+};
 export type FramingSphere = { center: Vector3; radius: number };
 
-/** Frame the actual scene geometry from Earth's side of the Sun–planet line. */
+/** Frame the Sun, Earth and planet at the simulated event. */
 export function framePlanetEvent({
   kind,
   sun,
@@ -38,7 +41,10 @@ export function framePlanetEvent({
   let result!: { target: Vector3; offset: Vector3; distance: number };
   // Start behind the planet/Earth and lift only enough to reveal the Sun and
   // planet. Earth may overlap the Sun: that makes the alignment easier to read.
-  for (const elevation of [15, 25, 35, 50, 65]) {
+  // Lift the elongation view toward the orbital plane's pole so the triangle
+  // stays legible instead of collapsing into an apparent alignment.
+  const elevations = kind === 'elongation' ? [65, 80] : [15, 25, 35, 50, 65];
+  for (const elevation of elevations) {
     const angle = MathUtils.degToRad(elevation);
     const direction = axis
       .clone()

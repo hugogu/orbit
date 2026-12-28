@@ -2331,5 +2331,10 @@
   "参考地点：{{site}}": "Local de referência {{site}}.",
   "休达（西班牙）": "Ceuta, Espanha",
   "马德里（西班牙）": "Madrid, Espanha",
-  "卢克索（埃及）": "Luxor, Egito"
+  "卢克索（埃及）": "Luxor, Egito",
+  "{{name}}东大距": "{{name}} em máxima elongação oriental",
+  "{{name}}西大距": "{{name}} em máxima elongação ocidental",
+  "查询水星和金星大距时间": "Consultar as elongações máximas de Mercúrio e Vênus",
+  "角度是从地心看行星与太阳之间的最大三维角距，由 Astronomy Engine 计算。三维观测台可放大距离和大小，不能用画面测量角距。": "O Astronomy Engine calcula o maior ângulo tridimensional entre o planeta e o Sol, vistos do centro da Terra. A vista 3D pode exagerar tamanhos e distâncias. Use o ângulo calculado.",
+  "大距时刻不一定是当地最佳观测时间。实际可见性取决于行星高度、亮度、暮光、地形遮挡和天气。": "O instante da elongação máxima pode ficar fora do melhor horário de observação local. A visibilidade depende da altura e do brilho do planeta, do crepúsculo, de obstáculos no horizonte e das condições meteorológicas."
 }
