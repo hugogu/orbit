@@ -3,7 +3,7 @@ import type { PlannerTab } from './planet-events';
 import { absoluteSiteUrl, eventDetailsPath } from './seo';
 import { occurrenceForPlanetEvent } from './event-occurrences';
 
-type CalendarKind = PlannerTab | 'phase';
+type CalendarKind = PlannerTab | 'phase' | 'apsis';
 type EventTime = {
   peak: number;
   begin?: number;
@@ -25,6 +25,7 @@ const guides = {
   opposition: 'opposition',
   transit: 'transit',
   seasons: 'equinox-solstice',
+  apsis: 'perihelion-aphelion',
   phase: 'moon-phases',
 };
 

@@ -31,7 +31,11 @@ import {
   calendarLabels,
   isCalendarDate,
 } from '../lib/event-calendar';
-import { CalendarBatch, CalendarMenu } from './event-calendar';
+import {
+  CalendarBatch,
+  CalendarBatchTarget,
+  CalendarMenu,
+} from './event-calendar';
 // Vite generates the default constructor; it is not an export of the worker source.
 // oxlint-disable-next-line import/default
 import AstronomyWorker from '../workers/astronomy.worker?worker';
@@ -543,6 +547,7 @@ export default function AstronomyPanel({
       </>
     );
   };
+  const [batchTarget, setBatchTarget] = useState<HTMLDivElement | null>(null);
   const seasonList = () => {
     if (error)
       return (
@@ -568,13 +573,23 @@ export default function AstronomyPanel({
           entry: calendarEntry('seasons', event, title, locale, t),
         };
       });
+    const apsides = loaded.apsides.map((event) => {
+      const title = t(
+        event.kind === 'perihelion' ? '地球近日点' : '地球远日点',
+      );
+      return {
+        event,
+        title,
+        entry: calendarEntry('apsis', event, title, locale, t),
+      };
+    });
     return (
       <>
         {rows.length === 0 && (
           <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
         )}
         <CalendarBatch
-          entries={rows.map((row) => row.entry)}
+          entries={[...rows, ...apsides].map((row) => row.entry)}
           filename="seasons-loaded.ics"
         />
         <div className="sky-results">
@@ -619,14 +634,14 @@ export default function AstronomyPanel({
         </div>
         <h3>{t('地球轨道近日点与远日点')}</h3>
         <div className="sky-results">
-          {loaded.apsides.map((event) => {
-            const title = t(
-              event.kind === 'perihelion' ? '地球近日点' : '地球远日点',
-            );
+          {apsides.map(({ event, title, entry }) => {
             return (
               <SkyEventRow
                 key={event.peak}
                 kind="seasons"
+                actions={
+                  entry && <CalendarMenu entry={entry} labels={labels} />
+                }
                 title={title}
                 peak={event.peak}
                 timeLabel={`${format(event.peak)} · UTC${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`}
@@ -693,63 +708,68 @@ export default function AstronomyPanel({
         <PanelTitle onDismiss={() => onOpenChange(false)}>
           {t('近期天象')}
         </PanelTitle>
-        <DialogDescription>
-          {referenceSite && (
-            <>{t('参考地点：{{site}}', { site: t(referenceSite) })}{' '}</>
-          )}
-          {loaded
-            ? t('从 {{date}} 起的天象，均为观测地点的当地时间。', {
-                date: format(loaded.query.start),
-              })
-            : t('正在从当前模拟时间查找接下来的天象。')}
-        </DialogDescription>
-        <Tabs
-          orientation={compact ? 'horizontal' : 'vertical'}
-          value={tab}
-          onValueChange={(value) => onTabChange(String(value) as PlannerTab)}
-          className="settings-tabs"
-        >
-          <TabsList
-            variant="line"
-            className="settings-tabs-list"
-            aria-label={t('天象分类')}
+        <div className="sky-events-heading">
+          <DialogDescription>
+            {referenceSite && (
+              <>{t('参考地点：{{site}}', { site: t(referenceSite) })} </>
+            )}
+            {loaded
+              ? t('从 {{date}} 起的天象，均为观测地点的当地时间。', {
+                  date: format(loaded.query.start),
+                })
+              : t('正在从当前模拟时间查找接下来的天象。')}
+          </DialogDescription>
+          <div ref={setBatchTarget} className="sky-events-batch-target" />
+        </div>
+        <CalendarBatchTarget.Provider value={batchTarget}>
+          <Tabs
+            orientation={compact ? 'horizontal' : 'vertical'}
+            value={tab}
+            onValueChange={(value) => onTabChange(String(value) as PlannerTab)}
+            className="settings-tabs"
           >
-            {(
-              [
-                ['solar', '日食'],
-                ['lunar', '月食'],
-                ['opposition', '行星冲日'],
-                ['transit', '行星凌日'],
-                ['seasons', '二分二至'],
-              ] as const
-            ).map(([kind, label]) => {
-              const Icon = eventIcons[kind];
-              return (
-                <TabsTrigger key={kind} value={kind} title={t(label)}>
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{t(label)}</span>
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-          <TabsContent value="solar" className="settings-tab-panel">
-            {list('solar')}
-            {notes}
-          </TabsContent>
-          <TabsContent value="lunar" className="settings-tab-panel">
-            {list('lunar')}
-            {notes}
-          </TabsContent>
-          <TabsContent value="opposition" className="settings-tab-panel">
-            {planetList('opposition')}
-          </TabsContent>
-          <TabsContent value="transit" className="settings-tab-panel">
-            {planetList('transit')}
-          </TabsContent>
-          <TabsContent value="seasons" className="settings-tab-panel">
-            {seasonList()}
-          </TabsContent>
-        </Tabs>
+            <TabsList
+              variant="line"
+              className="settings-tabs-list"
+              aria-label={t('天象分类')}
+            >
+              {(
+                [
+                  ['solar', '日食'],
+                  ['lunar', '月食'],
+                  ['opposition', '行星冲日'],
+                  ['transit', '行星凌日'],
+                  ['seasons', '二分二至'],
+                ] as const
+              ).map(([kind, label]) => {
+                const Icon = eventIcons[kind];
+                return (
+                  <TabsTrigger key={kind} value={kind} title={t(label)}>
+                    <Icon size={18} aria-hidden="true" />
+                    <span>{t(label)}</span>
+                  </TabsTrigger>
+                );
+              })}
+            </TabsList>
+            <TabsContent value="solar" className="settings-tab-panel">
+              {list('solar')}
+              {notes}
+            </TabsContent>
+            <TabsContent value="lunar" className="settings-tab-panel">
+              {list('lunar')}
+              {notes}
+            </TabsContent>
+            <TabsContent value="opposition" className="settings-tab-panel">
+              {planetList('opposition')}
+            </TabsContent>
+            <TabsContent value="transit" className="settings-tab-panel">
+              {planetList('transit')}
+            </TabsContent>
+            <TabsContent value="seasons" className="settings-tab-panel">
+              {seasonList()}
+            </TabsContent>
+          </Tabs>
+        </CalendarBatchTarget.Provider>
       </DialogContent>
     </Dialog>
   );

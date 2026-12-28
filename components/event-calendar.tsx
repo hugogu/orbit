@@ -1,5 +1,7 @@
 'use client';
 
+import { createContext, useContext } from 'react';
+import { createPortal } from 'react-dom';
 import { CalendarPlus, Download, Share2 } from 'lucide-react';
 import {
   calendarFile,
@@ -99,6 +101,10 @@ export function CalendarMenu({
   );
 }
 
+export const CalendarBatchTarget = createContext<
+  HTMLElement | null | undefined
+>(undefined);
+
 export function CalendarBatch({
   entries,
   filename,
@@ -107,9 +113,10 @@ export function CalendarBatch({
   filename: string;
 }) {
   const { t } = useI18n();
+  const target = useContext(CalendarBatchTarget);
   const valid = entries.filter((entry) => entry !== null);
   if (!valid.length) return null;
-  return (
+  const button = (
     <div className="sky-event-batch">
       <button
         type="button"
@@ -121,4 +128,9 @@ export function CalendarBatch({
       </button>
     </div>
   );
+  return target === undefined
+    ? button
+    : target
+      ? createPortal(button, target)
+      : null;
 }

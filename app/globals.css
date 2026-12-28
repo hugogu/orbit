@@ -6192,3 +6192,21 @@ html:lang(en) .moon-children button > span:last-child {
 
 html.night-vision { background: #070000; filter: grayscale(1) sepia(1) saturate(8) hue-rotate(308deg) brightness(.42); }
 html.night-vision :focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+
+.sky-events-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sky-events-heading [data-slot='dialog-description'] {
+  flex: 1 1 220px;
+  padding-right: 0;
+}
+.sky-events-batch-target:empty {
+  display: none;
+}
+.sky-events-heading .sky-event-batch {
+  margin-bottom: 0;
+}
