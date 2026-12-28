@@ -10,6 +10,7 @@ import {
   homePath,
   privacyPath,
   seoLocales,
+  starDetailsPath,
   structureDetailsPath,
   structuresIndexPath,
   xDefaultLocale,
@@ -19,6 +20,7 @@ import { regions } from './solar';
 import { structureGuide } from './structure-guide';
 import { structureImagePath } from './structure-profiles';
 import { eventTopics } from './event-guide';
+import { namedStars } from './named-stars';
 import { eventOccurrences, occurrenceImagePath } from './event-occurrences';
 import { solarEclipse2027 } from './solar-eclipse-2027';
 import { languages, type Locale } from './i18n';
@@ -71,6 +73,11 @@ function routeSpecs(entries: CatalogEntry[]): RouteSpec[] {
       (entry): RouteSpec => ({
         route: (locale) => bodyDetailsPath(locale, entry.data.id),
         images: [absoluteSiteUrl(entryImagePath(entry))],
+      }),
+    ),
+    ...namedStars.map(
+      (star): RouteSpec => ({
+        route: (locale) => starDetailsPath(locale, star.id),
       }),
     ),
     { route: structuresIndexPath },

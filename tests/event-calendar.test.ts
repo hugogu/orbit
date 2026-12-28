@@ -146,3 +146,33 @@ void test('every calculated planner category and historical transit exports the 
   assert.ok(entry.guideUrl.endsWith('/events/' + saturn.id));
   assert.equal(entry.start, saturn.peak);
 });
+
+void test('Earth apsides export individually and together with seasons using their own guide', () => {
+  const events = [
+    { peak: Date.UTC(2027, 0, 3, 2, 33), title: 'Perihelion' },
+    { peak: Date.UTC(2027, 6, 5, 5, 6), title: 'Aphelion' },
+  ];
+  const entries = events.map(({ peak, title }) =>
+    calendarEntry('apsis', { peak }, title, 'en', t)!,
+  );
+  for (const entry of entries) {
+    assert.ok(
+      entry.guideUrl.endsWith(eventDetailsPath('en', 'perihelion-aphelion')),
+    );
+    assert.equal(
+      new URL(googleCalendarUrl(entry)).searchParams.get('text'),
+      entry.title,
+    );
+  }
+  const season = calendarEntry(
+    'seasons',
+    { peak: Date.UTC(2027, 2, 21) },
+    'Equinox',
+    'en',
+    t,
+  )!;
+  const file = calendarFile([...entries, season]);
+  assert.equal(file.match(/BEGIN:VEVENT/g)?.length, 3);
+  assert.match(file, /DTSTART:20270103T023300Z/);
+  assert.match(file, /DTSTART:20270705T050600Z/);
+});

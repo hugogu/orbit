@@ -37,6 +37,10 @@ function modeContext(paused: boolean, observerLocationSource = 'manual') {
       context.inspecting = value !== null;
     },
     selected: null as string | null,
+    selectedStar: 'polaris' as string | null,
+    setSelectedStar: (value: string | null) => {
+      context.selectedStar = value;
+    },
     observerView: null as { latitude: number; longitude: number } | null,
     time: Date.parse('2024-04-08T18:17:15Z'),
     paused,
@@ -111,6 +115,7 @@ for (const paused of [true, false]) {
     };
     toggle();
     assert.equal(context.ground, true);
+    assert.equal(context.selectedStar, null);
     assert.equal(context.inspecting, false);
     toggle();
     assert.equal(context.ground, false);

@@ -8,6 +8,7 @@ import { createStarField } from '../components/star-field';
 import { createSceneLabelOcclusion } from '../components/scene-label';
 import { sceneDirection } from '../lib/ephemeris';
 import { constellationNames } from '../lib/constellations';
+import { matchNamedStars, namedStar } from '../lib/named-stars';
 import {
   encodeStarCatalog,
   figureAnchor,
@@ -130,6 +131,56 @@ void test('constellation labels disappear behind a rendered body and return on c
   field.project(camera, 1000, 500, false, occlusion.isDirectionOccluded);
   assert.equal(labels[0].style.display, 'none', 'respect the labels toggle');
   body.geometry.dispose();
+});
+
+void test('named star picks use the rendered motion, respect occlusion and work without labels', async (t) => {
+  const document = {
+    createElement: () => ({
+      style: {},
+      classList: { toggle: () => {} },
+      remove: () => {},
+    }),
+  };
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', { value: document, configurable: true });
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'document', previous);
+    else Reflect.deleteProperty(globalThis, 'document');
+  });
+  t.mock.method(globalThis, 'fetch', async (path: string) =>
+    new Response(readFileSync(`public${path}`)),
+  );
+  const field = createStarField(
+    new THREE.Scene(),
+    { appendChild: () => {} } as unknown as HTMLElement,
+    (message) => assert.fail(message),
+    () => {},
+  );
+  t.after(() => field.dispose());
+  const options = { stars: true, figures: false, galaxy: false, ground: true, years: 200 };
+  field.update(2, options);
+  await new Promise((resolve) => setImmediate(resolve));
+  field.update(2, options);
+  const catalog = loadCatalog();
+  const sirius = namedStar('sirius')!;
+  const { offset } = matchNamedStars(catalog).find(({ star }) => star === sirius)!;
+  const [x, y, z] = [0, 1, 2].map((axis) =>
+    catalog.positions[offset + axis] + catalog.motions[offset + axis] * options.years,
+  );
+  const camera = new THREE.PerspectiveCamera(0.5, 2, 0.1, 20000);
+  camera.lookAt(new THREE.Vector3(...sceneDirection(x, y, z)));
+  camera.updateMatrixWorld();
+  field.projectNamedStars(camera, 1000, 500, false, () => false);
+  assert.equal(field.pickNamedStar(500, 250), sirius);
+  assert.equal(field.pickNamedStar(515, 250), undefined);
+  field.projectNamedStars(camera, 1000, 500, true, () => true);
+  assert.equal(field.pickNamedStar(500, 250), undefined);
+  field.projectNamedStars(camera, 1000, 500, true, () => false);
+  field.update(2, { ...options, ground: false });
+  assert.equal(field.pickNamedStar(500, 250), undefined);
+  field.update(2, { ...options, stars: false });
+  field.projectNamedStars(camera, 1000, 500, true, () => false);
+  assert.equal(field.pickNamedStar(500, 250), undefined);
 });
 
 void test('the shipped catalog holds the published bright stars in EQJ', () => {

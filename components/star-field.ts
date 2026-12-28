@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Translate } from '@/lib/i18n';
 import { sceneDirection } from '@/lib/ephemeris';
 import { constellationNames } from '@/lib/constellations';
+import { matchNamedStars, type NamedStar } from '@/lib/named-stars';
 import {
   figureAnchor,
   panoramaOrientation,
@@ -30,6 +31,7 @@ const SKY_UP = new THREE.Vector3(0, 1, 0);
 const PANORAMA_INTENSITY = 0.35;
 const PANORAMA_ORDER = -2;
 const STAR_ORDER = -1;
+const STAR_PICK_RADIUS = 12; // CSS pixels, independent of pixel ratio.
 export const starDataPath = '/sky/bright-stars.bin';
 export const constellationDataPath = '/sky/constellations.json';
 export const starLoadFailureNotice = '真实星空数据加载失败，可刷新重试。';
@@ -102,6 +104,7 @@ export type SkyOptions = {
   stars: boolean;
   figures: boolean;
   galaxy: boolean;
+  ground?: boolean;
   /** Years since J2000, so proper motion matches the simulated date. */
   years: number;
 };
@@ -111,6 +114,16 @@ type Figure = {
   anchor: THREE.Vector3;
   label: HTMLSpanElement;
   place: ReturnType<typeof createSceneLabel>;
+};
+
+type StarTarget = {
+  star: NamedStar;
+  position: THREE.Vector3;
+  motion: THREE.Vector3;
+  button: HTMLButtonElement;
+  place: ReturnType<typeof createSceneLabel>;
+  point: THREE.Vector2;
+  visible: boolean;
 };
 
 /**
@@ -165,6 +178,7 @@ export function createStarField(
   scene: THREE.Scene,
   labelLayer: HTMLElement,
   onStatus: (message: string) => void,
+  onSelectStar?: (star: NamedStar) => void,
 ) {
   const group = new THREE.Group();
   scene.add(group);
@@ -195,6 +209,9 @@ export function createStarField(
     starMaterial: THREE.ShaderMaterial | null = null,
     figureMaterial: THREE.ShaderMaterial | null = null;
   const figures: Figure[] = [];
+  const targets: StarTarget[] = [];
+  const direction = new THREE.Vector3();
+  let targetsProjected = false;
   // The figures are built after a fetch, so they miss the locale pass that
   // renames everything else. Keep the current translator and name them as
   // they are created, rather than leaving keys on screen until the reader
@@ -259,6 +276,27 @@ export function createStarField(
     stars.visible = false;
     group.add(stars);
 
+    if (onSelectStar) {
+      for (const { star, offset } of matchNamedStars(catalog)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'planet-label named-star-label';
+        button.textContent = translate(star.name);
+        button.style.display = 'none';
+        button.onclick = () => onSelectStar(star);
+        labelLayer.appendChild(button);
+        targets.push({
+          star,
+          position: new THREE.Vector3().fromArray(positions, offset),
+          motion: new THREE.Vector3().fromArray(motions, offset),
+          button,
+          place: createSceneLabel(button, 0),
+          point: new THREE.Vector2(),
+          visible: false,
+        });
+      }
+    }
+
     const indices: number[] = [];
     for (const constellation of constellations) {
       indices.push(...constellation.lines);
@@ -313,6 +351,7 @@ export function createStarField(
       translate = next;
       for (const figure of figures)
         figure.label.textContent = translate(constellationNames[figure.id]);
+      for (const target of targets) target.button.textContent = translate(target.star.name);
     },
     update(pixelRatio: number, options: SkyOptions) {
       const wanted = options.stars || options.figures;
@@ -332,6 +371,48 @@ export function createStarField(
         figureLines.visible = options.figures;
         figureMaterial.uniforms.years.value = options.years;
       }
+      if (targetsProjected && (!options.ground || !options.stars)) {
+        targetsProjected = false;
+        for (const target of targets) {
+          target.visible = false;
+          target.place(projected, 0, 0, false);
+        }
+      }
+    },
+    projectNamedStars(
+      camera: THREE.Camera,
+      width: number,
+      height: number,
+      showLabels: boolean,
+      isOccluded: (direction: THREE.Vector3) => boolean,
+    ) {
+      if (!stars?.visible || !starMaterial || !targets.length) return;
+      targetsProjected = true;
+      camera.getWorldPosition(viewpoint);
+      for (const target of targets) {
+        direction.copy(target.position)
+          .addScaledVector(target.motion, starMaterial.uniforms.years.value)
+          .normalize();
+        projected.copy(direction).multiplyScalar(SKY_RADIUS).add(viewpoint).project(camera);
+        target.visible = Math.abs(projected.z) < 1 &&
+          Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1 &&
+          !isOccluded(direction);
+        target.point.set((projected.x + 1) * width / 2, (1 - projected.y) * height / 2);
+        target.place(projected, width, height, target.visible && showLabels);
+      }
+    },
+    pickNamedStar(x: number, y: number) {
+      let nearest: NamedStar | undefined;
+      let distance = STAR_PICK_RADIUS ** 2;
+      for (const target of targets) {
+        if (!target.visible) continue;
+        const squared = (target.point.x - x) ** 2 + (target.point.y - y) ** 2;
+        if (squared <= distance) {
+          nearest = target.star;
+          distance = squared;
+        }
+      }
+      return nearest;
     },
     project(
       camera: THREE.Camera,
@@ -362,6 +443,8 @@ export function createStarField(
       disposed = true;
       for (const figure of figures) figure.label.remove();
       figures.length = 0;
+      for (const target of targets) target.button.remove();
+      targets.length = 0;
       stars?.geometry.dispose();
       figureLines?.geometry.dispose();
       panorama.geometry.dispose();

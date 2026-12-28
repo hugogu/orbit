@@ -54,6 +54,7 @@ export function createGroundSky(
     azimuth: number;
     altitude: number;
   }) => void = () => {},
+  onTap: (event: PointerEvent) => void = () => {},
 ) {
   const root = new THREE.Group();
   root.visible = false;
@@ -172,6 +173,12 @@ export function createGroundSky(
   const localCamera = new THREE.Quaternion(),
     projected = new THREE.Vector3();
   const pointers = new Map<number, { x: number; y: number }>();
+  const tapSlop = 5;
+  let tap: { id: number; x: number; y: number } | null = null;
+  const movedPastTap = (event: PointerEvent) =>
+    tap && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > tapSlop;
+  const ray = new THREE.Ray();
+  const occluder = new THREE.Sphere();
   const pinchDistance = () => {
     const points = [...pointers.values()];
     return points.length === 2
@@ -180,12 +187,16 @@ export function createGroundSky(
   };
   const down = (event: PointerEvent) => {
     if (!active) return;
+    tap = pointers.size === 0 && event.button === 0
+      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     canvas.setPointerCapture(event.pointerId);
   };
   const move = (event: PointerEvent) => {
     const previous = pointers.get(event.pointerId);
     if (!active || !previous) return;
+    if (movedPastTap(event)) tap = null;
     const previousDistance = pinchDistance();
     const factor = camera.fov / canvas.clientHeight;
     if (pointers.size === 1 && !controlled) {
@@ -206,11 +217,18 @@ export function createGroundSky(
       );
     onChange();
   };
-  const up = (event: PointerEvent) => {
+  const cancel = (event: PointerEvent) => {
+    if (tap?.id === event.pointerId) tap = null;
     pointers.delete(event.pointerId);
+  };
+  const up = (event: PointerEvent) => {
+    const clicked = active && tap?.id === event.pointerId && !movedPastTap(event);
+    cancel(event);
+    if (clicked) onTap(event);
   };
   const wheel = (event: WheelEvent) => {
     if (!active) return;
+    tap = null;
     event.preventDefault();
     camera.fov = THREE.MathUtils.clamp(
       camera.fov * Math.exp(event.deltaY * 0.001),
@@ -232,11 +250,19 @@ export function createGroundSky(
   canvas.addEventListener('pointerdown', down);
   canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerup', up);
-  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointercancel', cancel);
+  canvas.addEventListener('lostpointercapture', cancel);
   canvas.addEventListener('wheel', wheel, { passive: false });
   canvas.addEventListener('keydown', key);
   return {
     camera,
+    isDirectionOccluded: (direction: THREE.Vector3) => {
+      if (!root.visible) return false;
+      ray.direction.copy(direction);
+      return entries.some(({ mesh }) =>
+        ray.intersectsSphere(occluder.set(mesh.position, mesh.scale.x)),
+      );
+    },
     pointAt(id: string) {
       if (!active) return;
       pendingTarget = id;
@@ -248,6 +274,7 @@ export function createGroundSky(
       root.visible = value;
       labels.hidden = !value;
       pointers.clear();
+      tap = null;
       pendingTarget = null;
     },
     update(
@@ -422,7 +449,8 @@ export function createGroundSky(
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerup', up);
-      canvas.removeEventListener('pointercancel', up);
+      canvas.removeEventListener('pointercancel', cancel);
+      canvas.removeEventListener('lostpointercapture', cancel);
       canvas.removeEventListener('wheel', wheel);
       canvas.removeEventListener('keydown', key);
       root.removeFromParent();

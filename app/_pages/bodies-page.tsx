@@ -11,6 +11,7 @@ import {
 } from '../../lib/i18n';
 import GitHubLink from '../../components/github-link';
 import LanguagePicker from '../../components/language-picker';
+import { namedStars } from '../../lib/named-stars';
 import {
   absoluteSiteUrl,
   bodiesIndexDescription,
@@ -25,6 +26,7 @@ import {
   serializeJsonLd,
   seoSiteName,
   seoLocales,
+  starDetailsPath,
   structuresIndexPath,
   xDefaultLocale,
   type CatalogEntry,
@@ -205,6 +207,7 @@ export default async function BodiesPage({ params }: PageProps) {
               </small>
             </a>
           ))}
+          <a href="#named-stars">{t('命名恒星')}</a>
         </nav>
         {sections.map((section, index) => (
           <section
@@ -239,6 +242,19 @@ export default async function BodiesPage({ params }: PageProps) {
             )}
           </section>
         ))}
+        <section id="named-stars" className="seo-section" aria-labelledby="named-stars-heading">
+          <h2 id="named-stars-heading">{t('命名恒星')}</h2>
+          <ul className="structure-links">
+            {namedStars.map((star) => (
+              <li key={star.id}>
+                <a href={starDetailsPath(locale, star.id)}>
+                  <strong>{t(star.name)}</strong>
+                  {t(star.name) !== star.iauName && <span>{star.iauName}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </article>
       <footer className="seo-page-footer">
         <a href={structuresIndexPath(locale)}>{t(structureEncyclopedia)}</a>
