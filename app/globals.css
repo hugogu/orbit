@@ -1398,10 +1398,13 @@ button:disabled {
   top: 204px;
   width: 278px;
 }
-.body-summary-card {
+.body-summary-card,
+.named-star-card {
   border: 1px solid #bba78055;
   border-radius: 12px;
   background: #0b1019f5;
+}
+.body-summary-card {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1591,34 +1594,6 @@ button:disabled {
   color: #e6d2a6;
   cursor: pointer;
   letter-spacing: normal;
-}
-.named-star-dialog {
-  max-height: calc(100dvh - 2rem);
-  overflow: auto;
-}
-.named-star-dialog [data-slot='dialog-title'] {
-  padding-right: 2rem;
-  font-size: 1.25rem;
-}
-.named-star-dialog .seo-primary-action {
-  justify-self: start;
-}
-.named-star-facts {
-  margin: 0;
-  display: grid;
-  gap: 6px;
-}
-.named-star-facts div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-.named-star-facts dt {
-  color: var(--muted-foreground);
-}
-.named-star-facts dd {
-  margin: 0;
 }
 .planet-label:hover,
 .planet-label.selected {
@@ -2698,6 +2673,92 @@ html[data-native-platform='mac'] .seo-page-header {
 }
 .bottom-area > * {
   pointer-events: auto;
+}
+/* The card's readout leaves the sky draggable, including through the card. */
+.bottom-area > .named-star-preview {
+  position: relative;
+  z-index: 4;
+  width: min(278px, 100%);
+  pointer-events: none;
+}
+.named-star-card {
+  margin-bottom: 8px;
+  padding: 9px 12px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.named-star-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #ead5ad;
+  font-size: 15px;
+  font-weight: 500;
+}
+.named-star-card p {
+  margin: 5px 0 7px;
+  color: #c3ceda;
+}
+.named-star-facts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 11.5px;
+}
+.named-star-facts div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+.named-star-facts dt {
+  color: #9eafc5;
+}
+.named-star-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.named-star-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.named-star-actions a,
+.named-star-actions button {
+  pointer-events: auto;
+  min-height: 44px;
+}
+.named-star-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ead5ad;
+}
+.named-star-actions a:hover {
+  text-decoration: underline;
+}
+.named-star-actions button {
+  flex: 0 0 44px;
+  margin-right: -6px;
+}
+@media (max-width: 600px), (max-height: 600px) {
+  .named-star-preview {
+    margin-left: auto;
+  }
+  .named-star-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+}
+@media (max-height: 600px) {
+  .named-star-card p {
+    -webkit-line-clamp: 2;
+  }
 }
 .scene-meta {
   display: flex;
@@ -5856,11 +5917,35 @@ html:lang(en) .moon-children button > span:last-child {
   .ground-controls { top: 200px; right: 16px; width: 260px; max-height: calc(100dvh - 370px); }
 }
 @media (max-width: 600px) {
-  .ground-controls { top: 154px; left: max(12px, env(safe-area-inset-left)); right: auto; width: min(275px, calc(100vw - 24px)); max-height: min(250px, calc(100dvh - 350px)); padding: 8px 12px; }
+  .ground-controls {
+    --ground-controls-top: 154px;
+    top: var(--ground-controls-top);
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
+    width: min(275px, calc(100vw - 24px));
+    max-height: min(250px, calc(100dvh - 350px));
+    padding: 8px 12px;
+  }
+  /* The two panels cannot sit side by side on a narrow phone. Leave room
+     below the scrollable controls for the star card and the playback bar. */
+  .observatory:has(.named-star-card) .ground-controls[data-collapsed='false'] {
+    max-height: min(
+      250px,
+      max(48px, calc(100dvh - var(--ground-controls-top) - 330px - env(safe-area-inset-bottom, 0px)))
+    );
+  }
   .observatory[data-ground='true'] .rail-end { right: max(12px, env(safe-area-inset-right)); }
 }
 @media (max-height: 600px) {
-  .ground-controls { top: 86px; left: max(12px, env(safe-area-inset-left)); right: auto; width: 245px; max-height: calc(100dvh - 215px); padding: 6px 12px; }
+  .ground-controls {
+    --ground-controls-top: 86px;
+    top: var(--ground-controls-top);
+    left: max(12px, env(safe-area-inset-left));
+    right: auto;
+    width: 245px;
+    max-height: calc(100dvh - 215px);
+    padding: 6px 12px;
+  }
 }
 .ground-controls-heading strong,
 .ground-controls-heading > span { white-space: nowrap; }
