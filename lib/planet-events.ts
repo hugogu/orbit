@@ -7,6 +7,7 @@ import {
   Illumination,
   Observer,
   Search,
+  SearchMaxElongation,
   SearchRelativeLongitude,
   SearchTransit,
   type TransitInfo,
@@ -15,7 +16,13 @@ import { DAY_MS, MIN_TIME, MAX_TIME, validTime } from './simulation-time';
 import { riseSetIntervals, type TimeInterval } from './horizon-intervals';
 import type { EclipseQuery } from './sky-events';
 
-export type PlannerTab = 'solar' | 'lunar' | 'opposition' | 'transit' | 'seasons';
+export type PlannerTab =
+  | 'solar'
+  | 'lunar'
+  | 'opposition'
+  | 'transit'
+  | 'elongation'
+  | 'seasons';
 export type PlanetEvent = {
   body: string;
   peak: number;
@@ -29,10 +36,17 @@ export type TransitEvent = PlanetEvent & {
   /** Geocentric contact span clipped to local ideal-horizon daylight. */
   horizonWindows: TimeInterval[];
 };
+export type ElongationEvent = {
+  body: 'mercury' | 'venus';
+  peak: number;
+  angle: number;
+  side: 'east' | 'west';
+};
 export type PlanetEventList = {
   opposition: PlanetEvent[];
   transit: TransitEvent[];
   pastTransit: TransitEvent[];
+  elongation: ElongationEvent[];
 };
 const outerPlanets = [
   Body.Mars,
@@ -41,7 +55,7 @@ const outerPlanets = [
   Body.Uranus,
   Body.Neptune,
 ];
-const innerPlanets = [Body.Mercury, Body.Venus];
+const innerPlanets = [Body.Mercury, Body.Venus] as const;
 
 /** Apparent geocentric opposition, rather than instantaneous heliocentric alignment. */
 export function nextOpposition(body: Body, start: number): number {
@@ -69,7 +83,34 @@ export function nextOpposition(body: Body, start: number): number {
   }
 }
 
-/** Three oppositions and two transits per eligible planet, from the opening snapshot. */
+/** Maximum apparent three-dimensional Sun–planet angles as seen from Earth. */
+function greatestElongations(start: number): ElongationEvent[] {
+  const events: ElongationEvent[] = [];
+  for (const body of innerPlanets) {
+    let cursor = start - DAY_MS;
+    for (let count = 0; count < 3;) {
+      const event = SearchMaxElongation(body, new Date(cursor));
+      // Reusing a search origin near the maximum keeps the returned instant
+      // stable when reopening the planner at that event.
+      const day = Math.floor(event.time.date.getTime() / DAY_MS) * DAY_MS;
+      const maximum = SearchMaxElongation(body, new Date(day - DAY_MS));
+      const peak = maximum.time.date.getTime();
+      if (peak > MAX_TIME) break;
+      cursor = peak + DAY_MS;
+      if (peak < start) continue;
+      events.push({
+        body: body === Body.Mercury ? 'mercury' : 'venus',
+        peak,
+        angle: maximum.elongation,
+        side: maximum.visibility === 'evening' ? 'east' : 'west',
+      });
+      count++;
+    }
+  }
+  return events.sort((a, b) => a.peak - b.peak);
+}
+
+/** Upcoming planet events from the planner's opening snapshot. */
 export function calculatePlanetEvents(query: EclipseQuery): PlanetEventList {
   if (!validTime(query.start))
     throw new Error('暂时无法计算，请调整日期后重试。');
@@ -138,5 +179,10 @@ export function calculatePlanetEvents(query: EclipseQuery): PlanetEventList {
     if (previous) pastTransit.push(transitAt(body, previous));
   }
   const byTime = (a: PlanetEvent, b: PlanetEvent) => a.peak - b.peak;
-  return { opposition: opposition.sort(byTime), transit: transit.sort(byTime), pastTransit: pastTransit.sort(byTime) };
+  return {
+    opposition: opposition.sort(byTime),
+    transit: transit.sort(byTime),
+    pastTransit: pastTransit.sort(byTime),
+    elongation: greatestElongations(query.start),
+  };
 }

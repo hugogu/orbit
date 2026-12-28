@@ -2311,6 +2311,11 @@
   "狮子座流星雨的母彗星，约 33 年绕太阳一周。画面中的球形彗核与彗尾仅为示意。": "O cometa progenitor das Leônidas orbita o Sol em cerca de 33 anos. O núcleo esférico e a cauda mostrados são esquemáticos.",
   "轨道与地球轨道接近不等于预测流星暴；流星暴还取决于历次回归留下的尘埃细丝。": "Uma órbita próxima à da Terra não prevê uma tempestade de meteoros; também importam os filamentos de poeira de passagens anteriores.",
   "彗核采用观测形状、近似形状或明确标注的示意球体。表面地图只覆盖已观测区域，缺失处以素色表示。自转、彗发和彗尾为示意。": "Os núcleos usam formas observadas, aproximações ou esferas esquemáticas identificadas. Os mapas cobrem apenas regiões observadas; áreas ausentes usam cor uniforme. Rotação, coma e caudas são ilustrativas.",
+  "白天月球地平线时段": "Lua acima do horizonte durante o dia",
+  "当天白昼期间，月球未升到理想地平线上方。": "Nesta data, a Lua permanece abaixo do horizonte ideal durante as horas de luz solar.",
+  "当天太阳始终在理想地平线下方。": "O Sol permanece abaixo do horizonte ideal o dia todo.",
+  "当天太阳始终在理想地平线上方。": "O Sol permanece acima do horizonte ideal o dia todo.",
+  "时段内太阳与月球的上缘都在理想地平线上方（计入标准折射）。月相、与太阳的角距、天气及地形都会影响能否看见月球。切勿直视太阳，也不要把双筒望远镜或其他光学仪器对准太阳。": "Durante esses intervalos, as bordas superiores do Sol e da Lua ficam acima do horizonte ideal, considerando a refração padrão. A fase lunar, a distância angular ao Sol, o tempo e o relevo influenciam a visibilidade da Lua. Nunca olhe diretamente para o Sol nem aponte binóculos ou outros instrumentos ópticos para ele.",
   "无月天文暗夜": "Escuridão astronômica sem luar",
   "天文暗夜期间，月球始终在地平线上方。": "A Lua permanece acima do horizonte durante a escuridão astronômica.",
   "这一夜没有天文暗夜。": "Não há escuridão astronômica nesta noite.",
@@ -2331,5 +2336,10 @@
   "参考地点：{{site}}": "Local de referência {{site}}.",
   "休达（西班牙）": "Ceuta, Espanha",
   "马德里（西班牙）": "Madrid, Espanha",
-  "卢克索（埃及）": "Luxor, Egito"
+  "卢克索（埃及）": "Luxor, Egito",
+  "{{name}}东大距": "{{name}} em máxima elongação oriental",
+  "{{name}}西大距": "{{name}} em máxima elongação ocidental",
+  "查询水星和金星大距时间": "Consultar as elongações máximas de Mercúrio e Vênus",
+  "角度是从地心看行星与太阳之间的最大三维角距，由 Astronomy Engine 计算。三维观测台可放大距离和大小，不能用画面测量角距。": "O Astronomy Engine calcula o maior ângulo tridimensional entre o planeta e o Sol, vistos do centro da Terra. A vista 3D pode exagerar tamanhos e distâncias. Use o ângulo calculado.",
+  "大距时刻不一定是当地最佳观测时间。实际可见性取决于行星高度、亮度、暮光、地形遮挡和天气。": "O instante da elongação máxima pode ficar fora do melhor horário de observação local. A visibilidade depende da altura e do brilho do planeta, do crepúsculo, de obstáculos no horizonte e das condições meteorológicas."
 }

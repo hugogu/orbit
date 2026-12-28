@@ -40,6 +40,7 @@ import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
 import { moonRadii } from './eclipse-shadows';
 import {
   geometricAltitude,
+  intersectIntervals,
   riseSetIntervals,
   thresholdIntervals,
   upperLimbIsUp,
@@ -315,6 +316,28 @@ export function lunarApsisComparison(
   };
 }
 
+/** Daylight overlap, clipped to one date at the observer's fixed UTC offset. */
+export function moonDaylightWindows(time: number, place: SkyLocation) {
+  if (!validTime(time)) throw new Error('请选择 1700—2200 年内的有效日期。');
+  const observer = observerFor(place);
+  const day = localDayForTime(time, place.utcOffset);
+  const start = Date.parse(`${day}T00:00:00Z`) - place.utcOffset * 3600000;
+  const end = start + DAY_MS;
+  const sunUp = riseSetIntervals(Body.Sun, { start, end }, observer).filter(
+    ({ above }) => above,
+  );
+  const moonUp = riseSetIntervals(Body.Moon, { start, end }, observer).filter(
+    ({ above }) => above,
+  );
+  return {
+    start,
+    sunUpAllDay:
+      sunUp.length === 1 && sunUp[0].start === start && sunUp[0].end === end,
+    hasDaylight: sunUp.length > 0,
+    intervals: intersectIntervals(sunUp, moonUp),
+  };
+}
+
 export type ObservingWindow = {
   /** The night this answers: sunset to the following sunrise. */
   nightStart: number;
@@ -407,13 +430,9 @@ export function moonObservingWindow(
     .filter(({ above }) => !above)
     .map(({ start, end }) => ({ start, end }));
   const moon = riseSetIntervals(Body.Moon, night, observer);
-  const moonDown = moon.filter(({ above }) => !above);
-  const moonlessDarkness = darkness.flatMap((dark) =>
-    moonDown.flatMap((down) => {
-      const start = Math.max(dark.start, down.start);
-      const end = Math.min(dark.end, down.end);
-      return start < end ? [{ start, end }] : [];
-    }),
+  const moonlessDarkness = intersectIntervals(
+    darkness,
+    moon.filter(({ above }) => !above),
   );
   const observing = moon.find(({ above }) => above);
   const start = observing?.start ?? null;

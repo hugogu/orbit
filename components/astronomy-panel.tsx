@@ -24,6 +24,7 @@ import {
 } from '../lib/planet-events';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
+import type { PlanetEventView } from '../lib/planet-event-view';
 import type { SeasonEvent } from '../lib/season-events';
 import type { EarthApsis } from '../lib/earth-apsides';
 import {
@@ -68,6 +69,7 @@ function stillAnswers(
     loaded.lunar[0]?.peak ?? Infinity,
     loaded.opposition[0]?.peak ?? Infinity,
     loaded.transit[0]?.peak ?? Infinity,
+    loaded.elongation[0]?.peak ?? Infinity,
     loaded.seasons[0]?.peak ?? Infinity,
     loaded.apsides[0]?.peak ?? Infinity,
   );
@@ -96,7 +98,7 @@ export default function AstronomyPanel({
   onPlanetEvent: (
     ms: number,
     body: string,
-    kind: 'opposition' | 'transit',
+    kind: PlanetEventView['kind'],
   ) => void;
   onGuide: () => void;
   onEarthEvent: (ms: number) => void;
@@ -172,6 +174,7 @@ export default function AstronomyPanel({
           opposition: list.opposition,
           transit: list.transit,
           pastTransit: list.pastTransit,
+          elongation: list.elongation,
           seasons: list.seasons,
           apsides: list.apsides,
           next: { solar: list.solar.next, lunar: list.lunar.next },
@@ -210,6 +213,24 @@ export default function AstronomyPanel({
       timeZone: 'UTC',
     }).format(ms + answered.utcOffset * 3600000);
   const labels = calendarLabels(t);
+  const observationPoint = (
+    <p className="little-note">
+      {t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', {
+        latitude: answered.latitude.toFixed(4),
+        longitude: answered.longitude.toFixed(4),
+        offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`,
+      })}
+      {!referenceSite && t('，可在地球的天体信息中调整。')}
+    </p>
+  );
+  const viewPlanetEvent = (
+    peak: number,
+    body: string,
+    kind: PlanetEventView['kind'],
+  ) => {
+    onPlanetEvent(peak, body, kind);
+    onOpenChange(false);
+  };
   const eventCard = (
     {
       event,
@@ -431,10 +452,7 @@ export default function AstronomyPanel({
               event: title,
               time: format(event.peak),
             })}
-            onView={() => {
-              onPlanetEvent(event.peak, event.body, kind);
-              onOpenChange(false);
-            }}
+            onView={() => viewPlanetEvent(event.peak, event.body, kind)}
           >
             <p>
               {t(kind === 'opposition' ? '冲日时刻' : '凌日中心角距最小时刻')}
@@ -532,14 +550,82 @@ export default function AstronomyPanel({
         <p className="little-note">
           {t('三维观测台的大小与距离可以放大，请勿用画面重叠判断冲日或凌日。')}
         </p>
-        <p className="little-note">
-          {t('观测点：{{latitude}}°，{{longitude}}° · UTC{{offset}}', {
-            latitude: answered.latitude.toFixed(4),
-            longitude: answered.longitude.toFixed(4),
-            offset: `${answered.utcOffset >= 0 ? '+' : ''}${answered.utcOffset}`,
-          })}
-          {!referenceSite && t('，可在地球的天体信息中调整。')}
+        {observationPoint}
+      </>
+    );
+  };
+  const elongationList = () => {
+    if (error)
+      return (
+        <p role="alert" className="astro-error">
+          {t(error)}
         </p>
+      );
+    if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
+    const degrees = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
+    const rows = loaded.elongation.map((event) => {
+      const { body, peak, side } = event;
+      const title = t(side === 'east' ? '{{name}}东大距' : '{{name}}西大距', {
+        name: t(catalogEntry(body)!.data.name),
+      });
+      const hint = t(side === 'east' ? '日落后朝西方' : '日出前朝东方');
+      return {
+        body,
+        peak,
+        title,
+        context: `${degrees.format(event.angle)}° · ${hint}`,
+        entry: calendarEntry('elongation', event, title, locale, t),
+      };
+    });
+    return (
+      <>
+        {rows.length ? (
+          <>
+            <CalendarBatch
+              entries={rows.map(({ entry }) => entry)}
+              filename="elongation-loaded.ics"
+            />
+            <div className="sky-results">
+              {rows.map(({ body, peak, title, context, entry }) => (
+                <SkyEventRow
+                  key={`${body}-${peak}`}
+                  kind="elongation"
+                  title={title}
+                  peak={peak}
+                  timeLabel={format(peak)}
+                  context={context}
+                  viewLabel={t('查看{{event}}，{{time}}', {
+                    event: title,
+                    time: format(peak),
+                  })}
+                  onView={() => viewPlanetEvent(peak, body, 'elongation')}
+                  actions={entry && <CalendarMenu entry={entry} labels={labels} />}
+                >
+                  <a
+                    className="sky-event-guide-link"
+                    onClick={onGuide}
+                    href={eventDetailsPath(locale, 'elongation')}
+                  >
+                    {t('天象指南')}
+                  </a>
+                </SkyEventRow>
+              ))}
+            </div>
+          </>
+        ) : (
+          <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
+        )}
+        <p className="little-note">
+          {t('角度是从地心看行星与太阳之间的最大三维角距，由 Astronomy Engine 计算。三维观测台可放大距离和大小，不能用画面测量角距。')}
+        </p>
+        <p className="little-note">
+          {t('大距时刻不一定是当地最佳观测时间。实际可见性取决于行星高度、亮度、暮光、地形遮挡和天气。')}{' '}
+          {t('太阳仍在地平线上时，绝不要用光学设备搜寻。')}
+        </p>
+        {observationPoint}
       </>
     );
   };
@@ -720,6 +806,7 @@ export default function AstronomyPanel({
                 ['lunar', '月食'],
                 ['opposition', '行星冲日'],
                 ['transit', '行星凌日'],
+                ['elongation', '大距'],
                 ['seasons', '二分二至'],
               ] as const
             ).map(([kind, label]) => {
@@ -745,6 +832,9 @@ export default function AstronomyPanel({
           </TabsContent>
           <TabsContent value="transit" className="settings-tab-panel">
             {planetList('transit')}
+          </TabsContent>
+          <TabsContent value="elongation" className="settings-tab-panel">
+            {elongationList()}
           </TabsContent>
           <TabsContent value="seasons" className="settings-tab-panel">
             {seasonList()}

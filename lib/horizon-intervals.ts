@@ -11,6 +11,19 @@ import { DAY_MS } from './simulation-time';
 
 export type TimeInterval = { start: number; end: number };
 
+export function intersectIntervals(
+  first: TimeInterval[],
+  second: TimeInterval[],
+) {
+  return first.flatMap((a) =>
+    second.flatMap((b) => {
+      const start = Math.max(a.start, b.start);
+      const end = Math.min(a.end, b.end);
+      return start < end ? [{ start, end }] : [];
+    }),
+  );
+}
+
 export function geometricAltitude(body: Body, time: number, observer: Observer) {
   const date = new Date(time);
   const equator = Equator(body, date, observer, true, true);

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CircleDot, Eclipse, Moon, Orbit, Sun } from 'lucide-react';
+import { Angle, CircleDot, Eclipse, Moon, Orbit, Sun } from 'lucide-react';
 import type { PlannerTab } from '../lib/planet-events';
 
 export const eventIcons = {
@@ -7,6 +7,7 @@ export const eventIcons = {
   lunar: Moon,
   opposition: Orbit,
   transit: CircleDot,
+  elongation: Angle,
   seasons: Sun,
 };
 
@@ -113,7 +114,7 @@ export default function SkyEventIcon({
       );
   } else if (kind === 'opposition') {
     drawing = planets[variant ?? ''];
-  } else if (variant === 'mercury' || variant === 'venus') {
+  } else if (kind === 'transit' && (variant === 'mercury' || variant === 'venus')) {
     drawing = (
       <>
         <circle cx="12" cy="12" r="9" />

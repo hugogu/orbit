@@ -24,6 +24,7 @@ const guides = {
   lunar: 'lunar-eclipse',
   opposition: 'opposition',
   transit: 'transit',
+  elongation: 'elongation',
   seasons: 'equinox-solstice',
   phase: 'moon-phases',
 };

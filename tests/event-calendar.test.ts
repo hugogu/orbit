@@ -101,7 +101,7 @@ void test('single, bulk, and Google actions all require valid instants and compl
 void test('every calculated planner category and historical transit exports the displayed event in UTC', () => {
   const query = { ...fallbackSkyLocation, start: Date.UTC(2026, 8, 1) };
   const { solar, lunar } = calculateEclipseList(query);
-  const { opposition, transit, pastTransit } = calculatePlanetEvents(query);
+  const { opposition, transit, pastTransit, elongation } = calculatePlanetEvents(query);
   const seasons = calculateSeasonEvents(query.start);
   for (const [kind, events] of [
     ['solar', solar.events],
@@ -109,6 +109,7 @@ void test('every calculated planner category and historical transit exports the 
     ['opposition', opposition],
     ['transit', transit],
     ['transit', pastTransit],
+    ['elongation', elongation],
     ['seasons', seasons],
     ['phase', [{ peak: eclipse.peak }]],
   ] as const) {
