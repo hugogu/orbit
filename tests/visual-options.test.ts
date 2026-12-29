@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as THREE from 'three';
+import { asteroids } from '../lib/asteroids';
 import { bodies } from '../lib/solar';
 import { orbitingMoons } from '../lib/moon-orbits';
 import {
@@ -17,6 +18,8 @@ import {
 } from '../lib/display-scale';
 import { moonVectorKm } from '../lib/satellite-elements';
 import { moonRadii } from '../lib/eclipse-shadows';
+import { epsilonRingRadii } from '../lib/uranus-ring';
+import { createSaturnRings } from '../components/saturn-rings';
 import { bodyFromHash } from '../lib/body-navigation';
 import MoonDetails from '../components/moon-details';
 import BodyNavigation from '../components/body-navigation';
@@ -30,6 +33,15 @@ import { ASTEROID_BELT_ILLUSTRATED_RADII } from '../components/asteroid-belt';
 import { oortRadii } from '../components/structure-focus';
 import { I18nProvider } from '../lib/i18n/provider';
 
+void test('the default illustrated scale enlarges planets, moons and asteroids', () => {
+  for (const body of [...bodies, ...orbitingMoons, ...asteroids])
+    assert.ok(
+      Math.abs(displayRadius(body.id, 'illustrated', false) / body.size - 1.35) <
+        1e-12,
+      body.id,
+    );
+});
+
 void test('illustrated planetary systems clear neighboring orbits and the main belt', () => {
   let outerEdge = 0;
   for (const body of bodies) {
@@ -39,7 +51,7 @@ void test('illustrated planetary systems clear neighboring orbits and the main b
       outerEdge = outer;
     }
     const extent = Math.max(
-      body.size,
+      displayRadius(body.id, 'illustrated', false),
       displaySystemExtent(body.id, 'illustrated', false),
     );
     if (body.au) {
@@ -69,7 +81,10 @@ void test('dated illustrated paths leave room for the Moon, Phoebe and Nereid at
         'illustrated',
         false,
       );
-      reach = Math.max(reach, offset.length() + moon.size);
+      reach = Math.max(
+        reach,
+        offset.length() + displayRadius(moon.id, 'illustrated', false),
+      );
     }
     // The scene traces each orbit over its own period. Compare the full radial
     // ranges, including alignments that a single snapshot would miss.
@@ -88,6 +103,36 @@ void test('dated illustrated paths leave room for the Moon, Phoebe and Nereid at
       Math.max(...path) + reach < Math.min(...radii(bodies[index + 1])),
       name,
     );
+  }
+});
+
+void test('illustrated moons clear enlarged parents and their rings', () => {
+  const saturn = bodies.find(({ id }) => id === 'saturn')!;
+  const globe = new THREE.Mesh(undefined, new THREE.MeshStandardMaterial());
+  const rings = createSaturnRings(saturn, globe, new THREE.PointLight()).mesh;
+  const saturnRingOuter = rings.geometry.parameters.outerRadius;
+  rings.geometry.dispose();
+  rings.material.dispose();
+  globe.geometry.dispose();
+  globe.material.dispose();
+
+  for (const moon of orbitingMoons) {
+    const parent = bodies.find(({ id }) => id === moon.parentId)!;
+    const radius = displayRadius(parent.id, 'illustrated', false);
+    let outer = radius;
+    if (parent.id === 'saturn') outer = radius * saturnRingOuter;
+    if (parent.id === 'uranus')
+      outer = epsilonRingRadii(radius, parent.radius, false).outer;
+    const moonRadius = displayRadius(moon.id, 'illustrated', false);
+    for (let step = 0; step < 256; step++) {
+      const offset = moonDisplayOffset(
+        moon,
+        (moon.period * step) / 256,
+        'illustrated',
+        false,
+      );
+      assert.ok(offset.length() - moonRadius > outer, moon.id);
+    }
   }
 });
 

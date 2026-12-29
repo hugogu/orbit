@@ -13,6 +13,20 @@ import {
   moonVectorKm,
 } from './satellite-elements';
 
+const illustratedSizeScale = 1.35;
+
+function illustratedMoonOrbitScale(moon: OrbitingMoon) {
+  // Keep the Earth–Moon gap and the clearance outside both ring systems.
+  // Phoebe already clears the rings and sets the outer limit of Saturn's system.
+  if (
+    moon.parentId === 'earth' ||
+    moon.parentId === 'uranus' ||
+    (moon.parentId === 'saturn' && moon.en !== 'Phoebe')
+  )
+    return illustratedSizeScale;
+  return 1;
+}
+
 export function kmToScene(scale: ScaleMode) {
   return scale === 'distance' ? 3.1 / AU_KM : 4.8 / 696340;
 }
@@ -63,7 +77,10 @@ export function displayRadius(
   const size = body?.size ?? asteroid?.size ?? moon?.size ?? 1;
   return realSizes
     ? radius * kmToScene(scale)
-    : size * (scale === 'distance' ? (id === 'sun' ? 0.09 : 0.32) : 1);
+    : size *
+        (scale === 'distance'
+          ? (id === 'sun' ? 0.09 : 0.32)
+          : illustratedSizeScale);
 }
 export function moonDisplayOffset(
   moon: OrbitingMoon,
@@ -71,15 +88,29 @@ export function moonDisplayOffset(
   scale: ScaleMode,
   realSizes: boolean,
 ) {
-  return realSizes && scale === 'distance'
-    ? moonVectorKm(moon, days).multiplyScalar(kmToScene(scale))
-    : new Vector3(...datedMoonOffset(moon, days, scale));
+  if (realSizes && scale === 'distance')
+    return moonVectorKm(moon, days).multiplyScalar(kmToScene(scale));
+  const offset = new Vector3(...datedMoonOffset(moon, days, scale));
+  if (!realSizes && scale === 'illustrated')
+    offset.multiplyScalar(illustratedMoonOrbitScale(moon));
+  return offset;
 }
 export function displaySystemExtent(
   id: string,
   scale: ScaleMode,
   realSizes: boolean,
 ) {
+  if (!realSizes && scale === 'illustrated')
+    return Math.max(
+      0,
+      ...orbitingMoons
+        .filter((moon) => moon.parentId === id)
+        .map(
+          (moon) =>
+            moon.distance * (1 + moon.e) * illustratedMoonOrbitScale(moon) +
+            moon.size * illustratedSizeScale,
+        ),
+    );
   if (!realSizes || scale !== 'distance') return moonSystemExtent(id, scale);
   return Math.max(
     0,
