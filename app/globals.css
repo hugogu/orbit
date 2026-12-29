@@ -6280,11 +6280,13 @@ html:lang(en) .moon-children button > span:last-child {
   }
 }
 
-.venus-phase {
+.venus-phase,
+.mars-seasons {
   margin: 1rem 0;
 }
 
-.venus-phase h3 {
+.venus-phase h3,
+.mars-seasons h3 {
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
