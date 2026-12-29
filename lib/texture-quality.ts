@@ -27,7 +27,13 @@ export function textureResolutionLabel(width: number) {
 // Only published higher-resolution maps are listed; no artificial upscaling.
 export const highResolutionTextures: Record<
   string,
-  { file: string; width: number; standardFile?: string; revision?: string }
+  {
+    file: string;
+    width: number;
+    intermediate?: { file: string; width: number };
+    standardFile?: string;
+    revision?: string;
+  }
 > = {
   sun: { file: '8k_sun.jpg', width: 4096 },
   mercury: { file: '8k_mercury.jpg', width: 8192 },
@@ -37,7 +43,11 @@ export const highResolutionTextures: Record<
   mars: { file: '8k_mars.jpg', width: 8192 },
   jupiter: { file: '8k_jupiter.jpg', width: 4096 },
   saturn: { file: '8k_saturn.jpg', width: 4096 },
-  moon: { file: '8k_moon.jpg', width: 8192 },
+  moon: {
+    file: '8k_moon.jpg',
+    width: 8192,
+    intermediate: { file: '4k_moon.webp', width: 4096 },
+  },
   saturn_ring_alpha: { file: '8k_saturn_ring_alpha.png', width: 8192 },
   stars_milky_way: { file: '8k_stars_milky_way.jpg', width: 8192 },
   // Solar System Scope publishes this map under CC BY 4.0. It is a
@@ -386,11 +396,16 @@ export const highResolutionTextures: Record<
 };
 export function texturePath(name: string, high: boolean, maxSize: number) {
   const map = highResolutionTextures[name];
+  const highMap =
+    map && map.width <= maxSize
+      ? map
+      : map?.intermediate && map.intermediate.width <= maxSize
+        ? map.intermediate
+        : undefined;
   const file =
-    high && map && map.width <= maxSize
-      ? map.file
-      : (map?.standardFile ??
-        `2k_${name}.${name === 'saturn_ring_alpha' ? 'png' : 'jpg'}`);
+    (high ? highMap?.file : undefined) ??
+    map?.standardFile ??
+    `2k_${name}.${name === 'saturn_ring_alpha' ? 'png' : 'jpg'}`;
   return `/textures/${file}${map?.revision ? `?v=${map.revision}` : ''}`;
 }
 export function shouldLoadHighResolution(

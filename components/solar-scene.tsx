@@ -868,11 +868,12 @@ export default function SolarScene({
             | THREE.MeshStandardMaterial
             | undefined)
         : undefined;
-      // Give the lunar color map a chance to paint before starting the
-      // larger relief transfers. After the usual grace period, keep going
-      // even if the preview failed to load.
+      // Prioritize a usable lunar color map over relief. A preview is small
+      // enough to paint while the regular map is still transferring.
       const waitingForLunarColor =
-        !!lunarMaterial && !lunarMaterial.map && dwell < navigationTextureGraceMs;
+        !!lunarMaterial &&
+        (appliedTextureWidth(lunarMaterial) ?? 0) < 2048 &&
+        dwell < navigationTextureGraceMs;
       const selectedMoonSurface =
         s.realSurface && !waitingForLunarColor
           ? (selectedMoon?.surfaceTexture ?? null)
@@ -919,7 +920,7 @@ export default function SolarScene({
       const navigating = transition > 0 || dwell < navigationTextureGraceMs;
       // A low frame rate can stretch a flight well beyond five seconds.
       // Let a stable lunar selection upgrade ahead of the background.
-      const lunarFocus = lunarMaterial && !waitingForLunarColor && dwell >= 750;
+      const lunarFocus = lunarMaterial && dwell >= 750;
       if (compactScreen.matches !== compactSignal) {
         compactSignal = compactScreen.matches;
         compactChangedAt = now;

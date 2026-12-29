@@ -34,7 +34,7 @@ void test('the dossier resolution belongs to the applied color map', () => {
   assert.equal(appliedTextureWidth(material), null);
 });
 
-void test('quality respects device preferences, GPU limits and actual source resolutions', () => {
+void test('quality respects device preferences, GPU limits and actual source resolutions', async () => {
   assert.equal(shouldLoadHighResolution('auto', true, false), false);
   assert.equal(shouldLoadHighResolution('auto', false, true), false);
   assert.equal(shouldLoadHighResolution('auto', false, false), true);
@@ -46,12 +46,16 @@ void test('quality respects device preferences, GPU limits and actual source res
   );
   assert.equal(texturePath('jupiter', true, 4096), '/textures/8k_jupiter.jpg');
   assert.equal(texturePath('uranus', true, 8192), '/textures/2k_uranus.jpg');
+  assert.equal(texturePath('moon', false, 8192), '/textures/2k_moon.jpg');
+  assert.equal(texturePath('moon', true, 2048), '/textures/2k_moon.jpg');
+  assert.equal(texturePath('moon', true, 4096), '/textures/4k_moon.webp');
+  assert.equal(texturePath('moon', true, 8192), '/textures/8k_moon.jpg');
   const manifest = JSON.parse(
     readFileSync(
       new URL('../public/textures/source-manifest.json', import.meta.url),
       'utf8',
     ),
-  ) as { filename: string; width: number }[];
+  ) as { filename: string; width: number; height: number; bytes: number }[];
   for (const [name, map] of Object.entries(highResolutionTextures)) {
     assert.equal(
       manifest.find((m) => m.filename === map.file)?.width,
@@ -68,6 +72,17 @@ void test('quality respects device preferences, GPU limits and actual source res
       ),
     );
   }
+  const moon4K = manifest.find((map) => map.filename === '4k_moon.webp')!;
+  const fullMoon = manifest.find((map) => map.filename === '8k_moon.jpg')!;
+  const image = readFileSync(
+    new URL('../public/textures/4k_moon.webp', import.meta.url),
+  );
+  const { width, height, hasAlpha } = await sharp(image).metadata();
+  assert.equal(width, moon4K.width);
+  assert.equal(height, moon4K.height);
+  assert.equal(hasAlpha, false);
+  assert.equal(image.length, moon4K.bytes);
+  assert.ok(moon4K.bytes < fullMoon.bytes);
 });
 
 void test('every body texture is registered and has a local fallback', () => {
@@ -792,11 +807,12 @@ void test('lunar focus upgrades during a slow flight without blocking on 2K or u
     const high = new THREE.Texture();
     const dispose = t.mock.method(base, 'dispose');
     manager.update('auto', 'moon', false, false, true, [], true);
-    assert.ok(!pending.has('/textures/8k_moon.jpg'));
+    assert.ok(!pending.has('/textures/4k_moon.webp'));
     manager.update('auto', 'moon', false, false, true, [], 'background');
+    assert.ok(!pending.has('/textures/8k_moon.jpg'));
     assert.ok(!pending.has('/textures/8k_stars_milky_way.jpg'));
     const lowReady = () => pending.get('/textures/2k_moon.jpg')!(base);
-    const highReady = () => pending.get('/textures/8k_moon.jpg')!(high);
+    const highReady = () => pending.get('/textures/4k_moon.webp')!(high);
     if (highFirst) highReady();
     else lowReady();
     await Promise.resolve();
