@@ -1,3 +1,24 @@
+/** Forward counterpart to projectDiscTexture, in canvas coordinates from 0 to 1. */
+export function projectDiscPoint(
+  latitude: number,
+  longitude: number,
+  centerLatitude = 0,
+  centerLongitude = 0,
+) {
+  const radians = Math.PI / 180;
+  const lat = latitude * radians;
+  const lon = (longitude - centerLongitude) * radians;
+  const tilt = centerLatitude * radians;
+  const north = Math.sin(lat);
+  const forward = Math.cos(lat) * Math.cos(lon);
+  const depth = north * Math.sin(tilt) + forward * Math.cos(tilt);
+  if (depth < 0) return null;
+
+  const x = Math.cos(lat) * Math.sin(lon);
+  const y = north * Math.cos(tilt) - forward * Math.sin(tilt);
+  return { x: (1 + x) / 2, y: (1 - y) / 2 };
+}
+
 /** Orthographic projection centred on the given east longitude and latitude. */
 export function projectDiscTexture(
   texture: { width: number; height: number; data: Uint8ClampedArray },

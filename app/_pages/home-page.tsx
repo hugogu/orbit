@@ -63,6 +63,7 @@ import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
 import VenusPhase from '@/components/venus-phase';
+import MarsSeasons from '@/components/mars-seasons';
 import BodyPreviewCard, { BodyPortrait } from '@/components/body-preview-card';
 import BodyTextureBadge from '@/components/body-texture-badge';
 import { useCompactLayout } from '@/hooks/use-compact-layout';
@@ -1232,6 +1233,9 @@ function ObservatoryView() {
       {body.id === 'venus' && tab !== 'sandbox' && time !== null && (
         <VenusPhase time={time} />
       )}
+      {body.id === 'mars' && tab !== 'sandbox' && time !== null && (
+        <MarsSeasons time={time} />
+      )}
       <div className="facts">
         <div>
           <span>{t('平均半径')}</span>
@@ -2294,7 +2298,7 @@ function ObservatoryView() {
           seekTime(ms);
           select(body);
           setTop(false);
-          setPlanetEventView({ body, kind });
+          if (kind) setPlanetEventView({ body, kind });
         }}
         onEclipse={(ms, kind) => {
           seekTime(ms);

@@ -50,6 +50,13 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     } as MessageEvent<EclipseQuery>);
     const changedPlace = replies.pop()?.result;
     assert.deepEqual(changedPlace?.elongation, initial.result.elongation);
+    const firstOpposition = initial.result.opposition[0];
+    const westOpposition = changedPlace?.opposition[0];
+    assert.ok(westOpposition);
+    assert.equal(westOpposition.peak, firstOpposition.peak);
+    assert.equal(typeof firstOpposition.observing, 'object');
+    assert.equal(typeof westOpposition.observing, 'object');
+    assert.notDeepEqual(westOpposition.observing, firstOpposition.observing);
     const west = changedPlace?.pastTransit.find(({ body }) => body === 'mercury');
     assert.ok(west && mercury);
     assert.equal(west.peak, mercury.peak);

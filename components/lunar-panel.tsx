@@ -33,6 +33,7 @@ import ConceptHint from './concept-hint';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import MoonPhaseDisc, { PhaseDisc } from './moon-phase-disc';
+import MoonLandmarkView from './moon-landmark-view';
 
 type Tab = 'now' | 'quarters' | 'calendar';
 /** The moment and place the open panel answers; the clock keeps running behind it. */
@@ -207,13 +208,11 @@ export default function LunarPanel({
     <>
       <div className="lunar-overview">
         <div>
-          <div className="moon-phase-hero">
-            <MoonPhaseDisc
-              elongation={moment.phase.elongation}
-              phaseAngle={moment.phase.phaseAngle}
-              flip={place.latitude < 0}
-              size={96}
-            />
+          <MoonLandmarkView
+            elongation={moment.phase.elongation}
+            phaseAngle={moment.phase.phaseAngle}
+            flip={place.latitude < 0}
+          >
             <div className="moon-phase-summary">
               <span>{t('从地球看月球')}</span>
               <strong>{t(moment.phase.phase)}</strong>
@@ -237,7 +236,7 @@ export default function LunarPanel({
                 })}
               </p>
             </div>
-          </div>
+          </MoonLandmarkView>
           <div className="moon-window">
             <span className="concept-heading">
               {t('今晚观月窗口')}

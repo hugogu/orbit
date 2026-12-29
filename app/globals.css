@@ -3606,6 +3606,11 @@ details[open] > .detail-toggle::before {
   display: grid;
   align-content: center;
 }
+@media (max-width: 600px) {
+  .lunar-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (min-width: 901px) and (min-height: 601px) {
   .lunar-overview:has(.moon-earthshine:not([open])) {
     grid-template-columns: 1fr;
@@ -3686,6 +3691,67 @@ details[open] > .detail-toggle::before {
   display: block;
   border-radius: 50%;
   background: #101218;
+}
+.moon-landmark-disc {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.moon-landmark-marker {
+  display: none;
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #101218;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.moon-landmark-view:has(.moon-landmarks[open]) .moon-landmark-marker {
+  display: block;
+}
+.moon-landmark-marker[data-selected] {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #98cfee;
+}
+.moon-landmarks {
+  margin-top: 6px;
+  color: #c4cfde;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.moon-landmarks > summary {
+  min-height: 44px;
+}
+.moon-landmark-options {
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 4px 8px;
+}
+.moon-landmark-options > button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 10px;
+  text-align: start;
+}
+.moon-landmark-options > button[aria-pressed='true'] {
+  border-color: #98cfee;
+  background: #14324b;
+  color: #ecf8ff;
+}
+.moon-landmark-description {
+  display: block;
+}
+.moon-landmark-source {
+  display: inline-block;
+  margin-top: 4px;
+  color: #b0dbf4;
+  text-decoration: underline;
 }
 .moon-phase-facts {
   flex: none;
@@ -6280,11 +6346,13 @@ html:lang(en) .moon-children button > span:last-child {
   }
 }
 
-.venus-phase {
+.venus-phase,
+.mars-seasons {
   margin: 1rem 0;
 }
 
-.venus-phase h3 {
+.venus-phase h3,
+.mars-seasons h3 {
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
