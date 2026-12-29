@@ -334,19 +334,11 @@ export function createTextureManager(
       // not whether an already-paid-for one gets discarded.
       const keepHigh = shouldLoadHighResolution(quality, false, saveData);
       const maxTextureSize = renderer.capabilities.maxTextureSize;
+      const highSize =
+        quality === 'auto' ? Math.min(4096, maxTextureSize) : maxTextureSize;
       for (const slot of slots) {
-        // The Moon has a compact 4K colour map for Auto. Ultra can still
-        // request the full 8K source when the GPU supports it.
-        const highSize =
-          slot.name === 'moon' && quality === 'auto'
-            ? Math.min(4096, maxTextureSize)
-            : maxTextureSize;
         const highPath = texturePath(slot.name, true, highSize),
-          standardPath = texturePath(
-            slot.name,
-            false,
-            renderer.capabilities.maxTextureSize,
-          );
+          standardPath = texturePath(slot.name, false, maxTextureSize);
         if (deferHighResolution) slot.navigationHold = true;
         const eligible =
           slot.name === focus ||

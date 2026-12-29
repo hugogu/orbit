@@ -40,16 +40,8 @@ void test('quality respects device preferences, GPU limits and actual source res
   assert.equal(shouldLoadHighResolution('auto', false, false), true);
   assert.equal(shouldLoadHighResolution('ultra', true, true), true);
   assert.equal(shouldLoadHighResolution('standard', false, false), false);
-  assert.equal(
-    texturePath('earth_daymap', true, 4096),
-    '/textures/2k_earth_daymap.jpg',
-  );
   assert.equal(texturePath('jupiter', true, 4096), '/textures/8k_jupiter.jpg');
   assert.equal(texturePath('uranus', true, 8192), '/textures/2k_uranus.jpg');
-  assert.equal(texturePath('moon', false, 8192), '/textures/2k_moon.jpg');
-  assert.equal(texturePath('moon', true, 2048), '/textures/2k_moon.jpg');
-  assert.equal(texturePath('moon', true, 4096), '/textures/4k_moon.webp');
-  assert.equal(texturePath('moon', true, 8192), '/textures/8k_moon.jpg');
   const manifest = JSON.parse(
     readFileSync(
       new URL('../public/textures/source-manifest.json', import.meta.url),
@@ -57,10 +49,8 @@ void test('quality respects device preferences, GPU limits and actual source res
     ),
   ) as { filename: string; width: number; height: number; bytes: number }[];
   for (const [name, map] of Object.entries(highResolutionTextures)) {
-    assert.equal(
-      manifest.find((m) => m.filename === map.file)?.width,
-      map.width,
-    );
+    const source = manifest.find((m) => m.filename === map.file);
+    assert.equal(source?.width, map.width);
     assert.ok(
       existsSync(
         new URL(`../public${texturePath(name, true, 8192)}`, import.meta.url),
@@ -71,18 +61,26 @@ void test('quality respects device preferences, GPU limits and actual source res
         new URL(`../public${texturePath(name, false, 8192)}`, import.meta.url),
       ),
     );
+    if (map.width < 8192) continue;
+
+    assert.ok(map.intermediate, `${name} needs a 4K tier`);
+    const { file, width: intermediateWidth } = map.intermediate;
+    assert.equal(intermediateWidth, 4096);
+    assert.equal(texturePath(name, true, 4096), `/textures/${file}`);
+    assert.equal(texturePath(name, true, 2048), texturePath(name, false, 2048));
+    assert.equal(texturePath(name, true, 8192), `/textures/${map.file}`);
+
+    const entry = manifest.find((m) => m.filename === file);
+    const image = readFileSync(
+      new URL(`../public/textures/${file}`, import.meta.url),
+    );
+    const { width, height, hasAlpha } = await sharp(image).metadata();
+    assert.equal(width, intermediateWidth);
+    assert.equal(height, source!.height / 2);
+    assert.equal(hasAlpha, name === 'saturn_ring_alpha');
+    assert.equal(image.length, entry?.bytes);
+    assert.ok(image.length < source!.bytes, `${file} should save transfer size`);
   }
-  const moon4K = manifest.find((map) => map.filename === '4k_moon.webp')!;
-  const fullMoon = manifest.find((map) => map.filename === '8k_moon.jpg')!;
-  const image = readFileSync(
-    new URL('../public/textures/4k_moon.webp', import.meta.url),
-  );
-  const { width, height, hasAlpha } = await sharp(image).metadata();
-  assert.equal(width, moon4K.width);
-  assert.equal(height, moon4K.height);
-  assert.equal(hasAlpha, false);
-  assert.equal(image.length, moon4K.bytes);
-  assert.ok(moon4K.bytes < fullMoon.bytes);
 });
 
 void test('every body texture is registered and has a local fallback', () => {
@@ -623,6 +621,38 @@ void test('navigation defers focused high-resolution upgrades until the transiti
     'an explicit standard-quality choice still applies during navigation',
   );
   pending.get('/textures/2k_earth_daymap.jpg')!(new THREE.Texture());
+  manager.dispose();
+});
+
+void test('Auto upgrades the focused map to 4K ahead of its companion and the sky', (t) => {
+  const load = t.mock.method(
+    THREE.TextureLoader.prototype,
+    'loadAsync',
+    () => new Promise<THREE.Texture>(() => {}),
+  );
+  const renderer = {
+    capabilities: { maxTextureSize: 8192, getMaxAnisotropy: () => 4 },
+  } as THREE.WebGLRenderer;
+  const manager = createTextureManager(renderer, () => assert.fail());
+  for (const name of ['earth_daymap', 'earth_nightmap', 'stars_milky_way']) {
+    manager.register(name, () => {});
+  }
+  const upgrades = () =>
+    load.mock.calls
+      .map((call) => call.arguments[0])
+      .filter((path) => path !== undefined && /\/[48]k_/.test(path));
+  manager.update('auto', 'earth_daymap', true, false);
+  manager.update('auto', 'earth_daymap', false, true);
+  manager.update('auto', 'earth_daymap', false, false, true, [], true);
+  assert.deepEqual(upgrades(), []);
+  manager.update('auto', 'earth_daymap', false, false, true, [], 'background');
+  assert.deepEqual(upgrades(), ['/textures/4k_earth_daymap.webp']);
+  manager.update('auto', 'earth_daymap', false, false);
+  assert.deepEqual(upgrades(), [
+    '/textures/4k_earth_daymap.webp',
+    '/textures/4k_earth_nightmap.webp',
+    '/textures/4k_stars_milky_way.webp',
+  ]);
   manager.dispose();
 });
 

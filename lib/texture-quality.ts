@@ -24,7 +24,7 @@ export function appliedTextureWidth(material?: Material | Material[]) {
 export function textureResolutionLabel(width: number) {
   return width % 1024 === 0 ? `${width / 1024}K` : `${width} px`;
 }
-// Only published higher-resolution maps are listed; no artificial upscaling.
+// Higher-resolution tiers use published source maps or downsampled derivatives.
 export const highResolutionTextures: Record<
   string,
   {
@@ -36,11 +36,27 @@ export const highResolutionTextures: Record<
   }
 > = {
   sun: { file: '8k_sun.jpg', width: 4096 },
-  mercury: { file: '8k_mercury.jpg', width: 8192 },
+  mercury: {
+    file: '8k_mercury.jpg',
+    width: 8192,
+    intermediate: { file: '4k_mercury.webp', width: 4096 },
+  },
   venus_atmosphere: { file: '4k_venus_atmosphere.jpg', width: 4096 },
-  earth_daymap: { file: '8k_earth_daymap.jpg', width: 8192 },
-  earth_nightmap: { file: '8k_earth_nightmap.jpg', width: 8192 },
-  mars: { file: '8k_mars.jpg', width: 8192 },
+  earth_daymap: {
+    file: '8k_earth_daymap.jpg',
+    width: 8192,
+    intermediate: { file: '4k_earth_daymap.webp', width: 4096 },
+  },
+  earth_nightmap: {
+    file: '8k_earth_nightmap.jpg',
+    width: 8192,
+    intermediate: { file: '4k_earth_nightmap.webp', width: 4096 },
+  },
+  mars: {
+    file: '8k_mars.jpg',
+    width: 8192,
+    intermediate: { file: '4k_mars.webp', width: 4096 },
+  },
   jupiter: { file: '8k_jupiter.jpg', width: 4096 },
   saturn: { file: '8k_saturn.jpg', width: 4096 },
   moon: {
@@ -48,8 +64,16 @@ export const highResolutionTextures: Record<
     width: 8192,
     intermediate: { file: '4k_moon.webp', width: 4096 },
   },
-  saturn_ring_alpha: { file: '8k_saturn_ring_alpha.png', width: 8192 },
-  stars_milky_way: { file: '8k_stars_milky_way.jpg', width: 8192 },
+  saturn_ring_alpha: {
+    file: '8k_saturn_ring_alpha.png',
+    width: 8192,
+    intermediate: { file: '4k_saturn_ring_alpha.png', width: 4096 },
+  },
+  stars_milky_way: {
+    file: '8k_stars_milky_way.jpg',
+    width: 8192,
+    intermediate: { file: '4k_stars_milky_way.webp', width: 4096 },
+  },
   // Solar System Scope publishes this map under CC BY 4.0. It is a
   // representative atmospheric rendering, not a live weather map.
   uranus: {

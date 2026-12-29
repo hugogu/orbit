@@ -917,10 +917,14 @@ export default function SolarScene({
         ...(selectedMoonTerrain ? [selectedMoonTerrain] : []),
       ];
       const comet = comets.find((c) => c.id === s.cometId);
-      const navigating = transition > 0 || dwell < navigationTextureGraceMs;
       // A low frame rate can stretch a flight well beyond five seconds.
-      // Let a stable lunar selection upgrade ahead of the background.
-      const lunarFocus = lunarMaterial && dwell >= 750;
+      // Prioritize the stable selection and bound the background's wait by time.
+      const deferHighResolution =
+        dwell < 750
+          ? true
+          : dwell < navigationTextureGraceMs
+            ? 'background'
+            : false;
       if (compactScreen.matches !== compactSignal) {
         compactSignal = compactScreen.matches;
         compactChangedAt = now;
@@ -938,7 +942,7 @@ export default function SolarScene({
         !!connection?.saveData,
         s.galaxy,
         activeBodyTextures,
-        navigating && lunarFocus ? 'background' : navigating,
+        deferHighResolution,
         s.ground ? [] : visibleTextures,
       );
       const seek = s.epoch !== epoch;

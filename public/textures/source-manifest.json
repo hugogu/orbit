@@ -16,6 +16,15 @@
     "license": "CC BY 4.0"
   },
   {
+    "filename": "4k_earth_nightmap.webp",
+    "width": 4096,
+    "height": 2048,
+    "bytes": 299602,
+    "url": "https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg",
+    "license": "CC BY 4.0",
+    "note": "Downsampled from the local 8K color map and encoded as WebP."
+  },
+  {
     "filename": "2k_neptune.jpg",
     "width": 2048,
     "height": 1024,
@@ -58,6 +67,15 @@
     "license": "CC BY 4.0"
   },
   {
+    "filename": "4k_earth_daymap.webp",
+    "width": 4096,
+    "height": 2048,
+    "bytes": 556958,
+    "url": "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg",
+    "license": "CC BY 4.0",
+    "note": "Downsampled from the local 8K color map and encoded as WebP."
+  },
+  {
     "filename": "8k_jupiter.jpg",
     "width": 4096,
     "height": 2048,
@@ -74,12 +92,30 @@
     "license": "CC BY 4.0"
   },
   {
+    "filename": "4k_mars.webp",
+    "width": 4096,
+    "height": 2048,
+    "bytes": 963946,
+    "url": "https://www.solarsystemscope.com/textures/download/8k_mars.jpg",
+    "license": "CC BY 4.0",
+    "note": "Downsampled from the local 8K color map and encoded as WebP."
+  },
+  {
     "filename": "8k_mercury.jpg",
     "width": 8192,
     "height": 4096,
     "bytes": 15035740,
     "url": "https://www.solarsystemscope.com/textures/download/8k_mercury.jpg",
     "license": "CC BY 4.0"
+  },
+  {
+    "filename": "4k_mercury.webp",
+    "width": 4096,
+    "height": 2048,
+    "bytes": 2377002,
+    "url": "https://www.solarsystemscope.com/textures/download/8k_mercury.jpg",
+    "license": "CC BY 4.0",
+    "note": "Downsampled from the local 8K color map and encoded as WebP."
   },
   {
     "filename": "8k_moon.jpg",
@@ -124,12 +160,30 @@
     "license": "CC BY 4.0"
   },
   {
+    "filename": "4k_saturn_ring_alpha.png",
+    "width": 4096,
+    "height": 250,
+    "bytes": 52836,
+    "url": "https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png",
+    "license": "CC BY 4.0",
+    "note": "Downsampled from the local 8K ring map and kept as PNG to preserve its opacity channel."
+  },
+  {
     "filename": "8k_stars_milky_way.jpg",
     "width": 8192,
     "height": 4096,
     "bytes": 1905513,
     "url": "https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg",
     "license": "CC BY 4.0"
+  },
+  {
+    "filename": "4k_stars_milky_way.webp",
+    "width": 4096,
+    "height": 2048,
+    "bytes": 127164,
+    "url": "https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg",
+    "license": "CC BY 4.0",
+    "note": "Downsampled from the local 8K color map and encoded as WebP."
   },
   {
     "filename": "8k_sun.jpg",
