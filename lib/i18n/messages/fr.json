@@ -2367,5 +2367,16 @@
   "参宿四是猎户座肩部的红超巨星。它的亮度会变化，也是冬季大三角的一角。": "Bételgeuse est une supergéante rouge à l’épaule d’Orion. Son éclat varie et elle forme un sommet du Triangle d’hiver.",
   "牛郎星又名河鼓二，是天鹰座最亮的恒星，也是夏季大三角的一角。它自转很快，赤道因此向外鼓起。": "Altaïr est l’étoile la plus brillante de l’Aigle et un sommet du Triangle d’été. Sa rotation rapide la fait renfler à l’équateur.",
   "天津四是天鹅座尾部的蓝白色超巨星。它既是夏季大三角的一角，也是北十字顶端的亮星。": "Deneb est une supergéante blanc-bleu à la queue du Cygne. Elle marque un sommet du Triangle d’été et le haut de la Croix du Nord.",
-  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "L’Étoile polaire se trouve au bout de la queue de la Petite Ourse, près du pôle Nord céleste. Elle ne décrit qu’un petit arc au cours de la nuit et aide ainsi à repérer le nord."
+  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "L’Étoile polaire se trouve au bout de la queue de la Petite Ourse, près du pôle Nord céleste. Elle ne décrit qu’un petit arc au cours de la nuit et aide ainsi à repérer le nord.",
+  "月面地貌": "Reliefs lunaires",
+  "月海": "Mer lunaire",
+  "撞击坑": "Cratère d’impact",
+  "雨海": "Mer des Pluies",
+  "静海": "Mer de la Tranquillité",
+  "第谷环形山": "Tycho",
+  "古老的撞击盆地被玄武岩熔岩填平，形成月面西北部的暗色平原。": "Des laves basaltiques ont comblé un ancien bassin d’impact, formant cette plaine sombre au nord-ouest.",
+  "月面东部的玄武岩平原，阿波罗 11 号曾在其西南部着陆。": "Une plaine basaltique à l’est de la Lune. Apollo 11 s’est posé dans sa partie sud-ouest.",
+  "位于南部高地，撞击抛射物形成的明亮射纹从坑周向外延伸。": "Des traînées claires de matériaux éjectés par l’impact rayonnent depuis le cratère sur les hautes terres du sud.",
+  "IAU / USGS 地名与坐标": "Nom et coordonnées dans le répertoire UAI / USGS",
+  "标记对应标准地心月盘，不含天平动或相对当地地平线的倾斜。地貌可能落在暗面，实际能否辨认还取决于地平线、天气及观测设备。": "Les repères utilisent la vue géocentrique standard du disque lunaire, sans libration ni inclinaison par rapport à l’horizon local. Les reliefs peuvent être dans l’ombre. Leur observation dépend aussi de l’horizon, de la météo et du matériel utilisé."
 }

@@ -2367,5 +2367,16 @@
   "参宿四是猎户座肩部的红超巨星。它的亮度会变化，也是冬季大三角的一角。": "Betelgeuse es una supergigante roja en el hombro de Orión. Su brillo varía y forma uno de los vértices del Triángulo de Invierno.",
   "牛郎星又名河鼓二，是天鹰座最亮的恒星，也是夏季大三角的一角。它自转很快，赤道因此向外鼓起。": "Altair es la estrella más brillante del Águila y uno de los vértices del Triángulo de Verano. Su rápida rotación la abomba por el ecuador.",
   "天津四是天鹅座尾部的蓝白色超巨星。它既是夏季大三角的一角，也是北十字顶端的亮星。": "Deneb es una supergigante blancoazulada en la cola del Cisne. Marca un vértice del Triángulo de Verano y la parte alta de la Cruz del Norte.",
-  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "La Estrella Polar está en la punta de la cola de la Osa Menor, cerca del polo norte celeste. En una noche solo describe un pequeño arco, por lo que sirve para orientarse hacia el norte."
+  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "La Estrella Polar está en la punta de la cola de la Osa Menor, cerca del polo norte celeste. En una noche solo describe un pequeño arco, por lo que sirve para orientarse hacia el norte.",
+  "月面地貌": "Accidentes lunares",
+  "月海": "Mar lunar",
+  "撞击坑": "Cráter de impacto",
+  "雨海": "Mar de las Lluvias",
+  "静海": "Mar de la Tranquilidad",
+  "第谷环形山": "Tycho",
+  "古老的撞击盆地被玄武岩熔岩填平，形成月面西北部的暗色平原。": "La lava basáltica rellenó una antigua cuenca de impacto y formó esta llanura oscura en el noroeste.",
+  "月面东部的玄武岩平原，阿波罗 11 号曾在其西南部着陆。": "Una llanura basáltica en el lado oriental de la Luna. El Apolo 11 alunizó en su suroeste.",
+  "位于南部高地，撞击抛射物形成的明亮射纹从坑周向外延伸。": "Rayos brillantes de material expulsado por el impacto se extienden desde el cráter por las tierras altas del sur.",
+  "IAU / USGS 地名与坐标": "Nombre y coordenadas de la IAU y el USGS",
+  "标记对应标准地心月盘，不含天平动或相对当地地平线的倾斜。地貌可能落在暗面，实际能否辨认还取决于地平线、天气及观测设备。": "Las marcas usan la vista geocéntrica estándar del disco lunar, sin libración ni inclinación respecto al horizonte local. Los accidentes pueden quedar en sombra. Distinguirlos también depende del horizonte, del tiempo atmosférico y del equipo de observación."
 }

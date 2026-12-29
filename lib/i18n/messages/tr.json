@@ -2367,5 +2367,16 @@
   "参宿四是猎户座肩部的红超巨星。它的亮度会变化，也是冬季大三角的一角。": "Betelgeuse, Avcı’nın omzundaki kırmızı bir üstdevdir. Parlaklığı değişir ve Kış Üçgeni’nin bir köşesini oluşturur.",
   "牛郎星又名河鼓二，是天鹰座最亮的恒星，也是夏季大三角的一角。它自转很快，赤道因此向外鼓起。": "Altair, Kartal takımyıldızının en parlak yıldızı ve Yaz Üçgeni’nin bir köşesidir. Çok hızlı döndüğü için ekvatoru şişkindir.",
   "天津四是天鹅座尾部的蓝白色超巨星。它既是夏季大三角的一角，也是北十字顶端的亮星。": "Deneb, Kuğu’nun kuyruğundaki mavi-beyaz bir üstdevdir. Yaz Üçgeni’nin bir köşesini ve Kuzey Haçı’nın tepesini işaretler.",
-  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "Kutup Yıldızı, Küçük Ayı’nın kuyruğunun ucunda, kuzey gök kutbuna çok yakındır. Gece boyunca yalnızca küçük bir yay çizer ve kuzeyi bulmaya yardımcı olur."
+  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "Kutup Yıldızı, Küçük Ayı’nın kuyruğunun ucunda, kuzey gök kutbuna çok yakındır. Gece boyunca yalnızca küçük bir yay çizer ve kuzeyi bulmaya yardımcı olur.",
+  "月面地貌": "Ay yüzeyi şekilleri",
+  "月海": "Ay denizi",
+  "撞击坑": "Çarpma krateri",
+  "雨海": "Yağmurlar Denizi",
+  "静海": "Durgunluk Denizi",
+  "第谷环形山": "Tycho",
+  "古老的撞击盆地被玄武岩熔岩填平，形成月面西北部的暗色平原。": "Bazalt lavı eski bir çarpma havzasını doldurarak kuzeybatıdaki bu koyu düzlüğü oluşturdu.",
+  "月面东部的玄武岩平原，阿波罗 11 号曾在其西南部着陆。": "Ay’ın doğusundaki bazalt düzlüğü. Apollo 11 bu düzlüğün güneybatısına indi.",
+  "位于南部高地，撞击抛射物形成的明亮射纹从坑周向外延伸。": "Çarpma sırasında fırlayan malzemenin oluşturduğu parlak ışınlar kraterden güneydeki yüksek arazilere yayılır.",
+  "IAU / USGS 地名与坐标": "IAU / USGS adı ve koordinatları",
+  "标记对应标准地心月盘，不含天平动或相对当地地平线的倾斜。地貌可能落在暗面，实际能否辨认还取决于地平线、天气及观测设备。": "İşaretler standart Yer merkezli Ay diskine yerleştirilir. Salınım ve yerel ufka göre eğim hesaba katılmaz. Yüzey şekilleri gölgede kalabilir. Bunların seçilebilmesi ufka, hava koşullarına ve gözlem donanımına da bağlıdır."
 }

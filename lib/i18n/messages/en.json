@@ -2367,5 +2367,16 @@
   "参宿四是猎户座肩部的红超巨星。它的亮度会变化，也是冬季大三角的一角。": "Betelgeuse is a red supergiant at Orion’s shoulder. Its brightness varies, and it forms a corner of the Winter Triangle.",
   "牛郎星又名河鼓二，是天鹰座最亮的恒星，也是夏季大三角的一角。它自转很快，赤道因此向外鼓起。": "Altair is the brightest star in Aquila and a corner of the Summer Triangle. It spins so rapidly that it bulges at the equator.",
   "天津四是天鹅座尾部的蓝白色超巨星。它既是夏季大三角的一角，也是北十字顶端的亮星。": "Deneb is a blue-white supergiant at the tail of Cygnus. It marks a corner of the Summer Triangle and the top of the Northern Cross.",
-  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "Polaris lies at the tip of Ursa Minor’s tail, very close to the north celestial pole. It traces only a small arc over a night, making it a useful guide to north."
+  "北极星位于小熊座尾端，十分靠近北天极。向北观测时，它在一夜之间只画出一小段圆弧，因此可以用来辨认北方。": "Polaris lies at the tip of Ursa Minor’s tail, very close to the north celestial pole. It traces only a small arc over a night, making it a useful guide to north.",
+  "月面地貌": "Lunar landmarks",
+  "月海": "Lunar mare",
+  "撞击坑": "Impact crater",
+  "雨海": "Mare Imbrium",
+  "静海": "Mare Tranquillitatis",
+  "第谷环形山": "Tycho",
+  "古老的撞击盆地被玄武岩熔岩填平，形成月面西北部的暗色平原。": "Basaltic lava filled an ancient impact basin to form this dark plain in the northwest.",
+  "月面东部的玄武岩平原，阿波罗 11 号曾在其西南部着陆。": "A basalt plain on the eastern side of the Moon. Apollo 11 landed in its southwest.",
+  "位于南部高地，撞击抛射物形成的明亮射纹从坑周向外延伸。": "Bright rays of material thrown out by the impact extend across the southern highlands.",
+  "IAU / USGS 地名与坐标": "IAU / USGS name and coordinates",
+  "标记对应标准地心月盘，不含天平动或相对当地地平线的倾斜。地貌可能落在暗面，实际能否辨认还取决于地平线、天气及观测设备。": "The markers use the standard geocentric Moon disc, without libration or tilt relative to the local horizon. Features can lie in shadow. Recognizing them also depends on the horizon, weather and observing equipment."
 }
