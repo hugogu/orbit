@@ -467,6 +467,25 @@ void test('daily sunrise and sunset are projected from the simulation clock for 
     localDayForTime(daily.set!, location.utcOffset),
   );
 });
+void test('daily Sun queries allow observer days that overlap either UTC simulation boundary', () => {
+  for (const [time, utcOffset, expected] of [
+    [MIN_TIME, -12, '1699-12-31'],
+    [MAX_TIME, 14, '2201-01-01'],
+  ] as const) {
+    const day = localDayForTime(time, utcOffset);
+    assert.equal(day, expected);
+    const query = { ...dailyQuery, utcOffset, day };
+    const daily = calculateDailySunEvents(query);
+    for (const event of [daily.rise, daily.set]) {
+      assert.notEqual(event, null);
+      assert.equal(localDayForTime(event!, utcOffset), day);
+    }
+    assert.equal(calculateTwilight(query).sunset, daily.set);
+    assert.throws(() => calculateDailySunEvents({ ...query, utcOffset: 0 }));
+    assert.throws(() => calculateTwilight({ ...query, utcOffset: 0 }));
+  }
+});
+
 void test('twilight crossings use geometric solar-centre thresholds across local midnight', () => {
   const q = { ...dailyQuery, day: '2025-03-01', latitude: 39.9042, longitude: 116.4074, utcOffset: 8 };
   const result = calculateTwilight(q);

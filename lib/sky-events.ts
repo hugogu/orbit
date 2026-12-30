@@ -15,7 +15,7 @@ import {
   type LocalSolarEclipseInfo,
 } from 'astronomy-engine';
 import { riseSetIntervals, type TimeInterval } from './horizon-intervals';
-import { DAY_MS, MAX_TIME, validTime } from './simulation-time';
+import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
 
 export type SkyLocation = {
   latitude: number;
@@ -141,22 +141,28 @@ export function validateLocation(q: SkyLocation) {
     if (!Number.isFinite(value) || value < min || value > max)
       throw new Error('请检查经纬度、海拔和 UTC 时差。');
 }
-function validateDay(day: string) {
+function dailySunMidnight(query: DailySunQuery) {
+  validateLocation(query);
+  const localDate = query.day;
+  const wallMidnight = Date.parse(`${localDate}T00:00:00Z`);
+  const midnight = wallMidnight - query.utcOffset * 3600000;
+  // A local calendar day can start before or cross past the UTC simulation range.
   if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(day) ||
-    !validTime(Date.parse(day + 'T12:00:00Z')) ||
-    new Date(day + 'T12:00:00Z').toISOString().slice(0, 10) !== day
+    !/^\d{4}-\d{2}-\d{2}$/.test(localDate) ||
+    !Number.isFinite(wallMidnight) ||
+    new Date(wallMidnight).toISOString().slice(0, 10) !== localDate ||
+    midnight > MAX_TIME ||
+    midnight + DAY_MS <= MIN_TIME
   )
     throw new Error('请选择 1700—2200 年内的有效日期。');
+  return midnight;
 }
 export function localDayForTime(time: number, utcOffset: number) {
   return new Date(time + utcOffset * 3600000).toISOString().slice(0, 10);
 }
 export function calculateDailySunEvents(q: DailySunQuery): DailySunResults {
-  validateDay(q.day);
-  validateLocation(q);
+  const midnight = dailySunMidnight(q);
   const observer = new Observer(q.latitude, q.longitude, q.height);
-  const midnight = Date.parse(q.day + 'T00:00:00Z') - q.utcOffset * 3600000;
   const daily = (direction: 1 | -1) => {
     const t = SearchRiseSet(
       Body.Sun,
@@ -188,10 +194,8 @@ export function calculateDailySunEvents(q: DailySunQuery): DailySunResults {
 }
 /** Geometric solar-centre twilight for the evening of a local calendar day. */
 export function calculateTwilight(q: DailySunQuery): TwilightResults {
-  validateDay(q.day);
-  validateLocation(q);
+  const midnight = dailySunMidnight(q);
   const observer = new Observer(q.latitude, q.longitude, q.height);
-  const midnight = Date.parse(`${q.day}T00:00:00Z`) - q.utcOffset * 3600000;
   const sunset = SearchRiseSet(Body.Sun, observer, -1, new Date(midnight), 1)?.date.getTime();
   const empty = (status: TwilightResults['status']): TwilightResults => ({
     sunset: null, sunrise: null, status,
