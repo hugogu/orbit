@@ -3093,6 +3093,7 @@ details[open] > .detail-toggle::before {
   border-radius: 8px;
   text-align: left;
   white-space: normal;
+  overflow-wrap: anywhere;
   line-height: 1.35;
 }
 .sky-events-dialog .settings-tabs-list [data-slot='tabs-trigger'][data-active] {

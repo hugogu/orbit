@@ -1,4 +1,11 @@
 {
+  "月球合行星": "Conjonctions Lune–planète",
+  "月球与{{name}}合相": "Conjonction de la Lune avec {{name}}",
+  "地心角距 {{angle}}°": "Séparation géocentrique {{angle}}°",
+  "列出月球与火星、木星、土星各自接下来的两次合相，最晚至 2200 年底。": "Affiche les deux prochaines conjonctions de la Lune avec chacune des planètes Mars, Jupiter et Saturne, jusqu’à fin 2200.",
+  "Astronomy Engine 按日期真黄道上的地心视黄经相等计算合相。所列角距是该时刻从地心看到的夹角；最小角距和掩星需分别计算。": "Astronomy Engine calcule quand la Lune et la planète ont la même longitude géocentrique apparente dans l’écliptique vraie de la date. L’angle affiché est leur séparation vue du centre de la Terre à cet instant. Les rapprochements minimaux et les occultations demandent des calculs distincts.",
+  "当地视角会因月球视差而异，实际可见性取决于高度、天光、地形和天气。三维观测台可放大距离和大小，角距请以数值为准。": "La parallaxe lunaire modifie la vue selon le lieu. La visibilité dépend de la hauteur, de la luminosité du ciel, du relief et de la météo. Fiez-vous à la valeur chiffrée, car l’observatoire 3D peut agrandir les tailles et les distances.",
+  "查询月球与行星合相时间": "Consulter les conjonctions de la Lune avec les planètes",
   "{{year}} 年象限仪座流星雨观测预报": "Prévisions d’observation des Quadrantides en {{year}}",
   "预报极大（UTC）": "Maximum prévu (UTC)",
   "英国格林尼治示例时段（UTC）": "Créneau indicatif à Greenwich, Royaume-Uni (UTC)",

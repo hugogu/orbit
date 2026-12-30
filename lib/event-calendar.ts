@@ -3,7 +3,7 @@ import type { PlannerTab } from './planet-events';
 import { absoluteSiteUrl, eventDetailsPath } from './seo';
 import { occurrenceForPlanetEvent } from './event-occurrences';
 
-type CalendarKind = PlannerTab | 'phase' | 'apsis';
+type CalendarKind = Exclude<PlannerTab, 'conjunction'> | 'phase' | 'apsis';
 type EventTime = {
   peak: number;
   begin?: number;

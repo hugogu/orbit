@@ -42,6 +42,7 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     assert.equal(initial.result.transit.length, 4);
     assert.equal(initial.result.pastTransit.length, 2);
     assert.equal(initial.result.elongation.length, 6);
+    assert.equal(initial.result.conjunction.length, 6);
     const mercury = initial.result.pastTransit.find(({ body }) => body === 'mercury');
     assert.deepEqual(mercury?.horizonWindows, []);
 
@@ -50,6 +51,7 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     } as MessageEvent<EclipseQuery>);
     const changedPlace = replies.pop()?.result;
     assert.deepEqual(changedPlace?.elongation, initial.result.elongation);
+    assert.deepEqual(changedPlace?.conjunction, initial.result.conjunction);
     const firstOpposition = initial.result.opposition[0];
     const westOpposition = changedPlace?.opposition[0];
     assert.ok(westOpposition);
@@ -89,6 +91,7 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     assert.deepEqual(page.result.transit, []);
     assert.deepEqual(page.result.pastTransit, []);
     assert.deepEqual(page.result.elongation, []);
+    assert.deepEqual(page.result.conjunction, []);
     assert.deepEqual(page.result.seasons, []);
     assert.deepEqual(page.result.apsides, []);
     for (const kind of ['solar', 'lunar'] as const) {

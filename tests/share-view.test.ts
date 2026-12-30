@@ -439,6 +439,15 @@ void test('returning from any guide level restores a panned view and respects ex
       view,
     );
   }
+  const conjunction = new URL('/?lang=ja&planner=conjunction', current);
+  const conjunctionGuide = current.origin + '/ja-JP/events/conjunction';
+  const resumed = eventReturnUrl(conjunction, conjunctionGuide, saved)!;
+  assert.equal(resumed.searchParams.get('planner'), 'conjunction');
+  assert.deepEqual(decodeShareView(resumed.searchParams, resumed.hash.slice(1)), view);
+  assert.equal(eventReturnUrl(conjunction, current.origin + '/ja-JP/events/opposition', saved), null);
+  const datedConjunction = new URL(conjunction);
+  datedConjunction.searchParams.set('t', '2027-01-02');
+  assert.equal(eventReturnUrl(datedConjunction, conjunctionGuide, saved), null);
   const guide = current.origin + '/zh-CN/events';
   for (const path of ['/?lang=ja&planner=solar', '/?t=2026-09-18', '/#saturn'])
     assert.equal(eventReturnUrl(new URL(path, current), guide, saved), null);

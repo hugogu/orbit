@@ -32,17 +32,23 @@ export function eventReturnUrl(
   referrer: string,
   saved: string | null,
 ) {
-  if (
-    !saved ||
-    !referrer ||
-    current.hash ||
-    [...current.searchParams.keys()].some((key) => key !== 'lang')
-  )
-    return null;
+  if (!saved || !referrer || current.hash) return null;
   const from = new URL(referrer);
   if (
     from.origin !== current.origin ||
     !/^\/[^/]+\/events(?:\/|$)/.test(from.pathname)
+  )
+    return null;
+  const planner = current.searchParams.getAll('planner');
+  // The conjunction guide can reopen its planner on the saved simulation view.
+  const conjunctionReturn =
+    planner.length === 1 &&
+    planner[0] === 'conjunction' &&
+    /^\/[^/]+\/events\/conjunction$/.test(from.pathname);
+  if (
+    [...current.searchParams.keys()].some(
+      (key) => key !== 'lang' && !(key === 'planner' && conjunctionReturn),
+    )
   )
     return null;
   const params = new URLSearchParams(saved);

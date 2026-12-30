@@ -1,4 +1,11 @@
 {
+  "月球合行星": "Ay–gezegen kavuşumları",
+  "月球与{{name}}合相": "Ay ve {{name}} kavuşumu",
+  "地心角距 {{angle}}°": "Yer merkezli açısal uzaklık {{angle}}°",
+  "列出月球与火星、木星、土星各自接下来的两次合相，最晚至 2200 年底。": "Mars, Jüpiter ve Satürn’ün Ay ile bir sonraki ikişer kavuşumu, 2200 yılının sonuna kadar gösterilir.",
+  "Astronomy Engine 按日期真黄道上的地心视黄经相等计算合相。所列角距是该时刻从地心看到的夹角；最小角距和掩星需分别计算。": "Astronomy Engine, Ay ile gezegenin görünür yer merkezli boylamının o günün gerçek ekliptiğinde eşitlendiği anı hesaplar. Gösterilen açı, o anda Dünya’nın merkezinden görülen ayrımdır. En yakın geçişler ve örtülmeler ayrı hesaplamalar gerektirir.",
+  "当地视角会因月球视差而异，实际可见性取决于高度、天光、地形和天气。三维观测台可放大距离和大小，角距请以数值为准。": "Ay paralaksı nedeniyle görünüm konuma göre değişir. Görülebilirlik yüksekliğe, gökyüzü parlaklığına, araziye ve hava durumuna bağlıdır. 3B gözlemevi boyutları ve uzaklıkları büyütebildiğinden açının sayısal değerini kullanın.",
+  "查询月球与行星合相时间": "Ay–gezegen kavuşum zamanlarını bul",
   "{{year}} 年象限仪座流星雨观测预报": "{{year}} Dörtlük meteor yağmuru gözlem tahmini",
   "预报极大（UTC）": "Tahmini zirve (UTC)",
   "英国格林尼治示例时段（UTC）": "Greenwich, Birleşik Krallık için örnek gözlem aralığı (UTC)",
