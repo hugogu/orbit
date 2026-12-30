@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Angle, CircleDot, Eclipse, Moon, Orbit, Sun } from 'lucide-react';
+import { Angle, CircleDot, Eclipse, Moon, Orbit, Sparkles, Sun } from 'lucide-react';
 import type { PlannerTab } from '../lib/planet-events';
 
 export const eventIcons = {
@@ -9,6 +9,7 @@ export const eventIcons = {
   transit: CircleDot,
   elongation: Angle,
   seasons: Sun,
+  meteors: Sparkles,
 };
 
 const planets: Record<string, ReactNode> = {

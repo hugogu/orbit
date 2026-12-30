@@ -27,7 +27,8 @@ export type PlannerTab =
   | 'opposition'
   | 'transit'
   | 'elongation'
-  | 'seasons';
+  | 'seasons'
+  | 'meteors';
 export type PlanetEvent = {
   body: string;
   peak: number;

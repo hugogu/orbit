@@ -1,3 +1,4 @@
+import { plannerIntent } from './explorer-intent';
 import {
   decodeShareView,
   encodeShareView,
@@ -32,11 +33,14 @@ export function eventReturnUrl(
   referrer: string,
   saved: string | null,
 ) {
+  const meteorPlanner = plannerIntent(current.search) === 'meteors';
   if (
     !saved ||
     !referrer ||
     current.hash ||
-    [...current.searchParams.keys()].some((key) => key !== 'lang')
+    [...current.searchParams.keys()].some((key) =>
+      key !== 'lang' && !(meteorPlanner && key === 'planner'),
+    )
   )
     return null;
   const from = new URL(referrer);

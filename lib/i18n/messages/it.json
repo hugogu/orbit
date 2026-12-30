@@ -2395,5 +2395,13 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitudine solare appross. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Viste da Marte, le longitudini solari (Ls) di 0°, 90°, 180° e 270° segnano l’inizio di primavera, estate, autunno e inverno nell’emisfero nord. Nell’emisfero sud le stagioni sono invertite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari.",
+  "查看近期流星雨": "Vedi i prossimi sciami meteorici",
+  "流星雨日期为常年参考，实际极大日期每年可能不同。": "Queste sono date annuali tipiche. La data del massimo effettivo può variare da un anno all’altro.",
+  "月相取参考峰日开始时的当地午夜。月光影响还取决于月出月落与当地观测条件。": "La fase lunare è riferita alla mezzanotte locale all’inizio della data di riferimento del massimo. L’effetto della luce lunare dipende anche dal sorgere e dal tramontare della Luna e dalle condizioni di osservazione locali.",
+  "常年参考峰日": "Data tipica del massimo",
+  "参考月相": "Fase lunare di riferimento",
+  "{{phase}} · 照亮 {{fraction}}": "{{phase}} · {{fraction}} illuminato",
+  "此日期无当地午夜月相数据": "Fase lunare non disponibile per la mezzanotte locale di questa data",
+  "模拟日期范围内没有更多流星雨参考峰日。": "Nessun altro massimo di riferimento per gli sciami meteorici nel periodo simulato."
 }

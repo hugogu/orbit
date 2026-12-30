@@ -3069,6 +3069,24 @@ details[open] > .detail-toggle::before {
 .sky-events-dialog > .settings-tabs {
   flex-direction: row;
 }
+.sky-events-dialog > .settings-tabs[data-orientation='horizontal'] {
+  flex-direction: column;
+}
+.sky-events-dialog .settings-tabs[data-orientation='horizontal'] .settings-tabs-list {
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 0;
+  border-right: 0;
+  border-bottom: 1px solid #ffffff15;
+}
+.sky-events-dialog .settings-tabs[data-orientation='horizontal'] [data-slot='tabs-trigger'] {
+  flex: 0 1 auto;
+  width: auto;
+  min-height: 44px;
+  flex-direction: row;
+  justify-content: center;
+}
 .astronomy-dialog [data-slot='dialog-description'] {
   font-size: 12px;
   line-height: 1.5;
@@ -3165,6 +3183,31 @@ details[open] > .detail-toggle::before {
   border-radius: 10px;
   position: relative;
   min-width: 0;
+}
+.meteor-showers .sky-event {
+  padding: 4px 12px 10px;
+}
+.meteor-shower-guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #e3cda4;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.meteor-shower-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.meteor-shower-facts dt {
+  font-size: 11px;
+}
+.meteor-shower-facts dd {
+  margin: 0;
+  color: #e7edf5;
 }
 .sky-event-summary {
   display: flex;

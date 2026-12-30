@@ -23,12 +23,16 @@ export type EventCategory = {
   summary: string;
 };
 
+type MonthDay = readonly [month: number, day: number];
+
 export type EventTopic = {
   id: string;
   name: string;
   searchTitle?: string;
   en: string;
   category: EventCategoryId;
+  /** Recurring civil dates, keyed by the year of peak. */
+  meteorSeason?: { start: MonthDay; peak: MonthDay; end: MonthDay };
   /** When it recurs, in words. Shown beside the name wherever it is listed. */
   season: string;
   /** One sentence: the index card and the page description both use it. */
@@ -100,6 +104,7 @@ export const eventTopics: EventTopic[] = [
     name: '象限仪座流星雨',
     en: 'Quadrantids',
     category: 'meteor-shower',
+    meteorSeason: { start: [12, 28], peak: [1, 3], end: [1, 12] },
     season: '每年 1 月初',
     summary: '极大只持续几个小时的冬季流星雨，母天体可能是一颗熄火彗星。',
     headline: '一年最早的一场，也是最短的一场',
@@ -134,6 +139,7 @@ export const eventTopics: EventTopic[] = [
     name: '天琴座流星雨',
     en: 'Lyrids',
     category: 'meteor-shower',
+    meteorSeason: { start: [4, 14], peak: [4, 22], end: [4, 30] },
     season: '每年 4 月下旬',
     summary: '有两千多年观测记录的春季流星雨，偶尔出现短暂爆发。',
     headline: '有文字记录最久的一场流星雨',
@@ -168,6 +174,7 @@ export const eventTopics: EventTopic[] = [
     name: '宝瓶座η流星雨',
     en: 'Eta Aquariids',
     category: 'meteor-shower',
+    meteorSeason: { start: [4, 19], peak: [5, 6], end: [5, 28] },
     season: '每年 5 月初',
     summary: '哈雷彗星留下的高速流星，南半球的观测条件明显更好。',
     headline: '哈雷彗星每年寄来的两封信之一',
@@ -202,6 +209,7 @@ export const eventTopics: EventTopic[] = [
     name: '英仙座流星雨',
     en: 'Perseids',
     category: 'meteor-shower',
+    meteorSeason: { start: [7, 17], peak: [8, 12], end: [8, 24] },
     season: '每年 8 月中旬',
     summary: '北半球条件最好的年度流星雨，出现率稳定，极大期夜里温暖。',
     headline: '北半球最容易看到的一场',
@@ -239,6 +247,7 @@ export const eventTopics: EventTopic[] = [
     name: '猎户座流星雨',
     en: 'Orionids',
     category: 'meteor-shower',
+    meteorSeason: { start: [10, 2], peak: [10, 21], end: [11, 7] },
     season: '每年 10 月下旬',
     summary: '哈雷彗星尘埃的另一场，速度接近上限，极大平缓。',
     headline: '秋夜里速度最快的流星之一',
@@ -273,6 +282,7 @@ export const eventTopics: EventTopic[] = [
     name: '狮子座流星雨',
     en: 'Leonids',
     category: 'meteor-shower',
+    meteorSeason: { start: [11, 6], peak: [11, 17], end: [11, 30] },
     season: '每年 11 月中旬',
     summary: '平时安静，却在母彗星回归前后可能爆发成流星暴。',
     headline: '彗星约 33 年回归，流星暴并非定期发生',
@@ -307,6 +317,7 @@ export const eventTopics: EventTopic[] = [
     name: '双子座流星雨',
     en: 'Geminids',
     category: 'meteor-shower',
+    meteorSeason: { start: [12, 4], peak: [12, 14], end: [12, 20] },
     season: '每年 12 月中旬',
     summary: '一年中出现率最高的流星雨，母天体是一颗小行星。',
     headline: '一年之中最可靠的一场',
@@ -349,6 +360,7 @@ export const eventTopics: EventTopic[] = [
     name: '小熊座流星雨',
     en: 'Ursids',
     category: 'meteor-shower',
+    meteorSeason: { start: [12, 17], peak: [12, 22], end: [12, 26] },
     season: '每年 12 月下旬',
     summary: '紧随双子座之后的小流星雨，适合北半球中高纬度观测。',
     headline: '冬至前后的一场安静流星雨',

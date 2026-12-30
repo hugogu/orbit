@@ -2395,5 +2395,13 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Sonnenlänge (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vom Mars aus gesehen markieren die Sonnenlängen (Ls) 0°, 90°, 180° und 270° auf der Nordhalbkugel den Beginn von Frühling, Sommer, Herbst und Winter. Auf der Südhalbkugel sind die Jahreszeiten umgekehrt.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen.",
+  "查看近期流星雨": "Bevorstehende Meteorschauer ansehen",
+  "流星雨日期为常年参考，实际极大日期每年可能不同。": "Dies sind typische jährliche Termine. Das tatsächliche Maximum kann von Jahr zu Jahr auf ein anderes Datum fallen.",
+  "月相取参考峰日开始时的当地午夜。月光影响还取决于月出月落与当地观测条件。": "Die Mondphase gilt für Ortsmitternacht zu Beginn des angegebenen Tages. Wie sehr das Mondlicht stört, hängt auch von Mondaufgang, Monduntergang und den örtlichen Beobachtungsbedingungen ab.",
+  "常年参考峰日": "Typisches Maximum",
+  "参考月相": "Mondphase zum Referenzzeitpunkt",
+  "{{phase}} · 照亮 {{fraction}}": "{{phase}} · {{fraction}} beleuchtet",
+  "此日期无当地午夜月相数据": "Für die Ortsmitternacht an diesem Datum ist keine Mondphase verfügbar",
+  "模拟日期范围内没有更多流星雨参考峰日。": "Im Simulationszeitraum liegen keine weiteren Referenztermine für Meteorschauermaxima."
 }
