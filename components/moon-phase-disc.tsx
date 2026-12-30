@@ -47,18 +47,20 @@ export default function MoonPhaseDisc({
   phaseAngle = Math.abs(180 - (((elongation % 360) + 360) % 360)),
   size = 104,
   flip = false,
+  light,
 }: {
   elongation: number;
   phaseAngle?: number;
   size?: number;
   flip?: boolean;
+  light?: readonly [number, number, number];
 }) {
   const waxing = ((elongation % 360) + 360) % 360 < 180;
   return (
     <PhaseDisc
       size={size}
       flip={flip}
-      light={moonLightDirection(phaseAngle, waxing)}
+      light={light ?? moonLightDirection(phaseAngle, waxing)}
     />
   );
 }

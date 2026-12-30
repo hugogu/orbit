@@ -3717,6 +3717,19 @@ details[open] > .detail-toggle::before {
   height: 12px;
   border: 2px solid #98cfee;
 }
+.moon-orientation-toggle {
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 6px 10px;
+  text-align: start;
+}
+.moon-orientation-toggle[aria-pressed='true'],
+.moon-landmark-options > button[aria-pressed='true'] {
+  border-color: #98cfee;
+  background: #14324b;
+  color: #ecf8ff;
+}
 .moon-landmarks {
   margin-top: 6px;
   color: #c4cfde;
@@ -3738,11 +3751,6 @@ details[open] > .detail-toggle::before {
   max-width: 100%;
   padding: 6px 10px;
   text-align: start;
-}
-.moon-landmark-options > button[aria-pressed='true'] {
-  border-color: #98cfee;
-  background: #14324b;
-  color: #ecf8ff;
 }
 .moon-landmark-description {
   display: block;

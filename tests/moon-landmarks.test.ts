@@ -86,7 +86,11 @@ void test('the localized disclosure starts closed and its markers rotate with th
   const keys = [
     '月面地貌',
     'IAU / USGS 地名与坐标',
-    '标记对应标准地心月盘，不含天平动或相对当地地平线的倾斜。地貌可能落在暗面，实际能否辨认还取决于地平线、天气及观测设备。',
+    '当地天空方向',
+    '顶部指向当地天顶。月面倾斜和亮边按当地天空计算；月相采用地心值，纹理采用固定近月面，未模拟天平动、大气折射或月食阴影。',
+    '月亮接近天顶或天底时难以确定画面的上方，暂显示标准月相图。',
+    '月亮中心位于几何地平线下。',
+    '标记基于固定近月面纹理。地貌可能落在暗面，实际能否辨认还取决于地平线、天气及观测设备。',
     ...moonLandmarks.flatMap(({ name, type, description }) => [
       name,
       type,
@@ -110,6 +114,10 @@ void test('the localized disclosure starts closed and its markers rotate with th
           elongation: 90,
           phaseAngle: 90,
           flip: true,
+          skyOrientation: {
+            belowHorizon: false,
+            disc: { rotation: -32, light: [0.6, 0.8, 0] },
+          },
         }),
       ),
     );
@@ -124,7 +132,15 @@ void test('the localized disclosure starts closed and its markers rotate with th
       /<fieldset class="moon-landmark-options"><legend class="sr-only">[^<]+<\/legend>/,
     );
     assert.equal(markup.match(/aria-pressed="true"/g)?.length, 1);
-    assert.equal(markup.match(/aria-pressed="false"/g)?.length, 2);
+    assert.equal(markup.match(/aria-pressed="false"/g)?.length, 3);
+    assert.ok(
+      markup.includes(
+        `class="secondary-action moon-orientation-toggle" aria-pressed="false">${renderToStaticMarkup(t('当地天空方向'))}</button>`,
+      ),
+    );
+    assert.ok(
+      !markup.includes(renderToStaticMarkup(t('月亮中心位于几何地平线下。'))),
+    );
     assert.match(
       markup,
       /https:\/\/planetarynames\.wr\.usgs\.gov\/Feature\/3678/,

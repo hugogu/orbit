@@ -15,6 +15,7 @@ import {
   moonMomentAt,
   moonObservingWindow,
   moonQuarters,
+  moonSkyOrientation,
   nearPrincipalPhase,
   rightAscensionLabel,
   shiftMonth,
@@ -101,16 +102,23 @@ export default function LunarPanel({
   // answers the anchored moment rather than the running clock, like both lists.
   const moment = useMemo<{
     phase: MoonMoment;
+    skyOrientation: ReturnType<typeof moonSkyOrientation>;
     daytime: ReturnType<typeof moonDaylightWindows>;
     earth: ReturnType<typeof earthViewFromMoon>;
     window: ObservingWindow;
   } | null>(() => {
     if (!anchor) return null;
     try {
+      const phase = moonMomentAt(anchor.time, anchor.place);
       return {
         daytime: moonDaylightWindows(anchor.time, anchor.place),
         earth: earthViewFromMoon(anchor.time),
-        phase: moonMomentAt(anchor.time, anchor.place),
+        phase,
+        skyOrientation: moonSkyOrientation(
+          anchor.time,
+          anchor.place,
+          phase.phaseAngle,
+        ),
         window: moonObservingWindow(anchor.time, anchor.place),
       };
     } catch {
@@ -212,6 +220,7 @@ export default function LunarPanel({
             elongation={moment.phase.elongation}
             phaseAngle={moment.phase.phaseAngle}
             flip={place.latitude < 0}
+            skyOrientation={moment.skyOrientation}
           >
             <div className="moon-phase-summary">
               <span>{t('从地球看月球')}</span>
