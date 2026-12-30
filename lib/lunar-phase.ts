@@ -11,6 +11,7 @@
  */
 import {
   ApsisKind,
+  AstroTime,
   Body,
   NextLunarApsis,
   SearchLunarApsis,
@@ -25,8 +26,10 @@ import {
   NextMoonQuarter,
   Observer,
   RotateVector,
+  RotationAxis,
   Rotation_EQJ_EQD,
   Rotation_EQJ_HOR,
+  Rotation_HOR_EQJ,
   SearchAltitude,
   SearchHourAngle,
   SearchLunarEclipse,
@@ -35,7 +38,9 @@ import {
   SearchRiseSet,
   SiderealTime,
   SphereFromVector,
+  Vector,
 } from 'astronomy-engine';
+import { Vector3 } from 'three';
 import { DAY_MS, MAX_TIME, MIN_TIME, validTime } from './simulation-time';
 import { moonRadii } from './eclipse-shadows';
 import {
@@ -236,6 +241,53 @@ export function moonMomentAt(time: number, place: SkyLocation): MoonMoment {
     altitude: horizon.altitude,
     azimuth: horizon.azimuth,
   };
+}
+
+/** Position the fixed near-side texture and its bright limb in the local sky. */
+export function moonSkyOrientation(
+  time: number,
+  place: SkyLocation,
+  phaseAngle: number,
+) {
+  const date = new AstroTime(new Date(time));
+  const observer = observerFor(place);
+  const direction = (body: Body) => {
+    const { x, y, z } = Equator(body, date, observer, false, true).vec;
+    return new Vector3(x, y, z).normalize();
+  };
+  const moon = direction(Body.Moon);
+  const zenithVector = RotateVector(
+    Rotation_HOR_EQJ(date, observer),
+    new Vector(0, 0, 1, date),
+  );
+  const zenith = new Vector3(zenithVector.x, zenithVector.y, zenithVector.z);
+  const belowHorizon = moon.dot(zenith) < 0;
+  const skyRight = new Vector3().crossVectors(moon, zenith);
+  // Within 0.1° of the zenith or nadir, small changes can swing the disk's up
+  // direction sharply. Keep the standard view there.
+  if (skyRight.length() < Math.sin(Math.PI / 1800)) {
+    return { belowHorizon, disc: null };
+  }
+  skyRight.normalize();
+  const skyUp = new Vector3().crossVectors(skyRight, moon);
+  const { x, y, z } = RotationAxis(Body.Moon, date).north;
+  const pole = new Vector3(x, y, z);
+  const rotation =
+    (Math.atan2(pole.dot(skyRight), pole.dot(skyUp)) * 180) / Math.PI;
+
+  // Shade in the texture's lunar-north-up frame. The bright limb and pole
+  // are separate directions even though both will rotate with the same disk.
+  const lunarRight = new Vector3().crossVectors(moon, pole).normalize();
+  const lunarUp = new Vector3().crossVectors(lunarRight, moon);
+  const sun = direction(Body.Sun);
+  const limb = Math.atan2(sun.dot(lunarUp), sun.dot(lunarRight));
+  const phase = (phaseAngle * Math.PI) / 180;
+  const light = [
+    Math.sin(phase) * Math.cos(limb),
+    Math.sin(phase) * Math.sin(limb),
+    Math.cos(phase),
+  ] as const;
+  return { belowHorizon, disc: { rotation, light } };
 }
 
 export type MoonQuarterEvent = {
