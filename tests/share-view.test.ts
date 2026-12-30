@@ -440,6 +440,12 @@ void test('returning from any guide level restores a panned view and respects ex
     );
   }
   const guide = current.origin + '/zh-CN/events';
+  const meteorPlanner = new URL('/?lang=ja&planner=meteors', current);
+  const fromMeteorGuide = eventReturnUrl(
+    meteorPlanner, current.origin + '/zh-CN/events/perseids', saved,
+  )!;
+  assert.equal(fromMeteorGuide.searchParams.get('planner'), 'meteors');
+  assert.deepEqual(decodeShareView(fromMeteorGuide.searchParams, fromMeteorGuide.hash.slice(1)), view);
   for (const path of ['/?lang=ja&planner=solar', '/?t=2026-09-18', '/#saturn'])
     assert.equal(eventReturnUrl(new URL(path, current), guide, saved), null);
   assert.equal(

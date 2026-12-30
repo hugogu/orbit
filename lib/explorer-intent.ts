@@ -4,7 +4,7 @@ import type { PlannerTab } from './planet-events';
 export function plannerIntent(search: string): PlannerTab | null {
   const values = new URLSearchParams(search).getAll('planner');
   const tabs: PlannerTab[] = [
-    'solar', 'lunar', 'opposition', 'transit', 'elongation',
+    'solar', 'lunar', 'opposition', 'transit', 'elongation', 'meteors',
   ];
   return values.length === 1 && tabs.includes(values[0] as PlannerTab)
     ? (values[0] as PlannerTab)

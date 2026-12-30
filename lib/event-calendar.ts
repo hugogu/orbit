@@ -1,9 +1,7 @@
 import type { Locale, Translate } from './i18n/languages';
-import type { PlannerTab } from './planet-events';
 import { absoluteSiteUrl, eventDetailsPath } from './seo';
 import { occurrenceForPlanetEvent } from './event-occurrences';
 
-type CalendarKind = PlannerTab | 'phase' | 'apsis';
 type EventTime = {
   peak: number;
   begin?: number;
@@ -29,6 +27,7 @@ const guides = {
   apsis: 'perihelion-aphelion',
   phase: 'moon-phases',
 };
+type CalendarKind = keyof typeof guides;
 
 const utc = (ms: number) =>
   new Date(ms)

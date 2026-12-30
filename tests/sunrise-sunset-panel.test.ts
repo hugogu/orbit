@@ -51,3 +51,16 @@ void test('polar-day status stays visible in the daily Sun readout', () => {
   assert.match(html, /<p class="little-note">极昼/);
   assert.match(html, /当天无此事件/);
 });
+
+void test('Earth information renders when the final UTC date is already New Year locally', () => {
+  const html = render(
+    createElement(SunriseSunset, {
+      time: Date.UTC(2200, 11, 31, 23, 59, 59),
+      location: fallbackSkyLocation,
+      locationSource: 'fallback',
+      onLocationChange: () => {},
+    }),
+  );
+  assert.match(html, /2201-01-01/);
+  assert.match(html, /aria-label="当日日出日落"/);
+});

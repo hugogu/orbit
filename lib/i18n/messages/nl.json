@@ -2395,5 +2395,13 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Zonnelengte (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vanaf Mars gezien markeren zonnelengtes (Ls) van 0°, 90°, 180° en 270° het begin van de lente, zomer, herfst en winter op het noordelijk halfrond. Op het zuidelijk halfrond zijn de seizoenen omgekeerd.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen.",
+  "查看近期流星雨": "Bekijk komende meteorenzwermen",
+  "流星雨日期为常年参考，实际极大日期每年可能不同。": "Dit zijn gebruikelijke jaarlijkse data. De datum van het werkelijke maximum kan per jaar verschillen.",
+  "月相取参考峰日开始时的当地午夜。月光影响还取决于月出月落与当地观测条件。": "De maanfase geldt voor lokale middernacht aan het begin van de referentiedatum. De invloed van maanlicht hangt ook af van de opkomst en ondergang van de maan en van de plaatselijke waarneemomstandigheden.",
+  "常年参考峰日": "Gebruikelijke datum van het maximum",
+  "参考月相": "Maanfase op de referentiedatum",
+  "{{phase}} · 照亮 {{fraction}}": "{{phase}} · {{fraction}} verlicht",
+  "此日期无当地午夜月相数据": "Maanfase niet beschikbaar voor lokale middernacht op deze datum",
+  "模拟日期范围内没有更多流星雨参考峰日。": "Er zijn geen verdere referentiemaxima van meteorenzwermen binnen de simulatieperiode."
 }

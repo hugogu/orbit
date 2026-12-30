@@ -351,7 +351,12 @@ for (const locale of seoLocales) {
         [peak, greenwich.start, greenwich.end],
         path,
       );
-      const preview = new URL(eventAction(topic, locale).path, absoluteSiteUrl('/'));
+      const previewHref = htmlTagAttributes(section, 'a')
+        .find((tag) => tag.get('class') === 'seo-primary-action')
+        ?.get('href');
+      assert.ok(previewHref, `${path}: dated Moon preview`);
+      assert.ok(section.includes(escapeHtml(t('在 3D 中查看极大时的月相'))), path);
+      const preview = new URL(previewHref.replaceAll('&amp;', '&'), absoluteSiteUrl('/'));
       const view = decodeShareView(preview.searchParams, preview.hash.slice(1));
       assert.equal(view.selected, 'moon-moon', path);
       assert.equal(view.time, Date.parse(peak), path);

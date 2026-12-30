@@ -4,6 +4,7 @@ import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
+import MeteorShowerList from './meteor-shower-list';
 import LunarEclipseContacts from './lunar-eclipse-contacts';
 import PlanetTransitCircumstances from './planet-transit-circumstances';
 import SolarEclipsePhase from './solar-eclipse-phase';
@@ -22,7 +23,7 @@ import {
   type PlannerTab,
   type TransitEvent,
 } from '../lib/planet-events';
-import { utcOffsetLabel } from '../lib/observer-time';
+import { observerOffset, utcOffsetLabel } from '../lib/observer-time';
 import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
 import type { PlanetEventView } from '../lib/planet-event-view';
@@ -112,7 +113,8 @@ export default function AstronomyPanel({
 }) {
   const { t, locale } = useI18n();
   const compact = useCompactLayout();
-  const [loaded, setLoaded] = useState<Loaded | null>(null),
+  const [openingQuery, setOpeningQuery] = useState<EclipseQuery | null>(null),
+    [loaded, setLoaded] = useState<Loaded | null>(null),
     [showPastTransits, setShowPastTransits] = useState(false),
     [busy, setBusy] = useState<'first' | Kind | null>(null),
     [error, setError] = useState('');
@@ -164,10 +166,11 @@ export default function AstronomyPanel({
     const query: EclipseQuery = { start: time, ...location };
     // The decision is taken here rather than inside a state updater: an updater
     // must stay pure, and React may replay or discard one.
-    if (stillAnswers(loaded, query.start, location)) return;
     // Deferred so opening the panel does not cascade a render in this effect.
     queueMicrotask(() => {
       if (!live.current) return;
+      setOpeningQuery(query);
+      if (stillAnswers(loaded, query.start, location)) return;
       setLoaded(null);
       setError('');
       setBusy('first');
@@ -217,6 +220,12 @@ export default function AstronomyPanel({
       hourCycle: 'h23',
       timeZone: 'UTC',
     }).format(ms + answered.utcOffset * 3600000);
+  const descriptionDate = tab === 'meteors'
+    ? openingQuery && new Intl.DateTimeFormat(locale, {
+        dateStyle: 'medium',
+        timeZone: 'UTC',
+      }).format(openingQuery.start + observerOffset(openingQuery.start, openingQuery) * 3600000)
+    : loaded && format(loaded.query.start);
   const labels = calendarLabels(t);
   const observationPoint = (
     <p className="little-note">
@@ -856,9 +865,9 @@ export default function AstronomyPanel({
             {referenceSite && (
               <>{t('参考地点：{{site}}', { site: t(referenceSite) })} </>
             )}
-            {loaded
+            {descriptionDate
               ? t('从 {{date}} 起的天象，均为观测地点的当地时间。', {
-                  date: format(loaded.query.start),
+                  date: descriptionDate,
                 })
               : t('正在从当前模拟时间查找接下来的天象。')}
           </DialogDescription>
@@ -884,6 +893,7 @@ export default function AstronomyPanel({
                   ['transit', '行星凌日'],
                   ['elongation', '大距'],
                   ['seasons', '二分二至'],
+                  ['meteors', '流星雨'],
                 ] as const
               ).map(([kind, label]) => {
                 const Icon = eventIcons[kind];
@@ -914,6 +924,9 @@ export default function AstronomyPanel({
             </TabsContent>
             <TabsContent value="seasons" className="settings-tab-panel">
               {seasonList()}
+            </TabsContent>
+            <TabsContent value="meteors" className="settings-tab-panel">
+              {openingQuery && <MeteorShowerList query={openingQuery} onGuide={onGuide} />}
             </TabsContent>
           </Tabs>
         </CalendarBatchTarget.Provider>

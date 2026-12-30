@@ -2395,5 +2395,13 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitude solar aprox. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vistas de Marte, as longitudes solares (Ls) de 0°, 90°, 180° e 270° marcam o início da primavera, do verão, do outono e do inverno no hemisfério norte, respectivamente. No hemisfério sul, as estações são opostas.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Um ano marciano dura cerca de 687 dias terrestres. A velocidade de Marte varia ao longo da sua órbita elíptica, por isso as estações têm durações diferentes. Estas estações astronômicas não preveem temperaturas, tempestades de poeira ou mudanças nas calotas polares."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Um ano marciano dura cerca de 687 dias terrestres. A velocidade de Marte varia ao longo da sua órbita elíptica, por isso as estações têm durações diferentes. Estas estações astronômicas não preveem temperaturas, tempestades de poeira ou mudanças nas calotas polares.",
+  "查看近期流星雨": "Ver próximas chuvas de meteoros",
+  "流星雨日期为常年参考，实际极大日期每年可能不同。": "Estas são datas anuais típicas. A data do pico real pode variar de um ano para outro.",
+  "月相取参考峰日开始时的当地午夜。月光影响还取决于月出月落与当地观测条件。": "A fase da Lua corresponde à meia-noite local no início da data de referência do pico. O efeito da luz lunar também depende do nascer e do ocaso da Lua e das condições locais de observação.",
+  "常年参考峰日": "Data típica do pico",
+  "参考月相": "Fase lunar de referência",
+  "{{phase}} · 照亮 {{fraction}}": "{{phase}} · {{fraction}} iluminado",
+  "此日期无当地午夜月相数据": "Fase lunar indisponível para a meia-noite local desta data",
+  "模拟日期范围内没有更多流星雨参考峰日。": "Não há mais picos de referência de chuvas de meteoros no período da simulação."
 }

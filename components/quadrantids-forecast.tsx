@@ -1,4 +1,5 @@
 import { languages, translator, type Locale } from '../lib/i18n';
+import { explorerHref } from '../lib/share-view';
 import {
   quadrantidsForecast,
   quadrantidsMoonConditions,
@@ -67,7 +68,12 @@ export default function QuadrantidsForecast({ locale }: { locale: Locale }) {
           )}
         </p>
       </div>
-      <a className="seo-source-link" href={source}>IMO Meteor Shower Calendar {year}</a>
+      <div className="seo-actions">
+        <a className="seo-primary-action" href={explorerHref(locale, 'moon-moon', new URLSearchParams({ t: peak, p: '1' }).toString())}>
+          {t('在 3D 中查看极大时的月相')}
+        </a>
+        <a className="seo-source-link" href={source}>IMO Meteor Shower Calendar {year}</a>
+      </div>
     </section>
   );
 }
