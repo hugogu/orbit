@@ -1,10 +1,10 @@
 'use client';
-import { useCompactLayout } from '@/hooks/use-compact-layout';
 import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
 import SkyEventRow, { eventIcons } from './sky-event-row';
 import LunarEclipseContacts from './lunar-eclipse-contacts';
+import LunarConjunctionList from './lunar-conjunction-list';
 import PlanetTransitCircumstances from './planet-transit-circumstances';
 import SolarEclipsePhase from './solar-eclipse-phase';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
@@ -75,6 +75,7 @@ function stillAnswers(
     loaded.opposition[0]?.peak ?? Infinity,
     loaded.transit[0]?.peak ?? Infinity,
     loaded.elongation[0]?.peak ?? Infinity,
+    loaded.conjunction[0]?.peak ?? Infinity,
     loaded.seasons[0]?.peak ?? Infinity,
     loaded.apsides[0]?.peak ?? Infinity,
   );
@@ -111,7 +112,6 @@ export default function AstronomyPanel({
   referenceSite?: string;
 }) {
   const { t, locale } = useI18n();
-  const compact = useCompactLayout();
   const [loaded, setLoaded] = useState<Loaded | null>(null),
     [showPastTransits, setShowPastTransits] = useState(false),
     [busy, setBusy] = useState<'first' | Kind | null>(null),
@@ -180,6 +180,7 @@ export default function AstronomyPanel({
           transit: list.transit,
           pastTransit: list.pastTransit,
           elongation: list.elongation,
+          conjunction: list.conjunction,
           seasons: list.seasons,
           apsides: list.apsides,
           next: { solar: list.solar.next, lunar: list.lunar.next },
@@ -866,7 +867,7 @@ export default function AstronomyPanel({
         </div>
         <CalendarBatchTarget.Provider value={batchTarget}>
           <Tabs
-            orientation={compact ? 'horizontal' : 'vertical'}
+            orientation="vertical"
             value={tab}
             onValueChange={(value) => onTabChange(String(value) as PlannerTab)}
             className="settings-tabs"
@@ -883,6 +884,7 @@ export default function AstronomyPanel({
                   ['opposition', '行星冲日'],
                   ['transit', '行星凌日'],
                   ['elongation', '大距'],
+                  ['conjunction', '月球合行星'],
                   ['seasons', '二分二至'],
                 ] as const
               ).map(([kind, label]) => {
@@ -911,6 +913,25 @@ export default function AstronomyPanel({
             </TabsContent>
             <TabsContent value="elongation" className="settings-tab-panel">
               {elongationList()}
+            </TabsContent>
+            <TabsContent value="conjunction" className="settings-tab-panel">
+              {error ? (
+                <p role="alert" className="astro-error">
+                  {t(error)}
+                </p>
+              ) : loaded ? (
+                <>
+                  <LunarConjunctionList
+                    events={loaded.conjunction}
+                    format={format}
+                    onView={viewPlanetEvent}
+                    onGuide={onGuide}
+                  />
+                  {observationPoint}
+                </>
+              ) : (
+                <p className="little-note">{t('正在计算未来天象…')}</p>
+              )}
             </TabsContent>
             <TabsContent value="seasons" className="settings-tab-panel">
               {seasonList()}

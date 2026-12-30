@@ -393,7 +393,7 @@ void test('transit guidance qualifies solar projection and optical filtering in 
 void test('planet planner support is limited to the topics whose dates it computes', () => {
   for (const topic of topicsByCategory('planet-aspect')) {
     const tab = eventPlanetPlannerTab(topic);
-    if (['opposition', 'transit', 'elongation'].includes(topic.id)) {
+    if (['opposition', 'transit', 'elongation', 'conjunction'].includes(topic.id)) {
       assert.equal(tab, topic.id);
       assert.ok(eventAction(topic, 'en').path.includes(`planner=${tab}`));
     } else {
@@ -422,6 +422,7 @@ void test('concept lists exclude dated occurrences and retain planetary planner 
       eventAction(eventTopic('elongation')!, locale).path,
       /planner=elongation$/,
     );
+    assert.match(eventAction(eventTopic('conjunction')!, locale).path, /planner=conjunction$/);
   }
 });
 

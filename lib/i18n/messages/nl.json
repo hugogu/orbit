@@ -1,4 +1,11 @@
 {
+  "月球合行星": "Conjuncties van maan en planeet",
+  "月球与{{name}}合相": "Maan in conjunctie met {{name}}",
+  "地心角距 {{angle}}°": "Geocentrische hoekafstand {{angle}}°",
+  "列出月球与火星、木星、土星各自接下来的两次合相，最晚至 2200 年底。": "Toont voor Mars, Jupiter en Saturnus telkens de volgende twee conjuncties met de maan, tot eind 2200.",
+  "Astronomy Engine 按日期真黄道上的地心视黄经相等计算合相。所列角距是该时刻从地心看到的夹角；最小角距和掩星需分别计算。": "Astronomy Engine berekent wanneer de maan en de planeet dezelfde schijnbare geocentrische lengte hebben in de ware ecliptica van de datum. De hoek geeft hun afstand aan zoals die op dat moment vanuit het aardcentrum wordt gezien. De kleinste afstand en bedekkingen vergen aparte berekeningen.",
+  "当地视角会因月球视差而异，实际可见性取决于高度、天光、地形和天气。三维观测台可放大距离和大小，角距请以数值为准。": "Door maanparallax verschilt het beeld per locatie. Zichtbaarheid hangt af van hoogte, helderheid van de hemel, terrein en weer. Gebruik de numerieke hoekafstand, want het 3D-observatorium kan groottes en afstanden vergroten.",
+  "查询月球与行星合相时间": "Zoek conjuncties van de maan met planeten",
   "{{year}} 年象限仪座流星雨观测预报": "Waarnemingsverwachting voor de Quadrantiden in {{year}}",
   "预报极大（UTC）": "Verwacht maximum (UTC)",
   "英国格林尼治示例时段（UTC）": "Voorbeeldvenster voor Greenwich, Verenigd Koninkrijk (UTC)",

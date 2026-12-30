@@ -20,6 +20,10 @@ import {
   type TimeInterval,
 } from './horizon-intervals';
 import type { EclipseQuery } from './sky-events';
+import {
+  calculateLunarConjunctions,
+  type LunarConjunction,
+} from './lunar-conjunctions';
 
 export type PlannerTab =
   | 'solar'
@@ -27,6 +31,7 @@ export type PlannerTab =
   | 'opposition'
   | 'transit'
   | 'elongation'
+  | 'conjunction'
   | 'seasons';
 export type PlanetEvent = {
   body: string;
@@ -59,6 +64,7 @@ export type PlanetEventList = {
   transit: TransitEvent[];
   pastTransit: TransitEvent[];
   elongation: ElongationEvent[];
+  conjunction: LunarConjunction[];
 };
 const outerPlanets = [
   Body.Mars,
@@ -252,5 +258,6 @@ export function calculatePlanetEvents(query: EclipseQuery): PlanetEventList {
     transit: transit.sort(byTime),
     pastTransit: pastTransit.sort(byTime),
     elongation: greatestElongations(query.start),
+    conjunction: calculateLunarConjunctions(query.start),
   };
 }
