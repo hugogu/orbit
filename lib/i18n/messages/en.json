@@ -2395,5 +2395,13 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Approx. solar longitude (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "As seen from Mars, solar longitudes (Ls) of 0°, 90°, 180° and 270° mark the start of northern spring, summer, autumn and winter, respectively. The southern seasons are opposite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "A Martian year lasts about 687 Earth days. Mars changes speed along its elliptical orbit, so its seasons differ in length. These are astronomical seasons and don’t predict temperatures, dust storms or changes to the polar caps."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "A Martian year lasts about 687 Earth days. Mars changes speed along its elliptical orbit, so its seasons differ in length. These are astronomical seasons and don’t predict temperatures, dust storms or changes to the polar caps.",
+  "从地球看伽利略卫星": "Galilean moons from Earth",
+  "左右翻转": "Flip left to right",
+  "上下翻转": "Flip top to bottom",
+  "角距以角秒（″）表示，角距与方向以木星中心为准。": "Angular separations in arcseconds (″) and directions are relative to Jupiter’s center.",
+  "投影在木星盘面前": "Projected in front of Jupiter",
+  "被木星完全遮挡": "Fully hidden behind Jupiter",
+  "被木星部分遮挡": "Partly hidden behind Jupiter",
+  "这是含光行时的近似地心示意。木星盘面按圆形处理，卫星符号放大。未计算木星阴影、当地能见度或精确事件时刻。不同仪器的成像方向可能不同。": "This approximate view from Earth’s center accounts for light travel time. Jupiter’s disc is circular and moon markers are enlarged. It omits Jupiter’s shadow, local visibility and exact event times. Image orientation depends on the instrument."
 }

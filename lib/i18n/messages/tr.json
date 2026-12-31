@@ -2395,5 +2395,13 @@
   "冬季": "Kış",
   "太阳经度 Ls（约）": "Yaklaşık Güneş boylamı (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Mars’tan bakıldığında 0°, 90°, 180° ve 270° Güneş boylamları (Ls), kuzey yarımkürede sırasıyla ilkbahar, yaz, sonbahar ve kışın başlangıcını gösterir. Güney yarımkürede mevsimler tersine döner.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Bir Mars yılı yaklaşık 687 Dünya günü sürer. Mars’ın eliptik yörüngesindeki hızı değiştiği için mevsimlerin süreleri farklıdır. Bu astronomik mevsimler sıcaklıkları, toz fırtınalarını veya kutup buzullarındaki değişimleri öngörmez."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Bir Mars yılı yaklaşık 687 Dünya günü sürer. Mars’ın eliptik yörüngesindeki hızı değiştiği için mevsimlerin süreleri farklıdır. Bu astronomik mevsimler sıcaklıkları, toz fırtınalarını veya kutup buzullarındaki değişimleri öngörmez.",
+  "从地球看伽利略卫星": "Dünya’dan Galilei uyduları",
+  "左右翻转": "Sağı ve solu çevir",
+  "上下翻转": "Üstü ve altı çevir",
+  "角距以角秒（″）表示，角距与方向以木星中心为准。": "Yay saniyesi (″) cinsinden açısal uzaklıklar ve yönler Jüpiter’in merkezine göre ölçülür.",
+  "投影在木星盘面前": "Jüpiter diskinin önünde",
+  "被木星完全遮挡": "Jüpiter’in arkasında tamamen gizli",
+  "被木星部分遮挡": "Jüpiter’in arkasında kısmen gizli",
+  "这是含光行时的近似地心示意。木星盘面按圆形处理，卫星符号放大。未计算木星阴影、当地能见度或精确事件时刻。不同仪器的成像方向可能不同。": "Dünya’nın merkezinden bu yaklaşık görünüm ışığın yolculuk süresini hesaba katar. Jüpiter’in diski daireseldir ve uydu simgeleri büyütülmüştür. Jüpiter’in gölgesi, yerel görünürlük ve olayların kesin zamanları hesaplanmaz. Görüntünün yönü gözlem aracına bağlıdır."
 }

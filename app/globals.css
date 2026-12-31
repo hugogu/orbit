@@ -6398,3 +6398,106 @@ html.night-vision :focus-visible { outline: 2px solid #fff !important; outline-o
 .sky-events-heading .sky-event-batch {
   margin-bottom: 0;
 }
+
+.galilean-moon-view {
+  margin: 0.9rem 0;
+  border: 1px solid rgba(160, 185, 225, 0.24);
+  border-radius: 0.65rem;
+}
+
+.galilean-moon-view > summary {
+  padding: 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.galilean-moon-content {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0 0.75rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #b7c5dd;
+}
+
+.galilean-moon-content time {
+  font-variant-numeric: tabular-nums;
+}
+
+.galilean-moon-chart {
+  display: block;
+  width: 100%;
+  border-radius: 0.35rem;
+  background: #0c1525;
+}
+
+.galilean-moon-chart path {
+  stroke: #54637b;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.galilean-moon-chart circle {
+  fill: #d7b78d;
+}
+
+.galilean-moon-chart text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 12px;
+}
+
+.galilean-moon-chart text:not(.galilean-moon-marker) {
+  fill: #c8d6ed;
+  font-size: 11px;
+}
+
+.galilean-moon-marker {
+  paint-order: stroke;
+  stroke: #0c1525;
+  stroke-width: 2px;
+}
+
+.galilean-moon-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.galilean-moon-controls button {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #54637b;
+  border-radius: 0.35rem;
+  color: #dce8f8;
+}
+
+.galilean-moon-controls button[aria-pressed='true'] {
+  border-color: #9dc5ff;
+  background: #25415f;
+}
+
+.galilean-moon-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid rgba(160, 185, 225, 0.18);
+}
+
+.galilean-moon-list strong {
+  color: #e3edff;
+}
+
+.galilean-moon-list small {
+  display: block;
+  font-size: inherit;
+}
+
+.galilean-moon-distance {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
