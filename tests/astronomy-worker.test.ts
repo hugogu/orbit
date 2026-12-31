@@ -8,10 +8,15 @@ import {
 import type { PlanetEventList } from '../lib/planet-events';
 import type { SeasonEvent } from '../lib/season-events';
 import type { EarthApsis } from '../lib/earth-apsides';
+import type { SaturnRingCrossing } from '../lib/saturn-ring-crossings';
 
 type Reply = {
   result?: EclipseList &
-    PlanetEventList & { seasons: SeasonEvent[]; apsides: EarthApsis[] };
+    PlanetEventList & {
+      seasons: SeasonEvent[];
+      apsides: EarthApsis[];
+      ringCrossings: SaturnRingCrossing[];
+    };
   error?: string;
 };
 
@@ -42,6 +47,12 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     assert.equal(initial.result.transit.length, 4);
     assert.equal(initial.result.pastTransit.length, 2);
     assert.equal(initial.result.elongation.length, 6);
+    assert.deepEqual(
+      initial.result.ringCrossings.map(({ peak }) =>
+        new Date(peak).toISOString().slice(0, 10),
+      ),
+      ['2038-10-15', '2039-04-01', '2039-07-09'],
+    );
     const mercury = initial.result.pastTransit.find(({ body }) => body === 'mercury');
     assert.deepEqual(mercury?.horizonWindows, []);
 
@@ -50,6 +61,7 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     } as MessageEvent<EclipseQuery>);
     const changedPlace = replies.pop()?.result;
     assert.deepEqual(changedPlace?.elongation, initial.result.elongation);
+    assert.deepEqual(changedPlace?.ringCrossings, initial.result.ringCrossings);
     const firstOpposition = initial.result.opposition[0];
     const westOpposition = changedPlace?.opposition[0];
     assert.ok(westOpposition);
@@ -91,6 +103,7 @@ void test('the worker returns planets on opening and only eclipses on follow-up 
     assert.deepEqual(page.result.elongation, []);
     assert.deepEqual(page.result.seasons, []);
     assert.deepEqual(page.result.apsides, []);
+    assert.deepEqual(page.result.ringCrossings, []);
     for (const kind of ['solar', 'lunar'] as const) {
       assert.equal(page.result[kind].events.length, query.count);
       assert.ok(page.result[kind].events.every((event) => event.peak >= start));

@@ -2,6 +2,23 @@ import type { ReactNode } from 'react';
 import { Angle, CircleDot, Eclipse, Moon, Orbit, Sun } from 'lucide-react';
 import type { PlannerTab } from '../lib/planet-events';
 
+function SaturnIcon({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      {planets.saturn}
+    </svg>
+  );
+}
+
 export const eventIcons = {
   solar: Eclipse,
   lunar: Moon,
@@ -9,6 +26,7 @@ export const eventIcons = {
   transit: CircleDot,
   elongation: Angle,
   seasons: Sun,
+  'ring-crossing': SaturnIcon,
 };
 
 const planets: Record<string, ReactNode> = {

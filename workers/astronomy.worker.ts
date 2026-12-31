@@ -2,6 +2,8 @@ import { calculateEclipseList, type EclipseQuery } from '../lib/sky-events';
 import { calculatePlanetEvents } from '../lib/planet-events';
 import { calculateSeasonEvents } from '../lib/season-events';
 import { calculateEarthApsides } from '../lib/earth-apsides';
+import { calculateSaturnRingCrossings } from '../lib/saturn-ring-crossings';
+
 self.onmessage = (event: MessageEvent<EclipseQuery>) => {
   try {
     self.postMessage({
@@ -15,11 +17,13 @@ self.onmessage = (event: MessageEvent<EclipseQuery>) => {
               elongation: [],
               seasons: [],
               apsides: [],
+              ringCrossings: [],
             }
           : {
               ...calculatePlanetEvents(event.data),
               seasons: calculateSeasonEvents(event.data.start),
               apsides: calculateEarthApsides(event.data.start),
+              ringCrossings: calculateSaturnRingCrossings(event.data.start),
             }),
       },
     });
