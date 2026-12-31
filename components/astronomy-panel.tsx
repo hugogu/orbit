@@ -7,6 +7,7 @@ import SkyEventRow, { eventIcons } from './sky-event-row';
 import LunarEclipseContacts from './lunar-eclipse-contacts';
 import PlanetTransitCircumstances from './planet-transit-circumstances';
 import SolarEclipsePhase from './solar-eclipse-phase';
+import EclipseLunationComparison from './eclipse-lunation-comparison';
 import { Dialog, DialogContent, DialogDescription } from './ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import {
@@ -335,6 +336,14 @@ export default function AstronomyPanel({
             </button>
           )}
         </div>
+      )}
+      {kind === 'solar' && (
+        <EclipseLunationComparison
+          key={event.peak}
+          peak={event.peak}
+          utcOffset={answered.utcOffset}
+          format={format}
+        />
       )}
     </SkyEventRow>
   );

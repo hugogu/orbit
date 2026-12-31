@@ -3267,6 +3267,33 @@ details[open] > .detail-toggle::before {
   border-top: 1px solid #ffffff12;
   color: #cbd8e6;
 }
+.eclipse-lunations {
+  margin-top: 10px;
+  border-top: 1px solid #ffffff12;
+}
+.eclipse-lunations > summary {
+  align-content: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: #ead5ad;
+}
+.eclipse-lunation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 8px;
+}
+.eclipse-lunation-list li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.eclipse-lunations a {
+  text-decoration: underline;
+}
 .sky-event-local-view {
   min-height: 44px;
   margin-top: 8px;
