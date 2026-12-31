@@ -2395,5 +2395,11 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitudine solare appross. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Viste da Marte, le longitudini solari (Ls) di 0°, 90°, 180° e 270° segnano l’inizio di primavera, estate, autunno e inverno nell’emisfero nord. Nell’emisfero sud le stagioni sono invertite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari.",
+  "土星环面": "Anelli di Saturno",
+  "地球穿越土星环面": "La Terra attraversa il piano degli anelli di Saturno",
+  "穿越时，从地心看土星环近乎侧立。太阳穿越环面则改变哪一面被照亮。日期是计入光行时的模型估计。": "Durante il passaggio, gli anelli di Saturno appaiono quasi di taglio dal centro della Terra. Il passaggio del Sole cambia il lato illuminato. Le date del modello tengono conto del tempo di propagazione della luce.",
+  "太阳角距不能判断当地可见性。绝不要用光学设备朝太阳方向搜寻土星。": "La sola distanza angolare dal Sole non determina la visibilità locale. Non puntare mai strumenti ottici verso il Sole mentre cerchi Saturno.",
+  "接近太阳": "Vicino al Sole",
+  "太阳角距 {{angle}}°": "Distanza angolare dal Sole {{angle}}°"
 }

@@ -1,8 +1,9 @@
 import { MathUtils, Vector3 } from 'three';
 
+type Alignment = 'opposition' | 'transit' | 'elongation';
 export type PlanetEventView = {
   body: string;
-  kind: 'opposition' | 'transit' | 'elongation';
+  kind: Alignment | 'ring-crossing';
 };
 export type FramingSphere = { center: Vector3; radius: number };
 
@@ -16,7 +17,7 @@ export function framePlanetEvent({
   aspect,
   compact,
 }: {
-  kind: PlanetEventView['kind'];
+  kind: Alignment;
   sun: FramingSphere;
   earth: FramingSphere;
   planet: FramingSphere;

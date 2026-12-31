@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { bodies, type RegionId, type ScaleMode } from '@/lib/solar';
-import { planetPosition, bodyOrientation } from '@/lib/ephemeris';
+import { planetPosition, bodyOrientation, sceneVector } from '@/lib/ephemeris';
+import { saturnSightline } from '@/lib/saturn-ring-crossings';
 import { cameraLimits, cameraNavigationChanged } from '@/lib/camera-navigation';
 import {
   framePlanetEvent,
@@ -1272,27 +1273,36 @@ export default function SolarScene({
         // Keep sharing relative to the ordinary body framing, so the same
         // camera pose also restores on a link without a planner intent.
         framingDistance = targetDistance;
-        eventFrame =
-          eventView && body
-            ? framePlanetEvent({
-                kind: eventView.kind,
-                sun: {
-                  center: roots.get('sun')!.position,
-                  radius: displayRadius('sun', s.scale, s.realSizes) * 1.3,
-                },
-                earth: {
-                  center: roots.get('earth')!.position,
-                  radius: displayRadius('earth', s.scale, s.realSizes),
-                },
-                planet: {
-                  center: roots.get(body.id)!.position,
-                  radius: radius * (body.id === 'saturn' ? 2.4 : 1),
-                },
-                fov: camera.fov,
-                aspect: camera.aspect,
-                compact: height <= 720,
-              })
-            : null;
+        if (eventView?.kind === 'ring-crossing') {
+          const target = roots.get('saturn')!.position;
+          const distance = (radius * 10) / Math.min(1, camera.aspect);
+          // Look from Earth's physical direction even when the displayed orbits are compressed.
+          const sightline = sceneVector(saturnSightline(time));
+          const offset = new THREE.Vector3(...sightline).setLength(-distance);
+          eventFrame = { target, offset, distance };
+        } else {
+          eventFrame =
+            eventView && body
+              ? framePlanetEvent({
+                  kind: eventView.kind,
+                  sun: {
+                    center: roots.get('sun')!.position,
+                    radius: displayRadius('sun', s.scale, s.realSizes) * 1.3,
+                  },
+                  earth: {
+                    center: roots.get('earth')!.position,
+                    radius: displayRadius('earth', s.scale, s.realSizes),
+                  },
+                  planet: {
+                    center: roots.get(body.id)!.position,
+                    radius: radius * (body.id === 'saturn' ? 2.4 : 1),
+                  },
+                  fov: camera.fov,
+                  aspect: camera.aspect,
+                  compact: height <= 720,
+                })
+              : null;
+        }
         if (eventFrame) targetDistance = eventFrame.distance;
         const limits = cameraLimits(s, radius, !!selectedAsteroid);
         controls.minDistance = limits.minDistance;

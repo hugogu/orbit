@@ -2277,7 +2277,7 @@ function ObservatoryView() {
         onSeek={seekTime}
       />
       <AstronomyPanel
-        open={astronomy}
+        open={astronomy && tab !== 'sandbox'}
         onOpenChange={(open) => {
           setAstronomy(open);
           if (!open) {

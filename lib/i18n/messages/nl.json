@@ -2395,5 +2395,11 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Zonnelengte (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vanaf Mars gezien markeren zonnelengtes (Ls) van 0°, 90°, 180° en 270° het begin van de lente, zomer, herfst en winter op het noordelijk halfrond. Op het zuidelijk halfrond zijn de seizoenen omgekeerd.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen.",
+  "土星环面": "Ringen van Saturnus",
+  "地球穿越土星环面": "De aarde kruist het ringvlak van Saturnus",
+  "穿越时，从地心看土星环近乎侧立。太阳穿越环面则改变哪一面被照亮。日期是计入光行时的模型估计。": "Tijdens de kruising zien we de ringen vanuit het middelpunt van de aarde vrijwel op hun kant. Als de zon het ringvlak kruist, wisselt de verlichte zijde. De modeltijden houden rekening met de lichtlooptijd.",
+  "太阳角距不能判断当地可见性。绝不要用光学设备朝太阳方向搜寻土星。": "De hoekafstand tot de zon alleen bepaalt de plaatselijke zichtbaarheid niet. Beweeg optische apparatuur nooit in de richting van de zon bij het zoeken naar Saturnus.",
+  "接近太阳": "Dicht bij de zon",
+  "太阳角距 {{angle}}°": "Hoekafstand tot de zon {{angle}}°"
 }

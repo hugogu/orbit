@@ -1,5 +1,4 @@
 'use client';
-import { useCompactLayout } from '@/hooks/use-compact-layout';
 import PanelTitle from './panel-title';
 import { useI18n } from '../lib/i18n/provider';
 import { useEffect, useRef, useState } from 'react';
@@ -27,6 +26,7 @@ import { catalogEntry, eventDetailsPath } from '../lib/seo';
 import { occurrenceForPlanetEvent } from '../lib/event-occurrences';
 import type { PlanetEventView } from '../lib/planet-event-view';
 import type { SeasonEvent } from '../lib/season-events';
+import type { SaturnRingCrossing } from '../lib/saturn-ring-crossings';
 import type { EarthApsis } from '../lib/earth-apsides';
 import {
   calendarEntry,
@@ -43,8 +43,11 @@ import {
 import AstronomyWorker from '../workers/astronomy.worker?worker';
 
 type Kind = 'solar' | 'lunar';
-type PlannerList = EclipseList &
-  PlanetEventList & { seasons: SeasonEvent[]; apsides: EarthApsis[] };
+type PlannerList = EclipseList & PlanetEventList & {
+  seasons: SeasonEvent[];
+  apsides: EarthApsis[];
+  ringCrossings: SaturnRingCrossing[];
+};
 type Loaded = PlanetEventList & {
   /** The moment and place these events answer. */
   query: EclipseQuery;
@@ -52,6 +55,7 @@ type Loaded = PlanetEventList & {
   lunar: SkyEvent[];
   seasons: SeasonEvent[];
   apsides: EarthApsis[];
+  ringCrossings: SaturnRingCrossing[];
   next: Record<Kind, number | null>;
 };
 const samePlace = (a: SkyLocation, b: SkyLocation) =>
@@ -77,6 +81,7 @@ function stillAnswers(
     loaded.elongation[0]?.peak ?? Infinity,
     loaded.seasons[0]?.peak ?? Infinity,
     loaded.apsides[0]?.peak ?? Infinity,
+    loaded.ringCrossings[0]?.peak ?? Infinity,
   );
   return start >= loaded.query.start && start <= first;
 }
@@ -111,7 +116,6 @@ export default function AstronomyPanel({
   referenceSite?: string;
 }) {
   const { t, locale } = useI18n();
-  const compact = useCompactLayout();
   const [loaded, setLoaded] = useState<Loaded | null>(null),
     [showPastTransits, setShowPastTransits] = useState(false),
     [busy, setBusy] = useState<'first' | Kind | null>(null),
@@ -182,6 +186,7 @@ export default function AstronomyPanel({
           elongation: list.elongation,
           seasons: list.seasons,
           apsides: list.apsides,
+          ringCrossings: list.ringCrossings,
           next: { solar: list.solar.next, lunar: list.lunar.next },
         }),
       );
@@ -210,13 +215,13 @@ export default function AstronomyPanel({
   // the place the list was computed for, not whatever the app holds now. They
   // rejoin when the panel is reopened, where a changed place recalculates.
   const answered: SkyLocation = loaded?.query ?? location;
-  const format = (ms: number) =>
+  const format = (ms: number, offset = answered.utcOffset) =>
     new Intl.DateTimeFormat(locale, {
       dateStyle: 'medium',
       timeStyle: 'short',
       hourCycle: 'h23',
       timeZone: 'UTC',
-    }).format(ms + answered.utcOffset * 3600000);
+    }).format(ms + offset * 3600000);
   const labels = calendarLabels(t);
   const observationPoint = (
     <p className="little-note">
@@ -690,6 +695,54 @@ export default function AstronomyPanel({
       </>
     );
   };
+  const ringCrossingList = () => {
+    if (error)
+      return (
+        <p role="alert" className="astro-error">
+          {t(error)}
+        </p>
+      );
+    if (!loaded) return <p className="little-note">{t('正在计算未来天象…')}</p>;
+    const degrees = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+    const title = t('地球穿越土星环面');
+    return (
+      <>
+        <p className="little-note">
+          {t('穿越时，从地心看土星环近乎侧立。太阳穿越环面则改变哪一面被照亮。日期是计入光行时的模型估计。')}
+        </p>
+        <p className="little-note">
+          {t('太阳角距不能判断当地可见性。绝不要用光学设备朝太阳方向搜寻土星。')}
+        </p>
+        {loaded.ringCrossings.length ? (
+          <div className="sky-results">
+            {loaded.ringCrossings.map(({ peak, elongation }) => {
+              const local = `${format(peak)} ${utcOffsetLabel(answered.utcOffset)}`;
+              return (
+                <SkyEventRow
+                  key={peak}
+                  kind="ring-crossing"
+                  title={title}
+                  peak={peak}
+                  timeLabel={local}
+                  visibleLabel={elongation < 30 ? t('接近太阳') : undefined}
+                  viewLabel={t('查看{{event}}，{{time}}', {
+                    event: title,
+                    time: local,
+                  })}
+                  onView={() => viewPlanetEvent(peak, 'saturn', 'ring-crossing')}
+                >
+                  <p>{format(peak, 0)} UTC</p>
+                  <p>{t('太阳角距 {{angle}}°', { angle: degrees.format(elongation) })}</p>
+                </SkyEventRow>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="little-note">{t('在支持的日期范围内未找到下一次。')}</p>
+        )}
+      </>
+    );
+  };
   const [batchTarget, setBatchTarget] = useState<HTMLDivElement | null>(null);
   const seasonList = () => {
     if (error)
@@ -866,7 +919,7 @@ export default function AstronomyPanel({
         </div>
         <CalendarBatchTarget.Provider value={batchTarget}>
           <Tabs
-            orientation={compact ? 'horizontal' : 'vertical'}
+            orientation="vertical"
             value={tab}
             onValueChange={(value) => onTabChange(String(value) as PlannerTab)}
             className="settings-tabs"
@@ -884,6 +937,7 @@ export default function AstronomyPanel({
                   ['transit', '行星凌日'],
                   ['elongation', '大距'],
                   ['seasons', '二分二至'],
+                  ['ring-crossing', '土星环面'],
                 ] as const
               ).map(([kind, label]) => {
                 const Icon = eventIcons[kind];
@@ -914,6 +968,9 @@ export default function AstronomyPanel({
             </TabsContent>
             <TabsContent value="seasons" className="settings-tab-panel">
               {seasonList()}
+            </TabsContent>
+            <TabsContent value="ring-crossing" className="settings-tab-panel">
+              {ringCrossingList()}
             </TabsContent>
           </Tabs>
         </CalendarBatchTarget.Provider>
