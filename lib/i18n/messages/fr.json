@@ -2395,5 +2395,13 @@
   "冬季": "Hiver",
   "太阳经度 Ls（约）": "Longitude solaire approx. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vues depuis Mars, les longitudes solaires (Ls) de 0°, 90°, 180° et 270° marquent le début du printemps, de l’été, de l’automne et de l’hiver dans l’hémisphère nord. Les saisons sont inversées dans l’hémisphère sud.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Une année martienne dure environ 687 jours terrestres. La vitesse de Mars varie le long de son orbite elliptique, d’où des saisons de durées différentes. Ces saisons astronomiques ne prédisent ni les températures, ni les tempêtes de poussière, ni les variations des calottes polaires."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Une année martienne dure environ 687 jours terrestres. La vitesse de Mars varie le long de son orbite elliptique, d’où des saisons de durées différentes. Ces saisons astronomiques ne prédisent ni les températures, ni les tempêtes de poussière, ni les variations des calottes polaires.",
+  "从地球看伽利略卫星": "Lunes galiléennes vues de la Terre",
+  "左右翻转": "Inverser gauche et droite",
+  "上下翻转": "Inverser haut et bas",
+  "角距以角秒（″）表示，角距与方向以木星中心为准。": "Les séparations en secondes d’arc (″) et les directions sont mesurées depuis le centre de Jupiter.",
+  "投影在木星盘面前": "Projetée devant Jupiter",
+  "被木星完全遮挡": "Entièrement masquée par Jupiter",
+  "被木星部分遮挡": "Partiellement masquée par Jupiter",
+  "这是含光行时的近似地心示意。木星盘面按圆形处理，卫星符号放大。未计算木星阴影、当地能见度或精确事件时刻。不同仪器的成像方向可能不同。": "Cette vue approximative depuis le centre de la Terre tient compte du temps de trajet de la lumière. Le disque de Jupiter est circulaire et les symboles des lunes sont agrandis. L’ombre de Jupiter, la visibilité locale et les heures exactes des événements ne sont pas calculées. L’orientation de l’image dépend de l’instrument."
 }

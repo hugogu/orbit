@@ -63,6 +63,7 @@ import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
 import VenusPhase from '@/components/venus-phase';
+import GalileanMoonView from '@/components/galilean-moon-view';
 import MarsSeasons from '@/components/mars-seasons';
 import BodyPreviewCard, { BodyPortrait } from '@/components/body-preview-card';
 import BodyTextureBadge from '@/components/body-texture-badge';
@@ -1230,6 +1231,9 @@ function ObservatoryView() {
       </div>
       {layers && <InteriorButton onOpen={openInterior} />}
       <p className="description">{t(body.description)}</p>
+      {body.id === 'jupiter' && tab !== 'sandbox' && time !== null && (
+        <GalileanMoonView time={time} />
+      )}
       {body.id === 'venus' && tab !== 'sandbox' && time !== null && (
         <VenusPhase time={time} />
       )}
