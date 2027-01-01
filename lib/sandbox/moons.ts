@@ -18,7 +18,7 @@
 import { Body as AstroBody, MassProduct } from 'astronomy-engine';
 import { AU_KM, moonRadii } from '../eclipse-shadows';
 import { orbitingMoons, type OrbitingMoon } from '../moon-orbits';
-import { moonVectorKm } from '../satellite-elements';
+import { moonStateKm } from '../satellite-elements';
 import { GRAVITY, SOLAR_MASS_KG, type Vec3 } from './physics';
 
 /** GM in km³/s², JPL Solar System Dynamics satellite physical parameters. */
@@ -64,26 +64,14 @@ export const sandboxMoons: SandboxMoon[] = orbitingMoons.flatMap((moon) => {
     : [{ ...moon, massKg, radiusKm: moonRadii[moon.en] }];
 });
 
-/** Half the interval the velocity is differenced over, in days. */
-const DIFFERENCE_DAYS = 1e-3;
-
-/**
- * A moon's place and motion relative to its planet, in AU and AU/day on the
- * scene axes. The velocity is differenced from the very positions the
- * explorer draws rather than read from a published one: Astronomy Engine's
- * Galilean velocities trail the derivative of its positions by about 0.03%,
- * and the mean-element moons publish none.
- */
+/** Planet-relative state in AU and AU/day on the fixed scene axes. */
 export function moonState(
   moon: OrbitingMoon,
   days: number,
 ): { position: Vec3; velocity: Vec3 } {
-  const here = moonVectorKm(moon, days);
-  const before = moonVectorKm(moon, days - DIFFERENCE_DAYS);
-  const after = moonVectorKm(moon, days + DIFFERENCE_DAYS);
-  const motion = after.sub(before).divideScalar(2 * DIFFERENCE_DAYS);
+  const { position, velocity } = moonStateKm(moon, days);
   return {
-    position: [here.x / AU_KM, here.y / AU_KM, here.z / AU_KM],
-    velocity: [motion.x / AU_KM, motion.y / AU_KM, motion.z / AU_KM],
+    position: [position.x / AU_KM, position.y / AU_KM, position.z / AU_KM],
+    velocity: [velocity.x / AU_KM, velocity.y / AU_KM, velocity.z / AU_KM],
   };
 }

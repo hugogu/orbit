@@ -4045,6 +4045,116 @@ details[open] > .detail-toggle::before {
 .moon-details .moon-back-action {
   margin: 22px 0 16px;
 }
+.triton-orbit {
+  margin: -12px 0 24px;
+}
+.triton-orbit > summary {
+  min-height: 44px;
+}
+.triton-orbit p {
+  margin: 10px 0;
+  color: #aab7c9;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.triton-diagram {
+  --neptune-spin-color: #9dcaff;
+  --triton-orbit-color: #edd2a3;
+  position: relative;
+  width: min(100%, 208px);
+  aspect-ratio: 1;
+  margin: 4px auto;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  background: #080f1c;
+}
+.triton-orbit-line,
+.triton-spin-line,
+.triton-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.triton-orbit-line,
+.triton-spin-line {
+  border: 1px solid;
+  border-radius: 50%;
+}
+.triton-orbit-line {
+  border-color: #aa987b;
+}
+.triton-spin-line {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  color: var(--neptune-spin-color);
+  background: #132d50;
+}
+.triton-spin-line svg {
+  width: 16px;
+  height: 16px;
+}
+.triton-marker {
+  display: grid;
+  place-items: center;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: currentColor;
+}
+.triton-marker svg {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+}
+.triton-marker-spin {
+  color: var(--neptune-spin-color);
+}
+.triton-marker-moon {
+  color: var(--triton-orbit-color);
+}
+.triton-orbit-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.triton-orbit-controls p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.triton-orbit-controls svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: #9dcaff;
+}
+.triton-orbit-controls button {
+  min-height: 44px;
+}
+.triton-orbit-controls button[aria-pressed='true'] {
+  border-color: #9dcaff;
+}
+.triton-orbit-legend {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.triton-orbit-legend div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+.triton-orbit-legend dt {
+  color: #dce5f1;
+}
+.triton-orbit-legend dd {
+  color: #aab7c9;
+}
 .comet-actions {
   display: grid;
   gap: 8px;
