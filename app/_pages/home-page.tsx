@@ -59,6 +59,7 @@ import LanguagePicker from '../../components/language-picker';
 import HomeOverview from '../../components/home-overview';
 import SolarScene, { type SceneHandle } from '@/components/solar-scene';
 import MoonGuide from '@/components/moon-guide';
+import TritonOrbit from '@/components/triton-orbit';
 import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
@@ -1017,7 +1018,7 @@ function ObservatoryView() {
       }
       if (
         e.target instanceof HTMLElement &&
-        (e.target.matches('input,select,button,[role="slider"]') ||
+        (e.target.matches('input,select,button,summary,[role="slider"]') ||
           e.target.closest('[role="dialog"]'))
       )
         return;
@@ -1465,6 +1466,9 @@ function ObservatoryView() {
           setSystemView(true);
         }}
       />
+      {body.id === 'neptune' && tab !== 'sandbox' && time !== null && (
+        <TritonOrbit time={time} />
+      )}
       <CuriositySource
         id={body.id}
         index={curiosityPicks[body.id]}

@@ -81,6 +81,18 @@ export function moonVectorKm(moon: OrbitingMoon, days: number): Vector3 {
   ).multiplyScalar(semimajor / moon.distance);
 }
 
+/** Planet-relative position and velocity in km and km/day on the fixed scene axes. */
+export function moonStateKm(moon: OrbitingMoon, days: number) {
+  // Difference the same positions the scene draws, including for the models
+  // whose published velocities differ from the derivatives of their positions.
+  const halfStepDays = 1e-3;
+  const position = moonVectorKm(moon, days);
+  const velocity = moonVectorKm(moon, days + halfStepDays)
+    .sub(moonVectorKm(moon, days - halfStepDays))
+    .divideScalar(2 * halfStepDays);
+  return { position, velocity };
+}
+
 export function moonSemimajorKm(moon: OrbitingMoon) {
   return preciseAxes[moon.en] ?? elements[moon.en][0];
 }
