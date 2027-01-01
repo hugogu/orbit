@@ -5976,6 +5976,60 @@ html:lang(en) .moon-children button > span:last-child {
 .ground-controls .ground-guide-note { margin: 3px 0 0; }
 .ground-correction { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #b7c5ce; }
 .ground-correction input { width: 70px; padding: 5px; background: #101923; border: 1px solid #34424d; border-radius: 5px; }
+.polaris-guide {
+  margin-block: 4px;
+}
+.polaris-guide > button {
+  min-height: 44px;
+  max-width: 100%;
+  text-align: start;
+}
+.polaris-guide > [aria-expanded='true']::before {
+  transform: rotate(90deg);
+}
+.polaris-guide .jump-button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+.polaris-guide .jump-button:disabled {
+  opacity: 0.5;
+}
+.polaris-guide-steps {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+  margin-block: 4px;
+}
+.polaris-guide-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  color: #b7eef5;
+}
+.polaris-guide-marker::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 3px #020408;
+}
+.polaris-guide-marker span {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #080d16d9;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.polaris-guide-marker .align-left {
+  left: auto;
+  right: 6px;
+}
 .ground-body-label { pointer-events: none; }
 .horizon-label { position: absolute; top: 0; left: 0; color: #8bb7b5; font-size: 13px; letter-spacing: 0.12em; padding-bottom: 6px; text-shadow: 0 1px 6px #000; }
 .scene-labels[hidden], .ground-labels[hidden] { display: none; }
@@ -6014,7 +6068,7 @@ html:lang(en) .moon-children button > span:last-child {
   }
 }
 .ground-controls-heading strong,
-.ground-controls-heading > span { white-space: nowrap; }
+.ground-controls-heading > span { min-width: 0; overflow-wrap: anywhere; }
 .ground-sensor-status { display: block; }
 .ground-direction-status { display: block; font-variant-numeric: tabular-nums; color: #e6d2a6; }
 .ground-twilight-status { display: block; }

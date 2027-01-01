@@ -64,6 +64,7 @@ import { createSunEffects } from './sun-effects';
 import { createObserverMarker, observerViewDirection } from './observer-marker';
 import { createSceneLabel, createSceneLabelOcclusion } from './scene-label';
 import { createStarField } from './star-field';
+import type { PolarisGuideStatus } from '@/lib/polaris-guide';
 import type { NamedStar } from '@/lib/named-stars';
 import { createInteriorScene, type InteriorState } from './interior-scene';
 import { createGroundSky } from './ground-sky';
@@ -100,6 +101,7 @@ export type SceneState = {
   reset: number;
   top: boolean;
   ground: boolean;
+  polarisGuide: boolean;
   attitude: React.RefObject<THREE.Quaternion | null>;
   cometId: string | null;
   cometClose: boolean;
@@ -137,6 +139,7 @@ export type SceneHandle = {
   pose: () => CameraPose;
   time: () => number;
   pointAtGroundBody: (id: string) => void;
+  centerPolarisGuide: () => void;
 };
 export default function SolarScene({
   state,
@@ -145,6 +148,7 @@ export default function SolarScene({
   onAssetStatus,
   onBodyTextureChange,
   onGroundDirection,
+  onPolarisStatus,
   onSelectStar,
   sceneRef,
 }: {
@@ -153,7 +157,11 @@ export default function SolarScene({
   onTime: (days: number) => void;
   onAssetStatus: (message: string) => void;
   onBodyTextureChange: (texture: BodyTextureInfo | null) => void;
-  onGroundDirection?: (direction: { azimuth: number; altitude: number }) => void;
+  onGroundDirection?: (direction: {
+    azimuth: number;
+    altitude: number;
+  }) => void;
+  onPolarisStatus: (status: PolarisGuideStatus) => void;
   onSelectStar: (star: NamedStar) => void;
   sceneRef?: React.RefObject<SceneHandle | null>;
 }) {
@@ -166,6 +174,7 @@ export default function SolarScene({
       onAssetStatus,
       onBodyTextureChange,
       onGroundDirection,
+      onPolarisStatus,
       onSelectStar,
       sceneRef,
       t,
@@ -180,6 +189,7 @@ export default function SolarScene({
       onAssetStatus,
       onBodyTextureChange,
       onGroundDirection,
+      onPolarisStatus,
       onSelectStar,
       sceneRef,
       t,
@@ -193,6 +203,7 @@ export default function SolarScene({
     onAssetStatus,
     onBodyTextureChange,
     onGroundDirection,
+    onPolarisStatus,
     onSelectStar,
     sceneRef,
     t,
@@ -299,6 +310,7 @@ export default function SolarScene({
       skyLabelLayer,
       (message) => latest.current.onAssetStatus(message),
       (star) => latest.current.onSelectStar(star),
+      (status) => latest.current.onPolarisStatus(status),
     );
     textureManager.register('stars_milky_way', (texture) =>
       starField.setPanorama(texture),
@@ -973,9 +985,12 @@ export default function SolarScene({
           lastScale = '' as ScaleMode;
         }
       }
+      const polarisGuide = s.ground && s.polarisGuide && !sandbox;
+      const years = days / JULIAN_YEAR_DAYS;
       starField.update(renderer.getPixelRatio(), {
         stars: s.stars,
         ground: s.ground,
+        polarisGuide,
         figures: s.stars && s.constellations && !s.region && !s.interior,
         galaxy: s.galaxy,
         // Proper motion is published per Julian year, which is also how the
@@ -1004,6 +1019,15 @@ export default function SolarScene({
           dt,
           s.shadows,
         );
+        if (polarisGuide)
+          starField.projectPolarisGuide(
+            groundSky.camera,
+            width,
+            height,
+            groundSky.up(),
+            years,
+            groundSky.isDirectionOccluded,
+          );
         renderer.render(scene, groundSky.camera);
         starField.project(
           groundSky.camera,
@@ -1017,6 +1041,7 @@ export default function SolarScene({
           height,
           s.labels,
           groundSky.isDirectionOccluded,
+          !polarisGuide,
         );
         if (now - lastReport > 350) {
           latest.current.onTime(time);
@@ -1526,8 +1551,15 @@ export default function SolarScene({
         },
         time: () => time,
         pointAtGroundBody: (id) => groundSky.pointAt(id),
+        centerPolarisGuide: () => {
+          const directions = starField.polarisDirections();
+          if (directions.length) groundSky.pointAt(directions);
+        },
         pose: (): CameraPose => {
-          const pan = controls.target.clone().sub(newTarget).divideScalar(framingDistance || 1);
+          const pan = controls.target
+            .clone()
+            .sub(newTarget)
+            .divideScalar(framingDistance || 1);
           return {
             ...(pan.lengthSq() > 1e-14 ? { pan: [pan.x, pan.y, pan.z] } : {}),
             azimuth: controls.getAzimuthalAngle(),

@@ -2395,5 +2395,17 @@
   "冬季": "Hiver",
   "太阳经度 Ls（约）": "Longitude solaire approx. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vues depuis Mars, les longitudes solaires (Ls) de 0°, 90°, 180° et 270° marquent le début du printemps, de l’été, de l’automne et de l’hiver dans l’hémisphère nord. Les saisons sont inversées dans l’hémisphère sud.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Une année martienne dure environ 687 jours terrestres. La vitesse de Mars varie le long de son orbite elliptique, d’où des saisons de durées différentes. Ces saisons astronomiques ne prédisent ni les températures, ni les tempêtes de poussière, ni les variations des calottes polaires."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Une année martienne dure environ 687 jours terrestres. La vitesse de Mars varie le long de son orbite elliptique, d’où des saisons de durées différentes. Ces saisons astronomiques ne prédisent ni les températures, ni les tempêtes de poussière, ni les variations des calottes polaires.",
+  "天璇": "Merak",
+  "天枢": "Dubhe",
+  "位于当前画面内": "Dans le cadre",
+  "位于当前画面外": "Hors du cadre",
+  "被画面中的天体遮挡": "Masquée par un astre dans le cadre",
+  "从北斗寻找北极星": "Trouver l’Étoile polaire avec le Grand Chariot",
+  "从北斗斗口的天璇指向天枢，沿虚线再延伸约五倍间距，就到小熊座尾端的北极星附近。": "Depuis Merak, au bord de la casserole du Grand Chariot, regardez vers Dubhe. Prolongez le trait pointillé d’environ cinq fois cet écart pour atteindre les environs de l’Étoile polaire, au bout de la queue de la Petite Ourse.",
+  "转向指引星区": "Centrer la vue sur les étoiles repères",
+  "正在加载指极星数据…": "Chargement des données des étoiles repères…",
+  "指极星数据暂不可用。": "Les données des étoiles repères sont indisponibles.",
+  "这条路线适用于北方天空。南半球大多数地点的北极星在地平线下。": "Ce parcours concerne le ciel du nord. Dans la majeure partie de l’hémisphère Sud, l’Étoile polaire reste sous l’horizon.",
+  "北极星在当前时代接近北天极。星位采用 J2000 亮星表及自行；虚线只指向大致方向。地平线与画幅状态供模拟参考。": "À notre époque, l’Étoile polaire est proche du pôle Nord céleste. Les positions utilisent le Bright Star Catalogue (J2000) et le mouvement propre. Le trait pointillé indique une direction approximative. L’horizon et le cadre correspondent à la simulation."
 }

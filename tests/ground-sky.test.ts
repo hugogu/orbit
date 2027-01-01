@@ -84,7 +84,7 @@ void test('solar twilight uses unrefracted centre altitude and exact stage bound
 });
 
 void test('ground panel shows ephemeris twilight but never substitutes it for sandbox sky', () => {
-  const props = {
+  const props: React.ComponentProps<typeof GroundControls> = {
     time: Date.parse('2026-03-20T12:00:00Z'),
     location: site,
     source: 'fallback' as const,
@@ -103,6 +103,10 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
     nightVision: false,
     onNightVisionChange: () => {},
     onPointAt: () => {},
+    polarisGuide: true,
+    polarisStatus: ['inFrame', 'outOfFrame', 'belowHorizon'],
+    onPolarisGuideChange: () => {},
+    onCenterPolarisGuide: () => {},
   };
   const render = (sandbox: boolean) =>
     renderToStaticMarkup(
@@ -115,6 +119,13 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
   const real = render(false);
   assert.match(real, /aria-label="Dim red mode"[^>]*aria-pressed="false"/);
   assert.match(real, /Sun centre altitude/);
+  assert.match(
+    real,
+    /aria-expanded="true"[^>]*>Find Polaris from the Big Dipper/,
+  );
+  assert.match(real, /Merak<\/strong> · In frame/);
+  assert.match(real, /Dubhe<\/strong> · Outside the frame/);
+  assert.match(real, /Polaris<\/strong> · Currently below the horizon/);
   assert.match(real, /<label[^>]*>Find a body<\/label>/);
   assert.match(real, /<button[^>]*disabled[^>]*>Point at target<\/button>/);
   assert.deepEqual(
@@ -131,7 +142,10 @@ void test('ground panel shows ephemeris twilight but never substitutes it for sa
   assert.match(real, /fixed J2000 ecliptic reference plane/);
   assert.match(real, /Unrefracted geometric altitude/);
   const sandbox = render(true);
-  assert.doesNotMatch(sandbox, /Sun centre altitude|Find a body/);
+  assert.doesNotMatch(
+    sandbox,
+    /Sun centre altitude|Find a body|Find Polaris from the Big Dipper/,
+  );
   assert.match(sandbox, /Real solar twilight is unavailable/);
 });
 

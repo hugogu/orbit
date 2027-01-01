@@ -37,6 +37,35 @@ export type ConstellationFigures = {
   constellations: Constellation[];
 };
 
+/** Find the actual rendered records by J2000 position, independent of catalogue order. */
+export function matchCatalogStars<T extends { ra: number; dec: number }>(
+  catalog: StarCatalog,
+  stars: readonly T[],
+) {
+  const degree = Math.PI / 180;
+  const toleranceSquared = ((2 * degree) / 3600) ** 2;
+  return stars.flatMap((star) => {
+    const ra = star.ra * degree,
+      dec = star.dec * degree;
+    const x = Math.cos(dec) * Math.cos(ra);
+    const y = Math.cos(dec) * Math.sin(ra);
+    const z = Math.sin(dec);
+    let offset = -1;
+    let best = toleranceSquared;
+    for (let i = 0; i < catalog.positions.length; i += 3) {
+      const distance =
+        (catalog.positions[i] - x) ** 2 +
+        (catalog.positions[i + 1] - y) ** 2 +
+        (catalog.positions[i + 2] - z) ** 2;
+      if (distance < best) {
+        offset = i;
+        best = distance;
+      }
+    }
+    return offset < 0 ? [] : [{ star, offset }];
+  });
+}
+
 function catalogError(message: string): Error {
   return new Error(`Invalid star catalog: ${message}`);
 }

@@ -2395,5 +2395,17 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Approx. solar longitude (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "As seen from Mars, solar longitudes (Ls) of 0°, 90°, 180° and 270° mark the start of northern spring, summer, autumn and winter, respectively. The southern seasons are opposite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "A Martian year lasts about 687 Earth days. Mars changes speed along its elliptical orbit, so its seasons differ in length. These are astronomical seasons and don’t predict temperatures, dust storms or changes to the polar caps."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "A Martian year lasts about 687 Earth days. Mars changes speed along its elliptical orbit, so its seasons differ in length. These are astronomical seasons and don’t predict temperatures, dust storms or changes to the polar caps.",
+  "天璇": "Merak",
+  "天枢": "Dubhe",
+  "位于当前画面内": "In frame",
+  "位于当前画面外": "Outside the frame",
+  "被画面中的天体遮挡": "Behind a body in the view",
+  "从北斗寻找北极星": "Find Polaris from the Big Dipper",
+  "从北斗斗口的天璇指向天枢，沿虚线再延伸约五倍间距，就到小熊座尾端的北极星附近。": "Start at Merak on the rim of the Big Dipper’s bowl and look toward Dubhe. Follow the dashed line about five times that gap to reach the vicinity of Polaris at the tip of Ursa Minor’s tail.",
+  "转向指引星区": "Center on the guide stars",
+  "正在加载指极星数据…": "Loading pointer star data…",
+  "指极星数据暂不可用。": "Pointer star data are unavailable.",
+  "这条路线适用于北方天空。南半球大多数地点的北极星在地平线下。": "This route is for the northern sky. Polaris is below the horizon from most of the Southern Hemisphere.",
+  "北极星在当前时代接近北天极。星位采用 J2000 亮星表及自行；虚线只指向大致方向。地平线与画幅状态供模拟参考。": "Polaris is close to the north celestial pole in our era. Star positions use the J2000 Bright Star Catalogue with proper motion. The dashed line gives an approximate direction. The horizon and frame refer to the simulation."
 }

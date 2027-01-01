@@ -379,10 +379,15 @@ void test('ground sky explains the geometric horizon and local obstructions in e
           live: false,
           nightVision: true,
           onNightVisionChange: () => {},
+          polarisGuide: true,
+          polarisStatus: ['inFrame', 'outOfFrame', 'belowHorizon'],
+          onPolarisGuideChange: () => {},
+          onCenterPolarisGuide: () => {},
         }),
       ),
     );
     assert.ok(html.includes(translated), locale);
+    assert.ok(html.includes(translator(locale)('从北斗寻找北极星')), locale);
     assert.ok(html.includes(translator(locale)('低亮红色模式')), locale);
     assert.ok(
       html.includes(
