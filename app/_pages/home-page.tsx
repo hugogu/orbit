@@ -1017,7 +1017,7 @@ function ObservatoryView() {
       }
       if (
         e.target instanceof HTMLElement &&
-        (e.target.matches('input,select,button,[role="slider"]') ||
+        (e.target.matches('input,select,button,summary,[role="slider"]') ||
           e.target.closest('[role="dialog"]'))
       )
         return;
@@ -1460,6 +1460,7 @@ function ObservatoryView() {
       <PhysicalFacts body={body} />
       <MoonGuide
         bodyId={body.id}
+        plutoTime={tab === 'sandbox' ? null : time}
         onSelect={(id) => {
           select(id);
           setSystemView(true);

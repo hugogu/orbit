@@ -2,13 +2,16 @@
 import { useI18n } from '../lib/i18n/provider';
 import { moonSystems } from '@/lib/moons';
 import ConceptHint from './concept-hint';
+import { PlutoBarycenter } from './pluto-barycenter';
 
 export default function MoonGuide({
   bodyId,
   onSelect,
+  plutoTime,
 }: {
   bodyId: string;
   onSelect: (id: string) => void;
+  plutoTime?: number | null;
 }) {
   const { t } = useI18n();
   const system = moonSystems[bodyId];
@@ -31,6 +34,9 @@ export default function MoonGuide({
         <button className="secondary-action" onClick={() => onSelect(bodyId)}>
           {t('查看整个卫星系统')}
         </button>
+      )}
+      {bodyId === 'pluto' && plutoTime != null && (
+        <PlutoBarycenter time={plutoTime} />
       )}
     </section>
   );

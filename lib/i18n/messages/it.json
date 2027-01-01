@@ -2395,5 +2395,9 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitudine solare appross. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Viste da Marte, le longitudini solari (Ls) di 0°, 90°, 180° e 270° segnano l’inizio di primavera, estate, autunno e inverno nell’emisfero nord. Nell’emisfero sud le stagioni sono invertite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari.",
+  "冥王星与冥卫一的共同质心": "Baricentro comune di Plutone e Caronte",
+  "距共同质心的距离": "Distanza dal baricentro",
+  "十字标出共同质心，也就是两者的质量中心。冥卫一的质量约为冥王星的 {{mass}}。两者始终位于质心两侧，约每 {{period}} 天绕行一圈。质心位于冥王星表面之外。": "La croce indica il baricentro, il centro di massa della coppia. Caronte ha circa il {{mass}} della massa di Plutone. I due corpi rimangono su lati opposti del baricentro e gli orbitano attorno una volta ogni {{period}} giorni circa. Il baricentro si trova al di fuori della superficie di Plutone.",
+  "沿轨道极轴俯视，圆盘和轨道使用同一比例尺，独立于 3D 场景的大小和距离设置。位置随模拟时钟变化，采用固定平均轨道近似。": "La vista è lungo l’asse perpendicolare al piano orbitale. Dischi e orbite usano la stessa scala, indipendente dalle impostazioni di dimensioni e distanze della scena 3D. Le posizioni seguono l’orologio della simulazione e sono approssimate con un’orbita media fissa."
 }

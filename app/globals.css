@@ -4042,6 +4042,69 @@ details[open] > .detail-toggle::before {
 .moon-guide [data-slot='accordion-content'] p {
   margin-top: 0;
 }
+.pluto-barycenter {
+  margin-top: 8px;
+}
+.pluto-barycenter > summary {
+  min-height: 44px;
+}
+.barycenter-diagram {
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  margin: 4px auto 12px;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  background: #101721;
+}
+.barycenter-orbit,
+.barycenter-body {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.barycenter-orbit {
+  inset: 50% auto auto 50%;
+  border: 1px dashed #8094aa;
+}
+.barycenter-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  color: #fff;
+  font: 14px/1 monospace;
+}
+.barycenter-body.pluto,
+.barycenter-swatch.pluto {
+  background: #e6bb86;
+}
+.barycenter-body.charon,
+.barycenter-swatch.charon {
+  background: #b7c8e0;
+}
+.moon-guide .barycenter-distance {
+  margin-bottom: 4px;
+}
+.barycenter-legend {
+  display: grid;
+  gap: 6px;
+  color: #d8e0ea;
+  font-size: 13px;
+}
+.barycenter-legend > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.barycenter-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+}
 .moon-details .moon-back-action {
   margin: 22px 0 16px;
 }
