@@ -94,6 +94,7 @@ import EclipseProgressPanel from '@/components/eclipse-progress-panel';
 import { useEclipseProgress } from '@/components/use-eclipse-progress';
 import LayoutSettings from '@/components/layout-settings';
 import GroundControls from '@/components/ground-controls';
+import type { PolarisGuideStatus } from '@/lib/polaris-guide';
 import NamedStarCard from '@/components/named-star-card';
 import type { NamedStar } from '@/lib/named-stars';
 import { useDeviceAttitude } from '@/components/use-device-attitude';
@@ -245,7 +246,9 @@ function ObservatoryView() {
     [view, setView] = useState(205),
     [reset, setReset] = useState(0),
     [top, setTop] = useState(false),
-    [ground, setGround] = useState(false),
+    [ground, setGroundMode] = useState(false),
+    [polarisGuide, setPolarisGuide] = useState(false),
+    [polarisStatus, setPolarisStatus] = useState<PolarisGuideStatus>('loading'),
     [selectedStar, setSelectedStar] = useState<NamedStar | null>(null),
     [groundDirection, setGroundDirection] = useState({ azimuth: 0, altitude: 15 }),
     [observerView, setObserverView] = useState<SkyLocation | null>(null),
@@ -300,6 +303,13 @@ function ObservatoryView() {
       useState<SkyLocation>(fallbackSkyLocation),
     [observerLocationSource, setObserverLocationSource] =
       useState<ObserverLocationSource>('fallback');
+  const setGround = useCallback((value: boolean) => {
+    setGroundMode(value);
+    if (!value) {
+      setPolarisGuide(false);
+      setPolarisStatus('loading');
+    }
+  }, []);
   const sensor = useDeviceAttitude(ground, observerLocation);
   const locationTicket = useRef(0);
   useEffect(
@@ -620,7 +630,7 @@ function ObservatoryView() {
       locationTicket.current++;
       setNotice('沙盘中的地球已被移除或吞并，已返回总览。');
     });
-  }, [ground, sandboxEarthAvailable]);
+  }, [ground, sandboxEarthAvailable, setGround]);
   // The scene advances the run on the render clock; the readouts and the
   // elapsed clock sample it a few times a second instead of re-rendering the
   // page on every frame.
@@ -790,7 +800,7 @@ function ObservatoryView() {
     setTab((current) => (current === 'sandbox' ? current : 'explore'));
     setSelected(id);
     setReset((v) => v + 1);
-  }, []);
+  }, [setGround]);
   // Lets go of the picked body without leaving the tab or moving the camera,
   // which is all a back step out of the phone's body editor should do.
   const deselect = useCallback(() => {
@@ -831,7 +841,7 @@ function ObservatoryView() {
     setView(205);
     setReset((v) => v + 1);
     setTop(false);
-  }, []);
+  }, [setGround]);
   const overview = useCallback(() => {
     if (!sandboxRun) return home();
     setGround(false);
@@ -841,7 +851,7 @@ function ObservatoryView() {
     setTop(false);
     setView(205);
     setReset((value) => value + 1);
-  }, [home, sandboxRun]);
+  }, [home, sandboxRun, setGround]);
   function requestObserverLocation(
     maximumAge = 60000,
     onLocated?: (next: SkyLocation) => void,
@@ -1580,6 +1590,7 @@ function ObservatoryView() {
     >
       <SolarScene
         onGroundDirection={setGroundDirection}
+        onPolarisStatus={setPolarisStatus}
         onSelectStar={setSelectedStar}
         state={{
           locale,
@@ -1616,6 +1627,7 @@ function ObservatoryView() {
               }
             : null,
           ground,
+          polarisGuide,
           attitude: sensor.attitude,
           cometId: isComet ? cometId : null,
           cometClose,
@@ -1652,6 +1664,10 @@ function ObservatoryView() {
       {ground && (
         <GroundControls
           direction={groundDirection}
+          polarisGuide={polarisGuide}
+          polarisStatus={polarisStatus}
+          onPolarisGuideChange={setPolarisGuide}
+          onCenterPolarisGuide={() => scene.current?.centerPolarisGuide()}
           onPointAt={(id) => scene.current?.pointAtGroundBody(id)}
           time={
             sandboxRun

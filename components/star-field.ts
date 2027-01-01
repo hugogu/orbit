@@ -15,6 +15,8 @@ import {
   type StarCatalog,
 } from '@/lib/star-catalog';
 import { createSceneLabel } from './scene-label';
+import { createPolarisGuide } from './polaris-guide-scene';
+import type { PolarisGuideStatus } from '@/lib/polaris-guide';
 
 /**
  * The sky is drawn on a sphere re-centred on the camera at draw time, so every
@@ -105,6 +107,7 @@ export type SkyOptions = {
   figures: boolean;
   galaxy: boolean;
   ground?: boolean;
+  polarisGuide?: boolean;
   /** Years since J2000, so proper motion matches the simulated date. */
   years: number;
 };
@@ -179,9 +182,11 @@ export function createStarField(
   labelLayer: HTMLElement,
   onStatus: (message: string) => void,
   onSelectStar?: (star: NamedStar) => void,
+  onPolarisStatus: (status: PolarisGuideStatus) => void = () => {},
 ) {
   const group = new THREE.Group();
   scene.add(group);
+  let polarisGuide: ReturnType<typeof createPolarisGuide> | undefined;
   const panoramaMaterial = new THREE.MeshBasicMaterial({
     // Matches the intensity the renderer's own background path applied, and
     // like that path leaves an already-graded photograph untone-mapped.
@@ -219,7 +224,8 @@ export function createStarField(
   let translate: Translate = (key) => key;
   let loading: Promise<void> | null = null,
     failed = false,
-    disposed = false;
+    disposed = false,
+    guideLoadFailed = false;
   const projected = new THREE.Vector3(),
     viewpoint = new THREE.Vector3();
 
@@ -297,6 +303,9 @@ export function createStarField(
       }
     }
 
+    polarisGuide = createPolarisGuide(group, labelLayer, onPolarisStatus);
+    polarisGuide.load(catalog, positions, motions, translate);
+
     const indices: number[] = [];
     for (const constellation of constellations) {
       indices.push(...constellation.lines);
@@ -349,12 +358,18 @@ export function createStarField(
     },
     localize(next: Translate) {
       translate = next;
+      polarisGuide?.localize(next);
       for (const figure of figures)
         figure.label.textContent = translate(constellationNames[figure.id]);
-      for (const target of targets) target.button.textContent = translate(target.star.name);
+      for (const target of targets)
+        target.button.textContent = translate(target.star.name);
     },
     update(pixelRatio: number, options: SkyOptions) {
-      const wanted = options.stars || options.figures;
+      const wanted = options.stars || options.figures || options.polarisGuide;
+      if (!options.polarisGuide) {
+        polarisGuide?.hide();
+        guideLoadFailed = false;
+      }
       if (wanted && !loading && !failed) {
         loading = load().catch(() => {
           failed = true;
@@ -379,12 +394,38 @@ export function createStarField(
         }
       }
     },
+    polarisDirections: () => polarisGuide?.directions() ?? [],
+    projectPolarisGuide(
+      camera: THREE.Camera,
+      width: number,
+      height: number,
+      up: THREE.Vector3,
+      years: number,
+      isOccluded: (direction: THREE.Vector3) => boolean,
+    ) {
+      if (!polarisGuide) {
+        if (failed && !guideLoadFailed) {
+          guideLoadFailed = true;
+          onPolarisStatus('unavailable');
+        }
+        return;
+      }
+      polarisGuide.update(
+        camera,
+        width,
+        height,
+        up,
+        years,
+        isOccluded,
+      );
+    },
     projectNamedStars(
       camera: THREE.Camera,
       width: number,
       height: number,
       showLabels: boolean,
       isOccluded: (direction: THREE.Vector3) => boolean,
+      showPolaris = true,
     ) {
       if (!stars?.visible || !starMaterial || !targets.length) return;
       targetsProjected = true;
@@ -398,7 +439,12 @@ export function createStarField(
           Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1 &&
           !isOccluded(direction);
         target.point.set((projected.x + 1) * width / 2, (1 - projected.y) * height / 2);
-        target.place(projected, width, height, target.visible && showLabels);
+        target.place(
+          projected,
+          width,
+          height,
+          target.visible && showLabels && (showPolaris || target.star.id !== 'polaris'),
+        );
       }
     },
     pickNamedStar(x: number, y: number) {
@@ -441,6 +487,7 @@ export function createStarField(
     },
     dispose() {
       disposed = true;
+      polarisGuide?.dispose();
       for (const figure of figures) figure.label.remove();
       figures.length = 0;
       for (const target of targets) target.button.remove();

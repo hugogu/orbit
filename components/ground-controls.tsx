@@ -1,5 +1,5 @@
 'use client';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Compass, Moon } from 'lucide-react';
 import { useI18n } from '../lib/i18n/provider';
 import ObserverLocation from './observer-location';
@@ -17,6 +17,11 @@ import {
   solarTwilight,
 } from '../lib/ground-sky';
 import { DAY_MS, J2000_MS } from '../lib/simulation-time';
+import {
+  polarisGuideStars,
+  polarisStarStates,
+  type PolarisGuideStatus,
+} from '../lib/polaris-guide';
 
 export default function GroundControls({
   time,
@@ -30,6 +35,10 @@ export default function GroundControls({
   sandbox = false,
   nightVision,
   onNightVisionChange,
+  polarisGuide,
+  polarisStatus,
+  onPolarisGuideChange,
+  onCenterPolarisGuide,
 }: {
   time: number;
   location: SkyLocation;
@@ -42,12 +51,18 @@ export default function GroundControls({
   sandbox?: boolean;
   nightVision: boolean;
   onNightVisionChange: (value: boolean) => void;
+  polarisGuide: boolean;
+  polarisStatus: PolarisGuideStatus;
+  onPolarisGuideChange: (value: boolean) => void;
+  onCenterPolarisGuide: () => void;
 }) {
   const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
+  const collapseButton = useRef<HTMLButtonElement>(null);
   const [targetId, setTargetId] = useState('');
   const panelId = useId();
   const targetIdInput = useId();
+  const polarisPanelId = useId();
   const days = (time - J2000_MS) / DAY_MS;
   const twilight = sandbox ? null : solarTwilight(days, location);
   const target = sandbox
@@ -66,6 +81,7 @@ export default function GroundControls({
       aria-label={t('地表观星')}
     >
       <button
+        ref={collapseButton}
         className="ground-controls-toggle icon-button"
         aria-controls={panelId}
         aria-expanded={!collapsed}
@@ -120,6 +136,80 @@ export default function GroundControls({
           {t('方位角')} {Math.round(direction.azimuth) % 360}° · {t('高度角')}{' '}
           {Math.round(direction.altitude)}°
         </output>
+        {!sandbox && (
+          <section className="polaris-guide">
+            <button
+              type="button"
+              className="detail-toggle"
+              aria-expanded={polarisGuide}
+              aria-controls={polarisPanelId}
+              onClick={() => onPolarisGuideChange(!polarisGuide)}
+            >
+              {t('从北斗寻找北极星')}
+            </button>
+            <div id={polarisPanelId} hidden={!polarisGuide}>
+              <p className="little-note">
+                {t(
+                  '从北斗斗口的天璇指向天枢，沿虚线再延伸约五倍间距，就到小熊座尾端的北极星附近。',
+                )}
+              </p>
+              {Array.isArray(polarisStatus) ? (
+                <>
+                  <ol className="little-note polaris-guide-steps">
+                    {polarisGuideStars.map((star, index) => (
+                      <li key={star.id}>
+                        <strong>{t(star.name)}</strong>
+                        {' · '}
+                        {t(polarisStarStates[polarisStatus[index]])}
+                      </li>
+                    ))}
+                  </ol>
+                  <button
+                    type="button"
+                    className="jump-button"
+                    disabled={polarisStatus.every(
+                      (state) => state === 'belowHorizon',
+                    )}
+                    onClick={() => {
+                      if (sensor.enabled) sensor.stop();
+                      onCenterPolarisGuide();
+                      if (
+                        window.matchMedia(
+                          '(max-width: 600px), (max-height: 600px)',
+                        ).matches
+                      ) {
+                        setCollapsed(true);
+                        collapseButton.current?.focus({ preventScroll: true });
+                      }
+                    }}
+                  >
+                    {t('转向指引星区')}
+                  </button>
+                </>
+              ) : (
+                <output className="little-note">
+                  {t(
+                    polarisStatus === 'loading'
+                      ? '正在加载指极星数据…'
+                      : '指极星数据暂不可用。',
+                  )}
+                </output>
+              )}
+              {location.latitude < 0 && (
+                <p className="little-note">
+                  {t(
+                    '这条路线适用于北方天空。南半球大多数地点的北极星在地平线下。',
+                  )}
+                </p>
+              )}
+              <p className="little-note">
+                {t(
+                  '北极星在当前时代接近北天极。星位采用 J2000 亮星表及自行；虚线只指向大致方向。地平线与画幅状态供模拟参考。',
+                )}
+              </p>
+            </div>
+          </section>
+        )}
         {!sandbox && (
           <div className="ground-target">
             <label htmlFor={targetIdInput}>{t('查找天体')}</label>

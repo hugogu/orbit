@@ -2395,5 +2395,17 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitudine solare appross. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Viste da Marte, le longitudini solari (Ls) di 0°, 90°, 180° e 270° segnano l’inizio di primavera, estate, autunno e inverno nell’emisfero nord. Nell’emisfero sud le stagioni sono invertite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari.",
+  "天璇": "Merak",
+  "天枢": "Dubhe",
+  "位于当前画面内": "Nell’inquadratura",
+  "位于当前画面外": "Fuori dall’inquadratura",
+  "被画面中的天体遮挡": "Coperta da un corpo nell’inquadratura",
+  "从北斗寻找北极星": "Trova la Stella Polare con il Grande Carro",
+  "从北斗斗口的天璇指向天枢，沿虚线再延伸约五倍间距，就到小熊座尾端的北极星附近。": "Da Merak, sul bordo del Grande Carro, guarda verso Dubhe. Segui la linea tratteggiata per circa cinque volte la distanza tra le due stelle. Arriverai vicino alla Stella Polare, all’estremità della coda dell’Orsa Minore.",
+  "转向指引星区": "Centra le stelle guida",
+  "正在加载指极星数据…": "Caricamento dei dati delle stelle guida…",
+  "指极星数据暂不可用。": "I dati delle stelle guida non sono disponibili.",
+  "这条路线适用于北方天空。南半球大多数地点的北极星在地平线下。": "Questo percorso è per il cielo settentrionale. Per gran parte dell’emisfero australe la Stella Polare è sotto l’orizzonte.",
+  "北极星在当前时代接近北天极。星位采用 J2000 亮星表及自行；虚线只指向大致方向。地平线与画幅状态供模拟参考。": "Nella nostra epoca la Stella Polare è vicina al polo nord celeste. Le posizioni usano il Bright Star Catalogue (J2000) e il moto proprio. La linea tratteggiata indica una direzione approssimativa. Orizzonte e inquadratura si riferiscono alla simulazione."
 }

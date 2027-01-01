@@ -9,6 +9,9 @@ import { createSceneLabelOcclusion } from '../components/scene-label';
 import { sceneDirection } from '../lib/ephemeris';
 import { constellationNames } from '../lib/constellations';
 import { matchNamedStars, namedStar } from '../lib/named-stars';
+import { matchPolarisGuide, polarisPointerArc } from '../lib/polaris-guide';
+import { horizonFrame } from '../lib/ground-sky';
+import { DAY_MS, J2000_MS } from '../lib/simulation-time';
 import {
   encodeStarCatalog,
   figureAnchor,
@@ -60,6 +63,8 @@ void test('constellation labels disappear behind a rendered body and return on c
     value: {
       createElement: () => ({
         style: {},
+        setAttribute: () => {},
+        appendChild: () => {},
         classList: { toggle: () => {} },
         remove: () => {},
       }),
@@ -78,7 +83,9 @@ void test('constellation labels disappear behind a rendered body and return on c
   const field = createStarField(
     scene,
     {
-      appendChild: (label: HTMLElement) => labels.push(label),
+      appendChild: (label: HTMLElement) => {
+        if (label.className === 'constellation-label') labels.push(label);
+      },
     } as unknown as HTMLElement,
     (message) => assert.fail(message),
   );
@@ -137,6 +144,8 @@ void test('named star picks use the rendered motion, respect occlusion and work 
   const document = {
     createElement: () => ({
       style: {},
+      setAttribute: () => {},
+      appendChild: () => {},
       classList: { toggle: () => {} },
       remove: () => {},
     }),
@@ -181,6 +190,109 @@ void test('named star picks use the rendered motion, respect occlusion and work 
   field.update(2, { ...options, stars: false });
   field.projectNamedStars(camera, 1000, 500, true, () => false);
   assert.equal(field.pickNamedStar(500, 250), undefined);
+});
+
+void test('the Polaris guide resolves catalog records independently of their order', () => {
+  const catalog = loadCatalog();
+  const matches = matchPolarisGuide(catalog);
+  assert.deepEqual(matches.map(({ star }) => star.hr), [4295, 4301, 424]);
+  const reordered: StarCatalog = {
+    positions: new Float32Array(9),
+    motions: new Float32Array(9),
+    magnitudes: new Float32Array(3),
+    colorIndices: new Float32Array(3),
+  };
+  matches.forEach(({ offset }, index) => {
+    reordered.positions.set(catalog.positions.subarray(offset, offset + 3), (2 - index) * 3);
+    reordered.motions.set(catalog.motions.subarray(offset, offset + 3), (2 - index) * 3);
+  });
+  assert.deepEqual(matchPolarisGuide(reordered).map(({ offset }) => offset), [6, 3, 0]);
+  reordered.positions.fill(0, 3, 6);
+  assert.deepEqual(matchPolarisGuide(reordered), []);
+
+  const [merak, dubhe, polaris] = matches.map(({ offset }) => direction(catalog, offset / 3));
+  const { axis, separation: gap, extension } = polarisPointerArc(merak, dubhe, polaris);
+  assert.ok(Math.abs(gap / degree - 5.37) < 0.02);
+  assert.ok(Math.abs(extension / gap - 5.34) < 0.02);
+  assert.ok(merak.clone().applyAxisAngle(axis, gap).angleTo(dubhe) < 1e-6);
+  const end = dubhe.clone().applyAxisAngle(axis, extension);
+  assert.ok(Math.abs(end.angleTo(polaris) / degree - 1.92) < 0.02);
+});
+
+void test('Polaris guide follows the ground frame and clears on close', async (t) => {
+  class Element {
+    className = '';
+    children: Element[] = [];
+    style = { display: '', transform: '' };
+    hidden = false;
+    classList = { toggle: () => {} };
+    setAttribute() {}
+    remove() {}
+    appendChild(child: Element) { this.children.push(child); }
+  }
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { createElement: () => new Element() },
+  });
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'document', previous);
+    else Reflect.deleteProperty(globalThis, 'document');
+  });
+  t.mock.method(globalThis, 'fetch', async (path: string) => new Response(readFileSync(`public${path}`)));
+  const scene = new THREE.Scene();
+  const layer = new Element();
+  const statuses: unknown[] = [];
+  const field = createStarField(
+    scene,
+    layer as unknown as HTMLElement,
+    (message) => assert.fail(message),
+    undefined,
+    (status) => statuses.push(status),
+  );
+  t.after(() => field.dispose());
+  const options = { stars: false, figures: false, galaxy: false, ground: true, polarisGuide: true, years: 26 };
+  field.update(1, options);
+  await new Promise((resolve) => setImmediate(resolve));
+  const markers = layer.children.find((child) => child.className === 'polaris-guide-markers')!;
+  const camera = new THREE.PerspectiveCamera(70, 2, 0.1, 20000);
+  const site = { latitude: 0, longitude: 0, height: 0, utcOffset: 0 };
+  const date = (hour: number) => (Date.UTC(2026, 2, 20, hour) - J2000_MS) / DAY_MS;
+  const clear = () => false;
+  function project(hour: number, latitude: number, azimuth = 0) {
+    const frame = horizonFrame(date(hour), { ...site, latitude });
+    camera.quaternion.copy(frame.rotation).multiply(
+      new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), azimuth),
+    );
+    camera.updateMatrixWorld();
+    field.projectPolarisGuide(camera, 1000, 500, frame.up, options.years, clear);
+  }
+
+  project(4, 0);
+  assert.deepEqual(statuses.at(-1), ['inFrame', 'inFrame', 'belowHorizon']);
+  assert.equal(field.polarisDirections().length, 2);
+  const lines = scene.getObjectsByProperty('isLineSegments', true).find(
+    (object) => (object as THREE.LineSegments).material instanceof THREE.LineBasicMaterial,
+  ) as THREE.LineSegments;
+  assert.ok(lines.visible);
+  const vertices = lines.geometry.getAttribute('position');
+  for (let index = 0; index < lines.geometry.drawRange.count; index++) {
+    assert.ok(new THREE.Vector3().fromBufferAttribute(vertices, index)
+      .dot(horizonFrame(date(4), site).up) > -0.001);
+  }
+  project(12, 0);
+  assert.deepEqual(statuses.at(-1), ['belowHorizon', 'belowHorizon', 'inFrame']);
+  project(4, 0, Math.PI);
+  assert.deepEqual(statuses.at(-1), ['outOfFrame', 'outOfFrame', 'belowHorizon']);
+  project(4, -55);
+  assert.deepEqual(statuses.at(-1), ['belowHorizon', 'belowHorizon', 'belowHorizon']);
+  assert.equal(field.polarisDirections().length, 0);
+  assert.equal(lines.visible, false);
+
+  field.update(1, { ...options, polarisGuide: false });
+  assert.equal(markers.hidden, true);
+  assert.equal(lines.visible, false);
+  assert.equal(field.polarisDirections().length, 0);
 });
 
 void test('the shipped catalog holds the published bright stars in EQJ', () => {

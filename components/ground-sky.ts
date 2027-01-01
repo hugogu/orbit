@@ -163,7 +163,7 @@ export function createGroundSky(
     lastLocale: Translate | null = null;
   let lastSandbox: SandboxRun | null = null;
   let lastDirection = '';
-  let pendingTarget: string | null = null;
+  let pendingTarget: string | THREE.Vector3[] | null = null;
   let frame = horizonFrame(0, {
     latitude: 0,
     longitude: 0,
@@ -256,6 +256,7 @@ export function createGroundSky(
   canvas.addEventListener('keydown', key);
   return {
     camera,
+    up: () => frame.up,
     isDirectionOccluded: (direction: THREE.Vector3) => {
       if (!root.visible) return false;
       ray.direction.copy(direction);
@@ -263,9 +264,9 @@ export function createGroundSky(
         ray.intersectsSphere(occluder.set(mesh.position, mesh.scale.x)),
       );
     },
-    pointAt(id: string) {
+    pointAt(target: string | THREE.Vector3[]) {
       if (!active) return;
-      pendingTarget = id;
+      pendingTarget = target;
       onChange();
     },
     setActive(value: boolean) {
@@ -393,6 +394,10 @@ export function createGroundSky(
         });
         lastLocale = translate;
       }
+      const directions =
+        !sandbox && !attitude && Array.isArray(pendingTarget)
+          ? pendingTarget
+          : [];
       if (attitude) {
         if (controlled)
           smoothDeviceAttitude(localCamera, attitude, frameSeconds);
@@ -404,11 +409,12 @@ export function createGroundSky(
           controlled = false;
         }
         const target =
-          pendingTarget && !sandbox
-            ? entries.find((entry) => entry.body.id === pendingTarget)
-            : null;
+          !sandbox &&
+          (typeof pendingTarget === 'string'
+            ? entries.find((entry) => entry.body.id === pendingTarget)?.vector
+            : directions[0]?.clone().add(directions[directions.length - 1]));
         if (target) {
-          ({ azimuth, altitude } = groundVectorDirection(target.vector, frame));
+          ({ azimuth, altitude } = groundVectorDirection(target, frame));
         }
         localCamera.setFromEuler(
           new THREE.Euler(
@@ -428,6 +434,24 @@ export function createGroundSky(
         onDirection(direction);
       }
       camera.aspect = width / height;
+      if (directions.length > 1) {
+        // Fit the pointer stars in both axes of the actual viewport. On a
+        // narrow phone the horizontal field can be smaller than the arc.
+        const inverse = camera.quaternion.clone().invert();
+        let tangent = 0;
+        for (const direction of directions) {
+          projected.copy(direction).applyQuaternion(inverse);
+          tangent = Math.max(
+            tangent,
+            Math.max(
+              Math.abs(projected.x) / camera.aspect,
+              Math.abs(projected.y),
+            ) / -projected.z,
+          );
+        }
+        const field = THREE.MathUtils.radToDeg(2 * Math.atan(tangent / 0.8));
+        camera.fov = Math.min(100, Math.max(camera.fov, field));
+      }
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       for (const entry of entries) {

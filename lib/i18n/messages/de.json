@@ -2395,5 +2395,17 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Sonnenlänge (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vom Mars aus gesehen markieren die Sonnenlängen (Ls) 0°, 90°, 180° und 270° auf der Nordhalbkugel den Beginn von Frühling, Sommer, Herbst und Winter. Auf der Südhalbkugel sind die Jahreszeiten umgekehrt.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen.",
+  "天璇": "Merak",
+  "天枢": "Dubhe",
+  "位于当前画面内": "Im Bild",
+  "位于当前画面外": "Außerhalb des Bildes",
+  "被画面中的天体遮挡": "Von einem Himmelskörper im Bild verdeckt",
+  "从北斗寻找北极星": "Den Polarstern mit dem Großen Wagen finden",
+  "从北斗斗口的天璇指向天枢，沿虚线再延伸约五倍间距，就到小熊座尾端的北极星附近。": "Schau vom Stern Merak am Rand des Wagenkastens zu Dubhe. Folge der gestrichelten Linie etwa fünfmal so weit wie der Abstand der beiden Sterne. Dort liegt der Polarstern an der Schwanzspitze des Kleinen Bären.",
+  "转向指引星区": "Leitsterne ins Bildzentrum rücken",
+  "正在加载指极星数据…": "Daten der Zeigersterne werden geladen…",
+  "指极星数据暂不可用。": "Daten der Zeigersterne sind nicht verfügbar.",
+  "这条路线适用于北方天空。南半球大多数地点的北极星在地平线下。": "Dieser Weg ist für den Nordhimmel gedacht. In weiten Teilen der Südhalbkugel liegt der Polarstern unter dem Horizont.",
+  "北极星在当前时代接近北天极。星位采用 J2000 亮星表及自行；虚线只指向大致方向。地平线与画幅状态供模拟参考。": "Der Polarstern steht in unserer Epoche nahe dem Himmelsnordpol. Die Positionen stammen aus dem Bright Star Catalogue (J2000) und berücksichtigen die Eigenbewegung. Die gestrichelte Linie gibt eine ungefähre Richtung an. Horizont und Bildausschnitt beziehen sich auf die Simulation."
 }
