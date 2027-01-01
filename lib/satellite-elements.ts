@@ -21,6 +21,8 @@ type Elements = [
   number,
   [number, number] | null,
 ];
+export const CHARON_MEAN_PERIOD_DAYS = 6.387222;
+
 const elements: Record<string, Elements> = {
   Phobos: [
     9375,
@@ -62,7 +64,7 @@ const elements: Record<string, Elements> = {
   // J2000 phase projected into this fixed plane from Horizons NEP098.
   Triton: [354800, 0, 0, 59, 157.3, 178.1, 360 / 61.2572637, [299.8, 43.1]],
   Nereid: [5513900, 0.751, 296.8, 318.5, 5.1, 319.5, 360.133039, null],
-  Charon: [19600, 0, 0, 304.1, 0, 0, 6.387222, null],
+  Charon: [19600, 0, 0, 304.1, 0, 0, CHARON_MEAN_PERIOD_DAYS, null],
 };
 const DEG = Math.PI / 180;
 const AU_KM = 149597870.7;

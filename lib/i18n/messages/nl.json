@@ -2395,5 +2395,9 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Zonnelengte (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vanaf Mars gezien markeren zonnelengtes (Ls) van 0°, 90°, 180° en 270° het begin van de lente, zomer, herfst en winter op het noordelijk halfrond. Op het zuidelijk halfrond zijn de seizoenen omgekeerd.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen.",
+  "冥王星与冥卫一的共同质心": "Gemeenschappelijk massamiddelpunt van Pluto en Charon",
+  "距共同质心的距离": "Afstand tot het massamiddelpunt",
+  "十字标出共同质心，也就是两者的质量中心。冥卫一的质量约为冥王星的 {{mass}}。两者始终位于质心两侧，约每 {{period}} 天绕行一圈。质心位于冥王星表面之外。": "Het kruis markeert het gemeenschappelijke massamiddelpunt. Charon heeft ongeveer {{mass}} van Pluto’s massa. Beide blijven aan weerszijden van het massamiddelpunt en draaien er in ongeveer {{period}} dagen omheen. Het massamiddelpunt ligt buiten het oppervlak van Pluto.",
+  "沿轨道极轴俯视，圆盘和轨道使用同一比例尺，独立于 3D 场景的大小和距离设置。位置随模拟时钟变化，采用固定平均轨道近似。": "De weergave kijkt langs de baanpool op het baanvlak. Schijven en banen gebruiken dezelfde schaal, onafhankelijk van de instellingen voor grootte en afstand in de 3D-scène. De posities volgen de simulatieklok op basis van een vaste gemiddelde baan."
 }
