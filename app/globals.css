@@ -4042,6 +4042,79 @@ details[open] > .detail-toggle::before {
 .moon-guide [data-slot='accordion-content'] p {
   margin-top: 0;
 }
+.phobos-horizon {
+  margin: 16px 0;
+  padding: 0 12px;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  background: #101927;
+}
+.phobos-horizon summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-block: 6px;
+  color: #e7edf5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.phobos-horizon summary::-webkit-details-marker {
+  display: none;
+}
+.phobos-horizon summary svg {
+  flex: none;
+}
+.phobos-horizon[open] summary svg {
+  transform: rotate(90deg);
+}
+.phobos-diagram {
+  display: block;
+  width: 100%;
+  max-width: min(248px, 52dvh);
+  margin-inline: auto;
+}
+.phobos-diagram-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  color: #cad4e3;
+  font-size: 12px;
+}
+.phobos-diagram-key li:first-child span {
+  color: #ffd195;
+}
+.phobos-diagram-key li:nth-child(2) span {
+  color: #b9ddff;
+}
+.phobos-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.phobos-readings > :first-child {
+  grid-column: 1 / -1;
+}
+.phobos-readings dt {
+  color: #aab7c9;
+}
+.phobos-readings dd {
+  margin: 3px 0 0;
+  color: #edf2fb;
+  font-variant-numeric: tabular-nums;
+}
+.phobos-horizon .secondary-action {
+  min-height: 44px;
+}
+.phobos-horizon .source {
+  margin-bottom: 12px;
+}
 .moon-details .moon-back-action {
   margin: 22px 0 16px;
 }

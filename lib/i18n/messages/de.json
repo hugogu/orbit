@@ -2395,5 +2395,19 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Sonnenlänge (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vom Mars aus gesehen markieren die Sonnenlängen (Ls) 0°, 90°, 180° und 270° auf der Nordhalbkugel den Beginn von Frühling, Sommer, Herbst und Winter. Auf der Südhalbkugel sind die Jahreszeiten umgekehrt.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen.",
+  "火卫一为何从西方升起？": "Warum geht Phobos im Westen auf?",
+  "两者相对恒星都向东运动。火卫一绕得更快，超过随火星自转的观测点，因此在当地天空西升东落。": "Beide bewegen sich relativ zu den Sternen nach Osten. Phobos überholt den Beobachter, der sich mit Mars dreht. Daher geht er im Westen auf und im Osten unter.",
+  "火星赤道观测点": "Beobachter am Marsäquator",
+  "当地子午圈": "Am lokalen Meridian",
+  "天空西侧": "Westlicher Himmel",
+  "天空东侧": "Östlicher Himmel",
+  "火星恒星自转": "Siderische Rotation des Mars",
+  "火卫一绕行": "Umlaufbewegung des Phobos",
+  "相对地面向东": "Nach Osten relativ zur Oberfläche",
+  "{{rate}}°／地球小时": "{{rate}}° pro Erdstunde",
+  "暂停并前进 30 分钟": "Pausieren und 30 Minuten vorspringen",
+  "从火星北极上空俯视，箭头表示相对恒星的转动方向。圆点虚线表示平均轨道距离，直虚线是赤道观测点的理想地平线。角速度以火星北极为轴，地面速率取绕行与自转的差。": "Der Blick geht vom Marsnordpol nach unten. Die Pfeile zeigen die Bewegung relativ zu den Sternen. Der gepunktete Kreis markiert den mittleren Bahnradius, die gestrichelte Gerade den idealen Horizont des Beobachters. Die Winkelgeschwindigkeiten beziehen sich auf den Nordpol. Die Geschwindigkeit relativ zur Oberfläche ergibt sich aus der Differenz zwischen Umlauf und Rotation.",
+  "本示例使用平均轨道要素和球形火星。恒星自转日与太阳日不同。火卫一在高纬地区可能一直低于地平线；这些数值仅供演示。": "Das Modell verwendet mittlere Bahnelemente und einen kugelförmigen Mars. Eine siderische Rotation und ein Sonnentag dauern unterschiedlich lang. In hohen Breiten kann Phobos stets unter dem Horizont bleiben. Die Werte dienen der Veranschaulichung.",
+  "NASA：从火星看两颗卫星": "NASA · Zwei Monde vom Mars aus gesehen"
 }
