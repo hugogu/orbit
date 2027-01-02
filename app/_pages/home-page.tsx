@@ -59,6 +59,7 @@ import LanguagePicker from '../../components/language-picker';
 import HomeOverview from '../../components/home-overview';
 import SolarScene, { type SceneHandle } from '@/components/solar-scene';
 import MoonGuide from '@/components/moon-guide';
+import PhobosHorizon from '@/components/phobos-horizon';
 import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
@@ -117,6 +118,7 @@ import AsteroidDetails from '@/components/asteroid-details';
 import {
   DAY_MS,
   J2000_MS,
+  MAX_TIME,
   utcMinuteLabel,
   validTime,
 } from '@/lib/simulation-time';
@@ -1017,7 +1019,7 @@ function ObservatoryView() {
       }
       if (
         e.target instanceof HTMLElement &&
-        (e.target.matches('input,select,button,[role="slider"]') ||
+        (e.target.matches('input,select,button,summary,[role="slider"]') ||
           e.target.closest('[role="dialog"]'))
       )
         return;
@@ -1214,7 +1216,20 @@ function ObservatoryView() {
       curiosityIndex={curiosityPicks[selectedMoon.id]}
       onSelect={select}
       textureWidth={textureWidth}
-    />
+    >
+      {selectedMoon.id === 'moon-phobos' &&
+        tab === 'explore' &&
+        !ground &&
+        time !== null && (
+          <PhobosHorizon
+            time={time}
+            onStep={(minutes) => {
+              const instant = scene.current?.time() ?? time;
+              seekTime(Math.min(instant + minutes * 60_000, MAX_TIME));
+            }}
+          />
+        )}
+    </MoonDetails>
   ) : body ? (
     <>
       <div className="eyebrow body-dossier-eyebrow">

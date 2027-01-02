@@ -2395,5 +2395,19 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Zonnelengte (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vanaf Mars gezien markeren zonnelengtes (Ls) van 0°, 90°, 180° en 270° het begin van de lente, zomer, herfst en winter op het noordelijk halfrond. Op het zuidelijk halfrond zijn de seizoenen omgekeerd.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen.",
+  "火卫一为何从西方升起？": "Waarom komt Phobos in het westen op?",
+  "两者相对恒星都向东运动。火卫一绕得更快，超过随火星自转的观测点，因此在当地天空西升东落。": "Beide bewegen oostwaarts ten opzichte van de sterren. Phobos haalt de waarnemer in die met Mars meedraait. Daardoor komt hij in het westen op en gaat hij in het oosten onder.",
+  "火星赤道观测点": "Waarnemer op de evenaar van Mars",
+  "当地子午圈": "Op de lokale meridiaan",
+  "天空西侧": "Westelijke hemel",
+  "天空东侧": "Oostelijke hemel",
+  "火星恒星自转": "Siderische rotatie van Mars",
+  "火卫一绕行": "Baanbeweging van Phobos",
+  "相对地面向东": "Oostwaarts ten opzichte van het oppervlak",
+  "{{rate}}°／地球小时": "{{rate}}° per aards uur",
+  "暂停并前进 30 分钟": "Pauzeer en ga 30 minuten vooruit",
+  "从火星北极上空俯视，箭头表示相对恒星的转动方向。圆点虚线表示平均轨道距离，直虚线是赤道观测点的理想地平线。角速度以火星北极为轴，地面速率取绕行与自转的差。": "Je kijkt van boven de noordpool van Mars. De pijlen tonen de beweging ten opzichte van de sterren. De gestippelde cirkel geeft de gemiddelde baanafstand aan, de gestreepte lijn de ideale horizon van de waarnemer. De hoeksnelheden worden gemeten rond de noordpool. Het verschil tussen de baanbeweging en de rotatie geeft de snelheid ten opzichte van het oppervlak.",
+  "本示例使用平均轨道要素和球形火星。恒星自转日与太阳日不同。火卫一在高纬地区可能一直低于地平线；这些数值仅供演示。": "Het model gebruikt gemiddelde baanelementen en gaat uit van een bolvormige Mars. Een siderische rotatie duurt anders dan een zonnedag. Op hoge breedten kan Phobos onder de horizon blijven. De waarden dienen ter illustratie.",
+  "NASA：从火星看两颗卫星": "NASA · Twee manen gezien vanaf Mars"
 }

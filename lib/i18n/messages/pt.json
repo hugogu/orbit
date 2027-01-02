@@ -2395,5 +2395,19 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitude solar aprox. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vistas de Marte, as longitudes solares (Ls) de 0°, 90°, 180° e 270° marcam o início da primavera, do verão, do outono e do inverno no hemisfério norte, respectivamente. No hemisfério sul, as estações são opostas.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Um ano marciano dura cerca de 687 dias terrestres. A velocidade de Marte varia ao longo da sua órbita elíptica, por isso as estações têm durações diferentes. Estas estações astronômicas não preveem temperaturas, tempestades de poeira ou mudanças nas calotas polares."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Um ano marciano dura cerca de 687 dias terrestres. A velocidade de Marte varia ao longo da sua órbita elíptica, por isso as estações têm durações diferentes. Estas estações astronômicas não preveem temperaturas, tempestades de poeira ou mudanças nas calotas polares.",
+  "火卫一为何从西方升起？": "Por que Fobos nasce a oeste?",
+  "两者相对恒星都向东运动。火卫一绕得更快，超过随火星自转的观测点，因此在当地天空西升东落。": "Ambos se movem para leste em relação às estrelas. Fobos ultrapassa o observador que gira com Marte. Por isso, nasce a oeste e se põe a leste.",
+  "火星赤道观测点": "Observador no equador de Marte",
+  "当地子午圈": "No meridiano local",
+  "天空西侧": "Céu a oeste",
+  "天空东侧": "Céu a leste",
+  "火星恒星自转": "Rotação sideral de Marte",
+  "火卫一绕行": "Movimento orbital de Fobos",
+  "相对地面向东": "Para leste em relação à superfície",
+  "{{rate}}°／地球小时": "{{rate}}° por hora terrestre",
+  "暂停并前进 30 分钟": "Pausar e avançar 30 minutos",
+  "从火星北极上空俯视，箭头表示相对恒星的转动方向。圆点虚线表示平均轨道距离，直虚线是赤道观测点的理想地平线。角速度以火星北极为轴，地面速率取绕行与自转的差。": "A vista é de cima do polo norte de Marte. As setas indicam o movimento em relação às estrelas. O círculo pontilhado indica a distância orbital média e a reta tracejada, o horizonte ideal do observador. As velocidades angulares são medidas em torno do polo norte. A diferença entre o movimento orbital e a rotação dá a velocidade em relação à superfície.",
+  "本示例使用平均轨道要素和球形火星。恒星自转日与太阳日不同。火卫一在高纬地区可能一直低于地平线；这些数值仅供演示。": "O modelo usa elementos orbitais médios e considera Marte esférico. Uma rotação sideral e um dia solar têm durações diferentes. Em latitudes altas, Fobos pode permanecer abaixo do horizonte. Os valores são ilustrativos.",
+  "NASA：从火星看两颗卫星": "NASA · Duas luas vistas de Marte"
 }

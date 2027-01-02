@@ -2395,5 +2395,19 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Approx. solar longitude (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "As seen from Mars, solar longitudes (Ls) of 0°, 90°, 180° and 270° mark the start of northern spring, summer, autumn and winter, respectively. The southern seasons are opposite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "A Martian year lasts about 687 Earth days. Mars changes speed along its elliptical orbit, so its seasons differ in length. These are astronomical seasons and don’t predict temperatures, dust storms or changes to the polar caps."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "A Martian year lasts about 687 Earth days. Mars changes speed along its elliptical orbit, so its seasons differ in length. These are astronomical seasons and don’t predict temperatures, dust storms or changes to the polar caps.",
+  "火卫一为何从西方升起？": "Why does Phobos rise in the west?",
+  "两者相对恒星都向东运动。火卫一绕得更快，超过随火星自转的观测点，因此在当地天空西升东落。": "Both move east relative to the stars. Phobos overtakes the observer rotating with Mars, so it rises in the west and sets in the east.",
+  "火星赤道观测点": "Observer on Mars’s equator",
+  "当地子午圈": "On the local meridian",
+  "天空西侧": "Western sky",
+  "天空东侧": "Eastern sky",
+  "火星恒星自转": "Mars’s sidereal rotation",
+  "火卫一绕行": "Phobos’s orbital motion",
+  "相对地面向东": "Eastward relative to the surface",
+  "{{rate}}°／地球小时": "{{rate}}° per Earth hour",
+  "暂停并前进 30 分钟": "Pause and step forward 30 minutes",
+  "从火星北极上空俯视，箭头表示相对恒星的转动方向。圆点虚线表示平均轨道距离，直虚线是赤道观测点的理想地平线。角速度以火星北极为轴，地面速率取绕行与自转的差。": "The view looks down from Mars’s north pole. Arrows show motion relative to the stars. The dotted circle marks the mean orbital distance and the dashed line marks the observer’s ideal horizon. Rates are measured around the north pole. Subtract Mars’s rotation from the orbital rate to get the rate relative to the surface.",
+  "本示例使用平均轨道要素和球形火星。恒星自转日与太阳日不同。火卫一在高纬地区可能一直低于地平线；这些数值仅供演示。": "The model uses mean orbital elements and a spherical Mars. A sidereal rotation takes a different amount of time than a solar day. At high latitudes Phobos may stay below the horizon. The readings are for illustration.",
+  "NASA：从火星看两颗卫星": "NASA · Two moons as seen from Mars"
 }
