@@ -6398,3 +6398,146 @@ html.night-vision :focus-visible { outline: 2px solid #fff !important; outline-o
 .sky-events-heading .sky-event-batch {
   margin-bottom: 0;
 }
+
+.mercury-solar-day-open {
+  width: 100%;
+  margin-block: 0 12px;
+  white-space: normal;
+  text-align: start;
+}
+.mercury-solar-day {
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  max-height: calc(100svh - 370px);
+}
+.mercury-solar-day header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.mercury-solar-day h2 {
+  color: #f0e2c7;
+  font-size: 16px;
+}
+.mercury-solar-day header button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+.mercury-solar-day-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.mercury-solar-day-diagram {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid #546173;
+  border-radius: 50%;
+  background: radial-gradient(circle, #77716c 0 24%, #121b28 25% 100%);
+}
+.mercury-ray {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ray-length);
+  border-top: 2px var(--ray-style) currentColor;
+  transform-origin: left center;
+}
+.mercury-ray::after {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  width: 5px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: '';
+}
+.mercury-ray-reference {
+  --ray-length: 48%;
+  --ray-style: dotted;
+  color: #c8d6ed;
+}
+.mercury-ray-meridian {
+  --ray-length: 31%;
+  --ray-style: solid;
+  color: #6de0e0;
+}
+.mercury-ray-sun {
+  --ray-length: 41%;
+  --ray-style: dashed;
+  color: #fdd182;
+}
+.mercury-solar-day-legend {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.mercury-solar-day-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.mercury-solar-day-legend i {
+  flex: 0 0 12px;
+  border-top: 2px var(--ray-style) currentColor;
+}
+.mercury-solar-day-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 6px;
+  margin-block: 4px;
+  border-block: 1px solid #ffffff24;
+}
+.mercury-solar-day-counts dt {
+  color: #bdc9d9;
+}
+.mercury-solar-day-counts dd {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.mercury-solar-day-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.mercury-solar-day-actions button {
+  flex: 1 1 95px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  white-space: normal;
+}
+.mercury-solar-day details p {
+  margin-block: 8px;
+}
+.mercury-solar-day summary {
+  padding-block: 8px;
+  color: #ead6ac;
+  cursor: pointer;
+}
+.mercury-solar-day-compact {
+  width: min(100%, 410px);
+  margin: 0 auto 6px;
+  max-height: min(42svh, 330px);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .mercury-solar-day-compact {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: min(45vw, 340px);
+    max-height: calc(100svh - 188px);
+  }
+}

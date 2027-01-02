@@ -64,6 +64,9 @@ import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
 import VenusPhase from '@/components/venus-phase';
 import MarsSeasons from '@/components/mars-seasons';
+import MercurySolarDay, {
+  mercurySolarDayTitle,
+} from '@/components/mercury-solar-day';
 import BodyPreviewCard, { BodyPortrait } from '@/components/body-preview-card';
 import BodyTextureBadge from '@/components/body-texture-badge';
 import { useCompactLayout } from '@/hooks/use-compact-layout';
@@ -320,6 +323,23 @@ function ObservatoryView() {
     setInterior({ selected: 0, amount: 0, reset: 0 });
   }
   const scene = useRef<SceneHandle | null>(null);
+  const [mercuryStart, setMercuryStart] = useState<number | null>(null);
+  const mercuryLessonAvailable =
+    selected === 'mercury' && !ground && tab !== 'sandbox' && !sandboxScenario;
+  if (!mercuryLessonAvailable && mercuryStart !== null) setMercuryStart(null);
+  const mercuryLessonOpen = mercuryLessonAvailable && mercuryStart !== null;
+  const closeMercuryLesson = useCallback(() => {
+    setMercuryStart(null);
+    requestAnimationFrame(() => {
+      const launcher = usesDetailsSheet
+        ? '.body-preview button'
+        : '.info-panel .mercury-solar-day-open';
+      const button = document.querySelector<HTMLElement>(launcher);
+      button?.focus({ preventScroll: true });
+      if (document.activeElement !== button)
+        document.querySelector<HTMLElement>('.rail-end .mobile-info')?.focus({ preventScroll: true });
+    });
+  }, [usesDetailsSheet]);
   const reportTime = useCallback((value: number) => {
     setTime(value);
     setNearNow(Math.abs(value - Date.now()) < 30000);
@@ -1008,6 +1028,14 @@ function ObservatoryView() {
         return;
       }
       if (
+        mercuryLessonOpen &&
+        e.key === 'Escape' &&
+        !document.querySelector('[role="dialog"]')
+      ) {
+        closeMercuryLesson();
+        return;
+      }
+      if (
         inspecting &&
         e.key === 'Escape' &&
         !document.querySelector('[role="dialog"]')
@@ -1031,7 +1059,10 @@ function ObservatoryView() {
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [overview, sandboxRun, inspecting, ground, stars, selectedStar]);
+  }, [
+    overview, sandboxRun, inspecting, ground, stars, selectedStar,
+    mercuryLessonOpen, closeMercuryLesson,
+  ]);
   useEffect(() => {
     const f = () => setFullscreen(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange', f);
@@ -1230,6 +1261,20 @@ function ObservatoryView() {
       </div>
       {layers && <InteriorButton onOpen={openInterior} />}
       <p className="description">{t(body.description)}</p>
+      {mercuryLessonAvailable && time !== null && (
+        <button
+          type="button"
+          className="secondary-action mercury-solar-day-open"
+          onClick={() => {
+            const start = scene.current?.time() ?? time;
+            setMercuryStart(start);
+            setTime(start);
+            setDetails(false);
+          }}
+        >
+          {t(mercurySolarDayTitle)}
+        </button>
+      )}
       {body.id === 'venus' && tab !== 'sandbox' && time !== null && (
         <VenusPhase time={time} />
       )}
@@ -1546,11 +1591,36 @@ function ObservatoryView() {
       />
     ) : null;
   const bodyPreview =
+    !mercuryLessonOpen &&
     !inspecting &&
     previewEntry &&
     (moonCard ?? (
       <BodyPreviewCard entry={previewEntry} onOpen={() => setDetails(true)} />
     ));
+  const mercuryLesson = mercuryLessonOpen && time !== null && (
+    <MercurySolarDay
+      start={mercuryStart}
+      time={time}
+      compact={usesDetailsSheet}
+      onSeek={seekTime}
+      onExit={closeMercuryLesson}
+    />
+  );
+  const sandboxBodyEditor = sandboxEditing && (
+    <>
+      <SandboxBodyEditor
+        run={sandboxRun}
+        selected={selected}
+        onChange={(field, value) => editSandboxBody(selected, field, value)}
+        onReset={() => resetSandboxBody(selected)}
+      />
+      {selected === 'mercury' && (
+        <p className="model-note">
+          {t('水星太阳日演示需要标准历表和自转模型，沙盘使用独立的动力学模型。')}
+        </p>
+      )}
+    </>
+  );
   const interiorGuide = interior && layers && body && (
     <BodyInterior
       name={selectedMoon?.name ?? body.name}
@@ -1571,7 +1641,7 @@ function ObservatoryView() {
       className="observatory"
       aria-label={t('3D太阳系模拟器')}
       data-interior={inspecting}
-      data-eclipse-active={!inspecting && !!eclipse.event}
+      data-eclipse-active={!inspecting && !mercuryLessonOpen && !!eclipse.event}
       data-sandbox={tab === 'sandbox'}
       data-moon-card={!!moonCard && !usesDetailsSheet}
       data-action-labels={actionLabels}
@@ -1668,7 +1738,7 @@ function ObservatoryView() {
           onNightVisionChange={setNightVision}
         />
       )}
-      {!inspecting && !ground && eclipse.event && time !== null && (
+      {!inspecting && !mercuryLessonOpen && !ground && eclipse.event && time !== null && (
         <EclipseProgressPanel
           key={eclipse.event.id}
           event={eclipse.event}
@@ -1682,7 +1752,7 @@ function ObservatoryView() {
           }}
         />
       )}
-      {!inspecting && eclipse.error && eclipseView && (
+      {!inspecting && !mercuryLessonOpen && eclipse.error && eclipseView && (
         <button className="eclipse-retry panel" onClick={eclipse.retry}>
           {t('天象进度计算失败，点击重试')}
         </button>
@@ -1934,7 +2004,7 @@ function ObservatoryView() {
                 : t('距离单位 AU ≈ 1.496 亿公里')}
           </div>
         </section>
-        {!inspecting && !bodyPreview && (
+        {!mercuryLessonOpen && !inspecting && !bodyPreview && (
           <button
             className="mobile-info glass phone-body-info"
             title={structure ? t(activeRegion.name) : t('天体信息')}
@@ -1963,21 +2033,16 @@ function ObservatoryView() {
       {eclipseCard && bodyPreview && (
         <div className="body-preview beside-eclipse">{bodyPreview}</div>
       )}
-      {inspecting ? (
+      {mercuryLessonOpen ? (
+        !usesDetailsSheet && mercuryLesson
+      ) : inspecting ? (
         !usesDetailsSheet && interiorGuide
       ) : (
         <aside className="info-panel glass">
           {/* While a run is on, this column edits the selected body instead of
             reciting catalogue figures the simulation has already left behind. */}
           {sandboxEditing ? (
-            <SandboxBodyEditor
-              run={sandboxRun}
-              selected={selected}
-              onChange={(field, value) =>
-                editSandboxBody(selected, field, value)
-              }
-              onReset={() => resetSandboxBody(selected)}
-            />
+            sandboxBodyEditor
           ) : tab === 'structure' && !body ? (
             <>
               <div className="eyebrow">
@@ -2000,7 +2065,7 @@ function ObservatoryView() {
         </aside>
       )}
       <div className="side-rail rail-end">
-        {!inspecting && !bodyPreview && (
+        {!mercuryLessonOpen && !inspecting && !bodyPreview && (
           <button
             className="mobile-info glass"
             title={t('天体信息')}
@@ -2055,7 +2120,7 @@ function ObservatoryView() {
         </div>
       </div>
       <div className="bottom-area">
-        {usesDetailsSheet && interiorGuide}
+        {usesDetailsSheet && (mercuryLesson || interiorGuide)}
         {!eclipseCard && bodyPreview && (
           <div className="body-preview">{bodyPreview}</div>
         )}
@@ -2840,14 +2905,7 @@ function ObservatoryView() {
             {/* A phone has no information column, so the sandbox editor reaches
                 it through the same sheet the catalogue entries use. */}
             {sandboxEditing ? (
-              <SandboxBodyEditor
-                run={sandboxRun}
-                selected={selected}
-                onChange={(field, value) =>
-                  editSandboxBody(selected, field, value)
-                }
-                onReset={() => resetSandboxBody(selected)}
-              />
+              sandboxBodyEditor
             ) : structure ? (
               <StructureDossier region={activeRegion} locale={locale} t={t} />
             ) : (

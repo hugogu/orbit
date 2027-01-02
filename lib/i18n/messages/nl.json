@@ -2395,5 +2395,21 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Zonnelengte (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vanaf Mars gezien markeren zonnelengtes (Ls) van 0°, 90°, 180° en 270° het begin van de lente, zomer, herfst en winter op het noordelijk halfrond. Op het zuidelijk halfrond zijn de seizoenen omgekeerd.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Een Marsjaar duurt ongeveer 687 aardse dagen. Mars verandert van snelheid op zijn elliptische baan, waardoor de seizoenen niet even lang duren. Deze astronomische seizoenen voorspellen geen temperaturen, stofstormen of veranderingen in de poolkappen.",
+  "水星自转与太阳日": "Rotatie en zonnedag van Mercurius",
+  "固定恒星参考方向": "Vaste richting ten opzichte van de sterren",
+  "水星本初子午线": "Nulmeridiaan van Mercurius",
+  "朝向太阳": "Richting naar de zon",
+  "太阳相对经线：{{angle}}°（向东为正）": "Zon vanaf de meridiaan: {{angle}}° (oost positief)",
+  "经过的地球日": "Verstreken aardse dagen",
+  "恒星自转圈数": "Rotaties ten opzichte van de sterren",
+  "绕日公转圈数": "Omloopbanen rond de zon",
+  "起点 {{time}}": "Start {{time}}",
+  "回到演示起点": "Naar het begin",
+  "跳到约两圈公转后": "Ongeveer twee omlopen vooruit",
+  "从此起点向后约两圈公转会超出模拟时间范围。": "Vanaf dit startpunt vallen twee omlopen buiten het tijdbereik van de simulatie.",
+  "为什么一个太阳日这么长？": "Waarom duurt een zonnedag zo lang?",
+  "从水星北极上方看。子午线随水星自转，恒星参考保持固定；太阳方向投影到水星赤道。圈数从打开时刻起算，早于起点时为负。": "Gezien van boven de noordpool van Mercurius. De meridiaan draait met Mercurius mee en de richting ten opzichte van de sterren blijft vast. De richting naar de zon is geprojecteerd op de evenaar van Mercurius. De telling begint bij het openen van deze weergave en is negatief voor eerdere tijdstippen.",
+  "水星绕太阳两圈时，相对恒星自转约三圈，太阳便相对同一经线转过约一圈。这就是约 176 个地球日的平均太阳日。偏心轨道会让太阳的视运动快慢变化，甚至短暂反向。此图仅为模拟，切勿用未正确防护的光学设备朝向太阳。": "In twee omlopen rond de zon draait Mercurius ongeveer drie keer ten opzichte van de sterren. De zon maakt ongeveer één omwenteling ten opzichte van dezelfde meridiaan. Een gemiddelde zonnedag duurt daardoor ongeveer 176 aardse dagen. De excentrische baan verandert de schijnbare snelheid van de zon en kan haar beweging kort omkeren. Dit is een simulatie. Richt optische apparatuur nooit zonder geschikte bescherming op de zon.",
+  "水星太阳日演示需要标准历表和自转模型，沙盘使用独立的动力学模型。": "De demonstratie van Mercurius’ zonnedag vereist de standaardefemeride en het rotatiemodel. De zandbakmodus gebruikt een eigen dynamisch model."
 }
