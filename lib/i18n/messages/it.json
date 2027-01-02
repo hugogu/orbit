@@ -2395,5 +2395,14 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitudine solare appross. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Viste da Marte, le longitudini solari (Ls) di 0°, 90°, 180° e 270° segnano l’inizio di primavera, estate, autunno e inverno nell’emisfero nord. Nell’emisfero sud le stagioni sono invertite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari.",
+  "周期约为 1∶2∶4。木卫三绕木星一圈时，木卫二约转两圈，木卫一约转四圈。": "I periodi orbitali sono circa nel rapporto 1∶2∶4. In un giro di Ganimede attorno a Giove, Europa ne compie circa due e Io circa quattro.",
+  "从木星北极上方看。右侧虚线是固定方向，序号由内向外。圆环的大小为示意，点的位置角来自历表。": "Vista da sopra il polo nord di Giove. Il tratteggio indica una direzione fissa e le lune sono numerate dall’interno verso l’esterno. Gli anelli sono schematici e gli angoli provengono dalle effemeridi.",
+  "起点 {{start}} · 相隔 {{days}} 地球日": "Inizio {{start}} · {{days}} giorni terrestri dall’inizio",
+  "从起点累计的近似公转圈数": "Orbite approssimative dall’inizio",
+  "返回比较起点": "Torna all’inizio",
+  "从起点跳转 {{days}} 地球日": "Salta a {{days}} giorni terrestri dall’inizio",
+  "拉普拉斯共振取决于三颗卫星的平均经度关系。图中展开的位置角只用来数圈，三颗卫星无需同时排成一线。": "La risonanza di Laplace riguarda una relazione tra le longitudini medie delle tre lune. Qui gli angoli di posizione continui servono a contare i giri. Le tre lune non devono allinearsi tutte insieme.",
+  "邻近卫星的引力帮助维持木卫一轨道的偏心率，木星变化的潮汐力使它内部发热。此图使用 Astronomy Engine 历表，未模拟形变或产热。": "La gravità delle lune vicine contribuisce a mantenere eccentrica l’orbita di Io. Le forze mareali variabili di Giove ne riscaldano l’interno. Questa vista usa le effemeridi di Astronomy Engine e non simula deformazione o riscaldamento.",
+  "探索三颗卫星的周期关系": "Esplora i periodi orbitali delle tre lune"
 }

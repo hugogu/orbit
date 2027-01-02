@@ -59,6 +59,7 @@ import LanguagePicker from '../../components/language-picker';
 import HomeOverview from '../../components/home-overview';
 import SolarScene, { type SceneHandle } from '@/components/solar-scene';
 import MoonGuide from '@/components/moon-guide';
+import GalileanResonance from '@/components/galilean-resonance';
 import MoonDetails from '@/components/moon-details';
 import LunarPanel from '@/components/lunar-panel';
 import MoonPhaseCard from '@/components/moon-phase-card';
@@ -281,6 +282,7 @@ function ObservatoryView() {
     [realSurface, setRealSurface] = useState(true),
     [realTerrain, setRealTerrain] = useState(true),
     [systemView, setSystemView] = useState(false),
+    [galileanStart, setGalileanStart] = useState<number | null>(null),
     [textureQuality, setTextureQuality] = useState<TextureQuality>('auto'),
     [bodyTexture, setBodyTexture] = useState<BodyTextureInfo | null>(null),
     [actionLabels, setActionLabels] = useState(true),
@@ -1464,7 +1466,18 @@ function ObservatoryView() {
           select(id);
           setSystemView(true);
         }}
-      />
+      >
+        {body.id === 'jupiter' && tab !== 'sandbox' && time !== null && (
+          <GalileanResonance
+            start={galileanStart}
+            time={time}
+            onToggle={() =>
+              setGalileanStart((start) => (start === null ? time : null))
+            }
+            onSeek={seekTime}
+          />
+        )}
+      </MoonGuide>
       <CuriositySource
         id={body.id}
         index={curiosityPicks[body.id]}
