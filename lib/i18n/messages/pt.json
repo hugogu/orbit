@@ -2395,5 +2395,14 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitude solar aprox. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vistas de Marte, as longitudes solares (Ls) de 0°, 90°, 180° e 270° marcam o início da primavera, do verão, do outono e do inverno no hemisfério norte, respectivamente. No hemisfério sul, as estações são opostas.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Um ano marciano dura cerca de 687 dias terrestres. A velocidade de Marte varia ao longo da sua órbita elíptica, por isso as estações têm durações diferentes. Estas estações astronômicas não preveem temperaturas, tempestades de poeira ou mudanças nas calotas polares."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Um ano marciano dura cerca de 687 dias terrestres. A velocidade de Marte varia ao longo da sua órbita elíptica, por isso as estações têm durações diferentes. Estas estações astronômicas não preveem temperaturas, tempestades de poeira ou mudanças nas calotas polares.",
+  "周期约为 1∶2∶4。木卫三绕木星一圈时，木卫二约转两圈，木卫一约转四圈。": "Os períodos orbitais estão na proporção aproximada de 1∶2∶4. Enquanto Ganimedes dá uma volta em Júpiter, Europa dá cerca de duas e Io cerca de quatro.",
+  "从木星北极上方看。右侧虚线是固定方向，序号由内向外。圆环的大小为示意，点的位置角来自历表。": "Vista de cima do polo norte de Júpiter. A linha tracejada indica uma direção fixa e as luas são numeradas de dentro para fora. Os anéis são esquemáticos e os ângulos vêm das efemérides.",
+  "起点 {{start}} · 相隔 {{days}} 地球日": "Início {{start}} · {{days}} dias terrestres desde o início",
+  "从起点累计的近似公转圈数": "Órbitas aproximadas desde o início",
+  "返回比较起点": "Voltar ao início",
+  "从起点跳转 {{days}} 地球日": "Saltar {{days}} dias terrestres a partir do início",
+  "拉普拉斯共振取决于三颗卫星的平均经度关系。图中展开的位置角只用来数圈，三颗卫星无需同时排成一线。": "A ressonância de Laplace envolve uma relação entre as longitudes médias das três luas. Aqui, os ângulos de posição são acompanhados continuamente para contar as voltas. As três luas não precisam ficar alinhadas ao mesmo tempo.",
+  "邻近卫星的引力帮助维持木卫一轨道的偏心率，木星变化的潮汐力使它内部发热。此图使用 Astronomy Engine 历表，未模拟形变或产热。": "A gravidade das luas vizinhas ajuda a manter a excentricidade orbital de Io. As forças de maré variáveis de Júpiter aquecem seu interior. Esta vista usa a efeméride do Astronomy Engine e não simula deformação nem aquecimento.",
+  "探索三颗卫星的周期关系": "Explorar os períodos orbitais das três luas"
 }

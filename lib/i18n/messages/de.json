@@ -2395,5 +2395,14 @@
   "冬季": "Winter",
   "太阳经度 Ls（约）": "Sonnenlänge (Ls), ca.",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vom Mars aus gesehen markieren die Sonnenlängen (Ls) 0°, 90°, 180° und 270° auf der Nordhalbkugel den Beginn von Frühling, Sommer, Herbst und Winter. Auf der Südhalbkugel sind die Jahreszeiten umgekehrt.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Ein Marsjahr dauert rund 687 Erdtage. Auf seiner elliptischen Bahn ändert der Mars seine Geschwindigkeit. Deshalb sind seine Jahreszeiten unterschiedlich lang. Die astronomischen Jahreszeiten erlauben keine Vorhersagen zu Temperaturen, Staubstürmen oder Veränderungen der Polkappen.",
+  "周期约为 1∶2∶4。木卫三绕木星一圈时，木卫二约转两圈，木卫一约转四圈。": "Die Umlaufzeiten stehen ungefähr im Verhältnis 1∶2∶4. Während Ganymed Jupiter einmal umrundet, schafft Europa etwa zwei Umläufe und Io etwa vier.",
+  "从木星北极上方看。右侧虚线是固定方向，序号由内向外。圆环的大小为示意，点的位置角来自历表。": "Blick von oberhalb des Jupiternordpols. Die gestrichelte Linie zeigt eine feste Richtung. Die Monde sind von innen nach außen nummeriert. Die Ringgrößen sind schematisch, die Positionswinkel stammen aus der Ephemeride.",
+  "起点 {{start}} · 相隔 {{days}} 地球日": "Start {{start}} · {{days}} Erdtage seit dem Start",
+  "从起点累计的近似公转圈数": "Ungefähre Umläufe seit dem Start",
+  "返回比较起点": "Zum Start zurück",
+  "从起点跳转 {{days}} 地球日": "{{days}} Erdtage vom Start springen",
+  "拉普拉斯共振取决于三颗卫星的平均经度关系。图中展开的位置角只用来数圈，三颗卫星无需同时排成一线。": "Die Laplace-Resonanz beruht auf einer Beziehung zwischen den mittleren Längen der drei Monde. Hier werden die Umläufe aus fortlaufenden Positionswinkeln gezählt. Alle drei Monde müssen dabei nie auf einer Linie stehen.",
+  "邻近卫星的引力帮助维持木卫一轨道的偏心率，木星变化的潮汐力使它内部发热。此图使用 Astronomy Engine 历表，未模拟形变或产热。": "Die Schwerkraft der Nachbarmonde trägt zur Exzentrizität von Ios Bahn bei. Jupiters wechselnde Gezeitenkräfte erwärmen Ios Inneres. Die Ansicht verwendet die Ephemeride der Astronomy Engine und modelliert weder Verformung noch Erwärmung.",
+  "探索三颗卫星的周期关系": "Umlaufzeiten der drei Monde erkunden"
 }

@@ -2395,5 +2395,14 @@
   "冬季": "Kış",
   "太阳经度 Ls（约）": "Yaklaşık Güneş boylamı (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Mars’tan bakıldığında 0°, 90°, 180° ve 270° Güneş boylamları (Ls), kuzey yarımkürede sırasıyla ilkbahar, yaz, sonbahar ve kışın başlangıcını gösterir. Güney yarımkürede mevsimler tersine döner.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Bir Mars yılı yaklaşık 687 Dünya günü sürer. Mars’ın eliptik yörüngesindeki hızı değiştiği için mevsimlerin süreleri farklıdır. Bu astronomik mevsimler sıcaklıkları, toz fırtınalarını veya kutup buzullarındaki değişimleri öngörmez."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Bir Mars yılı yaklaşık 687 Dünya günü sürer. Mars’ın eliptik yörüngesindeki hızı değiştiği için mevsimlerin süreleri farklıdır. Bu astronomik mevsimler sıcaklıkları, toz fırtınalarını veya kutup buzullarındaki değişimleri öngörmez.",
+  "周期约为 1∶2∶4。木卫三绕木星一圈时，木卫二约转两圈，木卫一约转四圈。": "Yörünge dönemleri yaklaşık 1∶2∶4 oranındadır. Ganymede Jüpiter’in çevresinde bir tur atarken Europa yaklaşık iki, Io yaklaşık dört tur atar.",
+  "从木星北极上方看。右侧虚线是固定方向，序号由内向外。圆环的大小为示意，点的位置角来自历表。": "Jüpiter’in kuzey kutbunun üzerinden görünüm. Kesik çizgi sabit bir yönü gösterir ve uydular içten dışa numaralandırılır. Halkalar şematiktir, konum açıları efemeristen alınır.",
+  "起点 {{start}} · 相隔 {{days}} 地球日": "Başlangıç {{start}} · başlangıca göre {{days}} Dünya günü",
+  "从起点累计的近似公转圈数": "Başlangıçtan beri yaklaşık tur sayısı",
+  "返回比较起点": "Başlangıca dön",
+  "从起点跳转 {{days}} 地球日": "Başlangıca göre {{days}} Dünya günü atla",
+  "拉普拉斯共振取决于三颗卫星的平均经度关系。图中展开的位置角只用来数圈，三颗卫星无需同时排成一线。": "Laplace rezonansı, üç uydunun ortalama boylamları arasındaki ilişkiye dayanır. Burada turları saymak için konum açıları kesintisiz olarak izlenir. Üç uydunun aynı anda aynı hizaya gelmesi gerekmez.",
+  "邻近卫星的引力帮助维持木卫一轨道的偏心率，木星变化的潮汐力使它内部发热。此图使用 Astronomy Engine 历表，未模拟形变或产热。": "Komşu uyduların kütleçekimi Io’nun yörüngesinin dışmerkezli kalmasına yardım eder. Jüpiter’in değişen gelgit kuvveti Io’nun içini ısıtır. Bu gösterim Astronomy Engine efemerisini kullanır, biçim değişimini veya ısınmayı modellemez.",
+  "探索三颗卫星的周期关系": "Üç uydunun yörünge dönemlerini keşfet"
 }

@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 import { useI18n } from '../lib/i18n/provider';
 import { moonSystems } from '@/lib/moons';
 import ConceptHint from './concept-hint';
@@ -6,9 +7,11 @@ import ConceptHint from './concept-hint';
 export default function MoonGuide({
   bodyId,
   onSelect,
+  children,
 }: {
   bodyId: string;
   onSelect: (id: string) => void;
+  children?: ReactNode;
 }) {
   const { t } = useI18n();
   const system = moonSystems[bodyId];
@@ -32,6 +35,7 @@ export default function MoonGuide({
           {t('查看整个卫星系统')}
         </button>
       )}
+      {children}
     </section>
   );
 }

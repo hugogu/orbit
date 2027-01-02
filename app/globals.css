@@ -4042,6 +4042,69 @@ details[open] > .detail-toggle::before {
 .moon-guide [data-slot='accordion-content'] p {
   margin-top: 0;
 }
+.galilean-resonance {
+  margin-top: 8px;
+}
+.galilean-diagram {
+  position: relative;
+  width: min(100%, 220px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #101923;
+}
+.galilean-diagram::before {
+  content: '';
+  position: absolute;
+  inset: 50% 5% auto 50%;
+  border-top: 1px dashed #9aa8bb;
+}
+.galilean-orbit,
+.galilean-jupiter,
+.galilean-marker {
+  position: absolute;
+  border-radius: 50%;
+}
+.galilean-orbit {
+  border: 1px solid #53667c;
+}
+.galilean-jupiter {
+  inset: 43%;
+  background: #bc9472;
+}
+.galilean-marker {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background: #daedf9;
+  color: #152538;
+  font-size: 11px;
+  font-weight: 700;
+}
+.galilean-turns {
+  padding-inline-start: 1.75rem;
+  font-size: 13px;
+  color: #d8e0ea;
+}
+.galilean-turns li {
+  list-style: decimal;
+  padding: 4px 0;
+}
+.galilean-turns strong {
+  float: inline-end;
+  font-variant-numeric: tabular-nums;
+}
+.galilean-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.galilean-actions button {
+  text-align: start;
+}
 .moon-details .moon-back-action {
   margin: 22px 0 16px;
 }
