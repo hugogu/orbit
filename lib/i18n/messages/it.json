@@ -2395,5 +2395,21 @@
   "冬季": "Inverno",
   "太阳经度 Ls（约）": "Longitudine solare appross. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Viste da Marte, le longitudini solari (Ls) di 0°, 90°, 180° e 270° segnano l’inizio di primavera, estate, autunno e inverno nell’emisfero nord. Nell’emisfero sud le stagioni sono invertite.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Un anno marziano dura circa 687 giorni terrestri. La velocità di Marte varia lungo l’orbita ellittica, quindi le stagioni hanno durate diverse. Queste stagioni astronomiche non permettono di prevedere temperature, tempeste di polvere o variazioni delle calotte polari.",
+  "水星自转与太阳日": "Rotazione e giorno solare di Mercurio",
+  "固定恒星参考方向": "Riferimento stellare fisso",
+  "水星本初子午线": "Meridiano fondamentale di Mercurio",
+  "朝向太阳": "Direzione del Sole",
+  "太阳相对经线：{{angle}}°（向东为正）": "Sole dal meridiano: {{angle}}° (est positivo)",
+  "经过的地球日": "Giorni terrestri trascorsi",
+  "恒星自转圈数": "Rotazioni rispetto alle stelle",
+  "绕日公转圈数": "Orbite attorno al Sole",
+  "起点 {{time}}": "Inizio {{time}}",
+  "回到演示起点": "Torna all’inizio",
+  "跳到约两圈公转后": "Avanza di circa due orbite",
+  "从此起点向后约两圈公转会超出模拟时间范围。": "Da questo punto di partenza, due orbite superano l’intervallo della simulazione.",
+  "为什么一个太阳日这么长？": "Perché il giorno solare è così lungo?",
+  "从水星北极上方看。子午线随水星自转，恒星参考保持固定；太阳方向投影到水星赤道。圈数从打开时刻起算，早于起点时为负。": "Vista da sopra il polo nord di Mercurio. Il meridiano ruota con Mercurio e il riferimento stellare resta fisso. La direzione del Sole è proiettata sull’equatore di Mercurio. Il conteggio parte quando apri questa vista ed è negativo per gli istanti precedenti.",
+  "水星绕太阳两圈时，相对恒星自转约三圈，太阳便相对同一经线转过约一圈。这就是约 176 个地球日的平均太阳日。偏心轨道会让太阳的视运动快慢变化，甚至短暂反向。此图仅为模拟，切勿用未正确防护的光学设备朝向太阳。": "In due orbite attorno al Sole, Mercurio ruota circa tre volte rispetto alle stelle. Il Sole compie circa un giro rispetto allo stesso meridiano, dando un giorno solare medio di circa 176 giorni terrestri. L’orbita eccentrica modifica la velocità apparente del Sole e può invertirne brevemente il moto. Questa è una simulazione. Non puntare mai strumenti ottici verso il Sole senza protezione adeguata.",
+  "水星太阳日演示需要标准历表和自转模型，沙盘使用独立的动力学模型。": "La dimostrazione del giorno solare di Mercurio richiede le effemeridi e il modello di rotazione standard. La modalità sandbox usa un proprio modello dinamico."
 }

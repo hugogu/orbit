@@ -2395,5 +2395,21 @@
   "冬季": "Hiver",
   "太阳经度 Ls（约）": "Longitude solaire approx. (Ls)",
   "从火星看，太阳经度 Ls 为 0°、90°、180°、270° 时，北半球依次进入春、夏、秋、冬，南半球季节相反。": "Vues depuis Mars, les longitudes solaires (Ls) de 0°, 90°, 180° et 270° marquent le début du printemps, de l’été, de l’automne et de l’hiver dans l’hémisphère nord. Les saisons sont inversées dans l’hémisphère sud.",
-  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Une année martienne dure environ 687 jours terrestres. La vitesse de Mars varie le long de son orbite elliptique, d’où des saisons de durées différentes. Ces saisons astronomiques ne prédisent ni les températures, ni les tempêtes de poussière, ni les variations des calottes polaires."
+  "火星年约为 687 个地球日。火星在椭圆轨道上运行的速度会变化，因此四季长短不一。这是天文季节参考，无法预报气温、尘暴或极冠变化。": "Une année martienne dure environ 687 jours terrestres. La vitesse de Mars varie le long de son orbite elliptique, d’où des saisons de durées différentes. Ces saisons astronomiques ne prédisent ni les températures, ni les tempêtes de poussière, ni les variations des calottes polaires.",
+  "水星自转与太阳日": "Rotation et jour solaire de Mercure",
+  "固定恒星参考方向": "Repère stellaire fixe",
+  "水星本初子午线": "Méridien d’origine de Mercure",
+  "朝向太阳": "Direction du Soleil",
+  "太阳相对经线：{{angle}}°（向东为正）": "Soleil depuis le méridien : {{angle}}° (est positif)",
+  "经过的地球日": "Jours terrestres écoulés",
+  "恒星自转圈数": "Tours par rapport aux étoiles",
+  "绕日公转圈数": "Orbites autour du Soleil",
+  "起点 {{time}}": "Départ {{time}}",
+  "回到演示起点": "Revenir au départ",
+  "跳到约两圈公转后": "Avancer d’environ deux orbites",
+  "从此起点向后约两圈公转会超出模拟时间范围。": "Depuis ce départ, deux orbites dépassent la plage temporelle de la simulation.",
+  "为什么一个太阳日这么长？": "Pourquoi le jour solaire est-il si long ?",
+  "从水星北极上方看。子午线随水星自转，恒星参考保持固定；太阳方向投影到水星赤道。圈数从打开时刻起算，早于起点时为负。": "Vue depuis le nord de Mercure. Le méridien tourne avec Mercure et le repère stellaire reste fixe. La direction du Soleil est projetée sur l’équateur de Mercure. Les compteurs démarrent à l’ouverture de cette vue et sont négatifs avant cet instant.",
+  "水星绕太阳两圈时，相对恒星自转约三圈，太阳便相对同一经线转过约一圈。这就是约 176 个地球日的平均太阳日。偏心轨道会让太阳的视运动快慢变化，甚至短暂反向。此图仅为模拟，切勿用未正确防护的光学设备朝向太阳。": "En deux orbites autour du Soleil, Mercure tourne environ trois fois par rapport aux étoiles. Le Soleil décrit environ un tour par rapport au même méridien, ce qui donne un jour solaire moyen d’environ 176 jours terrestres. L’orbite excentrique change la vitesse apparente du Soleil et peut brièvement inverser son mouvement. Ceci est une simulation. Ne pointez jamais un instrument optique vers le Soleil sans protection adéquate.",
+  "水星太阳日演示需要标准历表和自转模型，沙盘使用独立的动力学模型。": "La démonstration du jour solaire de Mercure requiert les éphémérides et le modèle de rotation standard. Le bac à sable utilise son propre modèle dynamique."
 }
